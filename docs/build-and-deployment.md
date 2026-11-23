@@ -72,6 +72,8 @@ To make the product page show them, the change has to ship in a package:
 
 Declaring a language here does not translate the UI. The app's JS i18n already does that, so the declarations are accurate.
 
+One Partner Center side effect to expect: uploading a package that declares 73 languages makes the submission's language picker auto-create a Store listing row for every one of them, all marked "Incomplete", which blocks Submit for certification. Before submitting, open Store listings > Add/remove languages and exclude every package language that has no localized listing. Keep English plus the languages you actually translate. Excluding a row only removes its Store listing from the submission; it does not change the package manifest, so the product page still shows all 73 as supported.
+
 ## Artifacts
 
 | OS | Files |

@@ -2,6 +2,8 @@
 
 Machine-readable source of truth: `scripts/store/listing/listings.json`.
 
+For the step by step browser procedure used to make these changes in Partner Center, see `docs/microsoft-store-agent-workflow.md`.
+
 ## Current status (2026-11-23)
 
 **Submission 6 has published.** Partner Center now shows the live Store presence as Submission 6 (last modified 2026-11-23), and the live Store page title is `Markdown Editor & Reader Esuyo`. The previously live listing was Submission 5. Submission 6 was submitted with explicit human approval.
@@ -10,7 +12,9 @@ Machine-readable source of truth: `scripts/store/listing/listings.json`.
 - en-us Store listing: new title, description, short description, short title, 10 product features and 7 hidden keywords, saved, status **Updated**.
 - Packages: `Esuyo.EsuyoMarkdown_0.1.16.0_x64.msix` inherited and **Validated**; metadata-only change.
 - Properties (Developer tools secondary category), pricing, age ratings and submission options inherited unchanged.
-- **Submission 7 submitted for certification on 2026-11-23** (ID `1152921505702485242`), with the user's explicit instruction to stop asking for approvals and proceed. All 10 localized Store listings were added and imported from `listings.generated.csv` first; Store listings status was **Updated** before submit. Partner Center shows **In certification** (Submission complete, Pre-processing in progress, Certification, Publishing). The product publishes automatically once it passes.
+- **Submission 7 published**: the 10 localized Store listings are live.
+- **Submission 8 submitted for certification on 2026-11-23** (ID `1152921505702485803`) with package `Esuyo.EsuyoMarkdown_0.1.17.0_x64.msix`. That package declares 73 Store-supported languages so the product page can show them. Status is **In certification**; it publishes automatically once it passes.
+- Partner Center auto-created a Store listing row for all 73 package-declared languages, all "Incomplete". The 63 without translated content were excluded from this submission's language picker, leaving English plus the 10 localized listings. The package manifest still declares all 73, so the product page still reports them as supported.
 - Re-check ranks with `npm run store:rank` 7 and 14 days after publication.
 
 ### Localization experiment, approved prep (2026-11-23)

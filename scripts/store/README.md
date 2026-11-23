@@ -1,6 +1,6 @@
 # Microsoft Store listing tooling
 
-Three tracks: (1) draft copy for approval, (2) browser-driven Partner Center edits, (3) CLI/API + CSV automation. See `docs/microsoft-store-listing.md` for the proposed copy and the reasons behind it.
+Three tracks: (1) draft copy for approval, (2) browser-driven Partner Center edits, (3) CLI/API + CSV automation. See `docs/microsoft-store-listing.md` for the proposed copy and the reasons behind it, and `docs/microsoft-store-agent-workflow.md` for the exact browser procedure and Partner Center quirks.
 
 **Nothing in this folder submits anything by default.** Every write path has an explicit approval gate.
 
