@@ -107,7 +107,7 @@
     <Resource Language="sk" />
     <Resource Language="sl" />
     <Resource Language="sq" />
-    <Resource Language="sr" />
+    <Resource Language="sr-latn" />
     <Resource Language="sv" />
     <Resource Language="sw" />
     <Resource Language="ta" />
@@ -115,7 +115,7 @@
     <Resource Language="th" />
     <Resource Language="tr" />
     <Resource Language="uk" />
-    <Resource Language="uz" />
+    <Resource Language="uz-latn" />
     <Resource Language="vi" />
     <Resource Language="zh-cn" />
     <Resource Language="zh-tw" />

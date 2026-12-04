@@ -60,6 +60,7 @@ The "Supported languages" section on the Microsoft Store product page, and the "
 `src-tauri/msix/AppxManifest.template.xml` declares 73 Store-supported language codes, generated from the 75 app locales in `src/i18n/index.js`:
 
 - `az` becomes `az-latn`, `ky` becomes `ky-kg`, `mn` becomes `mn-cyrl` because the Store does not accept the bare codes.
+- `sr` becomes `sr-latn` and `uz` becomes `uz-latn` (both dictionaries are Latin script). Windows **rejects bare `sr` at install time** even though Partner Center accepts it: 0.1.17 passed certification but every install/update failed with `0x80073CF6` / *"the specified resource language 'sr' is not a valid language"* (AppXDeploymentServer event 5500). Always give these script-ambiguous languages an explicit script subtag.
 - `eo` (Esperanto) and `my` (Burmese) are omitted because they are not in the Store's supported-language list. Microsoft warns that unsupported codes can delay or fail certification.
 - `en-us` is kept as the first entry (the package default). The other 72 follow.
 
