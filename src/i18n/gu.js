@@ -108,4 +108,9 @@ export const messages = {
     "about.license": "લાઇસન્સ",
     "about.github": "GitHub રિપોઝિટરી",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "સંપાદક",
+    "settings.autoSave": "સ્વયંસંચાલિત સહેજણ",
+    "settings.autoSaveHint": "સંપાદન સ્થિતિમાં અસહેજિત ફેરફારો ધરાવતી ફાઇલોને દર મિનિટે આપમેળે સહેજો.",
 };

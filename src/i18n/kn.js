@@ -108,4 +108,9 @@ export const messages = {
     "about.license": "ಪರವಾನಗಿ",
     "about.github": "GitHub ರೆಪೊಸಿಟರಿ",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "ಸಂಪಾದಕ",
+    "settings.autoSave": "ಸ್ವಯಂಚಾಲಿತ ಉಳಿಸುವಿಕೆ",
+    "settings.autoSaveHint": "ಸಂಪಾದನೆ ಮೋಡ್‍ನಲ್ಲಿ ಉಳಿಸದ ಬದಲಾವಣೆಗಳಿರುವ ಫೈಲ್‍ಗಳನ್ನು ಪ್ರತಿ ನಿಮಿಷಕ್ಕೊಮ್ಮೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಉಳಿಸಿ.",
 };

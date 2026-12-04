@@ -205,6 +205,7 @@ let settings = {
     use_gitignore: true,
     file_view: "list",
     tree_show_all_dirs: false,
+    auto_save: true,
 };
 let isEditMode = false;
 let hasUnsavedChanges = false;
@@ -260,6 +261,7 @@ function createTab(file) {
         relativePath: file.relative_path,
         content: null,
         dirty: false,
+        saving: false,
         missing: false,
         isEditMode: false,
         isSourceMode: false,
@@ -350,8 +352,10 @@ function getTabMarkdown(tab) {
     return tab.rawMarkdownContent || tab.content || "";
 }
 
-async function saveTabToDisk(tab) {
+async function saveTabToDisk(tab, opts = {}) {
+    if (!tab || tab.saving) return false;
     const markdown = getTabMarkdown(tab);
+    tab.saving = true;
     try {
         await invoke("write_file", { filePath: tab.path, content: markdown });
         tab.dirty = false;
@@ -362,7 +366,10 @@ async function saveTabToDisk(tab) {
         return true;
     } catch (error) {
         console.error("Failed to save file:", error);
+        if (opts.alertOnError) alert(t("error.saveFile", { file: tab.fileName, error }));
         return false;
+    } finally {
+        tab.saving = false;
     }
 }
 
@@ -948,6 +955,7 @@ const fontDefaultSize = document.getElementById("font-default-size");
 const fontHeaderSize = document.getElementById("font-header-size");
 const fontCodeSize = document.getElementById("font-code-size");
 const useGitignoreCheckbox = document.getElementById("use-gitignore-checkbox");
+const autoSaveCheckbox = document.getElementById("auto-save-checkbox");
 const currentFolderBar = document.getElementById("current-folder-bar");
 const currentFolderName = document.getElementById("current-folder-name");
 const editToggleBtn = document.getElementById("edit-toggle-btn");
@@ -997,6 +1005,8 @@ async function loadSettings() {
     // Ensure use_gitignore is a boolean (Rust serde default is `true`, but
     // guard against any `undefined` from cached or legacy state).
     settings.use_gitignore = settings.use_gitignore !== false;
+    // Auto-save is on by default; only an explicit `false` disables it.
+    settings.auto_save = settings.auto_save !== false;
     settings.file_view = settings.file_view === "tree" ? "tree" : "list";
     settings.tree_show_all_dirs = settings.tree_show_all_dirs === true;
     if (!settings.folder_tabs || typeof settings.folder_tabs !== "object") {
@@ -1363,6 +1373,7 @@ function openSettings() {
     fontHeaderSize.value = settings.header_font_size;
     fontCodeSize.value = settings.code_font_size;
     useGitignoreCheckbox.checked = settings.use_gitignore;
+    autoSaveCheckbox.checked = settings.auto_save;
     settingsOverlay.classList.remove("hidden");
 }
 
@@ -1512,6 +1523,11 @@ useGitignoreCheckbox.addEventListener("change", () => {
     persistSettings();
     // Re-scan the current folder so the change is visible immediately.
     rescanCurrentFolder();
+});
+
+autoSaveCheckbox.addEventListener("change", () => {
+    settings.auto_save = autoSaveCheckbox.checked;
+    persistSettings();
 });
 
 // ── Recent Folders ──────────────────────────────────────────────────────────
@@ -2461,32 +2477,19 @@ async function saveCurrentFile() {
     const tab = getActiveTab();
     if (!tab || currentFileIndex < 0) return;
 
-    const markdown = getTabMarkdown(tab);
-    const editorScrollRatio = captureEditorScrollRatio(tab);
-    try {
-        await invoke("write_file", { filePath: tab.path, content: markdown });
-        tab.dirty = false;
-        tab.content = markdown;
-        hasUnsavedChanges = false;
-
-        exitEditMode(tab, { reRender: false });
-        renderedContent.style.display = "block";
-        editorContainer.classList.add("hidden");
-        renderMarkdown(markdown);
-        restoreRenderedScrollPosition(editorScrollRatio);
-        renderTabBar();
-        persistCurrentTabs();
-    } catch (error) {
-        console.error("Failed to save file:", error);
-        alert(t("error.saveFile", { file: tab.fileName, error }));
-    }
+    // Saving must not end the editing session: keep the pane, caret and scroll
+    // position exactly where they are and only clear the dirty state.
+    const ok = await saveTabToDisk(tab, { alertOnError: true });
+    if (!ok) return;
+    persistCurrentTabs();
 }
 
 async function saveFileAs() {
     const tab = getActiveTab();
-    if (!tab) return;
+    if (!tab || tab.saving) return;
 
     const markdown = getTabMarkdown(tab);
+    tab.saving = true;
     try {
         const path = await save({
             filters: [{
@@ -2498,10 +2501,9 @@ async function saveFileAs() {
         if (!path) return;
 
         await invoke("write_file", { filePath: path, content: markdown });
-        const editorScrollRatio = captureEditorScrollRatio(tab);
-        exitEditMode(tab, { reRender: false });
 
-        // Re-key the tab (and the in-memory file entry) to the new path.
+        // Re-key the tab (and the in-memory file entry) to the new path. The
+        // editor pane is left untouched, so editing continues seamlessly.
         const oldNormalized = tab.normalizedPath;
         tab.path = path;
         tab.normalizedPath = normalizePath(path);
@@ -2518,18 +2520,31 @@ async function saveFileAs() {
         tab.content = markdown;
         hasUnsavedChanges = false;
 
-        renderedContent.style.display = "block";
-        editorContainer.classList.add("hidden");
-        renderMarkdown(markdown);
-        restoreRenderedScrollPosition(editorScrollRatio);
         syncCurrentFileFromTab();
         renderTabBar();
         persistCurrentTabs();
     } catch (error) {
         console.error("Failed to save file as:", error);
         alert(t("error.saveFileAs", { error }));
+    } finally {
+        tab.saving = false;
     }
 }
+
+// ── Auto-save ────────────────────────────────────────────────────────────────
+// Dirty tabs in edit mode are written to disk once a minute when enabled.
+// This only calls saveTabToDisk, which never leaves edit mode or re-renders.
+const AUTO_SAVE_INTERVAL_MS = 60 * 1000;
+
+async function autoSaveDirtyTabs() {
+    if (!settings.auto_save || dirtyDialogOpen || closeDialogOpen) return;
+    for (const tab of tabs) {
+        if (!tab.dirty || !tab.isEditMode) continue;
+        await saveTabToDisk(tab);
+    }
+}
+
+setInterval(autoSaveDirtyTabs, AUTO_SAVE_INTERVAL_MS);
 
 // ── Dirty dialog + app close ─────────────────────────────────────────────────
 

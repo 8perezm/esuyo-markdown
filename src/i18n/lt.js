@@ -101,4 +101,9 @@ export const messages = {
     "about.license": "Licencija",
     "about.github": "GitHub saugykla",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "Redaktorius",
+    "settings.autoSave": "Automatinis išsaugojimas",
+    "settings.autoSaveHint": "Automatiškai išsaugoti failus su neišsaugotais pakeitimais redagavimo režimu kartą per minutę.",
 };

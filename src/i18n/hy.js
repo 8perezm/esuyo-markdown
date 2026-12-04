@@ -99,4 +99,9 @@ export const messages = {
     "about.license": "Լիցենզիա",
     "about.github": "GitHub ռեպոզիտարիա",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "Խմբագիր",
+    "settings.autoSave": "Ինքնաշխատ պահպանում",
+    "settings.autoSaveHint": "Ինքնաշխատ կերպով պահպանել խմբագրման ռեժիմում չպահպանված փոփոխություններով ֆայլերը րոպեն մեկ անգամ:",
 };

@@ -99,4 +99,9 @@ export const messages = {
     "about.license": "许可证",
     "about.github": "GitHub 仓库",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "编辑器",
+    "settings.autoSave": "自动保存",
+    "settings.autoSaveHint": "每分钟自动保存编辑模式下有未保存更改的文件。",
 };

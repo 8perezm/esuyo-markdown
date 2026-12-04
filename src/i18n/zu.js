@@ -108,4 +108,9 @@ export const messages = {
     "about.license": "Ilayisensi",
     "about.github": "Inqolobane ye-GitHub",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "Umhleli",
+    "settings.autoSave": "Gcina ngokuzenzakalelayo",
+    "settings.autoSaveHint": "Gcina ngokuzenzakalelayo amafayela anezinguquko ezingagciniwe kwimodi yokuhlela kanye ngomzuzu.",
 };

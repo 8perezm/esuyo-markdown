@@ -108,4 +108,9 @@ export const messages = {
     "about.license": "इजाजतपत्र",
     "about.github": "GitHub भण्डार",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "सम्पादक",
+    "settings.autoSave": "स्वतः भण्डारण",
+    "settings.autoSaveHint": "सम्पादन मोडमा नभण्डारिएका परिवर्तन भएका फाइलहरू हरेक मिनेट स्वतः भण्डारण गर्नुहोस्।",
 };

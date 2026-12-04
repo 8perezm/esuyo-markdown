@@ -108,4 +108,9 @@ export const messages = {
     "about.license": "Lisens",
     "about.github": "GitHub-depot",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "Redigering",
+    "settings.autoSave": "Automatisk lagring",
+    "settings.autoSaveHint": "Lagre automatisk filer med ulagrede endringer i redigeringsmodus én gang i minuttet.",
 };

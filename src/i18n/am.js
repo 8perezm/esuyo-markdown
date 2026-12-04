@@ -99,4 +99,9 @@ export const messages = {
     "about.license": "ፈቃድ",
     "about.github": "የ GitHub ማከማቻ",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "አርታኢ",
+    "settings.autoSave": "ራስ-ሰር ማስቀመጥ",
+    "settings.autoSaveHint": "በአርትጃ ሁነታ ላይ ለውጦች ያሉ ፋይሎችን በደቂቃ አንድ ጊዜ በራስ-ሰር አስቀምጥ።",
 };

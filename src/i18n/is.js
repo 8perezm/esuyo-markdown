@@ -108,4 +108,9 @@ export const messages = {
     "about.license": "Leyfi",
     "about.github": "GitHub-geymsla",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "Ritill",
+    "settings.autoSave": "Sjálfvirk vistun",
+    "settings.autoSaveHint": "Vista sjálfvirkt skrár með óvistaðar breytingar í ritunarham einu sinni á mínútu.",
 };

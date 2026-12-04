@@ -99,4 +99,9 @@ export const messages = {
     "about.license": "လိုင်စင်",
     "about.github": "GitHub ကုဒ်သိုက်ရှိရာ",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "တည်းဖြတ်သူ",
+    "settings.autoSave": "အလိုအလျောက် သိမ်းဆည်းခြင်း",
+    "settings.autoSaveHint": "တည်းဖြတ်မှုမုဒ်တွင် မသိမ်းဆည်းရသေးသော ပြောင်းလဲမှုများရှိသည့် ဖိုင်များကို တစ်မိနစ်လျှင် တစ်ကြိမ် အလိုအလျောက် သိမ်းဆည်းပါ။",
 };

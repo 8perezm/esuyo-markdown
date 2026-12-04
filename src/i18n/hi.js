@@ -99,4 +99,9 @@ export const messages = {
     "about.license": "लाइसेंस",
     "about.github": "GitHub रिपॉज़िटरी",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "संपादक",
+    "settings.autoSave": "स्वतः सहेजना",
+    "settings.autoSaveHint": "संपादन मोड में असहेजे परिवर्तन वाली फ़ाइलों को हर मिनट स्वतः सहेजें।",
 };

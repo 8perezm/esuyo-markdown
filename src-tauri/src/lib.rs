@@ -61,6 +61,11 @@ pub struct AppSettings {
     /// In tree view, include directories that contain no markdown files.
     #[serde(default)]
     pub tree_show_all_dirs: bool,
+    /// Automatically save files with unsaved changes in edit mode, once a
+    /// minute. Defaults to `true` for backward compatibility with settings
+    /// files that predate this field.
+    #[serde(default = "default_true")]
+    pub auto_save: bool,
     /// UI locale (e.g. "en", "es"). `None` / missing means "follow the OS";
     /// the frontend resolves it via navigator.language. `#[serde(default)]`
     /// keeps existing settings.json files valid.
@@ -126,6 +131,7 @@ fn get_settings(app: tauri::AppHandle) -> Result<AppSettings, String> {
     if !path.exists() {
         return Ok(AppSettings {
             theme: "dark".to_string(),
+            auto_save: true,
             ..Default::default()
         });
     }

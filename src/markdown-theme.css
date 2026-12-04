@@ -32,6 +32,21 @@
   color: var(--md-text-color);
   max-width: min(var(--content-max-width, 800px), 100%);
   margin: 0 auto;
+  /* Long lines (including unbroken runs of non-breaking spaces or raw HTML
+     text) wrap instead of stretching the page into a horizontal scrollbar. */
+  overflow-wrap: anywhere;
+}
+
+/* Some documents embed raw HTML that sets nowrap. Reset it for ordinary text
+   blocks; preformatted code blocks keep their own whitespace handling. */
+.markdown-body p,
+.markdown-body li,
+.markdown-body td,
+.markdown-body th,
+.markdown-body div:not(pre *),
+.markdown-body span:not(pre *),
+.markdown-body a:not(pre *) {
+  white-space: normal !important;
 }
 
 /* Light theme overrides — auto-applied when <html data-theme="light"> */

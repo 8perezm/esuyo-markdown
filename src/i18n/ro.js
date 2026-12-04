@@ -110,4 +110,9 @@ export const messages = {
     "about.license": "Licență",
     "about.github": "Depozit GitHub",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "Editor",
+    "settings.autoSave": "Salvare automată",
+    "settings.autoSaveHint": "Salvează automat fișierele cu modificări nesalvate în modul de editare, o dată pe minut.",
 };

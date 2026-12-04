@@ -108,4 +108,9 @@ export const messages = {
     "about.license": "परवाना",
     "about.github": "GitHub रेपॉजिटरी",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "संपादक",
+    "settings.autoSave": "स्वयंचलित जतन",
+    "settings.autoSaveHint": "संपादन मोडमध्ये जतन न केलेले बदल असलेल्या फायली दर मिनिटाला स्वयंचलितपणे जतन करा.",
 };

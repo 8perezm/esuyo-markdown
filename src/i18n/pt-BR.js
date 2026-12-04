@@ -91,4 +91,9 @@ export const messages = {
     "about.license": "Licença",
     "about.github": "Repositório GitHub",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "Editor",
+    "settings.autoSave": "Salvar automaticamente",
+    "settings.autoSaveHint": "Salvar automaticamente os arquivos com alterações não salvas no modo de edição, uma vez por minuto.",
 };

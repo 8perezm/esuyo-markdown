@@ -108,4 +108,9 @@ export const messages = {
     "about.license": "බලපත්‍රය",
     "about.github": "GitHub ගබඩාව",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "සංස්කාරකය",
+    "settings.autoSave": "ස්වයංක්‍රීය සුරැකීම",
+    "settings.autoSaveHint": "සංස්කරණ මාදිලියේ සුරැකි නොවූ වෙනස්කම් සහිත ගොනු මිනිත්තුවකට වරක් ස්වයංක්‍රීයව සුරකින්න.",
 };

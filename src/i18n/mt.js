@@ -93,4 +93,9 @@ export const messages = {
     "about.license": "Liċenzja",
     "about.github": "Repository ta' GitHub",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "Editur",
+    "settings.autoSave": "Ħażna awtomatika",
+    "settings.autoSaveHint": "Ħażen awtomatikament fajls b'bidliet mhux imħażna fil-modalità ta' editjar darba fil-minuta.",
 };

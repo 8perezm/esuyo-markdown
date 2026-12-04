@@ -108,4 +108,9 @@ export const messages = {
     "about.license": "Licens",
     "about.github": "GitHub-depot",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "Editor",
+    "settings.autoSave": "Automatisk gem",
+    "settings.autoSaveHint": "Gem automatisk filer med ulagrede ændringer i redigeringstilstand én gang i minuttet.",
 };

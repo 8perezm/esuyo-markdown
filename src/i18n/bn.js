@@ -108,4 +108,9 @@ export const messages = {
     "about.license": "লাইসেন্স",
     "about.github": "GitHub রিপোজিটরি",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "সম্পাদক",
+    "settings.autoSave": "স্বয়ংক্রিয় সংরক্ষণ",
+    "settings.autoSaveHint": "সম্পাদনা মোডে অসংরক্ষিত পরিবর্তন থাকা ফাইলগুলি প্রতি মিনিটে স্বয়ংক্রিয়ভাবে সংরক্ষণ করুন।",
 };

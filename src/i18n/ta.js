@@ -108,4 +108,9 @@ export const messages = {
     "about.license": "உரிமம்",
     "about.github": "GitHub களஞ்சியம்",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "திருத்தி",
+    "settings.autoSave": "தானியங்கி சேமிப்பு",
+    "settings.autoSaveHint": "திருத்தல் முறையில் சேமிக்கப்படாத மாற்றங்கள் உள்ள கோப்புகளை ஒவ்வொரு நிமிடமும் தானியங்கியாக சேமிக்கவும்.",
 };

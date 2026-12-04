@@ -108,4 +108,9 @@ export const messages = {
     "about.license": "Лицензия",
     "about.github": "GitHub репозиторийи",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "Редактор",
+    "settings.autoSave": "Автоматтык сактоо",
+    "settings.autoSaveHint": "Редакциялоо режиминде сакталбаган өзгөртүүлөрү бар файлдарды мүнөтүнө бир жолу автоматтык түрдө сактоо.",
 };

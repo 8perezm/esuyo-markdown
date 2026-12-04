@@ -90,4 +90,9 @@ export const messages = {
     "about.license": "Lisensie",
     "about.github": "GitHub-bewaarplek",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "Redigeerder",
+    "settings.autoSave": "Outo-stoor",
+    "settings.autoSaveHint": "Stoor lêers met ongestoorde veranderings in redigermodus outomaties een keer per minuut.",
 };

@@ -90,4 +90,9 @@ export const messages = {
     "about.license": "Llicència",
     "about.github": "Repositori de GitHub",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "Editor",
+    "settings.autoSave": "Desa automàtic",
+    "settings.autoSaveHint": "Desa automàticament els fitxers amb canvis sense desar en mode d'edició, una vegada per minut.",
 };

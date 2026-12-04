@@ -1078,6 +1078,9 @@ html, body {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  /* Text wraps inside the reading column (see markdown-theme.css); never
+     produce a page-wide horizontal scrollbar for an overlong line. */
+  overflow-x: hidden;
   padding: 0;
   padding-right: 5px;
   max-width: none;
@@ -1558,6 +1561,7 @@ html, body {
   --md-table-alt-bg: #141518;
   --md-hr-color: #2c2e33;
   --md-inline-code-bg: #1c1d20;
+  --md-editor-pad-x: 48px;
   /* Font sizes are intentionally NOT redeclared here: they inherit the
      zoom-adjusted values set on :root so zoom works in edit mode too. */
 
@@ -1566,12 +1570,28 @@ html, body {
   font-family: var(--md-font-sans, 'Merriweather', Georgia, serif) !important;
   font-size: var(--md-font-size, 16px) !important;
   line-height: 1.75 !important;
-  padding: 32px 48px !important;
+  padding: 32px var(--md-editor-pad-x) !important;
+  /* .ql-container is a flex column. Auto margins stop the editor from
+     stretching, so without an explicit width it shrink-wraps to its text and
+     stays centred: the caret sits mid-line and typing appears to grow outward.
+     Fill the column (capped by max-width) so text starts at the left edge. */
+  width: 100%;
   max-width: min(var(--content-max-width, 800px), 100%);
   margin: 0 auto;
   flex: 0 0 auto;                       /* size to content, don't stretch in ql-container flex */
   height: auto !important;              /* override Quill's height: 100% */
   overflow: visible !important;         /* scrolling now happens on .ql-container */
+}
+
+/* Quill anchors its placeholder to .ql-container (left: 15px). Anchor it to
+   the editor instead so it lines up with where typing actually starts. */
+.ql-editor.ql-blank {
+  position: relative;
+}
+
+.ql-editor.ql-blank::before {
+  left: var(--md-editor-pad-x) !important;
+  right: var(--md-editor-pad-x) !important;
 }
 
 /* Headings */

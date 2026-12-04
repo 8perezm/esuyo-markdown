@@ -108,4 +108,9 @@ export const messages = {
     "about.license": "Licenco",
     "about.github": "GitHub-deponejo",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "Redaktilo",
+    "settings.autoSave": "Aŭtomata konservado",
+    "settings.autoSaveHint": "Aŭtomate konservi dosierojn kun nekonservitaj ŝanĝoj en redakta reĝimo unufoje minute.",
 };

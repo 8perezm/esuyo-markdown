@@ -108,4 +108,9 @@ export const messages = {
     "about.license": "Lisenssi",
     "about.github": "GitHub-tietovarasto",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "Editori",
+    "settings.autoSave": "Automaattinen tallennus",
+    "settings.autoSaveHint": "Tallenna automaattisesti muokkaustilassa olevat tallentamattomat muutokset kerran minuutissa.",
 };

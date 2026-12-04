@@ -99,4 +99,9 @@ export const messages = {
     "about.license": "Licenca",
     "about.github": "Depoja në GitHub",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "Redaktori",
+    "settings.autoSave": "Ruajtja automatike",
+    "settings.autoSaveHint": "Ruaj automatikisht skedarët me ndryshime të pa ruajtura në modalitetin e redaktimit, një herë në minutë.",
 };

@@ -108,4 +108,9 @@ export const messages = {
     "about.license": "Άδεια χρήσης",
     "about.github": "Αποθετήριο στο GitHub",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "Επεξεργαστής",
+    "settings.autoSave": "Αυτόματη αποθήκευση",
+    "settings.autoSaveHint": "Αυτόματη αποθήκευση των αρχείων με μη αποθηκευμένες αλλαγές στη λειτουργία επεξεργασίας μία φορά το λεπτό.",
 };

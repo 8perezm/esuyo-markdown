@@ -99,4 +99,9 @@ export const messages = {
     "about.license": "Giấy phép",
     "about.github": "Kho lưu trữ GitHub",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "Trình biên tập",
+    "settings.autoSave": "Tự động lưu",
+    "settings.autoSaveHint": "Tự động lưu các tệp có thay đổi chưa lưu trong chế độ chỉnh sửa mỗi phút một lần.",
 };

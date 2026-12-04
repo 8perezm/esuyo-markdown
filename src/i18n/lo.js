@@ -99,4 +99,9 @@ export const messages = {
     "about.license": "ໃບອະນຸຍາດ",
     "about.github": "ບ່ອນເກັບໂຄ້ດ GitHub",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "ຕົວແກ້ໄຂ",
+    "settings.autoSave": "ບັນທຶກອັດຕະໂນມັດ",
+    "settings.autoSaveHint": "ບັນທຶກໄຟລ໌ທີ່ມີການປ່ຽນແປງທີ່ຍັງບໍ່ໄດ້ບັນທຶກໃນໂໝດແກ້ໄຂໂດຍອັດຕະໂນມັດ ທຸກໆ 1 ນາທີ.",
 };

@@ -108,4 +108,9 @@ export const messages = {
     "about.license": "ലൈസൻസ്",
     "about.github": "GitHub റിപ്പോസിറ്ററി",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "എഡിറ്റർ",
+    "settings.autoSave": "സ്വയംഭരണ സംരക്ഷണം",
+    "settings.autoSaveHint": "എഡിറ്റ് മോഡിൽ സംരക്ഷിക്കാത്ത മാറ്റങ്ങളുള്ള ഫയലുകൾ ഓരോ മിനിറ്റിലും സ്വയംഭരണമായി സംരക്ഷിക്കുക.",
 };

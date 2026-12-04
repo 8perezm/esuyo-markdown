@@ -100,4 +100,9 @@ export const messages = {
     "about.license": "Licenca",
     "about.github": "GitHub repozitorijum",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "Уређивач",
+    "settings.autoSave": "Аутоматско чување",
+    "settings.autoSaveHint": "Аутоматски чувај датотеке са несачуваним изменама у режиму уређивања једном у минуту.",
 };

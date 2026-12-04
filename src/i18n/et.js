@@ -99,4 +99,9 @@ export const messages = {
     "about.license": "Litsents",
     "about.github": "GitHubi hoidla",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "Redaktor",
+    "settings.autoSave": "Automaatne salvestamine",
+    "settings.autoSaveHint": "Salvesta redigeerimisrežiimis muudatustega failid automaatselt kord minutis.",
 };

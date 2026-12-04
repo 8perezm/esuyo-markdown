@@ -90,4 +90,9 @@ export const messages = {
     "about.license": "Ceadúnas",
     "about.github": "Stór GitHub",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "Eagarthóir",
+    "settings.autoSave": "Sábháil uathoibríoch",
+    "settings.autoSaveHint": "Sábháil comhaid a bhfuil athruithe gan sábháil iontu sa mód eagarthóireachta go huathoibríoch uair amháin sa nóiméad.",
 };

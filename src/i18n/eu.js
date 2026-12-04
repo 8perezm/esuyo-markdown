@@ -90,4 +90,9 @@ export const messages = {
     "about.license": "Lizentzia",
     "about.github": "GitHub biltegia",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "Editorea",
+    "settings.autoSave": "Gorde automatikoa",
+    "settings.autoSaveHint": "Gorde automatikoki editatzeko moduan aldaketak dituzten fitxategiak minutuero.",
 };

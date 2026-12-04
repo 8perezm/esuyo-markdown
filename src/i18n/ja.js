@@ -99,4 +99,9 @@ export const messages = {
     "about.license": "ライセンス",
     "about.github": "GitHub リポジトリ",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "エディター",
+    "settings.autoSave": "自動保存",
+    "settings.autoSaveHint": "編集モードで未保存の変更があるファイルを1分ごとに自動保存します。",
 };

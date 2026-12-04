@@ -108,4 +108,9 @@ export const messages = {
     "about.license": "Licenc",
     "about.github": "GitHub-tároló",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "Szerkesztő",
+    "settings.autoSave": "Automatikus mentés",
+    "settings.autoSaveHint": "A szerkesztési módban lévő, nem mentett változásokat tartalmazó fájlok automatikus mentése percenként egyszer.",
 };

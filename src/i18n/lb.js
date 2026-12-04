@@ -90,4 +90,9 @@ export const messages = {
     "about.license": "Lizenz",
     "about.github": "GitHub-Repository",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "Editeur",
+    "settings.autoSave": "Automatesch späicheren",
+    "settings.autoSaveHint": "Späichere Fichieren mat ongespäicherten Ännerungen am Editeurmodus automatesch eemol pro Minutt.",
 };

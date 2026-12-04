@@ -99,4 +99,9 @@ export const messages = {
     "about.license": "Leseni",
     "about.github": "Hifadhi ya GitHub",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "Kihariri",
+    "settings.autoSave": "Hifadhi otomatiki",
+    "settings.autoSaveHint": "Hifadhi kiotomatiki faili zenye mabadiliko ambayo hayajahifadhiwa katika hali ya kuhariri mara moja kwa dakika.",
 };

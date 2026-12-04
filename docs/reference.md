@@ -64,6 +64,7 @@ Normalizes (`\` → `/`), dedupes, caps `recent_folders` at 10, then pretty-writ
 | `code_font_size` | `number \| null` | px; fallback `14` |
 | `zoom_level` | `number` | Percentage multiplier on the font sizes above: `50 \| 67 \| 75 \| 80 \| 90 \| 100 \| 110 \| 125 \| 150 \| 175 \| 200 \| 250 \| 300`. `#[serde(default = "default_zoom_level")]` — old files without the key load as `100` |
 | `use_gitignore` | `boolean` | `#[serde(default = "default_true")]` — old files without the key load as `true` |
+| `auto_save` | `boolean` | `#[serde(default = "default_true")]` — old files without the key load as `true`. Frontend writes dirty edit-mode tabs to disk once a minute when enabled |
 | `folder_tabs` | `object` | `#[serde(default)]` — per-folder tab state: normalized folder path → `{ tabs: string[], active: string \| null }`. Paths normalized to `/`, max 30 tabs per folder, entries pruned when the folder leaves `recent_folders` |
 
 JS-side defaults are applied in `src/main.js:356-361`. Storage path is `<app_data_dir>/settings.json` (`src-tauri/src/lib.rs:56-63`).
@@ -74,7 +75,7 @@ JS-side defaults are applied in `src/main.js:356-361`. Storage path is `<app_dat
 |------|--------|-----------|
 | `ArrowDown` / `ArrowUp` | Next / previous file (opens/focuses its tab) | Read mode only (not while editing) |
 | `Ctrl/⌘ + N` | New file | Always |
-| `Ctrl/⌘ + S` | Save active tab | Edit mode only |
+| `Ctrl/⌘ + S` | Save active tab (stays in edit mode) | Edit mode only |
 | `Ctrl/⌘ + W` | Close active tab (offers to save if dirty) | Always |
 | `Ctrl/⌘ + Tab` / `Ctrl/⌘ + PageDown` | Next tab | Always |
 | `Ctrl/⌘ + PageUp` | Previous tab | Always |

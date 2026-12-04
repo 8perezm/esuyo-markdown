@@ -94,4 +94,9 @@ export const messages = {
     "about.license": "Trwydded",
     "about.github": "Storfa GitHub",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "Golygydd",
+    "settings.autoSave": "Cadw'n awtomatig",
+    "settings.autoSaveHint": "Cadw ffeiliau sydd â newidiadau heb eu cadw yn awtomatig unwaith y funud yn y modd golygu.",
 };

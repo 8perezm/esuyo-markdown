@@ -99,4 +99,9 @@ export const messages = {
     "about.license": "ლიცენზია",
     "about.github": "GitHub რეპოზიტორია",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "რედაქტორი",
+    "settings.autoSave": "ავტომატური შენახვა",
+    "settings.autoSaveHint": "ავტომატურად შეინახე რედაქტირების რეჟიმში შეუნახავი ცვლილებების მქონე ფაილები წუთში ერთხელ.",
 };

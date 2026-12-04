@@ -101,4 +101,9 @@ export const messages = {
     "about.license": "Licence",
     "about.github": "GitHub repozitorijs",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "Redaktors",
+    "settings.autoSave": "Automātiskā saglabāšana",
+    "settings.autoSaveHint": "Automātiski saglabāt failus ar nesaglabātām izmaiņām rediģēšanas režīmā reizi minūtē.",
 };

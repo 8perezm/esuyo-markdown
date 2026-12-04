@@ -99,4 +99,9 @@ export const messages = {
     "about.license": "អាជ្ញាប័ណ្ណ",
     "about.github": "ឃ្លាំងកូដ GitHub",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "កម្មវិធីកែសម្រួល",
+    "settings.autoSave": "រក្សាទុកដោយស្វ័យប្រវត្តិ",
+    "settings.autoSaveHint": "រក្សាទុកដោយស្វ័យប្រវត្តិនូវឯកសារដែលមានការផ្លាស់ប្តូរមិនទាន់រក្សាទុកក្នុងរបៀបកែសម្រួល រៀងរាល់មួយនាទីម្តង។",
 };

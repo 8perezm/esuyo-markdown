@@ -90,4 +90,9 @@ export const messages = {
     "about.license": "Lisans",
     "about.github": "GitHub deposu",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "Düzenleyici",
+    "settings.autoSave": "Otomatik kaydetme",
+    "settings.autoSaveHint": "Düzenleme modunda kaydedilmemiş değişiklikleri olan dosyaları dakikada bir otomatik olarak kaydet.",
 };

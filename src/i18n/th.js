@@ -99,4 +99,9 @@ export const messages = {
     "about.license": "ใบอนุญาต",
     "about.github": "ที่เก็บ GitHub",
     "about.store": "Microsoft Store",
+
+    // Auto-save while editing
+    "settings.editor": "ตัวแก้ไข",
+    "settings.autoSave": "บันทึกอัตโนมัติ",
+    "settings.autoSaveHint": "บันทึกไฟล์ที่มีการเปลี่ยนแปลงที่ยังไม่บันทึกในโหมดแก้ไขโดยอัตโนมัติทุก 1 นาที",
 };
