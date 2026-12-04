@@ -5,8 +5,6 @@ export const messages = {
     // Toppfelt / meny
     "menu.tooltip": "Meny",
     "theme.toggle": "Bytt tema",
-    "theme.switchToDark": "Bytt til mørkt tema",
-    "theme.switchToLight": "Bytt til lyst tema",
     "file.new": "Ny fil",
     "file.newTooltip": "Ny fil",
     "folder.reload": "Last inn mappen på nytt",
@@ -54,24 +52,9 @@ export const messages = {
 
     // Vanlige handlinger
     "action.cancel": "Avbryt",
-    "action.delete": "Slett",
     "file.delete": "Slett fil",
 
     // Dialoger
-    "dialog.delete.title": "Slett fil",
-    "dialog.delete.message": "Er du sikker på at du vil slette denne filen?",
-    "dialog.delete.hint": "Filen flyttes til Papirkurven.",
-    "dialog.dirty.title": "Ulagrede endringer",
-    "dialog.dirty.message_one": "\"{file}\" har ulagrede endringer. Hva vil du gjøre?",
-    "dialog.dirty.message_other": "{count} filer har ulagrede endringer. Velg hvilke som skal lagres.",
-    "dialog.dirty.saveSelected": "Lagre valgte",
-    "dialog.dirty.saveSelectedClose": "Lagre valgte og lukk",
-    "dialog.dirty.saveSelectedSwitch": "Lagre valgte og bytt",
-    "dialog.dirty.saveSelectedQuit": "Lagre valgte og avslutt",
-    "dialog.dirty.discard": "Forkast",
-    "dialog.dirty.discardClose": "Forkast og lukk",
-    "dialog.dirty.discardSwitch": "Forkast og bytt",
-    "dialog.dirty.discardQuit": "Forkast og avslutt",
     "dialog.openFolder": "Velg en mappe med Markdown-filer",
 
     // Feil vist i varsler
@@ -113,4 +96,27 @@ export const messages = {
     "settings.editor": "Redigering",
     "settings.autoSave": "Automatisk lagring",
     "settings.autoSaveHint": "Lagre automatisk filer med ulagrede endringer i redigeringsmodus én gang i minuttet.",
+
+    // Dialogs, feedback and state labels (Phase 1)
+    "action.discard": "Forkast",
+    "dialog.discard.keepEditing": "Fortsett å redigere",
+    "dialog.save.dontSave": "Ikke lagre",
+    "dialog.save.message": "Hvis du ikke lagrer, går endringene tapt.",
+    "dialog.save.title": "Vil du lagre endringer i «{fil}»?",
+    "dialog.discard.message": "Endringene dine vil gå tapt. Dette kan ikke angres.",
+    "dialog.recycle.title": "Flytte «{fil}» til papirkurven?",
+    "dialog.save.titleMany_one": "Vil du lagre endringer i {count} fil før du lukker?",
+    "dialog.save.titleMany_two": "Vil du lagre endringer i {count} fil før du lukker?",
+    "dialog.save.titleMany_few": "Vil du lagre endringer i {count} fil før du lukker?",
+    "dialog.save.titleMany_many": "Vil du lagre endringer i {count} fil før du lukker?",
+    "dialog.save.titleMany_other": "Vil du lagre endringer i {count} filer før du lukker?",
+    "dialog.recycle.message": "Du kan gjenopprette den fra papirkurven senere.",
+    "dialog.discard.title": "Vil du forkaste endringer i «{fil}»?",
+    "notify.details": "Detaljer",
+    "notify.error.title": "Noe gikk galt.",
+    "theme.state.dark": "Mørkt tema",
+    "theme.state.light": "Lett tema",
+    "theme.state.system": "Systemtema",
+    "dialog.recycle.confirm": "Flytt til papirkurven",
+    "notify.error.message": "Endringene dine er fortsatt her. Sjekk detaljene for mer informasjon.",
 };

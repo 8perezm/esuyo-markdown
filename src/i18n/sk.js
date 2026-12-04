@@ -5,8 +5,6 @@ export const messages = {
     // Horná lišta / ponuka
     "menu.tooltip": "Ponuka",
     "theme.toggle": "Prepnúť tému",
-    "theme.switchToDark": "Prepnúť na tmavú tému",
-    "theme.switchToLight": "Prepnúť na svetlú tému",
     "file.new": "Nový súbor",
     "file.newTooltip": "Nový súbor",
     "folder.reload": "Obnoviť priečinok",
@@ -54,25 +52,9 @@ export const messages = {
 
     // Bežné akcie
     "action.cancel": "Zrušiť",
-    "action.delete": "Odstrániť",
     "file.delete": "Odstrániť súbor",
 
     // Dialógy
-    "dialog.delete.title": "Odstrániť súbor",
-    "dialog.delete.message": "Naozaj chcete odstrániť tento súbor?",
-    "dialog.delete.hint": "Súbor sa presunie do Koša.",
-    "dialog.dirty.title": "Neuložené zmeny",
-    "dialog.dirty.message_one": "„{file}“ má neuložené zmeny. Čo chcete urobiť?",
-    "dialog.dirty.message_other": "{count} súborov má neuložené zmeny. Vyberte, ktoré chcete uložiť.",
-    "dialog.dirty.message_few": "{count} súbory majú neuložené zmeny. Vyberte, ktoré chcete uložiť.",
-    "dialog.dirty.saveSelected": "Uložiť vybrané",
-    "dialog.dirty.saveSelectedClose": "Uložiť vybrané a zavrieť",
-    "dialog.dirty.saveSelectedSwitch": "Uložiť vybrané a prepnúť",
-    "dialog.dirty.saveSelectedQuit": "Uložiť vybrané a ukončiť",
-    "dialog.dirty.discard": "Zahodiť",
-    "dialog.dirty.discardClose": "Zahodiť a zavrieť",
-    "dialog.dirty.discardSwitch": "Zahodiť a prepnúť",
-    "dialog.dirty.discardQuit": "Zahodiť a ukončiť",
     "dialog.openFolder": "Vyberte priečinok s Markdown súbormi",
 
     // Chyby zobrazené v upozorneniach
@@ -114,4 +96,27 @@ export const messages = {
     "settings.editor": "Editor",
     "settings.autoSave": "Automatické ukládanie",
     "settings.autoSaveHint": "Automaticky ukládať súbory s neuloženými zmenami v režime úprav raz za minútu.",
+
+    // Dialogs, feedback and state labels (Phase 1)
+    "action.discard": "Zahodiť",
+    "dialog.discard.title": "Zahodiť zmeny súboru „{file}“?",
+    "dialog.discard.keepEditing": "Pokračujte v úpravách",
+    "dialog.discard.message": "Vaše zmeny sa stratia. Toto sa nedá vrátiť späť.",
+    "dialog.save.title": "Chcete uložiť zmeny do súboru „{file}“?",
+    "dialog.save.titleMany_other": "Chcete pred zatvorením uložiť zmeny v {count} súboroch?",
+    "dialog.save.message": "Ak neuložíte, vaše zmeny sa stratia.",
+    "dialog.save.titleMany_one": "Chcete pred zatvorením uložiť zmeny do {count} súboru?",
+    "dialog.save.titleMany_two": "Chcete pred zatvorením uložiť zmeny do {count} súboru?",
+    "dialog.save.titleMany_few": "Chcete pred zatvorením uložiť zmeny do {count} súboru?",
+    "dialog.save.titleMany_many": "Chcete pred zatvorením uložiť zmeny do {count} súboru?",
+    "notify.error.title": "Niečo sa pokazilo.",
+    "dialog.recycle.confirm": "Presuňte sa do koša",
+    "notify.details": "Podrobnosti",
+    "dialog.recycle.title": "Presunúť „{file}“ do koša?",
+    "notify.error.message": "Vaše zmeny sú stále tu. Ďalšie informácie nájdete v podrobnostiach.",
+    "dialog.recycle.message": "Neskôr ho môžete obnoviť z koša.",
+    "theme.state.dark": "Tmavá téma",
+    "theme.state.light": "Svetlá téma",
+    "theme.state.system": "Systémová téma",
+    "dialog.save.dontSave": "Neukladať",
 };

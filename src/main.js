@@ -21,6 +21,7 @@ import {
     LOCALES,
     SYSTEM_LOCALE,
 } from "./i18n/index.js";
+import { notify, notifyError } from "./notify.js";
 
 // Translate the static shell right away using the OS locale, so the first
 // paint is already localized. loadSettings() re-applies with the stored
@@ -172,6 +173,9 @@ const GOOGLE_FONTS = [
 // Track which Google Fonts have been loaded
 const loadedFonts = new Set();
 
+// The three default fonts are bundled locally (see src/fonts/). This is only
+// for fonts the user explicitly picks in Settings. Offline it must fail
+// quietly: the CSS font stack falls back to a system font and we log once.
 function loadGoogleFont(family) {
     const key = family.toLowerCase().replace(/\s+/g, "-");
     if (loadedFonts.has(key)) return;
@@ -183,6 +187,9 @@ function loadGoogleFont(family) {
     const link = document.createElement("link");
     link.rel = "stylesheet";
     link.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(font.family)}:${font.weights}&display=swap`;
+    link.addEventListener("error", () => {
+        console.warn(`Font "${family}" could not be downloaded; using a system fallback.`);
+    });
     document.head.appendChild(link);
 }
 
@@ -201,7 +208,7 @@ let treeDirsLoading = null;
 let contextDir = "";
 let settings = {
     recent_folders: [],
-    theme: "dark",
+    theme: "system",
     use_gitignore: true,
     file_view: "list",
     tree_show_all_dirs: false,
@@ -223,6 +230,8 @@ let settingsFlushTimer = null;
 let dirtyResolve = null;
 let dirtyDialogOpen = false;
 let closeDialogOpen = false;
+let discardResolve = null;
+let discardDialogOpen = false;
 
 // ── Tab model ───────────────────────────────────────────────────────────────
 
@@ -365,8 +374,8 @@ async function saveTabToDisk(tab, opts = {}) {
         renderTabBar();
         return true;
     } catch (error) {
-        console.error("Failed to save file:", error);
-        if (opts.alertOnError) alert(t("error.saveFile", { file: tab.fileName, error }));
+        if (opts.alertOnError) notifyError(error);
+        else console.error("Failed to save file:", error);
         return false;
     } finally {
         tab.saving = false;
@@ -520,19 +529,20 @@ async function restoreTabsForFolder() {
 
 // ── Unsaved-changes dialog ──────────────────────────────────────────────────
 
-// Distinct keys per action: "Save selected & close" does not translate by
-// gluing a translated verb onto a translated sentence in every language.
-const DIRTY_VERB_SUFFIX = { close: "Close", switch: "Switch", quit: "Quit" };
+/** Focus the first enabled button of a dialog when it opens. */
+function focusDialogPrimary(overlay) {
+    const button = overlay.querySelector(".confirm-actions button:not([disabled])");
+    if (button) requestAnimationFrame(() => button.focus());
+}
 
-function showDirtyDialog(dirtyTabs, verb) {
-    const suffix = DIRTY_VERB_SUFFIX[verb] || "";
-    dirtyTitle.textContent = t("dialog.dirty.title");
-    dirtySaveBtn.textContent = t(`dialog.dirty.saveSelected${suffix}`);
-    dirtyDiscardBtn.textContent = t(`dialog.dirty.discard${suffix}`);
-    dirtyMessage.textContent = tp("dialog.dirty.message", dirtyTabs.length, {
-        file: dirtyTabs[0] ? dirtyTabs[0].fileName : "",
-    });
+function showDirtyDialog(dirtyTabs) {
+    const many = dirtyTabs.length > 1;
+    dirtyTitle.textContent = many
+        ? tp("dialog.save.titleMany", dirtyTabs.length)
+        : t("dialog.save.title", { file: dirtyTabs[0]?.fileName || "" });
+    dirtyMessage.textContent = t("dialog.save.message");
     dirtyFileList.innerHTML = "";
+    dirtyFileList.classList.toggle("hidden", !many);
     for (const tab of dirtyTabs) {
         const row = document.createElement("label");
         row.className = "dirty-row";
@@ -548,6 +558,7 @@ function showDirtyDialog(dirtyTabs, verb) {
     }
     dirtyOverlay.classList.remove("hidden");
     dirtyDialogOpen = true;
+    focusDialogPrimary(dirtyOverlay);
     return new Promise((resolve) => {
         dirtyResolve = resolve;
     });
@@ -566,16 +577,18 @@ function finishDirtyDialog(action) {
 }
 
 async function resolveDirty(verb, onlyTabs = null) {
-    const dirty = (onlyTabs || tabs).filter((t) => t.dirty);
+    // `verb` is kept for callers but the dialog no longer glues a translated
+    // verb onto its buttons — the same three verbs work for close/switch/quit.
+    const dirty = (onlyTabs || tabs).filter((tab) => tab.dirty);
     if (dirty.length === 0) return { action: "none", ids: [] };
-    const result = await showDirtyDialog(dirty, verb);
+    const result = await showDirtyDialog(dirty);
     if (result.action === "save") {
         for (const id of result.ids) {
             const tab = getTabById(id);
             if (!tab) continue;
             const ok = await saveTabToDisk(tab);
             if (!ok) {
-                alert(t("error.saveCancelled", { file: tab.fileName }));
+                notifyError(t("error.saveCancelled", { file: tab.fileName }));
                 return { action: "error", ids: [] };
             }
         }
@@ -971,6 +984,8 @@ const sourceCheckbox = document.getElementById("source-checkbox");
 const sourceCheckboxLabel = document.getElementById("source-checkbox-label");
 const deleteFileBtn = document.getElementById("delete-file-btn");
 const confirmOverlay = document.getElementById("confirm-overlay");
+const confirmTitle = document.getElementById("confirm-title");
+const confirmMessage = document.getElementById("confirm-message");
 const confirmFileName = document.getElementById("confirm-file-name");
 const confirmDeleteBtn = document.getElementById("confirm-delete-btn");
 const confirmCancelBtn = document.getElementById("confirm-cancel-btn");
@@ -982,6 +997,11 @@ const dirtyFileList = document.getElementById("dirty-file-list");
 const dirtySaveBtn = document.getElementById("dirty-save-btn");
 const dirtyDiscardBtn = document.getElementById("dirty-discard-btn");
 const dirtyCancelBtn = document.getElementById("dirty-cancel-btn");
+const discardOverlay = document.getElementById("discard-overlay");
+const discardTitle = document.getElementById("discard-title");
+const discardMessage = document.getElementById("discard-message");
+const discardKeepBtn = document.getElementById("discard-keep-btn");
+const discardConfirmBtn = document.getElementById("discard-confirm-btn");
 
 // ── Settings (theme, recents, fonts) ─────────────────────────────────────────
 
@@ -990,7 +1010,7 @@ async function loadSettings() {
         settings = await invoke("get_settings");
     } catch (err) {
         console.warn("Failed to load settings, using defaults:", err);
-        settings = { recent_folders: [], theme: "dark" };
+        settings = { recent_folders: [], theme: "system" };
     }
     // Ensure default font fields
     if (!settings.default_font) settings.default_font = "Inter";
@@ -1065,17 +1085,49 @@ function persistCurrentTabs(immediate = false) {
 
 // ── Theme ───────────────────────────────────────────────────────────────────
 
+/**
+ * Resolve a theme preference to the palette actually shown. "system" follows
+ * Windows; legacy "light"/"dark" values keep working unchanged.
+ */
+function resolvedTheme(theme) {
+    if (theme === "system") {
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+    }
+    return theme === "light" ? "light" : "dark";
+}
+
 function applyTheme(theme) {
-    document.documentElement.setAttribute("data-theme", theme);
-    const isLight = theme === "light";
+    // Treat unknown values as "system" rather than leaving the app unthemed.
+    const preference = ["light", "dark", "system"].includes(theme) ? theme : "system";
+    const effective = resolvedTheme(preference);
+    document.documentElement.setAttribute("data-theme", effective);
+    document.documentElement.style.colorScheme = effective;
+
+    const isLight = effective === "light";
     themeIconSun.style.display = isLight ? "none" : "block";
     themeIconMoon.style.display = isLight ? "block" : "none";
-    themeToggle.title = isLight ? t("theme.switchToDark") : t("theme.switchToLight");
-    settings.theme = theme;
+    // The control describes the current state, not the action it performs.
+    const label = t(isLight ? "theme.state.light" : "theme.state.dark");
+    themeToggle.title = label;
+    themeToggle.setAttribute("aria-label", label);
+    themeToggle.setAttribute("aria-pressed", String(!isLight));
+    settings.theme = preference;
+}
+
+// Follow Windows live while the preference is "system".
+if (window.matchMedia) {
+    const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    const onSystemThemeChange = () => {
+        if (settings.theme === "system") applyTheme("system");
+    };
+    if (darkQuery.addEventListener) darkQuery.addEventListener("change", onSystemThemeChange);
+    else darkQuery.addListener(onSystemThemeChange);
 }
 
 themeToggle.addEventListener("click", () => {
-    const next = settings.theme === "dark" ? "light" : "dark";
+    const next = resolvedTheme(settings.theme) === "dark" ? "light" : "dark";
     applyTheme(next);
     persistSettings();
 });
@@ -1214,23 +1266,72 @@ sidebarToggle.addEventListener("click", () => {
 
 // ── Menu Dropdown ───────────────────────────────────────────────────────────
 
+// ── Menu keyboard navigation ────────────────────────────────────────────────
+
+function visibleMenuItems(menu) {
+    return Array.from(menu.querySelectorAll('[role="menuitem"]')).filter(
+        (el) => !el.classList.contains("hidden") && el.getClientRects().length > 0
+    );
+}
+
+function focusMenuItem(menu, index) {
+    const items = visibleMenuItems(menu);
+    if (!items.length) return;
+    const i = (index + items.length) % items.length;
+    items.forEach((el) => el.setAttribute("tabindex", "-1"));
+    items[i].setAttribute("tabindex", "0");
+    items[i].focus();
+}
+
+function bindMenuKeyboard(menu, close) {
+    menu.addEventListener("keydown", (e) => {
+        const items = visibleMenuItems(menu);
+        const current = items.indexOf(document.activeElement);
+        if (e.key === "ArrowDown") {
+            e.preventDefault();
+            focusMenuItem(menu, current + 1);
+        } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            focusMenuItem(menu, current - 1);
+        } else if (e.key === "Home") {
+            e.preventDefault();
+            focusMenuItem(menu, 0);
+        } else if (e.key === "End") {
+            e.preventDefault();
+            focusMenuItem(menu, items.length - 1);
+        } else if (e.key === "Escape") {
+            e.preventDefault();
+            close(true);
+        }
+        // Enter and Space activate the focused <button> natively.
+    });
+}
+
 menuBtn.addEventListener("click", (e) => {
     e.stopPropagation();
     const isOpen = !menuDropdown.classList.contains("hidden");
     if (isOpen) {
-        menuDropdown.classList.add("hidden");
+        closeMenuDropdown(false);
     } else {
         renderRecentFolders();
         updateOpenFolderBtnVisibility();
         menuDropdown.classList.remove("hidden");
         // Clamp menu position so it doesn't clip on the left
         clampMenuPosition();
+        focusMenuItem(menuDropdown, 0);
     }
 });
 
+function closeMenuDropdown(restoreFocus = false) {
+    menuDropdown.classList.add("hidden");
+    if (restoreFocus) menuBtn.focus();
+}
+
+bindMenuKeyboard(menuDropdown, closeMenuDropdown);
+
 document.addEventListener("click", (e) => {
     if (!menuDropdown.contains(e.target) && e.target !== menuBtn) {
-        menuDropdown.classList.add("hidden");
+        closeMenuDropdown(false);
     }
 });
 
@@ -1363,8 +1464,7 @@ function buildLanguageSelect() {
 }
 
 function openSettings() {
-    // Pre-load all Google Fonts so dropdown options render in their own typeface
-    GOOGLE_FONTS.forEach((f) => loadGoogleFont(f.family));
+    // Default fonts are bundled; other fonts are only fetched when selected.
     buildLanguageSelect();
     buildFontSelect(fontDefaultSelect, settings.default_font);
     buildFontSelect(fontHeaderSelect, settings.header_font);
@@ -1551,6 +1651,8 @@ function renderRecentFolders() {
     items.forEach((folderPath) => {
         const li = document.createElement("li");
         li.className = "recent-item";
+        li.setAttribute("role", "menuitem");
+        li.setAttribute("tabindex", "-1");
         li.title = folderPath;
         li.innerHTML = `
       <span class="recent-icon">📁</span>
@@ -1602,7 +1704,7 @@ async function openFolder() {
     } catch (error) {
         showLoading(false);
         console.error("Failed to open folder:", error);
-        alert(t("error.openFolder", { error }));
+        notifyError(error);
     }
 }
 
@@ -1645,7 +1747,7 @@ async function openFolderByPath(folderPath) {
     } catch (error) {
         showLoading(false);
         console.error("Failed to open folder:", error);
-        alert(t("error.openFolder", { error }));
+        notifyError(error);
     }
 }
 
@@ -1672,18 +1774,34 @@ async function createNewFile() {
 
         await invoke("write_file", { filePath: path, content });
 
-        // Open the parent folder of the new file as the current context
-        const parentDir = path.replace(/\\/g, "/").replace(/\/[^/]+$/, "");
-        await openFolderByPath(parentDir);
+        const normalized = normalizePath(path);
+        const parentDir = normalized.replace(/\/[^/]+$/, "");
+        const insideRoot = currentFolder && normalizePath(parentDir) === normalizePath(currentFolder);
 
-        // Find and select the newly created file
-        const newIndex = currentFiles.findIndex((f) => f.path === path);
-        if (newIndex >= 0) {
-            await selectFile(newIndex);
+        if (insideRoot) {
+            // Rescan the current root (and keep it) instead of re-rooting the
+            // workspace at the new file's parent directory.
+            await rescanCurrentFolder();
+            const newIndex = currentFiles.findIndex((f) => normalizePath(f.path) === normalized);
+            if (newIndex >= 0) await selectFile(newIndex);
+        } else {
+            // The file was saved outside the open root. Open it in a tab, but
+            // leave the folder tree and the workspace root exactly as they are.
+            let tab = getTabByPath(path);
+            if (!tab) {
+                tab = createTab({
+                    path,
+                    relative_path: basename(path),
+                    name: basename(path),
+                });
+            }
+            tab.content = await invoke("read_file", { filePath: path });
+            tab.missing = false;
+            await activateTab(tab.id);
         }
     } catch (error) {
         console.error("Failed to create new file:", error);
-        alert(t("error.createFile", { error }));
+        notifyError(error);
     }
 }
 
@@ -1730,7 +1848,7 @@ async function createNewFileInFolder(dirRel) {
         if (index >= 0) await selectFile(index);
     } catch (error) {
         console.error("Failed to create file in folder:", error);
-        alert(t("error.createFile", { error }));
+        notifyError(error);
     }
 }
 
@@ -1868,6 +1986,7 @@ function renderFlatFileList(files) {
     files.forEach((file, index) => {
         const li = document.createElement("li");
         li.className = "file-item";
+        li.tabIndex = -1;
         li.dataset.index = index;
 
         const dirParts = normalizeRelPath(file.relative_path).split("/");
@@ -1985,6 +2104,7 @@ function createDirRow(dir, depth) {
     const expanded = treeExpanded.has(dir.path);
 
     row.className = `tree-row tree-dir${expanded ? "" : " collapsed"}`;
+    row.tabIndex = -1;
     row.dataset.dir = dir.path;
     row.title = dir.path;
     row.style.paddingLeft = `${10 + depth * 14}px`;
@@ -2016,6 +2136,7 @@ function createFileRow(file, depth) {
     const row = document.createElement("div");
 
     row.className = "tree-row tree-file";
+    row.tabIndex = -1;
     row.dataset.index = file.index;
     row.title = file.name;
     row.style.paddingLeft = `${24 + depth * 14}px`;
@@ -2115,17 +2236,26 @@ treeAllDirsCheckbox.addEventListener("change", () => {
 
 // ── Folder context menu ─────────────────────────────────────────────────────
 
-function openFolderContextMenu(x, y, dirPath) {
+let contextInvoker = null;
+
+function openFolderContextMenu(x, y, dirPath, invoker = null) {
     contextDir = dirPath || "";
+    contextInvoker = invoker;
     folderContextMenu.classList.remove("hidden");
     const rect = folderContextMenu.getBoundingClientRect();
     folderContextMenu.style.left = `${Math.max(8, Math.min(x, window.innerWidth - rect.width - 8))}px`;
     folderContextMenu.style.top = `${Math.max(8, Math.min(y, window.innerHeight - rect.height - 8))}px`;
+    focusMenuItem(folderContextMenu, 0);
 }
 
-function closeFolderContextMenu() {
+function closeFolderContextMenu(restoreFocus = false) {
     folderContextMenu.classList.add("hidden");
+    if (restoreFocus && contextInvoker && typeof contextInvoker.focus === "function") {
+        contextInvoker.focus();
+    }
 }
+
+bindMenuKeyboard(folderContextMenu, closeFolderContextMenu);
 
 fileTree.addEventListener("contextmenu", (e) => {
     const dirRow = e.target.closest(".tree-dir");
@@ -2133,12 +2263,17 @@ fileTree.addEventListener("contextmenu", (e) => {
     // tree background, meaning the project root) get our custom menu.
     if (!dirRow && e.target.closest(".tree-file")) return;
     e.preventDefault();
-    openFolderContextMenu(e.clientX, e.clientY, dirRow ? dirRow.dataset.dir : "");
+    openFolderContextMenu(
+        e.clientX,
+        e.clientY,
+        dirRow ? dirRow.dataset.dir : "",
+        e.target.closest(".tree-row, .file-item") || currentFolderBar
+    );
 });
 
 currentFolderBar.addEventListener("contextmenu", (e) => {
     e.preventDefault();
-    openFolderContextMenu(e.clientX, e.clientY, "");
+    openFolderContextMenu(e.clientX, e.clientY, "", currentFolderBar);
 });
 
 contextNewFileBtn.addEventListener("click", () => {
@@ -2152,7 +2287,9 @@ document.addEventListener("click", (e) => {
 });
 
 document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeFolderContextMenu();
+    if (e.key === "Escape" && !folderContextMenu.classList.contains("hidden")) {
+        closeFolderContextMenu(true);
+    }
 });
 
 fileListContainer.addEventListener("scroll", closeFolderContextMenu);
@@ -2313,12 +2450,25 @@ function cycleTab(delta) {
     activateTab(next.id);
 }
 
+/** True when the event came from a text field or an editable region. */
+function isTextEntry(target) {
+    if (!(target instanceof HTMLElement)) return false;
+    return (
+        target.tagName === "INPUT" ||
+        target.tagName === "TEXTAREA" ||
+        target.tagName === "SELECT" ||
+        target.isContentEditable
+    );
+}
+
 document.addEventListener("keydown", (e) => {
     const modifier = e.ctrlKey || e.metaKey;
+    const inTextField = isTextEntry(e.target);
+
+    // These shortcuts must work even while typing.
     if (modifier && e.key.toLowerCase() === "s") {
         e.preventDefault();
-        const tab = getActiveTab();
-        if (tab && tab.isEditMode) saveCurrentFile();
+        saveCurrentFile();
         return;
     }
     if (modifier && e.key.toLowerCase() === "w") {
@@ -2336,7 +2486,7 @@ document.addEventListener("keydown", (e) => {
         cycleTab(-1);
         return;
     }
-    // Zoom shortcuts work even with no folder open, so they sit above the guard.
+    // Zoom shortcuts work even with no folder open.
     if (modifier && (e.key === "0" || e.code === "Numpad0")) {
         e.preventDefault();
         setZoom(DEFAULT_ZOOM);
@@ -2352,21 +2502,17 @@ document.addEventListener("keydown", (e) => {
         changeZoom(-1);
         return;
     }
-    if (currentFiles.length === 0) return;
 
-    // Don't intercept arrow keys while in edit mode — let the editor handle them
-    if (!isEditMode && e.key === "ArrowDown") {
-        e.preventDefault();
-        const next = Math.min(currentFileIndex + 1, currentFiles.length - 1);
-        selectFile(next);
-    } else if (!isEditMode && e.key === "ArrowUp") {
-        e.preventDefault();
-        const prev = Math.max(currentFileIndex - 1, 0);
-        selectFile(prev);
-    } else if (modifier && e.key.toLowerCase() === "n") {
+    // Everything below is blocked while typing in a field (rule 6).
+    if (inTextField) return;
+
+    if (modifier && e.key.toLowerCase() === "n") {
         e.preventDefault();
         createNewFile();
     }
+    // Arrow keys are never used to switch files here: they scroll the
+    // document and move the caret. File-to-file navigation lives in the
+    // sidebar (and Ctrl+Tab switches tabs).
 });
 
 // ── Edit Mode ────────────────────────────────────────────────────────────────
@@ -2394,8 +2540,45 @@ saveBtn.addEventListener("click", async () => {
     await saveCurrentFile();
 });
 
-cancelBtn.addEventListener("click", () => {
-    exitEditMode(getActiveTab());
+/** Ask before leaving Edit mode with unsaved changes. */
+function showDiscardDialog(tab) {
+    discardTitle.textContent = t("dialog.discard.title", { file: tab.fileName });
+    discardMessage.textContent = t("dialog.discard.message");
+    discardOverlay.classList.remove("hidden");
+    discardDialogOpen = true;
+    focusDialogPrimary(discardOverlay);
+    return new Promise((resolve) => {
+        discardResolve = resolve;
+    });
+}
+
+function finishDiscardDialog(action) {
+    if (!discardDialogOpen || !discardResolve) return;
+    const resolve = discardResolve;
+    discardResolve = null;
+    discardDialogOpen = false;
+    discardOverlay.classList.add("hidden");
+    resolve(action);
+}
+
+cancelBtn.addEventListener("click", async () => {
+    const tab = getActiveTab();
+    if (!tab) return;
+    if (!tab.dirty) {
+        exitEditMode(tab);
+        return;
+    }
+    const action = await showDiscardDialog(tab);
+    if (action === "discard") exitEditMode(tab);
+});
+
+discardKeepBtn.addEventListener("click", () => finishDiscardDialog("keep"));
+discardConfirmBtn.addEventListener("click", () => finishDiscardDialog("discard"));
+discardOverlay.addEventListener("click", (e) => {
+    if (e.target === discardOverlay) finishDiscardDialog("keep");
+});
+discardOverlay.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") finishDiscardDialog("keep");
 });
 
 sourceCheckbox.addEventListener("change", () => {
@@ -2410,8 +2593,11 @@ sourceCheckbox.addEventListener("change", () => {
 function showDeleteConfirm() {
     if (currentFileIndex < 0) return;
     const file = currentFiles[currentFileIndex];
+    confirmTitle.textContent = t("dialog.recycle.title", { file: basename(file.relative_path) });
+    confirmMessage.textContent = t("dialog.recycle.message");
     confirmFileName.textContent = file.relative_path;
     confirmOverlay.classList.remove("hidden");
+    focusDialogPrimary(confirmOverlay);
 }
 
 function closeDeleteConfirm() {
@@ -2459,7 +2645,7 @@ confirmDeleteBtn.addEventListener("click", async () => {
         persistCurrentTabs();
     } catch (error) {
         console.error("Failed to delete file:", error);
-        alert(t("error.deleteFile", { error }));
+        notifyError(error);
     }
 });
 
@@ -2475,7 +2661,7 @@ menuSaveAsItem.addEventListener("click", async () => {
 
 async function saveCurrentFile() {
     const tab = getActiveTab();
-    if (!tab || currentFileIndex < 0) return;
+    if (!tab) return;
 
     // Saving must not end the editing session: keep the pane, caret and scroll
     // position exactly where they are and only clear the dirty state.
@@ -2525,7 +2711,7 @@ async function saveFileAs() {
         persistCurrentTabs();
     } catch (error) {
         console.error("Failed to save file as:", error);
-        alert(t("error.saveFileAs", { error }));
+        notifyError(error);
     } finally {
         tab.saving = false;
     }
@@ -2537,7 +2723,7 @@ async function saveFileAs() {
 const AUTO_SAVE_INTERVAL_MS = 60 * 1000;
 
 async function autoSaveDirtyTabs() {
-    if (!settings.auto_save || dirtyDialogOpen || closeDialogOpen) return;
+    if (!settings.auto_save || dirtyDialogOpen || closeDialogOpen || discardDialogOpen) return;
     for (const tab of tabs) {
         if (!tab.dirty || !tab.isEditMode) continue;
         await saveTabToDisk(tab);
@@ -2551,6 +2737,13 @@ setInterval(autoSaveDirtyTabs, AUTO_SAVE_INTERVAL_MS);
 dirtySaveBtn.addEventListener("click", () => finishDirtyDialog("save"));
 dirtyDiscardBtn.addEventListener("click", () => finishDirtyDialog("discard"));
 dirtyCancelBtn.addEventListener("click", () => finishDirtyDialog("cancel"));
+dirtyOverlay.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") finishDirtyDialog("cancel");
+});
+
+confirmOverlay.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeDeleteConfirm();
+});
 
 async function setupWindowCloseHandler() {
     try {

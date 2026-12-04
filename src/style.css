@@ -1,5 +1,30 @@
 /* ===== App Chrome Styles ===== */
 
+/* Bundled default fonts — the app stays fully offline. See src/fonts/OFL-*.txt */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./fonts/inter-latin-variable.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Merriweather';
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url('./fonts/merriweather-latin-variable.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('./fonts/jetbrains-mono-latin-variable.woff2') format('woff2');
+}
+
 :root {
   --sidebar-width: 280px;
   --sidebar-bg: #1a1b1e;
@@ -2265,3 +2290,244 @@ html, body {
 .confirm-actions .btn-save-selected:hover {
   background: var(--btn-hover);
 }
+
+/* ===== Phase 1: shared tokens, focus rings, dialogs, menus, notifications =====
+   Ported from concepts/shared.css and mapped onto the existing variables. */
+
+:root {
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-lg: 8px;
+  --bg-surface: var(--sidebar-bg);
+  --bg-subtle: var(--sidebar-hover);
+  --border-strong: var(--sidebar-border);
+  --text: var(--content-text);
+  --text-2: var(--sidebar-text);
+  --text-3: var(--sidebar-text);
+  --danger: #dc3545;
+  --danger-hover: #c82333;
+  --success: #2f9e44;
+  --focus: var(--accent);
+  --shadow-dialog: 0 24px 56px rgba(0, 0, 0, 0.45);
+  --shadow-flyout: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --scrim: rgba(0, 0, 0, 0.5);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+:root[data-theme="light"] {
+  --bg-surface: #ffffff;
+  --danger: #c42b1c;
+  --danger-hover: #a52317;
+  --shadow-dialog: 0 24px 56px rgba(0, 0, 0, 0.22);
+  --shadow-flyout: 0 8px 24px rgba(0, 0, 0, 0.14);
+  --scrim: rgba(0, 0, 0, 0.32);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Buttons shared by dialogs and notifications */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 96px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.btn:hover { background: var(--bg-subtle); }
+.btn:active { background: var(--bg-pressed, rgba(128, 128, 128, 0.15)); }
+.btn.primary {
+  background: var(--btn-bg);
+  border-color: var(--btn-bg);
+  color: var(--btn-text);
+}
+.btn.primary:hover { background: var(--btn-hover); border-color: var(--btn-hover); }
+.btn.danger {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+}
+.btn.danger:hover { background: var(--danger-hover); border-color: var(--danger-hover); }
+.btn.icon-btn {
+  min-width: 30px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--text-2);
+}
+
+/* Flyout menus: real buttons with roving focus */
+.menu-dropdown[role="menu"],
+.folder-context-menu[role="menu"] {
+  padding: 4px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-flyout);
+  animation: menu-in .12s var(--ease);
+}
+@keyframes menu-in { from { opacity: 0; transform: translateY(-4px); } }
+
+.menu-item,
+.folder-context-item {
+  width: 100%;
+  height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  text-align: left;
+  font: inherit;
+  color: var(--text-2);
+  cursor: pointer;
+}
+.menu-item:hover,
+.menu-item:focus-visible,
+.folder-context-item:hover,
+.folder-context-item:focus-visible,
+.recent-item[role="menuitem"]:focus-visible {
+  background: var(--bg-subtle);
+  color: var(--text);
+  outline: none;
+}
+.menu-divider, .menu-section-title { user-select: none; }
+
+/* Question-style dialogs, Windows button order */
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: var(--scrim);
+  animation: fade .15s var(--ease);
+}
+@keyframes fade { from { opacity: 0; } }
+.confirm-overlay.hidden { display: none; }
+
+.confirm-panel {
+  width: min(460px, calc(100vw - 32px));
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-dialog);
+  overflow: hidden;
+  animation: dialog-in .18s var(--ease);
+  border: 1px solid var(--border-strong);
+}
+@keyframes dialog-in { from { opacity: 0; transform: scale(.97); } }
+
+.confirm-header { padding: 24px 24px 0; }
+.confirm-header h2 {
+  font: 600 20px var(--font-sans);
+  line-height: 1.3;
+  margin: 0 0 12px;
+}
+.confirm-body { padding: 0 24px; }
+.confirm-body p { line-height: 1.5; color: var(--text-2); }
+.confirm-body .confirm-file-name {
+  margin-top: 10px !important;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  word-break: break-all;
+}
+.confirm-actions {
+  gap: 8px;
+  padding: 20px 24px;
+  margin-top: 20px;
+  background: var(--bg-subtle);
+  border-top: 1px solid var(--border-strong);
+}
+.confirm-actions .btn {
+  flex: 1 1 0;
+  height: 32px;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+.confirm-actions .btn.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+.confirm-actions .btn.primary { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-text); }
+.confirm-actions .btn-cancel-confirm,
+.confirm-actions .btn { background: var(--bg-surface); color: var(--text); }
+.confirm-actions .btn.primary,
+.confirm-actions .btn.danger { color: #fff; }
+
+.dirty-list.hidden { display: none; }
+.dirty-list {
+  margin-top: 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  max-height: 220px;
+  overflow-y: auto;
+}
+.dirty-list input { width: 16px; height: 16px; accent-color: var(--accent); }
+
+/* Inline info bar and toasts */
+.notify {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+.notify-bar {
+  padding: 8px 14px;
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg-surface));
+  border-bottom: 1px solid var(--border-strong);
+}
+.notify-bar.notify-error { background: color-mix(in srgb, var(--danger) 8%, var(--bg-surface)); }
+.notify-copy { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.notify-copy strong { font-weight: 600; }
+.notify-copy span { color: var(--text-2); }
+.notify-icon { flex-shrink: 0; font-size: 15px; }
+.notify-icon-error { color: var(--danger); }
+.notify-icon-info { color: var(--accent); }
+.notify-icon-success { color: var(--success); }
+.notify-actions { display: flex; gap: 6px; }
+.notify-actions .btn { min-width: 0; height: 28px; }
+.notify-details { max-width: 420px; flex-shrink: 1; }
+.notify-details summary { cursor: pointer; color: var(--text-2); }
+.notify-details pre {
+  max-height: 120px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font: 11px var(--font-mono);
+  padding: 8px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+.notify-toasts {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.notify-toast {
+  pointer-events: auto;
+  padding: 10px 12px 10px 16px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-flyout);
+  border: 1px solid var(--border-strong);
+  max-width: min(560px, calc(100vw - 32px));
+}
+.notify-toast .notify-copy { flex-direction: row; gap: 8px; align-items: baseline; }
+.notify-dismiss { color: var(--text-3); }

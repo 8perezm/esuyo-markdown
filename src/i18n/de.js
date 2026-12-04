@@ -7,8 +7,6 @@ export const messages = {
     // Obere Leiste / Menü
     "menu.tooltip": "Menü",
     "theme.toggle": "Thema wechseln",
-    "theme.switchToDark": "Zum dunklen Design wechseln",
-    "theme.switchToLight": "Zum hellen Design wechseln",
     "file.new": "Neue Datei",
     "file.newTooltip": "Neue Datei",
     "folder.reload": "Ordner neu laden",
@@ -56,24 +54,9 @@ export const messages = {
 
     // Allgemeine Aktionen
     "action.cancel": "Abbrechen",
-    "action.delete": "Löschen",
     "file.delete": "Datei löschen",
 
     // Dialoge
-    "dialog.delete.title": "Datei löschen",
-    "dialog.delete.message": "Möchten Sie diese Datei wirklich löschen?",
-    "dialog.delete.hint": "Die Datei wird in den Papierkorb verschoben.",
-    "dialog.dirty.title": "Ungespeicherte Änderungen",
-    "dialog.dirty.message_one": "„{file}“ hat ungespeicherte Änderungen. Was möchten Sie tun?",
-    "dialog.dirty.message_other": "{count} Dateien haben ungespeicherte Änderungen. Wählen Sie aus, welche gespeichert werden sollen.",
-    "dialog.dirty.saveSelected": "Auswahl speichern",
-    "dialog.dirty.saveSelectedClose": "Auswahl speichern und schließen",
-    "dialog.dirty.saveSelectedSwitch": "Auswahl speichern und wechseln",
-    "dialog.dirty.saveSelectedQuit": "Auswahl speichern und beenden",
-    "dialog.dirty.discard": "Verwerfen",
-    "dialog.dirty.discardClose": "Verwerfen und schließen",
-    "dialog.dirty.discardSwitch": "Verwerfen und wechseln",
-    "dialog.dirty.discardQuit": "Verwerfen und beenden",
     "dialog.openFolder": "Ordner mit Markdown-Dateien auswählen",
 
     // Fehler in Hinweisfenstern
@@ -115,4 +98,27 @@ export const messages = {
     "settings.editor": "Editor",
     "settings.autoSave": "Automatisches Speichern",
     "settings.autoSaveHint": "Dateien mit ungespeicherten Änderungen im Bearbeitungsmodus automatisch einmal pro Minute speichern.",
+
+    // Dialogs, feedback and state labels (Phase 1)
+    "action.discard": "Verwerfen",
+    "dialog.discard.keepEditing": "Bearbeiten Sie weiter",
+    "dialog.discard.title": "Änderungen an „{file}“ verwerfen?",
+    "dialog.discard.message": "Ihre Änderungen gehen verloren. Dies kann nicht rückgängig gemacht werden.",
+    "dialog.recycle.title": "„{file}“ in den Papierkorb verschieben?",
+    "dialog.save.title": "Änderungen an „{file}“ speichern?",
+    "dialog.save.titleMany_other": "Änderungen an {count} Dateien vor dem Schließen speichern?",
+    "dialog.save.titleMany_one": "Änderungen an der Datei {count} vor dem Schließen speichern?",
+    "dialog.save.titleMany_two": "Änderungen an der Datei {count} vor dem Schließen speichern?",
+    "dialog.save.titleMany_few": "Änderungen an der Datei {count} vor dem Schließen speichern?",
+    "dialog.save.titleMany_many": "Änderungen an der Datei {count} vor dem Schließen speichern?",
+    "dialog.save.message": "Wenn Sie nicht speichern, gehen Ihre Änderungen verloren.",
+    "notify.error.title": "Etwas ist schief gelaufen.",
+    "notify.details": "Einzelheiten",
+    "theme.state.dark": "Dunkles Design",
+    "dialog.save.dontSave": "Nicht speichern",
+    "theme.state.system": "Systemdesign",
+    "dialog.recycle.message": "Sie können es später aus dem Papierkorb wiederherstellen.",
+    "notify.error.message": "Ihre Änderungen sind noch vorhanden. Weitere Informationen finden Sie in den Details.",
+    "dialog.recycle.confirm": "In den Papierkorb verschieben",
+    "theme.state.light": "Helles Design",
 };

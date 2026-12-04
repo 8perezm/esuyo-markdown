@@ -5,8 +5,6 @@ export const messages = {
     // Top bar / menu
     "menu.tooltip": "മെനു",
     "theme.toggle": "ഥീം മാറ്റുക",
-    "theme.switchToDark": "ഇരുണ്ട ഥീമിലേക്ക് മാറുക",
-    "theme.switchToLight": "വെളിച്ചമുള്ള ഥീമിലേക്ക് മാറുക",
     "file.new": "പുതിയ ഫയൽ",
     "file.newTooltip": "പുതിയ ഫയൽ",
     "folder.reload": "ഫോൾഡർ വീണ്ടും ലോഡ് ചെയ്യുക",
@@ -54,24 +52,9 @@ export const messages = {
 
     // Common actions
     "action.cancel": "റദ്ദാക്കുക",
-    "action.delete": "ഇല്ലാതാക്കുക",
     "file.delete": "ഫയൽ ഇല്ലാതാക്കുക",
 
     // Dialogs
-    "dialog.delete.title": "ഫയൽ ഇല്ലാതാക്കുക",
-    "dialog.delete.message": "ഈ ഫയൽ ഇല്ലാതാക്കണമെന്ന് ഉറപ്പാണോ?",
-    "dialog.delete.hint": "ഫയൽ റീസൈക്കിൾ ബിനിലേക്ക് നീക്കും.",
-    "dialog.dirty.title": "സൂക്ഷിക്കാത്ത മാറ്റങ്ങൾ",
-    "dialog.dirty.message_one": "“{file}” എന്നതിൽ സൂക്ഷിക്കാത്ത മാറ്റങ്ങളുണ്ട്. എന്തുചെയ്യണമെന്ന് തിരഞ്ഞെടുക്കുക.",
-    "dialog.dirty.message_other": "{count} ഫയലുകളിൽ സൂക്ഷിക്കാത്ത മാറ്റങ്ങളുണ്ട്. ഏതൊക്കെ സൂക്ഷിക്കണമെന്ന് തിരഞ്ഞെടുക്കുക.",
-    "dialog.dirty.saveSelected": "തിരഞ്ഞെടുത്തവ സൂക്ഷിക്കുക",
-    "dialog.dirty.saveSelectedClose": "തിരഞ്ഞെടുത്തവ സൂക്ഷിക്കുക & അടയ്ക്കുക",
-    "dialog.dirty.saveSelectedSwitch": "തിരഞ്ഞെടുത്തവ സൂക്ഷിക്കുക & മാറ്റുക",
-    "dialog.dirty.saveSelectedQuit": "തിരഞ്ഞെടുത്തവ സൂക്ഷിക്കുക & ഉപേക്ഷിക്കുക",
-    "dialog.dirty.discard": "ഉപേക്ഷിക്കുക",
-    "dialog.dirty.discardClose": "ഉപേക്ഷിക്കുക & അടയ്ക്കുക",
-    "dialog.dirty.discardSwitch": "ഉപേക്ഷിക്കുക & മാറ്റുക",
-    "dialog.dirty.discardQuit": "ഉപേക്ഷിക്കുക & പുറത്തുകടക്കുക",
     "dialog.openFolder": "Markdown ഫയലുകളുള്ള ഒരു ഫോൾഡർ തിരഞ്ഞെടുക്കുക",
 
     // Errors surfaced in alerts
@@ -113,4 +96,27 @@ export const messages = {
     "settings.editor": "എഡിറ്റർ",
     "settings.autoSave": "സ്വയംഭരണ സംരക്ഷണം",
     "settings.autoSaveHint": "എഡിറ്റ് മോഡിൽ സംരക്ഷിക്കാത്ത മാറ്റങ്ങളുള്ള ഫയലുകൾ ഓരോ മിനിറ്റിലും സ്വയംഭരണമായി സംരക്ഷിക്കുക.",
+
+    // Dialogs, feedback and state labels (Phase 1)
+    "action.discard": "ഉപേക്ഷിക്കുക",
+    "dialog.discard.title": "\"{file}\" എന്നതിലേക്കുള്ള മാറ്റങ്ങൾ നിരസിക്കണോ?",
+    "dialog.discard.keepEditing": "എഡിറ്റിംഗ് തുടരുക",
+    "dialog.save.title": "\"{file}\" എന്നതിലേക്ക് മാറ്റങ്ങൾ സംരക്ഷിക്കണോ?",
+    "dialog.recycle.message": "നിങ്ങൾക്ക് ഇത് പിന്നീട് റീസൈക്കിൾ ബിന്നിൽ നിന്ന് പുനഃസ്ഥാപിക്കാം.",
+    "dialog.save.message": "നിങ്ങൾ സംരക്ഷിച്ചില്ലെങ്കിൽ, നിങ്ങളുടെ മാറ്റങ്ങൾ നഷ്ടപ്പെടും.",
+    "notify.error.title": "എന്തോ കുഴപ്പം സംഭവിച്ചു.",
+    "dialog.recycle.confirm": "റീസൈക്കിൾ ബിന്നിലേക്ക് നീക്കുക",
+    "dialog.discard.message": "നിങ്ങളുടെ മാറ്റങ്ങൾ നഷ്ടപ്പെടും. ഇത് പഴയപടിയാക്കാനാകില്ല.",
+    "dialog.save.titleMany_one": "അടയ്ക്കുന്നതിന് മുമ്പ് {count} ഫയലിൽ മാറ്റങ്ങൾ സംരക്ഷിക്കണോ?",
+    "dialog.save.titleMany_two": "അടയ്ക്കുന്നതിന് മുമ്പ് {count} ഫയലിൽ മാറ്റങ്ങൾ സംരക്ഷിക്കണോ?",
+    "dialog.save.titleMany_few": "അടയ്ക്കുന്നതിന് മുമ്പ് {count} ഫയലിൽ മാറ്റങ്ങൾ സംരക്ഷിക്കണോ?",
+    "dialog.save.titleMany_many": "അടയ്ക്കുന്നതിന് മുമ്പ് {count} ഫയലിൽ മാറ്റങ്ങൾ സംരക്ഷിക്കണോ?",
+    "notify.details": "വിശദാംശങ്ങൾ",
+    "theme.state.dark": "ഇരുണ്ട തീം",
+    "dialog.save.dontSave": "സംരക്ഷിക്കരുത്",
+    "theme.state.system": "സിസ്റ്റം തീം",
+    "theme.state.light": "ലൈറ്റ് തീം",
+    "dialog.save.titleMany_other": "അടയ്ക്കുന്നതിന് മുമ്പ് {count} ഫയലുകളിൽ മാറ്റങ്ങൾ സംരക്ഷിക്കണോ?",
+    "dialog.recycle.title": "“{file}” റീസൈക്കിൾ ബിന്നിലേക്ക് നീക്കണോ?",
+    "notify.error.message": "നിങ്ങളുടെ മാറ്റങ്ങൾ ഇപ്പോഴും ഇവിടെയുണ്ട്. കൂടുതൽ വിവരങ്ങൾക്ക് വിശദാംശങ്ങൾ പരിശോധിക്കുക.",
 };

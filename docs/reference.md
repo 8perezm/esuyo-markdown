@@ -44,7 +44,7 @@ Save dialog titled `Save As` with default name `untitled.md` (`src-tauri/src/lib
 
 ### `get_settings() → AppSettings`
 
-Returns persisted settings, or `{ theme: "dark", …defaults }` when `settings.json` is absent (`src-tauri/src/lib.rs:87-97`).
+Returns persisted settings, or `{ theme: "system", …defaults }` when `settings.json` is absent (`src-tauri/src/lib.rs:87-97`). Existing stored `light`/`dark` values are preserved.
 
 ### `save_settings(settings: AppSettings) → void`
 
@@ -55,7 +55,7 @@ Normalizes (`\` → `/`), dedupes, caps `recent_folders` at 10, then pretty-writ
 | Field | Type | Notes |
 |-------|------|-------|
 | `recent_folders` | `string[]` | Newest first, max 10 |
-| `theme` | `"light" \| "dark"` | Fresh installs default `dark` |
+| `theme` | `"system" \| "light" \| "dark"` | Fresh installs default `system` (follows Windows via `prefers-color-scheme`); legacy `light`/`dark` values still load |
 | `default_font` | `string \| null` | Body font; JS fallback `Inter` |
 | `header_font` | `string \| null` | Heading font; JS fallback `Inter` |
 | `code_font` | `string \| null` | Code font; JS fallback `JetBrains Mono` |
@@ -73,9 +73,9 @@ JS-side defaults are applied in `src/main.js:356-361`. Storage path is `<app_dat
 
 | Keys | Action | Condition |
 |------|--------|-----------|
-| `ArrowDown` / `ArrowUp` | Next / previous file (opens/focuses its tab) | Read mode only (not while editing) |
-| `Ctrl/⌘ + N` | New file | Always |
-| `Ctrl/⌘ + S` | Save active tab (stays in edit mode) | Edit mode only |
+| `ArrowDown` / `ArrowUp` | Scroll the document (no file switching) | Always; never intercepted by the global handler |
+| `Ctrl/⌘ + N` | New file | Outside text fields only |
+| `Ctrl/⌘ + S` | Save active tab (stays in edit mode) | Always, including while typing |
 | `Ctrl/⌘ + W` | Close active tab (offers to save if dirty) | Always |
 | `Ctrl/⌘ + Tab` / `Ctrl/⌘ + PageDown` | Next tab | Always |
 | `Ctrl/⌘ + PageUp` | Previous tab | Always |
@@ -86,7 +86,9 @@ JS-side defaults are applied in `src/main.js:356-361`. Storage path is `<app_dat
 
 Zoom is applied by scaling `--md-font-size`, `--md-heading-base-size` and `--md-code-font-size` on `:root`, so it affects both the rendered Markdown view and the WYSIWYG/source editors. It also scales `--content-max-width` (from an 800px base) so the reading column widens with the text, capped at `100%` of the available window width via `min()`. The `100%` indicator in the editor bar is clickable to reset.
 
-Arrow keys are deliberately not intercepted in edit mode so Quill/the textarea keeps them. Middle-clicking a tab also closes it.
+Global shortcuts ignore text fields, `<select>`s and `contenteditable` regions except `Ctrl+S`, `Ctrl+W`, `Ctrl+P`, `Ctrl+Shift+P`, `Ctrl+Tab` and zoom. Arrow keys are never intercepted so they scroll the document and work normally in fields. The ⋯ menu and folder context menu are focusable `role="menuitem"` buttons with ↑/↓/Home/End/Esc navigation and focus returned to the invoker. Middle-clicking a tab also closes it.
+
+Errors no longer use `alert()`: `src/notify.js` shows an inline info bar or a toast, with the raw error behind a "Details" disclosure. Undo-safe confirmations ask "Discard changes to …?" before leaving Edit mode with unsaved changes, and the unsaved-changes and Recycle Bin dialogs use question titles with verb buttons in Windows order. The three default fonts (Inter, Merriweather, JetBrains Mono) are bundled under `src/fonts/` with their OFL licences; no Google Fonts request happens at startup.
 
 ## Capabilities (`src-tauri/capabilities/default.json`)
 

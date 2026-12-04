@@ -5,8 +5,6 @@ export const messages = {
     // Top bar / menu
     "menu.tooltip": "මෙනුව",
     "theme.toggle": "තේමාව මාරු කරන්න",
-    "theme.switchToDark": "අඳුරු තේමාවට මාරු වන්න",
-    "theme.switchToLight": "දීප්තිමත් තේමාවට මාරු වන්න",
     "file.new": "නව ගොනුව",
     "file.newTooltip": "නව ගොනුවක්",
     "folder.reload": "ෆෝල්ඩරය නැවත පූරණය කරන්න",
@@ -54,24 +52,9 @@ export const messages = {
 
     // Common actions
     "action.cancel": "අවලංගු කරන්න",
-    "action.delete": "මකන්න",
     "file.delete": "ගොනුව මකන්න",
 
     // Dialogs
-    "dialog.delete.title": "ගොනුව මකන්න",
-    "dialog.delete.message": "මෙම ගොනුව මකන්නට ඔබට විශ්වාසද?",
-    "dialog.delete.hint": "ගොනුව ප්‍රතිචක්‍රීකරණ බින් එකට ගෙන යනු ඇත.",
-    "dialog.dirty.title": "සුරකින්නැති වෙනස්කම්",
-    "dialog.dirty.message_one": "“{file}” හි සුරකින්නැති වෙනස්කම් ඇත. ඔබට කුමක් කිරීමට අවශ්‍යද?",
-    "dialog.dirty.message_other": "ගොනු {count} ක සුරකින්නැති වෙනස්කම් ඇත. සුරැකීමට ඒවා තෝරන්න.",
-    "dialog.dirty.saveSelected": "තෝරාගත් ඒවා සුරකින්න",
-    "dialog.dirty.saveSelectedClose": "තෝරාගත් ඒවා සුරකින්න සහ වසන්න",
-    "dialog.dirty.saveSelectedSwitch": "තෝරාගත් ඒවා සුරකින්න සහ මාරු වන්න",
-    "dialog.dirty.saveSelectedQuit": "තෝරාගත් ඒවා සුරකින්න සහ පිටවන්න",
-    "dialog.dirty.discard": "අතහරින්න",
-    "dialog.dirty.discardClose": "අතහරින්න සහ වසන්න",
-    "dialog.dirty.discardSwitch": "අතහරින්න සහ මාරු වන්න",
-    "dialog.dirty.discardQuit": "අතහරින්න සහ පිටවන්න",
     "dialog.openFolder": "Markdown ගොනු සහිත ෆෝල්ඩරයක් තෝරන්න",
 
     // Errors surfaced in alerts
@@ -113,4 +96,27 @@ export const messages = {
     "settings.editor": "සංස්කාරකය",
     "settings.autoSave": "ස්වයංක්‍රීය සුරැකීම",
     "settings.autoSaveHint": "සංස්කරණ මාදිලියේ සුරැකි නොවූ වෙනස්කම් සහිත ගොනු මිනිත්තුවකට වරක් ස්වයංක්‍රීයව සුරකින්න.",
+
+    // Dialogs, feedback and state labels (Phase 1)
+    "action.discard": "අතහරින්න",
+    "dialog.discard.title": "\"{file}\" වෙත වෙනස්කම් ඉවතලන්නද?",
+    "dialog.save.titleMany_one": "වැසීමට පෙර {count} ගොනුවට වෙනස්කම් සුරකින්නද?",
+    "dialog.save.titleMany_two": "වැසීමට පෙර {count} ගොනුවට වෙනස්කම් සුරකින්නද?",
+    "dialog.save.titleMany_few": "වැසීමට පෙර {count} ගොනුවට වෙනස්කම් සුරකින්නද?",
+    "dialog.save.titleMany_many": "වැසීමට පෙර {count} ගොනුවට වෙනස්කම් සුරකින්නද?",
+    "dialog.save.title": "\"{file}\" වෙත වෙනස්කම් සුරකින්නද?",
+    "dialog.discard.keepEditing": "දිගටම සංස්කරණය කරන්න",
+    "dialog.save.dontSave": "ඉතිරි නොකරන්න",
+    "notify.error.title": "යමක් වැරදී ඇත.",
+    "dialog.discard.message": "ඔබගේ වෙනස්කම් අහිමි වනු ඇත. මෙය පසුගමනය කළ නොහැක.",
+    "notify.details": "විස්තර",
+    "dialog.save.message": "ඔබ සුරැකෙන්නේ නැතිනම්, ඔබගේ වෙනස්කම් නැති වනු ඇත.",
+    "dialog.save.titleMany_other": "වැසීමට පෙර ගොනු {count} වෙත වෙනස්කම් සුරකින්නද?",
+    "dialog.recycle.message": "ඔබට එය පසුව ප්‍රතිචක්‍රීකරණ බඳුනෙන් ප්‍රතිසාධනය කළ හැක.",
+    "dialog.recycle.confirm": "ප්‍රතිචක්‍රීකරණ බඳුනට යන්න",
+    "dialog.recycle.title": "“{file}” ප්‍රතිචක්‍රීකරණ බඳුනට ගෙන යන්නද?",
+    "theme.state.dark": "අඳුරු තේමාව",
+    "notify.error.message": "ඔබගේ වෙනස්කම් තවමත් මෙහි ඇත. වැඩි විස්තර සඳහා විස්තර පරීක්ෂා කරන්න.",
+    "theme.state.light": "සැහැල්ලු තේමාව",
+    "theme.state.system": "පද්ධති තේමාව",
 };

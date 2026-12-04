@@ -5,8 +5,6 @@ export const messages = {
     // Topbjælke / menu
     "menu.tooltip": "Menu",
     "theme.toggle": "Skift tema",
-    "theme.switchToDark": "Skift til mørkt tema",
-    "theme.switchToLight": "Skift til lyst tema",
     "file.new": "Ny fil",
     "file.newTooltip": "Ny fil",
     "folder.reload": "Genindlæs mappe",
@@ -54,24 +52,9 @@ export const messages = {
 
     // Almindelige handlinger
     "action.cancel": "Annuller",
-    "action.delete": "Slet",
     "file.delete": "Slet fil",
 
     // Dialoger
-    "dialog.delete.title": "Slet fil",
-    "dialog.delete.message": "Er du sikker på, at du vil slette denne fil?",
-    "dialog.delete.hint": "Filen flyttes til Papirkurven.",
-    "dialog.dirty.title": "Ulagrede ændringer",
-    "dialog.dirty.message_one": "\"{file}\" har ulagrede ændringer. Hvad vil du gøre?",
-    "dialog.dirty.message_other": "{count} filer har ulagrede ændringer. Vælg hvilke der skal gemmes.",
-    "dialog.dirty.saveSelected": "Gem valgte",
-    "dialog.dirty.saveSelectedClose": "Gem valgte og luk",
-    "dialog.dirty.saveSelectedSwitch": "Gem valgte og skift",
-    "dialog.dirty.saveSelectedQuit": "Gem valgte og afslut",
-    "dialog.dirty.discard": "Forkast",
-    "dialog.dirty.discardClose": "Forkast og luk",
-    "dialog.dirty.discardSwitch": "Forkast og skift",
-    "dialog.dirty.discardQuit": "Forkast og afslut",
     "dialog.openFolder": "Vælg en mappe med Markdown-filer",
 
     // Fejl vist i advarsler
@@ -113,4 +96,27 @@ export const messages = {
     "settings.editor": "Editor",
     "settings.autoSave": "Automatisk gem",
     "settings.autoSaveHint": "Gem automatisk filer med ulagrede ændringer i redigeringstilstand én gang i minuttet.",
+
+    // Dialogs, feedback and state labels (Phase 1)
+    "action.discard": "Forkast",
+    "dialog.discard.title": "Vil du kassere ændringer til \"{fil}\"?",
+    "dialog.discard.keepEditing": "Fortsæt med at redigere",
+    "dialog.save.titleMany_one": "Vil du gemme ændringer til {count} fil, før du lukker?",
+    "dialog.save.titleMany_two": "Vil du gemme ændringer til {count} fil, før du lukker?",
+    "dialog.save.titleMany_few": "Vil du gemme ændringer til {count} fil, før du lukker?",
+    "dialog.save.titleMany_many": "Vil du gemme ændringer til {count} fil, før du lukker?",
+    "dialog.discard.message": "Dine ændringer vil gå tabt. Dette kan ikke fortrydes.",
+    "dialog.save.titleMany_other": "Vil du gemme ændringer af {count} filer, før du lukker?",
+    "notify.error.title": "Noget gik galt.",
+    "notify.details": "Detaljer",
+    "dialog.recycle.confirm": "Flyt til papirkurven",
+    "dialog.save.dontSave": "Gem ikke",
+    "theme.state.dark": "Mørkt tema",
+    "theme.state.light": "Lyst tema",
+    "theme.state.system": "System tema",
+    "dialog.save.message": "Hvis du ikke gemmer, vil dine ændringer gå tabt.",
+    "dialog.recycle.message": "Du kan gendanne den fra papirkurven senere.",
+    "dialog.recycle.title": "Flytte \"{fil}\" til papirkurven?",
+    "dialog.save.title": "Vil du gemme ændringerne til \"{file}\"?",
+    "notify.error.message": "Dine ændringer er her stadig. Tjek detaljerne for mere information.",
 };

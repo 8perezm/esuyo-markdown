@@ -5,11 +5,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Esuyo Markdown</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap"
-        rel="stylesheet" />
     <link rel="stylesheet" href="/src/style.css" />
     <link rel="stylesheet" href="/src/markdown-theme.css" />
 </head>
@@ -28,8 +23,7 @@
                                 <circle cx="13" cy="8" r="1.5" fill="currentColor" />
                             </svg>
                         </button>
-                        <button id="theme-toggle" class="icon-btn" data-i18n-title="theme.toggle"
-                            data-i18n-aria-label="theme.toggle" title="Toggle theme" aria-label="Toggle theme">
+                        <button id="theme-toggle" class="icon-btn" title="Theme" aria-label="Theme">
                             <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 16 16" fill="none">
                                 <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.5" fill="none" />
                                 <path
@@ -75,8 +69,10 @@
                     </svg>
                     <span data-i18n="folder.open">Open Folder</span>
                 </button>
-                <div id="menu-dropdown" class="menu-dropdown hidden">
-                    <div id="menu-save-item" class="menu-item hidden" data-action="save">
+                <div id="menu-dropdown" class="menu-dropdown hidden" role="menu" data-i18n-aria-label="menu.tooltip"
+                    aria-label="Menu">
+                    <button type="button" role="menuitem" id="menu-save-item" class="menu-item hidden"
+                        data-action="save">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
@@ -84,8 +80,9 @@
                             <polyline points="7,3 7,8 15,8" />
                         </svg>
                         <span data-i18n="action.save">Save</span>
-                    </div>
-                    <div id="menu-save-as-item" class="menu-item hidden" data-action="save-as">
+                    </button>
+                    <button type="button" role="menuitem" id="menu-save-as-item" class="menu-item hidden"
+                        data-action="save-as">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
@@ -95,9 +92,10 @@
                             <path d="M9 16h6" />
                         </svg>
                         <span data-i18n="action.saveAs">Save As</span>
-                    </div>
+                    </button>
                     <div id="menu-edit-divider" class="menu-divider hidden"></div>
-                    <div id="menu-new-file-item" class="menu-item" data-action="new-file">
+                    <button type="button" role="menuitem" id="menu-new-file-item" class="menu-item"
+                        data-action="new-file">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
@@ -106,16 +104,18 @@
                             <line x1="9" y1="15" x2="15" y2="15" />
                         </svg>
                         <span data-i18n="file.new">New File</span>
-                    </div>
-                    <div id="menu-open-folder-item" class="menu-item hidden" data-action="open-folder">
+                    </button>
+                    <button type="button" role="menuitem" id="menu-open-folder-item" class="menu-item hidden"
+                        data-action="open-folder">
                         <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
                             <path
                                 d="M2 4.5V12A1.5 1.5 0 003.5 13.5h9A1.5 1.5 0 0014 12V5.5A1.5 1.5 0 0012.5 4H8.707l-1-1H3.5A1.5 1.5 0 002 4.5z"
                                 stroke="currentColor" stroke-width="1.5" fill="none" />
                         </svg>
                         <span data-i18n="folder.open">Open Folder</span>
-                    </div>
-                    <div id="menu-settings-item" class="menu-item" data-action="settings">
+                    </button>
+                    <button type="button" role="menuitem" id="menu-settings-item" class="menu-item"
+                        data-action="settings">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="12" cy="12" r="3" />
@@ -123,14 +123,14 @@
                                 d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
                         </svg>
                         <span data-i18n="settings.title">Settings</span>
-                    </div>
+                    </button>
                     <div class="menu-divider"></div>
                     <div class="menu-section-title" data-i18n="menu.recentFolders">Recent Folders</div>
-                    <ul id="recent-folders-list" class="recent-list">
+                    <ul id="recent-folders-list" class="recent-list" role="group">
                         <li class="recent-empty" data-i18n="menu.noRecentFolders">No recent folders</li>
                     </ul>
                     <div class="menu-divider"></div>
-                    <div id="menu-about-item" class="menu-item" data-action="about">
+                    <button type="button" role="menuitem" id="menu-about-item" class="menu-item" data-action="about">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="12" cy="12" r="10" />
@@ -138,10 +138,10 @@
                             <line x1="12" y1="8" x2="12.01" y2="8" />
                         </svg>
                         <span data-i18n="about.title">About</span>
-                    </div>
+                    </button>
                 </div>
             </div>
-            <div id="current-folder-bar" class="hidden">
+            <div id="current-folder-bar" class="hidden" tabindex="-1">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                     <path
                         d="M2 4.5V12A1.5 1.5 0 003.5 13.5h9A1.5 1.5 0 0014 12V5.5A1.5 1.5 0 0012.5 4H8.707l-1-1H3.5A1.5 1.5 0 002 4.5z"
@@ -262,41 +262,56 @@
                 <div class="spinner"></div>
                 <p data-i18n="loading.scanning">Scanning folder...</p>
             </div>
-            <div id="confirm-overlay" class="confirm-overlay hidden">
+            <div id="confirm-overlay" class="confirm-overlay hidden" role="dialog" aria-modal="true"
+                aria-labelledby="confirm-title">
                 <div class="confirm-panel">
                     <div class="confirm-header">
-                        <h2 data-i18n="dialog.delete.title">Delete File</h2>
+                        <h2 id="confirm-title"></h2>
                     </div>
                     <div class="confirm-body">
-                        <p data-i18n="dialog.delete.message">Are you sure you want to delete this file?</p>
+                        <p id="confirm-message"></p>
                         <p class="confirm-file-name"><strong id="confirm-file-name"></strong></p>
-                        <p class="confirm-hint" data-i18n="dialog.delete.hint">The file will be moved to the Recycle Bin.
-                        </p>
                     </div>
                     <div class="confirm-actions">
+                        <button id="confirm-delete-btn" class="btn btn-danger"
+                            data-i18n="dialog.recycle.confirm">Move to Recycle Bin</button>
                         <button id="confirm-cancel-btn" class="btn btn-cancel-confirm"
                             data-i18n="action.cancel">Cancel</button>
-                        <button id="confirm-delete-btn" class="btn btn-danger"
-                            data-i18n="action.delete">Delete</button>
                     </div>
                 </div>
             </div>
-            <div id="dirty-overlay" class="confirm-overlay hidden">
+            <div id="dirty-overlay" class="confirm-overlay hidden" role="dialog" aria-modal="true"
+                aria-labelledby="dirty-title">
                 <div class="confirm-panel dirty-panel">
                     <div class="confirm-header">
-                        <h2 id="dirty-title" data-i18n="dialog.dirty.title">Unsaved changes</h2>
+                        <h2 id="dirty-title"></h2>
                     </div>
                     <div class="confirm-body">
                         <p id="dirty-message"></p>
                         <div id="dirty-file-list" class="dirty-list"></div>
                     </div>
                     <div class="confirm-actions">
+                        <button id="dirty-save-btn" class="btn btn-save-selected" data-i18n="action.save">Save</button>
+                        <button id="dirty-discard-btn" class="btn" data-i18n="dialog.save.dontSave">Don't save</button>
                         <button id="dirty-cancel-btn" class="btn btn-cancel-confirm"
                             data-i18n="action.cancel">Cancel</button>
-                        <button id="dirty-discard-btn" class="btn btn-discard"
-                            data-i18n="dialog.dirty.discard">Discard</button>
-                        <button id="dirty-save-btn" class="btn btn-save-selected"
-                            data-i18n="dialog.dirty.saveSelected">Save selected</button>
+                    </div>
+                </div>
+            </div>
+            <div id="discard-overlay" class="confirm-overlay hidden" role="dialog" aria-modal="true"
+                aria-labelledby="discard-title">
+                <div class="confirm-panel">
+                    <div class="confirm-header">
+                        <h2 id="discard-title"></h2>
+                    </div>
+                    <div class="confirm-body">
+                        <p id="discard-message"></p>
+                    </div>
+                    <div class="confirm-actions">
+                        <button id="discard-keep-btn" class="btn btn-primary"
+                            data-i18n="dialog.discard.keepEditing">Keep editing</button>
+                        <button id="discard-confirm-btn" class="btn btn-danger"
+                            data-i18n="action.discard">Discard</button>
                     </div>
                 </div>
             </div>
@@ -446,8 +461,9 @@
         </main>
     </div>
 
-    <div id="folder-context-menu" class="folder-context-menu hidden">
-        <button type="button" id="context-new-file" class="folder-context-item">
+    <div id="folder-context-menu" class="folder-context-menu hidden" role="menu" data-i18n-aria-label="menu.tooltip"
+        aria-label="Menu">
+        <button type="button" role="menuitem" id="context-new-file" class="folder-context-item">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />

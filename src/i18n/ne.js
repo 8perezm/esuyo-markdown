@@ -5,8 +5,6 @@ export const messages = {
     // Top bar / menu
     "menu.tooltip": "मेनु",
     "theme.toggle": "थिम परिवर्तन गर्नुहोस्",
-    "theme.switchToDark": "गाढा थिममा बदल्नुहोस्",
-    "theme.switchToLight": "हल्का थिममा बदल्नुहोस्",
     "file.new": "नयाँ फाइल",
     "file.newTooltip": "नयाँ फाइल",
     "folder.reload": "फोल्डर रिफ्रेस गर्नुहोस्",
@@ -54,24 +52,9 @@ export const messages = {
 
     // Common actions
     "action.cancel": "रद्द गर्नुहोस्",
-    "action.delete": "मेटाउनुहोस्",
     "file.delete": "फाइल मेटाउनुहोस्",
 
     // Dialogs
-    "dialog.delete.title": "फाइल मेटाउनुहोस्",
-    "dialog.delete.message": "के तपाईं यो फाइल मेटाउन निश्चित हुनुहुन्छ?",
-    "dialog.delete.hint": "फाइल रिसाइकल बिनमा सारिनेछ।",
-    "dialog.dirty.title": "सेभ नगरिएका परिवर्तनहरू",
-    "dialog.dirty.message_one": "“{file}” मा सेभ नगरिएका परिवर्तनहरू छन्। तपाईं के गर्न चाहनुहुन्छ?",
-    "dialog.dirty.message_other": "{count} फाइलहरूमा सेभ नगरिएका परिवर्तनहरू छन्। कुन फाइलहरू सेभ गर्ने छनौट गर्नुहोस्।",
-    "dialog.dirty.saveSelected": "चयन गरिएका सेभ गर्नुहोस्",
-    "dialog.dirty.saveSelectedClose": "चयन गरिएका सेभ गरी बन्द गर्नुहोस्",
-    "dialog.dirty.saveSelectedSwitch": "चयन गरिएका सेभ गरी बदल्नुहोस्",
-    "dialog.dirty.saveSelectedQuit": "चयन गरिएका सेभ गरी बाहिरिनुहोस्",
-    "dialog.dirty.discard": "खारेज गर्नुहोस्",
-    "dialog.dirty.discardClose": "खारेज गरी बन्द गर्नुहोस्",
-    "dialog.dirty.discardSwitch": "खारेज गरी बदल्नुहोस्",
-    "dialog.dirty.discardQuit": "खारेज गरी बाहिरिनुहोस्",
     "dialog.openFolder": "Markdown फाइलहरू भएको फोल्डर चयन गर्नुहोस्",
 
     // Errors surfaced in alerts
@@ -113,4 +96,27 @@ export const messages = {
     "settings.editor": "सम्पादक",
     "settings.autoSave": "स्वतः भण्डारण",
     "settings.autoSaveHint": "सम्पादन मोडमा नभण्डारिएका परिवर्तन भएका फाइलहरू हरेक मिनेट स्वतः भण्डारण गर्नुहोस्।",
+
+    // Dialogs, feedback and state labels (Phase 1)
+    "action.discard": "खारेज गर्नुहोस्",
+    "dialog.discard.keepEditing": "सम्पादन गरिरहनुहोस्",
+    "dialog.save.titleMany_other": "बन्द गर्नु अघि {count} फाइलहरूमा परिवर्तनहरू बचत गर्ने हो?",
+    "dialog.discard.title": "\"{file}\" मा परिवर्तनहरू खारेज गर्ने हो?",
+    "dialog.save.message": "यदि तपाईंले बचत गर्नुभएन भने, तपाईंका परिवर्तनहरू हराउनेछन्।",
+    "dialog.save.titleMany_one": "बन्द गर्नु अघि {count} फाइलमा परिवर्तनहरू बचत गर्ने हो?",
+    "dialog.save.titleMany_two": "बन्द गर्नु अघि {count} फाइलमा परिवर्तनहरू बचत गर्ने हो?",
+    "dialog.save.titleMany_few": "बन्द गर्नु अघि {count} फाइलमा परिवर्तनहरू बचत गर्ने हो?",
+    "dialog.save.titleMany_many": "बन्द गर्नु अघि {count} फाइलमा परिवर्तनहरू बचत गर्ने हो?",
+    "dialog.save.title": "परिवर्तनहरू \"{file}\" मा बचत गर्ने हो?",
+    "notify.error.title": "केही गडबड भयो।",
+    "notify.details": "विवरणहरू",
+    "dialog.recycle.message": "तपाइँ यसलाई पछि रिसायकल बिनबाट पुनर्स्थापित गर्न सक्नुहुन्छ।",
+    "dialog.discard.message": "तपाईंका परिवर्तनहरू हराउनेछन्। यसलाई अन्डू गर्न सकिँदैन।",
+    "dialog.save.dontSave": "बचत नगर्नुहोस्",
+    "dialog.recycle.confirm": "रिसाइकल बिनमा सार्नुहोस्",
+    "theme.state.dark": "गाढा विषयवस्तु",
+    "notify.error.message": "तपाईंका परिवर्तनहरू अझै पनि यहाँ छन्। थप जानकारीको लागि विवरणहरू जाँच गर्नुहोस्।",
+    "dialog.recycle.title": "\"{file}\" लाई रिसायकल बिनमा सार्ने हो?",
+    "theme.state.system": "प्रणाली विषयवस्तु",
+    "theme.state.light": "हल्का विषयवस्तु",
 };

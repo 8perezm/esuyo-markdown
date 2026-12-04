@@ -17,7 +17,7 @@ Esuyo Markdown **does not collect, store, or transmit any personal data**. The a
 
 - ❌ No user accounts or registration
 - ❌ No telemetry, analytics, or crash reporting
-- ❌ No internet communication (except loading fonts — see below)
+- ❌ No internet communication at startup (bundled fonts are local — see below)
 - ❌ No data sent to external servers
 - ❌ No advertisements or tracking
 - ❌ No cloud sync or backup
@@ -25,7 +25,7 @@ Esuyo Markdown **does not collect, store, or transmit any personal data**. The a
 
 ## Network Access
 
-The only network request Esuyo Markdown makes is to **Google Fonts** (`fonts.googleapis.com`, `fonts.gstatic.com`) when the application starts, in order to load the font families you've selected. You can disable this by choosing system fonts instead of web fonts in the settings.
+The default fonts (Inter, Merriweather and JetBrains Mono) are bundled with the app, so startup is fully offline. If you pick a different font from the list in Settings, the app requests that font from **Google Fonts** (`fonts.googleapis.com`, `fonts.gstatic.com`); if the request fails it quietly falls back to a system font. No file content or settings are ever sent.
 
 ## File Deletion
 

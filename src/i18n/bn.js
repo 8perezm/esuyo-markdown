@@ -5,8 +5,6 @@ export const messages = {
     // উপরের বার / মেনু
     "menu.tooltip": "মেনু",
     "theme.toggle": "থিম পরিবর্তন করুন",
-    "theme.switchToDark": "গাঢ় থিমে যান",
-    "theme.switchToLight": "হালকা থিমে যান",
     "file.new": "নতুন ফাইল",
     "file.newTooltip": "নতুন ফাইল",
     "folder.reload": "ফোল্ডার পুনরায় লোড করুন",
@@ -54,24 +52,9 @@ export const messages = {
 
     // সাধারণ কাজ
     "action.cancel": "বাতিল",
-    "action.delete": "মুছুন",
     "file.delete": "ফাইল মুছুন",
 
     // ডায়ালগ
-    "dialog.delete.title": "ফাইল মুছুন",
-    "dialog.delete.message": "আপনি কি নিশ্চিত যে এই ফাইলটি মুছতে চান?",
-    "dialog.delete.hint": "ফাইলটি রিসাইকেল বিনে সরানো হবে।",
-    "dialog.dirty.title": "অসংরক্ষিত পরিবর্তন",
-    "dialog.dirty.message_one": "“{file}”-এ অসংরক্ষিত পরিবর্তন রয়েছে। আপনি কী করতে চান?",
-    "dialog.dirty.message_other": "{count}টি ফাইলে অসংরক্ষিত পরিবর্তন রয়েছে। কোনগুলো সংরক্ষণ করবেন তা বেছে নিন।",
-    "dialog.dirty.saveSelected": "নির্বাচিত সংরক্ষণ",
-    "dialog.dirty.saveSelectedClose": "নির্বাচিত সংরক্ষণ ও বন্ধ",
-    "dialog.dirty.saveSelectedSwitch": "নির্বাচিত সংরক্ষণ ও স্যুইচ",
-    "dialog.dirty.saveSelectedQuit": "নির্বাচিত সংরক্ষণ ও প্রস্থান",
-    "dialog.dirty.discard": "বাতিল",
-    "dialog.dirty.discardClose": "বাতিল ও বন্ধ",
-    "dialog.dirty.discardSwitch": "বাতিল ও স্যুইচ",
-    "dialog.dirty.discardQuit": "বাতিল ও প্রস্থান",
     "dialog.openFolder": "markdown ফাইল রয়েছে এমন একটি ফোল্ডার নির্বাচন করুন",
 
     // অ্যালার্টে দেখানো ত্রুটি
@@ -113,4 +96,27 @@ export const messages = {
     "settings.editor": "সম্পাদক",
     "settings.autoSave": "স্বয়ংক্রিয় সংরক্ষণ",
     "settings.autoSaveHint": "সম্পাদনা মোডে অসংরক্ষিত পরিবর্তন থাকা ফাইলগুলি প্রতি মিনিটে স্বয়ংক্রিয়ভাবে সংরক্ষণ করুন।",
+
+    // Dialogs, feedback and state labels (Phase 1)
+    "action.discard": "বাতিল",
+    "dialog.discard.title": "“{file}”-এ পরিবর্তনগুলি বাতিল করবেন?",
+    "dialog.save.title": "\"{file}\" এ পরিবর্তনগুলি সংরক্ষণ করবেন?",
+    "dialog.discard.message": "আপনার পরিবর্তন হারিয়ে যাবে. এটি পূর্বাবস্থায় ফেরানো যাবে না।",
+    "dialog.discard.keepEditing": "সম্পাদনা করতে থাকুন",
+    "dialog.save.titleMany_other": "বন্ধ করার আগে {count} ফাইলগুলিতে পরিবর্তনগুলি সংরক্ষণ করবেন?",
+    "dialog.save.titleMany_one": "বন্ধ করার আগে {count} ফাইলে পরিবর্তনগুলি সংরক্ষণ করবেন?",
+    "dialog.save.titleMany_two": "বন্ধ করার আগে {count} ফাইলে পরিবর্তনগুলি সংরক্ষণ করবেন?",
+    "dialog.save.titleMany_few": "বন্ধ করার আগে {count} ফাইলে পরিবর্তনগুলি সংরক্ষণ করবেন?",
+    "dialog.save.titleMany_many": "বন্ধ করার আগে {count} ফাইলে পরিবর্তনগুলি সংরক্ষণ করবেন?",
+    "dialog.save.message": "আপনি সংরক্ষণ না করলে, আপনার পরিবর্তনগুলি হারিয়ে যাবে।",
+    "notify.error.title": "কিছু ভুল হয়েছে",
+    "notify.details": "বিস্তারিত",
+    "theme.state.dark": "গাঢ় থিম",
+    "theme.state.light": "হালকা থিম",
+    "theme.state.system": "সিস্টেম থিম",
+    "dialog.recycle.message": "আপনি পরে রিসাইকেল বিন থেকে এটি পুনরুদ্ধার করতে পারেন।",
+    "dialog.recycle.title": "রিসাইকেল বিনে “{file}” সরাতে চান?",
+    "notify.error.message": "আপনার পরিবর্তন এখনও এখানে আছে. আরো তথ্যের জন্য বিস্তারিত চেক করুন.",
+    "dialog.save.dontSave": "সংরক্ষণ করবেন না",
+    "dialog.recycle.confirm": "রিসাইকেল বিনে সরান",
 };

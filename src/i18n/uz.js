@@ -5,8 +5,6 @@ export const messages = {
     // Yuqori panel / menyu
     "menu.tooltip": "Menyu",
     "theme.toggle": "Mavzuni almashtirish",
-    "theme.switchToDark": "Qorong'i mavzuga o'tish",
-    "theme.switchToLight": "Ochiq mavzuga o'tish",
     "file.new": "Yangi fayl",
     "file.newTooltip": "Yangi fayl",
     "folder.reload": "Papkani qayta yuklash",
@@ -54,24 +52,9 @@ export const messages = {
 
     // Umumiy amallar
     "action.cancel": "Bekor qilish",
-    "action.delete": "O'chirish",
     "file.delete": "Faylni o'chirish",
 
     // Dialoglarning nomlari
-    "dialog.delete.title": "Faylni o'chirish",
-    "dialog.delete.message": "Bu faylni o'chirishni xohlaysizmi?",
-    "dialog.delete.hint": "Fayl Chiqindi qutisiga ko'chiriladi.",
-    "dialog.dirty.title": "Saqlanmagan o'zgarishlar",
-    "dialog.dirty.message_one": "“{file}” faylida saqlanmagan o'zgarishlar bor. Nima qilmoqchisiz?",
-    "dialog.dirty.message_other": "{count} ta faylda saqlanmagan o'zgarishlar bor. Qaysilarini saqlashni tanlang.",
-    "dialog.dirty.saveSelected": "Tanlanganlarni saqlash",
-    "dialog.dirty.saveSelectedClose": "Tanlanganlarni saqlash va yopish",
-    "dialog.dirty.saveSelectedSwitch": "Tanlanganlarni saqlash va almashtirish",
-    "dialog.dirty.saveSelectedQuit": "Tanlanganlarni saqlash va chiqish",
-    "dialog.dirty.discard": "Rad etish",
-    "dialog.dirty.discardClose": "Rad etish va yopish",
-    "dialog.dirty.discardSwitch": "Rad etish va almashtirish",
-    "dialog.dirty.discardQuit": "Rad etish va chiqish",
     "dialog.openFolder": "Markdown fayllari bo'lgan papkani tanlang",
 
     // Ogohlantirishlarda ko'rsatiladigan xatolar
@@ -113,4 +96,27 @@ export const messages = {
     "settings.editor": "Tahrirlovchi",
     "settings.autoSave": "Avtomatik saqlash",
     "settings.autoSaveHint": "Tahrirlash rejimida saqlanmagan o'zgarishlari bo'lgan fayllarni har daqiqada avtomatik saqlash.",
+
+    // Dialogs, feedback and state labels (Phase 1)
+    "action.discard": "Rad etish",
+    "dialog.discard.keepEditing": "Tahrirlashda davom eting",
+    "dialog.recycle.title": "“{file}” axlat qutisiga tashlansinmi?",
+    "dialog.save.titleMany_one": "Yopishdan oldin {count} faylga kiritilgan oʻzgarishlar saqlansinmi?",
+    "dialog.save.titleMany_two": "Yopishdan oldin {count} faylga kiritilgan oʻzgarishlar saqlansinmi?",
+    "dialog.save.titleMany_few": "Yopishdan oldin {count} faylga kiritilgan oʻzgarishlar saqlansinmi?",
+    "dialog.save.titleMany_many": "Yopishdan oldin {count} faylga kiritilgan oʻzgarishlar saqlansinmi?",
+    "dialog.save.titleMany_other": "Yopishdan oldin {count} ta faylga kiritilgan oʻzgarishlar saqlansinmi?",
+    "dialog.save.title": "“{file}”ga oʻzgarishlar saqlansinmi?",
+    "dialog.discard.message": "O'zgartirishlaringiz yo'qoladi. Buni ortga qaytarib bo‘lmaydi.",
+    "dialog.save.message": "Agar saqlamasangiz, o'zgartirishlaringiz yo'qoladi.",
+    "dialog.discard.title": "“{file}”ga kiritilgan oʻzgarishlar bekor qilinsinmi?",
+    "notify.error.title": "Nimadir xato ketdi.",
+    "theme.state.dark": "Qorong'i mavzu",
+    "theme.state.light": "Engil mavzu",
+    "notify.details": "Tafsilotlar",
+    "theme.state.system": "Tizim mavzusi",
+    "dialog.recycle.confirm": "Chiqindi qutisiga o'tkazing",
+    "dialog.save.dontSave": "Saqlamang",
+    "dialog.recycle.message": "Siz uni keyinroq Chiqindi qutisidan tiklashingiz mumkin.",
+    "notify.error.message": "Oʻzgartirishlaringiz hali ham shu yerda. Qo'shimcha ma'lumot olish uchun tafsilotlarni tekshiring.",
 };

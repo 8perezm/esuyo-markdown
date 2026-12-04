@@ -8,8 +8,6 @@ export const messages = {
     // Barra superior / menú
     "menu.tooltip": "Menú",
     "theme.toggle": "Cambiar tema",
-    "theme.switchToDark": "Cambiar a tema oscuro",
-    "theme.switchToLight": "Cambiar a tema claro",
     "file.new": "Nuevo archivo",
     "file.newTooltip": "Nuevo archivo",
     "folder.reload": "Recargar carpeta",
@@ -57,24 +55,9 @@ export const messages = {
 
     // Acciones comunes
     "action.cancel": "Cancelar",
-    "action.delete": "Eliminar",
     "file.delete": "Eliminar archivo",
 
     // Diálogos
-    "dialog.delete.title": "Eliminar archivo",
-    "dialog.delete.message": "¿Seguro que quieres eliminar este archivo?",
-    "dialog.delete.hint": "El archivo se moverá a la Papelera de reciclaje.",
-    "dialog.dirty.title": "Cambios sin guardar",
-    "dialog.dirty.message_one": "“{file}” tiene cambios sin guardar. ¿Qué quieres hacer?",
-    "dialog.dirty.message_other": "{count} archivos tienen cambios sin guardar. Elige cuáles guardar.",
-    "dialog.dirty.saveSelected": "Guardar seleccionados",
-    "dialog.dirty.saveSelectedClose": "Guardar seleccionados y cerrar",
-    "dialog.dirty.saveSelectedSwitch": "Guardar seleccionados y cambiar",
-    "dialog.dirty.saveSelectedQuit": "Guardar seleccionados y salir",
-    "dialog.dirty.discard": "Descartar",
-    "dialog.dirty.discardClose": "Descartar y cerrar",
-    "dialog.dirty.discardSwitch": "Descartar y cambiar",
-    "dialog.dirty.discardQuit": "Descartar y salir",
     "dialog.openFolder": "Selecciona una carpeta con archivos Markdown",
 
     // Errores mostrados en avisos
@@ -116,4 +99,27 @@ export const messages = {
     "settings.editor": "Editor",
     "settings.autoSave": "Guardado automático",
     "settings.autoSaveHint": "Guardar automáticamente los archivos con cambios sin guardar en modo edición, una vez por minuto.",
+
+    // Dialogs, feedback and state labels (Phase 1)
+    "action.discard": "Descartar",
+    "dialog.discard.keepEditing": "Sigue editando",
+    "dialog.save.dontSave": "No guardar",
+    "dialog.save.titleMany_one": "¿Guardar cambios en el archivo {count} antes de cerrarlo?",
+    "dialog.save.titleMany_two": "¿Guardar cambios en el archivo {count} antes de cerrarlo?",
+    "dialog.save.titleMany_few": "¿Guardar cambios en el archivo {count} antes de cerrarlo?",
+    "dialog.save.titleMany_many": "¿Guardar cambios en el archivo {count} antes de cerrarlo?",
+    "dialog.save.titleMany_other": "¿Guardar cambios en {count} archivos antes de cerrarlos?",
+    "dialog.save.title": "¿Guardar cambios en “{archivo}”?",
+    "dialog.save.message": "Si no guarda, sus cambios se perderán.",
+    "dialog.discard.message": "Tus cambios se perderán. Esto no se puede deshacer.",
+    "dialog.recycle.title": "¿Mover “{archivo}” a la Papelera de reciclaje?",
+    "dialog.discard.title": "¿Descartar cambios en “{archivo}”?",
+    "notify.error.title": "Algo salió mal.",
+    "theme.state.dark": "Tema oscuro",
+    "notify.details": "Detalles",
+    "theme.state.system": "Tema del sistema",
+    "theme.state.light": "Tema claro",
+    "dialog.recycle.message": "Puedes restaurarlo desde la Papelera de reciclaje más tarde.",
+    "notify.error.message": "Tus cambios todavía están aquí. Consulta los detalles para obtener más información.",
+    "dialog.recycle.confirm": "Mover a la papelera de reciclaje",
 };

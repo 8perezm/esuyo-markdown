@@ -5,8 +5,6 @@ export const messages = {
     // పై పట్టీ / మెనూ
     "menu.tooltip": "మెనూ",
     "theme.toggle": "థీమ్ మార్చండి",
-    "theme.switchToDark": "చీకటి థీమ్ కి మారండి",
-    "theme.switchToLight": "వెలుగు థీమ్ కి మారండి",
     "file.new": "కొత్త ఫైలు",
     "file.newTooltip": "కొత్త ఫైలు",
     "folder.reload": "ఫోల్డర్ ని మళ్లీ లోడ్ చేయండి",
@@ -54,24 +52,9 @@ export const messages = {
 
     // సాధారణ చర్యలు
     "action.cancel": "రద్దు చేయండి",
-    "action.delete": "తొలగించండి",
     "file.delete": "ఫైలు తొలగించండి",
 
     // డైలాగ్ లు
-    "dialog.delete.title": "ఫైలు తొలగించండి",
-    "dialog.delete.message": "ఈ ఫైలుని తొలగించాలని మీరు ఖచ్చితంగా కోరుకుంటున్నారా?",
-    "dialog.delete.hint": "ఫైలు రీసైకిల్ బిన్ లోకి తరలించబడుతుంది.",
-    "dialog.dirty.title": "భద్రపరచని మార్పులు",
-    "dialog.dirty.message_one": "“{file}” లో భద్రపరచని మార్పులున్నాయి. మీరు ఏమి చేయాలనుకుంటున్నారు?",
-    "dialog.dirty.message_other": "{count} ఫైల్ లలో భద్రపరచని మార్పులున్నాయి. ఏవి భద్రపరచాలో ఎంచుకోండి.",
-    "dialog.dirty.saveSelected": "ఎంచుకున్నవి భద్రపరచు",
-    "dialog.dirty.saveSelectedClose": "ఎంచుకున్నవి భద్రపరచి మూసివేయు",
-    "dialog.dirty.saveSelectedSwitch": "ఎంచుకున్నవి భద్రపరచి మార్చు",
-    "dialog.dirty.saveSelectedQuit": "ఎంచుకున్నవి భద్రపరచి నిష్క్రమించు",
-    "dialog.dirty.discard": "వదిలేయండి",
-    "dialog.dirty.discardClose": "వదిలేసి మూసివేయండి",
-    "dialog.dirty.discardSwitch": "వదిలేసి మార్చండి",
-    "dialog.dirty.discardQuit": "వదిలేసి నిష్క్రమించండి",
     "dialog.openFolder": "markdown ఫైల్ లున్న ఫోల్డర్ ని ఎంచుకోండి",
 
     // హెచ్చరికల్లో కనిపించే లోపాలు
@@ -113,4 +96,27 @@ export const messages = {
     "settings.editor": "సంపాదకి",
     "settings.autoSave": "స్వయంచాలక భద్రపరచడం",
     "settings.autoSaveHint": "సంపాదన మోడ్‍లో భద్రపరచని మార్పులున్న ఫైల్‍లను ప్రతి నిమిషం స్వయంచాలకంగా భద్రపరచండి.",
+
+    // Dialogs, feedback and state labels (Phase 1)
+    "action.discard": "వదిలేయండి",
+    "dialog.discard.keepEditing": "ఎడిట్ చేస్తూ ఉండండి",
+    "dialog.save.title": "మార్పులను “{file}”కి సేవ్ చేయాలా?",
+    "dialog.discard.title": "“{file}”కి మార్పులను విస్మరించాలా?",
+    "dialog.save.titleMany_other": "మూసివేసే ముందు {count} ఫైల్‌లకు మార్పులను సేవ్ చేయాలా?",
+    "dialog.save.titleMany_one": "మూసివేయడానికి ముందు {count} ఫైల్‌లో మార్పులను సేవ్ చేయాలా?",
+    "dialog.save.titleMany_two": "మూసివేయడానికి ముందు {count} ఫైల్‌లో మార్పులను సేవ్ చేయాలా?",
+    "dialog.save.titleMany_few": "మూసివేయడానికి ముందు {count} ఫైల్‌లో మార్పులను సేవ్ చేయాలా?",
+    "dialog.save.titleMany_many": "మూసివేయడానికి ముందు {count} ఫైల్‌లో మార్పులను సేవ్ చేయాలా?",
+    "notify.error.title": "ఏదో తప్పు జరిగింది.",
+    "notify.details": "వివరాలు",
+    "theme.state.dark": "చీకటి థీమ్",
+    "dialog.recycle.title": "“{file}”ని రీసైకిల్ బిన్‌కి తరలించాలా?",
+    "dialog.save.message": "మీరు సేవ్ చేయకుంటే, మీ మార్పులు పోతాయి.",
+    "dialog.save.dontSave": "సేవ్ చేయవద్దు",
+    "dialog.recycle.message": "మీరు దానిని తర్వాత రీసైకిల్ బిన్ నుండి పునరుద్ధరించవచ్చు.",
+    "theme.state.light": "లైట్ థీమ్",
+    "dialog.discard.message": "మీ మార్పులు పోతాయి. ఇది రద్దు చేయబడదు.",
+    "theme.state.system": "సిస్టమ్ థీమ్",
+    "dialog.recycle.confirm": "రీసైకిల్ బిన్‌కి తరలించండి",
+    "notify.error.message": "మీ మార్పులు ఇప్పటికీ ఇక్కడ ఉన్నాయి. మరింత సమాచారం కోసం వివరాలను తనిఖీ చేయండి.",
 };

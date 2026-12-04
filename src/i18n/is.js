@@ -5,8 +5,6 @@ export const messages = {
     // Efstibær / valmynd
     "menu.tooltip": "Valmynd",
     "theme.toggle": "Skipta um þema",
-    "theme.switchToDark": "Skipta yfir í dökkt þema",
-    "theme.switchToLight": "Skipta yfir í ljóst þema",
     "file.new": "Ný skrá",
     "file.newTooltip": "Ný skrá",
     "folder.reload": "Hlaða möppunni aftur",
@@ -54,24 +52,9 @@ export const messages = {
 
     // Algengar aðgerðir
     "action.cancel": "Hætta við",
-    "action.delete": "Eyða",
     "file.delete": "Eyða skrá",
 
     // Gluggar
-    "dialog.delete.title": "Eyða skrá",
-    "dialog.delete.message": "Ertu viss um að þú viljir eyða þessari skrá?",
-    "dialog.delete.hint": "Skráin verður færð í Ruslafatann.",
-    "dialog.dirty.title": "Óvistaðar breytingar",
-    "dialog.dirty.message_one": "\"{file}\" er með óvistaðar breytingar. Hvað vilt þú gera?",
-    "dialog.dirty.message_other": "{count} skrár eru með óvistaðar breytingar. Veldu hverjar á að vista.",
-    "dialog.dirty.saveSelected": "Vista valdar",
-    "dialog.dirty.saveSelectedClose": "Vista valdar og loka",
-    "dialog.dirty.saveSelectedSwitch": "Vista valdar og skipta",
-    "dialog.dirty.saveSelectedQuit": "Vista valdar og hætta",
-    "dialog.dirty.discard": "Henda",
-    "dialog.dirty.discardClose": "Henda og loka",
-    "dialog.dirty.discardSwitch": "Henda og skipta",
-    "dialog.dirty.discardQuit": "Henda og hætta",
     "dialog.openFolder": "Veldu möppu með Markdown-skrám",
 
     // Villur sem birtast í tilkynningum
@@ -113,4 +96,27 @@ export const messages = {
     "settings.editor": "Ritill",
     "settings.autoSave": "Sjálfvirk vistun",
     "settings.autoSaveHint": "Vista sjálfvirkt skrár með óvistaðar breytingar í ritunarham einu sinni á mínútu.",
+
+    // Dialogs, feedback and state labels (Phase 1)
+    "action.discard": "Henda",
+    "dialog.save.titleMany_one": "Vista breytingar á {count} skrá áður en þú lokar?",
+    "dialog.save.titleMany_two": "Vista breytingar á {count} skrá áður en þú lokar?",
+    "dialog.save.titleMany_few": "Vista breytingar á {count} skrá áður en þú lokar?",
+    "dialog.save.titleMany_many": "Vista breytingar á {count} skrá áður en þú lokar?",
+    "dialog.discard.title": "Fleygja breytingum á „{file}“?",
+    "dialog.save.title": "Viltu vista breytingar á „{skrá}“?",
+    "dialog.discard.keepEditing": "Haltu áfram að breyta",
+    "dialog.save.dontSave": "Ekki spara",
+    "dialog.discard.message": "Breytingar þínar munu glatast. Þetta er ekki hægt að afturkalla.",
+    "dialog.save.message": "Ef þú vistar ekki munu breytingar þínar glatast.",
+    "dialog.save.titleMany_other": "Viltu vista breytingar á {count} skrám áður en þú lokar?",
+    "notify.error.title": "Eitthvað fór úrskeiðis.",
+    "notify.details": "Upplýsingar",
+    "theme.state.light": "Létt þema",
+    "dialog.recycle.confirm": "Farðu í ruslafötuna",
+    "theme.state.system": "Kerfisþema",
+    "theme.state.dark": "Dökkt þema",
+    "dialog.recycle.title": "Færa „{skrá}“ í ruslafötuna?",
+    "notify.error.message": "Breytingarnar þínar eru enn hér. Athugaðu upplýsingarnar fyrir frekari upplýsingar.",
+    "dialog.recycle.message": "Þú getur endurheimt það úr ruslafötunni síðar.",
 };

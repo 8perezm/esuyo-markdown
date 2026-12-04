@@ -5,8 +5,6 @@ export const messages = {
     // Жогорку панель / меню
     "menu.tooltip": "Меню",
     "theme.toggle": "Теманы алмаштыру",
-    "theme.switchToDark": "Караңгы темага өтүү",
-    "theme.switchToLight": "Жарык темага өтүү",
     "file.new": "Жаңы файл",
     "file.newTooltip": "Жаңы файл",
     "folder.reload": "Папканы кайта жүктөө",
@@ -54,24 +52,9 @@ export const messages = {
 
     // Жалпы аракеттер
     "action.cancel": "Жокко чыгаруу",
-    "action.delete": "Өчүрүү",
     "file.delete": "Файлды өчүрүү",
 
     // Диалогдор
-    "dialog.delete.title": "Файлды өчүрүү",
-    "dialog.delete.message": "Бул файлды өчүрүүнү каалайсызбы?",
-    "dialog.delete.hint": "Файл Таштанды кутусуна жылдырылат.",
-    "dialog.dirty.title": "Сакталбаган өзгөртүүлөр",
-    "dialog.dirty.message_one": "“{file}” файлында сакталбаган өзгөртүүлөр бар. Эмне кылгыңыз келет?",
-    "dialog.dirty.message_other": "{count} файлда сакталбаган өзгөртүүлөр бар. Кайсыларын сактоону тандаңыз.",
-    "dialog.dirty.saveSelected": "Тандалгандарды сактоо",
-    "dialog.dirty.saveSelectedClose": "Тандалгандарды сактоо жана жабуу",
-    "dialog.dirty.saveSelectedSwitch": "Тандалгандарды сактоо жана алмаштыруу",
-    "dialog.dirty.saveSelectedQuit": "Тандалгандарды сактоо жана чыгуу",
-    "dialog.dirty.discard": "Четке кагуу",
-    "dialog.dirty.discardClose": "Четке кагуу жана жабуу",
-    "dialog.dirty.discardSwitch": "Четке кагуу жана алмаштыруу",
-    "dialog.dirty.discardQuit": "Четке кагуу жана чыгуу",
     "dialog.openFolder": "Markdown файлдары бар папканы тандаңыз",
 
     // Эскертүүлөрдө көрсөтүлгөн каталар
@@ -113,4 +96,27 @@ export const messages = {
     "settings.editor": "Редактор",
     "settings.autoSave": "Автоматтык сактоо",
     "settings.autoSaveHint": "Редакциялоо режиминде сакталбаган өзгөртүүлөрү бар файлдарды мүнөтүнө бир жолу автоматтык түрдө сактоо.",
+
+    // Dialogs, feedback and state labels (Phase 1)
+    "action.discard": "Четке кагуу",
+    "dialog.discard.keepEditing": "Түзөтүүнү улантыңыз",
+    "dialog.save.titleMany_one": "Жабуудан мурун {count} файлына өзгөртүүлөр сакталсынбы?",
+    "dialog.save.titleMany_two": "Жабуудан мурун {count} файлына өзгөртүүлөр сакталсынбы?",
+    "dialog.save.titleMany_few": "Жабуудан мурун {count} файлына өзгөртүүлөр сакталсынбы?",
+    "dialog.save.titleMany_many": "Жабуудан мурун {count} файлына өзгөртүүлөр сакталсынбы?",
+    "dialog.discard.message": "Өзгөртүүлөрүңүз жоголот. Муну артка кайтарууга болбойт.",
+    "dialog.save.titleMany_other": "Жабуу алдында {count} файлга өзгөртүүлөр сакталсынбы?",
+    "dialog.discard.title": "\"{file}\" өзгөртүүлөр жокко чыгарылсынбы?",
+    "dialog.save.title": "Өзгөртүүлөр “{file}” сакталсынбы?",
+    "dialog.recycle.title": "\"{file}\" таштанды кутусуна жылдырылсынбы?",
+    "dialog.save.message": "Эгер сактабасаңыз, өзгөртүүлөрүңүз жоголот.",
+    "notify.error.title": "Бир жерден ката кетти.",
+    "notify.details": "Толук маалымат",
+    "theme.state.dark": "Караңгы тема",
+    "theme.state.light": "Жарык тема",
+    "dialog.recycle.confirm": "Таштанды кутусуна жылдыруу",
+    "dialog.save.dontSave": "сактаба",
+    "theme.state.system": "Система темасы",
+    "dialog.recycle.message": "Аны кийинчерээк таштанды кутусунан калыбына келтирсеңиз болот.",
+    "notify.error.message": "Өзгөртүүлөрүңүз дагы эле бул жерде. Көбүрөөк маалымат алуу үчүн чоо-жайын текшериңиз.",
 };

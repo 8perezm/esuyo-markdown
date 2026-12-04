@@ -5,8 +5,6 @@ export const messages = {
     // Дээд самбар / цэс
     "menu.tooltip": "Цэс",
     "theme.toggle": "Сэдвийг солих",
-    "theme.switchToDark": "Харанхуй сэдэв рүү шилжих",
-    "theme.switchToLight": "Гэрэлтэй сэдэв рүү шилжих",
     "file.new": "Шинэ файл",
     "file.newTooltip": "Шинэ файл",
     "folder.reload": "Хавтасыг дахин ачааллах",
@@ -54,24 +52,9 @@ export const messages = {
 
     // Ердийн үйлдлүүд
     "action.cancel": "Цуцлах",
-    "action.delete": "Устгах",
     "file.delete": "Файлыг устгах",
 
     // Харилцан ярианы цонхууд
-    "dialog.delete.title": "Файл устгах",
-    "dialog.delete.message": "Энэ файлыг устгахдаа итгэлтэй байна уу?",
-    "dialog.delete.hint": "Файл Хогийн сав руу шилжүүлэгдэнэ.",
-    "dialog.dirty.title": "Хадгалаагүй өөрчлөлтүүд",
-    "dialog.dirty.message_one": "“{file}” файлд хадгалаагүй өөрчлөлтүүд байна. Юу хийхийг хүсэж байна вэ?",
-    "dialog.dirty.message_other": "{count} файлд хадгалаагүй өөрчлөлтүүд байна. Алийг нь хадгалахыг сонгоно уу.",
-    "dialog.dirty.saveSelected": "Сонгогдсыг хадгалах",
-    "dialog.dirty.saveSelectedClose": "Сонгогдсыг хадгалаад хаах",
-    "dialog.dirty.saveSelectedSwitch": "Сонгогдсыг хадгалаад солих",
-    "dialog.dirty.saveSelectedQuit": "Сонгогдсыг хадгалаад гарах",
-    "dialog.dirty.discard": "Хаях",
-    "dialog.dirty.discardClose": "Хаяад хаах",
-    "dialog.dirty.discardSwitch": "Хаяад солих",
-    "dialog.dirty.discardQuit": "Хаяад гарах",
     "dialog.openFolder": "Markdown файлтай хавтас сонгоно уу",
 
     // Анхааруулгад харуулах алдаанууд
@@ -113,4 +96,27 @@ export const messages = {
     "settings.editor": "Редактор",
     "settings.autoSave": "Автомат хадгалалт",
     "settings.autoSaveHint": "Засварлах горимд хадгалагдаагүй өөрчлөлттэй файлуудыг минут тутамд автоматаар хадгалах.",
+
+    // Dialogs, feedback and state labels (Phase 1)
+    "action.discard": "Хаях",
+    "dialog.discard.keepEditing": "Үргэлжлүүлэн засварлана",
+    "dialog.save.dontSave": "Хадгалах хэрэггүй",
+    "dialog.discard.message": "Таны өөрчлөлтүүд алга болно. Үүнийг буцаах боломжгүй.",
+    "dialog.save.titleMany_one": "Хаахаасаа өмнө {count} файлд өөрчлөлтүүдийг хадгалах уу?",
+    "dialog.save.titleMany_two": "Хаахаасаа өмнө {count} файлд өөрчлөлтүүдийг хадгалах уу?",
+    "dialog.save.titleMany_few": "Хаахаасаа өмнө {count} файлд өөрчлөлтүүдийг хадгалах уу?",
+    "dialog.save.titleMany_many": "Хаахаасаа өмнө {count} файлд өөрчлөлтүүдийг хадгалах уу?",
+    "dialog.save.titleMany_other": "Хаахаасаа өмнө {count} файлын өөрчлөлтийг хадгалах уу?",
+    "dialog.save.title": "\"{file}\"-д өөрчлөлтүүдийг хадгалах уу?",
+    "dialog.save.message": "Хэрэв та хадгалахгүй бол таны өөрчлөлт устах болно.",
+    "dialog.discard.title": "\"{file}\"-д хийсэн өөрчлөлтийг цуцлах уу?",
+    "dialog.recycle.message": "Та дараа нь хогийн савнаас үүнийг сэргээх боломжтой.",
+    "dialog.recycle.title": "\"{file}\"-г хогийн сав руу зөөх үү?",
+    "notify.details": "Дэлгэрэнгүй мэдээлэл",
+    "notify.error.title": "Ямар нэг алдаа гарлаа.",
+    "dialog.recycle.confirm": "Хогийн сав руу шилжүүлнэ үү",
+    "theme.state.light": "Хөнгөн сэдэв",
+    "theme.state.system": "Системийн сэдэв",
+    "theme.state.dark": "Харанхуй сэдэв",
+    "notify.error.message": "Таны өөрчлөлтүүд энд хэвээр байна. Дэлгэрэнгүй мэдээлэл авахын тулд дэлгэрэнгүй мэдээллийг шалгана уу.",
 };

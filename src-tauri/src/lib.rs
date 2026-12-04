@@ -30,7 +30,8 @@ pub struct AppSettings {
     /// Tabs last open in each root folder, keyed by normalized folder path.
     #[serde(default)]
     pub folder_tabs: HashMap<String, FolderTabs>,
-    /// "light" | "dark"
+    /// "system" (follow Windows) | "light" | "dark". Legacy values still load.
+    #[serde(default = "default_theme")]
     pub theme: String,
     /// Google Font name for body text
     pub default_font: Option<String>,
@@ -75,6 +76,10 @@ pub struct AppSettings {
 
 fn default_true() -> bool {
     true
+}
+
+fn default_theme() -> String {
+    "system".to_string()
 }
 
 fn default_file_view() -> String {
@@ -130,7 +135,7 @@ fn get_settings(app: tauri::AppHandle) -> Result<AppSettings, String> {
     let path = settings_path(&app)?;
     if !path.exists() {
         return Ok(AppSettings {
-            theme: "dark".to_string(),
+            theme: default_theme(),
             auto_save: true,
             ..Default::default()
         });

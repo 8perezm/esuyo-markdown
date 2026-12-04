@@ -5,8 +5,6 @@ export const messages = {
     // Bara superioară / meniu
     "menu.tooltip": "Meniu",
     "theme.toggle": "Comută tema",
-    "theme.switchToDark": "Comută la tema întunecată",
-    "theme.switchToLight": "Comută la tema luminoasă",
     "file.new": "Fișier nou",
     "file.newTooltip": "Fișier nou",
     "folder.reload": "Reîncarcă dosarul",
@@ -54,26 +52,9 @@ export const messages = {
 
     // Acțiuni comune
     "action.cancel": "Anulează",
-    "action.delete": "Șterge",
     "file.delete": "Șterge fișierul",
 
     // Dialoguri
-    "dialog.delete.title": "Șterge fișierul",
-    "dialog.delete.message": "Sigur doriți să ștergeți acest fișier?",
-    "dialog.delete.hint": "Fișierul va fi mutat în Coșul de reciclare.",
-    "dialog.dirty.title": "Modificări nesalvate",
-    "dialog.dirty.message_one": "„{file}” are modificări nesalvate. Ce doriți să faceți?",
-    "dialog.dirty.message_other": "{count} de fișiere au modificări nesalvate. Alegeți pe care doriți să le salvați.",
-    "dialog.dirty.message_few": "{count} fișiere au modificări nesalvate. Alegeți pe care doriți să le salvați.",
-    "dialog.dirty.message_many": "{count} de fișiere au modificări nesalvate. Alegeți pe care doriți să le salvați.",
-    "dialog.dirty.saveSelected": "Salvează selecția",
-    "dialog.dirty.saveSelectedClose": "Salvează selecția și închide",
-    "dialog.dirty.saveSelectedSwitch": "Salvează selecția și comută",
-    "dialog.dirty.saveSelectedQuit": "Salvează selecția și ieși",
-    "dialog.dirty.discard": "Renunță",
-    "dialog.dirty.discardClose": "Renunță și închide",
-    "dialog.dirty.discardSwitch": "Renunță și comută",
-    "dialog.dirty.discardQuit": "Renunță și ieși",
     "dialog.openFolder": "Selectați un dosar cu fișiere Markdown",
 
     // Erori afișate în alerte
@@ -115,4 +96,27 @@ export const messages = {
     "settings.editor": "Editor",
     "settings.autoSave": "Salvare automată",
     "settings.autoSaveHint": "Salvează automat fișierele cu modificări nesalvate în modul de editare, o dată pe minut.",
+
+    // Dialogs, feedback and state labels (Phase 1)
+    "action.discard": "Renunță",
+    "dialog.discard.keepEditing": "Continuați să editați",
+    "dialog.save.dontSave": "Nu salvați",
+    "dialog.save.title": "Salvați modificările în „{file}”?",
+    "dialog.save.titleMany_other": "Salvați modificările aduse {count} fișiere înainte de a închide?",
+    "dialog.discard.message": "Modificările tale se vor pierde. Acest lucru nu poate fi anulat.",
+    "dialog.discard.title": "Renunțați la modificările aduse „{file}”?",
+    "dialog.save.message": "Dacă nu salvați, modificările dvs. se vor pierde.",
+    "dialog.recycle.message": "Îl puteți restaura din Coșul de reciclare mai târziu.",
+    "dialog.save.titleMany_one": "Salvați modificările în fișierul {count} înainte de a închide?",
+    "dialog.save.titleMany_two": "Salvați modificările în fișierul {count} înainte de a închide?",
+    "dialog.save.titleMany_few": "Salvați modificările în fișierul {count} înainte de a închide?",
+    "dialog.save.titleMany_many": "Salvați modificările în fișierul {count} înainte de a închide?",
+    "dialog.recycle.title": "Mutați „{file}” în Coșul de reciclare?",
+    "notify.error.title": "Ceva a mers prost.",
+    "notify.details": "Detalii",
+    "theme.state.light": "Tema ușoară",
+    "theme.state.dark": "Tema întunecată",
+    "theme.state.system": "Tema sistemului",
+    "dialog.recycle.confirm": "Mutați în Coșul de reciclare",
+    "notify.error.message": "Modificările tale sunt încă aici. Verificați detaliile pentru mai multe informații.",
 };

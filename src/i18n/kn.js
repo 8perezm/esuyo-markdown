@@ -5,8 +5,6 @@ export const messages = {
     // Top bar / menu
     "menu.tooltip": "ಮೆನು",
     "theme.toggle": "ಥೀಮ್ ಬದಲಾಯಿಸಿ",
-    "theme.switchToDark": "ಡಾರ್ಕ್ ಥೀಮ್\u200Cಗೆ ಬದಲಾಯಿಸಿ",
-    "theme.switchToLight": "ಲೈಟ್ ಥೀಮ್\u200Cಗೆ ಬದಲಾಯಿಸಿ",
     "file.new": "ಹೊಸ ಫೈಲ್",
     "file.newTooltip": "ಹೊಸ ಫೈಲ್",
     "folder.reload": "ಫೋಲ್ಡರ್\u200Cನ್ನು ರೀಲೋಡ್ ಮಾಡಿ",
@@ -54,24 +52,9 @@ export const messages = {
 
     // Common actions
     "action.cancel": "ರದ್ದುಮಾಡಿ",
-    "action.delete": "ಅಳಿಸಿ",
     "file.delete": "ಫೈಲ್ ಅಳಿಸಿ",
 
     // Dialogs
-    "dialog.delete.title": "ಫೈಲ್ ಅಳಿಸಿ",
-    "dialog.delete.message": "ಈ ಫೈಲ್\u200Cನ್ನು ಅಳಿಸಲು ನಿಶ್ಚಿತವಾಗಿ ಬಯಸುವಿರಾ?",
-    "dialog.delete.hint": "ಫೈಲ್\u200Cನ್ನು ಮರುಬಳಕೆ ಬಿನ್\u200Cಗೆ ಸರಿಸಲಾಗುತ್ತದೆ.",
-    "dialog.dirty.title": "ಉಳಿಸದ ಬದಲಾವಣೆಗಳು",
-    "dialog.dirty.message_one": "“{file}” ನಲ್ಲಿ ಉಳಿಸದ ಬದಲಾವಣೆಗಳಿವೆ. ನೀವು ಏನು ಮಾಡಲು ಬಯಸುತ್ತೀರಿ?",
-    "dialog.dirty.message_other": "{count} ಫೈಲ್\u200Cಗಳಲ್ಲಿ ಉಳಿಸದ ಬದಲಾವಣೆಗಳಿವೆ. ಯಾವುದನ್ನು ಉಳಿಸಬೇಕೆಂದು ಆಯ್ಕೆಮಾಡಿ.",
-    "dialog.dirty.saveSelected": "ಆಯ್ಕೆಮಾಡಿದ್ದನ್ನು ಉಳಿಸಿ",
-    "dialog.dirty.saveSelectedClose": "ಆಯ್ಕೆಮಾಡಿದ್ದನ್ನು ಉಳಿಸಿ & ಮುಚ್ಚಿ",
-    "dialog.dirty.saveSelectedSwitch": "ಆಯ್ಕೆಮಾಡಿದ್ದನ್ನು ಉಳಿಸಿ & ಬದಲಾಯಿಸಿ",
-    "dialog.dirty.saveSelectedQuit": "ಆಯ್ಕೆಮಾಡಿದ್ದನ್ನು ಉಳಿಸಿ & ನಿರ್ಗಮಿಸಿ",
-    "dialog.dirty.discard": "ತ್ಯಜಿಸಿ",
-    "dialog.dirty.discardClose": "ತ್ಯಜಿಸಿ & ಮುಚ್ಚಿ",
-    "dialog.dirty.discardSwitch": "ತ್ಯಜಿಸಿ & ಬದಲಾಯಿಸಿ",
-    "dialog.dirty.discardQuit": "ತ್ಯಜಿಸಿ & ನಿರ್ಗಮಿಸಿ",
     "dialog.openFolder": "Markdown ಫೈಲ್\u200Cಗಳಿರುವ ಫೋಲ್ಡರ್ ಆಯ್ಕೆಮಾಡಿ",
 
     // Errors surfaced in alerts
@@ -113,4 +96,27 @@ export const messages = {
     "settings.editor": "ಸಂಪಾದಕ",
     "settings.autoSave": "ಸ್ವಯಂಚಾಲಿತ ಉಳಿಸುವಿಕೆ",
     "settings.autoSaveHint": "ಸಂಪಾದನೆ ಮೋಡ್‍ನಲ್ಲಿ ಉಳಿಸದ ಬದಲಾವಣೆಗಳಿರುವ ಫೈಲ್‍ಗಳನ್ನು ಪ್ರತಿ ನಿಮಿಷಕ್ಕೊಮ್ಮೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಉಳಿಸಿ.",
+
+    // Dialogs, feedback and state labels (Phase 1)
+    "action.discard": "ತ್ಯಜಿಸಿ",
+    "dialog.discard.title": "\"{file}\" ಗೆ ಬದಲಾವಣೆಗಳನ್ನು ತ್ಯಜಿಸುವುದೇ?",
+    "dialog.save.title": "ಬದಲಾವಣೆಗಳನ್ನು \"{file}\" ಗೆ ಉಳಿಸುವುದೇ?",
+    "dialog.recycle.title": "“{file}” ಅನ್ನು ಮರುಬಳಕೆ ಬಿನ್‌ಗೆ ಸರಿಸುವುದೇ?",
+    "dialog.discard.keepEditing": "ಸಂಪಾದನೆಯನ್ನು ಮುಂದುವರಿಸಿ",
+    "notify.error.title": "ಏನೋ ತಪ್ಪಾಗಿದೆ.",
+    "dialog.save.titleMany_other": "ಮುಚ್ಚುವ ಮೊದಲು {count} ಫೈಲ್‌ಗಳಿಗೆ ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸುವುದೇ?",
+    "dialog.save.dontSave": "ಉಳಿಸಬೇಡಿ",
+    "notify.details": "ವಿವರಗಳು",
+    "theme.state.dark": "ಡಾರ್ಕ್ ಥೀಮ್",
+    "theme.state.light": "ಲೈಟ್ ಥೀಮ್",
+    "dialog.discard.message": "ನಿಮ್ಮ ಬದಲಾವಣೆಗಳು ಕಳೆದುಹೋಗುತ್ತವೆ. ಇದನ್ನು ರದ್ದುಗೊಳಿಸಲಾಗುವುದಿಲ್ಲ.",
+    "dialog.save.titleMany_one": "ಮುಚ್ಚುವ ಮೊದಲು {count} ಫೈಲ್‌ಗೆ ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸುವುದೇ?",
+    "dialog.save.titleMany_two": "ಮುಚ್ಚುವ ಮೊದಲು {count} ಫೈಲ್‌ಗೆ ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸುವುದೇ?",
+    "dialog.save.titleMany_few": "ಮುಚ್ಚುವ ಮೊದಲು {count} ಫೈಲ್‌ಗೆ ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸುವುದೇ?",
+    "dialog.save.titleMany_many": "ಮುಚ್ಚುವ ಮೊದಲು {count} ಫೈಲ್‌ಗೆ ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸುವುದೇ?",
+    "theme.state.system": "ಸಿಸ್ಟಮ್ ಥೀಮ್",
+    "dialog.recycle.message": "ನೀವು ಅದನ್ನು ನಂತರ ಮರುಬಳಕೆ ಬಿನ್‌ನಿಂದ ಮರುಸ್ಥಾಪಿಸಬಹುದು.",
+    "dialog.save.message": "ನೀವು ಉಳಿಸದಿದ್ದರೆ, ನಿಮ್ಮ ಬದಲಾವಣೆಗಳು ಕಳೆದುಹೋಗುತ್ತವೆ.",
+    "dialog.recycle.confirm": "ಮರುಬಳಕೆ ಬಿನ್‌ಗೆ ಸರಿಸಿ",
+    "notify.error.message": "ನಿಮ್ಮ ಬದಲಾವಣೆಗಳು ಇನ್ನೂ ಇಲ್ಲಿವೆ. ಹೆಚ್ಚಿನ ಮಾಹಿತಿಗಾಗಿ ವಿವರಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.",
 };

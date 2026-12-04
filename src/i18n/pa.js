@@ -5,8 +5,6 @@ export const messages = {
     // Top bar / menu
     "menu.tooltip": "ਮੇਨੂ",
     "theme.toggle": "ਥੀਮ ਬਦਲੋ",
-    "theme.switchToDark": "ਗੂੜ੍ਹੀ ਥੀਮ ਵਿੱਚ ਬਦਲੋ",
-    "theme.switchToLight": "ਹਲਕੀ ਥੀਮ ਵਿੱਚ ਬਦਲੋ",
     "file.new": "ਨਵੀਂ ਫਾਈਲ",
     "file.newTooltip": "ਨਵੀਂ ਫਾਈਲ",
     "folder.reload": "ਫੋਲਡਰ ਰੀਲੋਡ ਕਰੋ",
@@ -54,24 +52,9 @@ export const messages = {
 
     // Common actions
     "action.cancel": "ਰੱਦ ਕਰੋ",
-    "action.delete": "ਮਿਟਾਓ",
     "file.delete": "ਫਾਈਲ ਮਿਟਾਓ",
 
     // Dialogs
-    "dialog.delete.title": "ਫਾਈਲ ਮਿਟਾਓ",
-    "dialog.delete.message": "ਕੀ ਤੁਸੀਂ ਇਸ ਫਾਈਲ ਨੂੰ ਮਿਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?",
-    "dialog.delete.hint": "ਫਾਈਲ ਨੂੰ ਰੀਸਾਈਕਲ ਬਿਨ ਵਿੱਚ ਭੇਜ ਦਿੱਤਾ ਜਾਵੇਗਾ।",
-    "dialog.dirty.title": "ਅਣਸੇਵ ਕੀਤੇ ਬਦਲਾਅ",
-    "dialog.dirty.message_one": "“{file}” ਵਿੱਚ ਅਣਸੇਵ ਕੀਤੇ ਬਦਲਾਅ ਹਨ। ਤੁਸੀਂ ਕੀ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?",
-    "dialog.dirty.message_other": "{count} ਫਾਈਲਾਂ ਵਿੱਚ ਅਣਸੇਵ ਕੀਤੇ ਬਦਲਾਅ ਹਨ। ਸੇਵ ਕਰਨ ਲਈ ਫਾਈਲਾਂ ਚੁਣੋ।",
-    "dialog.dirty.saveSelected": "ਚੁਣੀਆਂ ਹੋਈਆਂ ਸੇਵ ਕਰੋ",
-    "dialog.dirty.saveSelectedClose": "ਚੁਣੀਆਂ ਹੋਈਆਂ ਸੇਵ ਕਰੋ ਅਤੇ ਬੰਦ ਕਰੋ",
-    "dialog.dirty.saveSelectedSwitch": "ਚੁਣੀਆਂ ਹੋਈਆਂ ਸੇਵ ਕਰੋ ਅਤੇ ਬਦਲੋ",
-    "dialog.dirty.saveSelectedQuit": "ਚੁਣੀਆਂ ਹੋਈਆਂ ਸੇਵ ਕਰੋ ਅਤੇ ਬਾਹਰ ਜਾਓ",
-    "dialog.dirty.discard": "ਤਿਆਗੋ",
-    "dialog.dirty.discardClose": "ਤਿਆਗੋ ਅਤੇ ਬੰਦ ਕਰੋ",
-    "dialog.dirty.discardSwitch": "ਤਿਆਗੋ ਅਤੇ ਬਦਲੋ",
-    "dialog.dirty.discardQuit": "ਤਿਆਗੋ ਅਤੇ ਬਾਹਰ ਜਾਓ",
     "dialog.openFolder": "Markdown ਫਾਈਲਾਂ ਵਾਲਾ ਫੋਲਡਰ ਚੁਣੋ",
 
     // Errors surfaced in alerts
@@ -113,4 +96,27 @@ export const messages = {
     "settings.editor": "ਸੰਪਾਦਕ",
     "settings.autoSave": "ਆਟੋ-ਸੇਵ",
     "settings.autoSaveHint": "ਸੰਪਾਦਨ ਮੋਡ ਵਿੱਚ ਅਣ-ਸੇਵ ਕੀਤੇ ਬਦਲਾਅ ਵਾਲੀਆਂ ਫਾਈਲਾਂ ਨੂੰ ਹਰ ਮਿੰਟ ਆਪਣੇ ਆਪ ਸੇਵ ਕਰੋ।",
+
+    // Dialogs, feedback and state labels (Phase 1)
+    "action.discard": "ਤਿਆਗੋ",
+    "dialog.discard.title": "ਕੀ “{file}” ਵਿੱਚ ਤਬਦੀਲੀਆਂ ਨੂੰ ਰੱਦ ਕਰਨਾ ਹੈ?",
+    "dialog.discard.message": "ਤੁਹਾਡੀਆਂ ਤਬਦੀਲੀਆਂ ਖਤਮ ਹੋ ਜਾਣਗੀਆਂ। ਇਸ ਨੂੰ ਅਣਕੀਤਾ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।",
+    "dialog.discard.keepEditing": "ਸੰਪਾਦਨ ਕਰਦੇ ਰਹੋ",
+    "dialog.save.title": "ਕੀ ਤਬਦੀਲੀਆਂ ਨੂੰ “{file}” ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਕਰਨਾ ਹੈ?",
+    "dialog.save.message": "ਜੇਕਰ ਤੁਸੀਂ ਸੁਰੱਖਿਅਤ ਨਹੀਂ ਕਰਦੇ, ਤਾਂ ਤੁਹਾਡੀਆਂ ਤਬਦੀਲੀਆਂ ਖਤਮ ਹੋ ਜਾਣਗੀਆਂ।",
+    "dialog.save.titleMany_one": "ਬੰਦ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ {count} ਫਾਈਲ ਵਿੱਚ ਤਬਦੀਲੀਆਂ ਨੂੰ ਸੁਰੱਖਿਅਤ ਕਰਨਾ ਹੈ?",
+    "dialog.save.titleMany_two": "ਬੰਦ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ {count} ਫਾਈਲ ਵਿੱਚ ਤਬਦੀਲੀਆਂ ਨੂੰ ਸੁਰੱਖਿਅਤ ਕਰਨਾ ਹੈ?",
+    "dialog.save.titleMany_few": "ਬੰਦ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ {count} ਫਾਈਲ ਵਿੱਚ ਤਬਦੀਲੀਆਂ ਨੂੰ ਸੁਰੱਖਿਅਤ ਕਰਨਾ ਹੈ?",
+    "dialog.save.titleMany_many": "ਬੰਦ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ {count} ਫਾਈਲ ਵਿੱਚ ਤਬਦੀਲੀਆਂ ਨੂੰ ਸੁਰੱਖਿਅਤ ਕਰਨਾ ਹੈ?",
+    "dialog.save.titleMany_other": "ਬੰਦ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ {count} ਫਾਈਲਾਂ ਵਿੱਚ ਤਬਦੀਲੀਆਂ ਨੂੰ ਸੁਰੱਖਿਅਤ ਕਰਨਾ ਹੈ?",
+    "notify.error.title": "ਕੁਝ ਗਲਤ ਹੋ ਗਿਆ।",
+    "notify.details": "ਵੇਰਵੇ",
+    "dialog.recycle.confirm": "ਰੀਸਾਈਕਲ ਬਿਨ ਵਿੱਚ ਭੇਜੋ",
+    "theme.state.dark": "ਗੂੜ੍ਹਾ ਥੀਮ",
+    "theme.state.light": "ਹਲਕਾ ਥੀਮ",
+    "dialog.recycle.title": "ਕੀ “{file}” ਨੂੰ ਰੀਸਾਈਕਲ ਬਿਨ ਵਿੱਚ ਲਿਜਾਣਾ ਹੈ?",
+    "notify.error.message": "ਤੁਹਾਡੀਆਂ ਤਬਦੀਲੀਆਂ ਅਜੇ ਵੀ ਇੱਥੇ ਹਨ। ਹੋਰ ਜਾਣਕਾਰੀ ਲਈ ਵੇਰਵਿਆਂ ਦੀ ਜਾਂਚ ਕਰੋ।",
+    "dialog.recycle.message": "ਤੁਸੀਂ ਇਸਨੂੰ ਬਾਅਦ ਵਿੱਚ ਰੀਸਾਈਕਲ ਬਿਨ ਤੋਂ ਰੀਸਟੋਰ ਕਰ ਸਕਦੇ ਹੋ।",
+    "theme.state.system": "ਸਿਸਟਮ ਥੀਮ",
+    "dialog.save.dontSave": "ਸੰਭਾਲੋ ਨਾ",
 };

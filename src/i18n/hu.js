@@ -5,8 +5,6 @@ export const messages = {
     // Felső sáv / menü
     "menu.tooltip": "Menü",
     "theme.toggle": "Téma váltása",
-    "theme.switchToDark": "Váltás sötét témára",
-    "theme.switchToLight": "Váltás világos témára",
     "file.new": "Új fájl",
     "file.newTooltip": "Új fájl",
     "folder.reload": "Mappa újratöltése",
@@ -54,24 +52,9 @@ export const messages = {
 
     // Gyakori műveletek
     "action.cancel": "Mégse",
-    "action.delete": "Törlés",
     "file.delete": "Fájl törlése",
 
     // Párbeszédablakok
-    "dialog.delete.title": "Fájl törlése",
-    "dialog.delete.message": "Biztosan törli ezt a fájlt?",
-    "dialog.delete.hint": "A fájl a Lomtárba kerül.",
-    "dialog.dirty.title": "Nem mentett módosítások",
-    "dialog.dirty.message_one": "A „{file}” nem mentett módosításokat tartalmaz. Mit szeretne tenni?",
-    "dialog.dirty.message_other": "{count} fájl nem mentett módosításokat tartalmaz. Válassza ki, melyeket szeretné menteni.",
-    "dialog.dirty.saveSelected": "Kijelöltek mentése",
-    "dialog.dirty.saveSelectedClose": "Kijelöltek mentése és bezárás",
-    "dialog.dirty.saveSelectedSwitch": "Kijelöltek mentése és váltás",
-    "dialog.dirty.saveSelectedQuit": "Kijelöltek mentése és kilépés",
-    "dialog.dirty.discard": "Elvetés",
-    "dialog.dirty.discardClose": "Elvetés és bezárás",
-    "dialog.dirty.discardSwitch": "Elvetés és váltás",
-    "dialog.dirty.discardQuit": "Elvetés és kilépés",
     "dialog.openFolder": "Válasszon Markdown-fájlokat tartalmazó mappát",
 
     // Figyelmeztetésekben megjelenő hibák
@@ -113,4 +96,27 @@ export const messages = {
     "settings.editor": "Szerkesztő",
     "settings.autoSave": "Automatikus mentés",
     "settings.autoSaveHint": "A szerkesztési módban lévő, nem mentett változásokat tartalmazó fájlok automatikus mentése percenként egyszer.",
+
+    // Dialogs, feedback and state labels (Phase 1)
+    "action.discard": "Elvetés",
+    "dialog.discard.title": "Elveti a(z) „{file}” módosításait?",
+    "dialog.save.titleMany_one": "Menti a módosításokat {count} fájlban a bezárás előtt?",
+    "dialog.save.titleMany_two": "Menti a módosításokat {count} fájlban a bezárás előtt?",
+    "dialog.save.titleMany_few": "Menti a módosításokat {count} fájlban a bezárás előtt?",
+    "dialog.save.titleMany_many": "Menti a módosításokat {count} fájlban a bezárás előtt?",
+    "dialog.save.message": "Ha nem menti, a módosítások elvesznek.",
+    "dialog.save.titleMany_other": "Menti a módosításokat {count} fájlon a bezárás előtt?",
+    "dialog.save.title": "Menti a „{file}” módosításait?",
+    "notify.error.title": "Valami elromlott.",
+    "dialog.discard.keepEditing": "Folytasd a szerkesztést",
+    "dialog.save.dontSave": "ne mentse",
+    "dialog.recycle.confirm": "Menjen a Lomtárba",
+    "dialog.discard.message": "A módosítások elvesznek. Ez nem vonható vissza.",
+    "theme.state.light": "Világos téma",
+    "notify.details": "Részletek",
+    "theme.state.dark": "Sötét téma",
+    "theme.state.system": "Rendszer téma",
+    "dialog.recycle.message": "Később visszaállíthatja a Lomtárból.",
+    "dialog.recycle.title": "Áthelyezi a(z) „{file}” fájlt a Lomtárba?",
+    "notify.error.message": "A változtatások még mindig itt vannak. További információért ellenőrizze a részleteket.",
 };

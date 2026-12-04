@@ -5,8 +5,6 @@ export const messages = {
     // वरचा पट्टी / मेन्यू
     "menu.tooltip": "मेन्यू",
     "theme.toggle": "थीम बदला",
-    "theme.switchToDark": "गडद थीमवर जा",
-    "theme.switchToLight": "हलकी थीमवर जा",
     "file.new": "नवीन फाइल",
     "file.newTooltip": "नवीन फाइल",
     "folder.reload": "फोल्डर पुन्हा लोड करा",
@@ -54,24 +52,9 @@ export const messages = {
 
     // सामान्य क्रिया
     "action.cancel": "रद्द करा",
-    "action.delete": "हटवा",
     "file.delete": "फाइल हटवा",
 
     // संवाद
-    "dialog.delete.title": "फाइल हटवा",
-    "dialog.delete.message": "तुम्हाला ही फाइल हटवायची आहे याची खात्री आहे का?",
-    "dialog.delete.hint": "फाइल रीसायकल बिनमध्ये हलवली जाईल.",
-    "dialog.dirty.title": "जतन न केलेले बदल",
-    "dialog.dirty.message_one": "“{file}” मध्ये जतन न केलेले बदल आहेत. तुम्हाला काय करायचे आहे?",
-    "dialog.dirty.message_other": "{count} फाइल्समध्ये जतन न केलेले बदल आहेत. कोणत्या जतन करायच्या ते निवडा.",
-    "dialog.dirty.saveSelected": "निवडलेल्या जतन करा",
-    "dialog.dirty.saveSelectedClose": "निवडलेल्या जतन करा व बंद करा",
-    "dialog.dirty.saveSelectedSwitch": "निवडलेल्या जतन करा व बदला",
-    "dialog.dirty.saveSelectedQuit": "निवडलेल्या जतन करा व बाहर पडा",
-    "dialog.dirty.discard": "वगळा",
-    "dialog.dirty.discardClose": "वगळा व बंद करा",
-    "dialog.dirty.discardSwitch": "वगळा व बदला",
-    "dialog.dirty.discardQuit": "वगळा व बाहर पडा",
     "dialog.openFolder": "markdown फाइल्स असलेले फोल्डर निवडा",
 
     // अलर्टमध्ये दिसणाऱ्या त्रुटी
@@ -113,4 +96,27 @@ export const messages = {
     "settings.editor": "संपादक",
     "settings.autoSave": "स्वयंचलित जतन",
     "settings.autoSaveHint": "संपादन मोडमध्ये जतन न केलेले बदल असलेल्या फायली दर मिनिटाला स्वयंचलितपणे जतन करा.",
+
+    // Dialogs, feedback and state labels (Phase 1)
+    "action.discard": "वगळा",
+    "dialog.discard.title": "“{file}” मधील बदल नाकारायचे?",
+    "dialog.discard.keepEditing": "संपादन करत रहा",
+    "dialog.save.titleMany_other": "बंद करण्यापूर्वी {count} फायलींमध्ये बदल सेव्ह करायचे?",
+    "dialog.recycle.title": "“{file}” रीसायकल बिनमध्ये हलवायचे?",
+    "dialog.recycle.confirm": "रीसायकल बिनमध्ये हलवा",
+    "dialog.save.dontSave": "जतन करू नका",
+    "dialog.discard.message": "तुमचे बदल गमावले जातील. हे पूर्ववत केले जाऊ शकत नाही.",
+    "dialog.save.titleMany_one": "बंद करण्यापूर्वी {count} फाइलमध्ये बदल सेव्ह करायचे?",
+    "dialog.save.titleMany_two": "बंद करण्यापूर्वी {count} फाइलमध्ये बदल सेव्ह करायचे?",
+    "dialog.save.titleMany_few": "बंद करण्यापूर्वी {count} फाइलमध्ये बदल सेव्ह करायचे?",
+    "dialog.save.titleMany_many": "बंद करण्यापूर्वी {count} फाइलमध्ये बदल सेव्ह करायचे?",
+    "notify.error.title": "काहीतरी चूक झाली.",
+    "notify.details": "तपशील",
+    "theme.state.dark": "गडद थीम",
+    "theme.state.light": "हलकी थीम",
+    "theme.state.system": "सिस्टम थीम",
+    "dialog.save.title": "बदल “{file}” मध्ये सेव्ह करायचे?",
+    "dialog.save.message": "तुम्ही सेव्ह न केल्यास, तुमचे बदल गमावले जातील.",
+    "notify.error.message": "तुमचे बदल अजूनही येथे आहेत. अधिक माहितीसाठी तपशील तपासा.",
+    "dialog.recycle.message": "तुम्ही ते नंतर रीसायकल बिनमधून पुनर्संचयित करू शकता.",
 };

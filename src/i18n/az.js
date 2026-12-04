@@ -5,8 +5,6 @@ export const messages = {
     // Üst panel / menyu
     "menu.tooltip": "Menyu",
     "theme.toggle": "Temanı dəyiş",
-    "theme.switchToDark": "Qaranlıq temaya keç",
-    "theme.switchToLight": "Açıq temaya keç",
     "file.new": "Yeni fayl",
     "file.newTooltip": "Yeni fayl",
     "folder.reload": "Qovluğu yenilə",
@@ -54,24 +52,9 @@ export const messages = {
 
     // Ümumi əməliyyatlar
     "action.cancel": "Ləğv et",
-    "action.delete": "Sil",
     "file.delete": "Faylı sil",
 
     // Dialoqlar
-    "dialog.delete.title": "Faylı sil",
-    "dialog.delete.message": "Bu faylı silmək istədiyinizə əminsiniz?",
-    "dialog.delete.hint": "Fayl Zibil qutusuna köçürüləcək.",
-    "dialog.dirty.title": "Yadda saxlanmamış dəyişikliklər",
-    "dialog.dirty.message_one": "“{file}” faylında yadda saxlanmamış dəyişikliklər var. Nə etmək istəyirsiniz?",
-    "dialog.dirty.message_other": "{count} faylda yadda saxlanmamış dəyişikliklər var. Hansılarını saxlamaq istədiyinizi seçin.",
-    "dialog.dirty.saveSelected": "Seçilmişləri saxla",
-    "dialog.dirty.saveSelectedClose": "Seçilmişləri saxla və bağla",
-    "dialog.dirty.saveSelectedSwitch": "Seçilmişləri saxla və keç",
-    "dialog.dirty.saveSelectedQuit": "Seçilmişləri saxla və çıx",
-    "dialog.dirty.discard": "İmtina et",
-    "dialog.dirty.discardClose": "İmtina et və bağla",
-    "dialog.dirty.discardSwitch": "İmtina et və keç",
-    "dialog.dirty.discardQuit": "İmtina et və çıx",
     "dialog.openFolder": "Markdown faylları olan bir qovluq seçin",
 
     // Xəbərdarlıqlarda görünən xətalar
@@ -113,4 +96,27 @@ export const messages = {
     "settings.editor": "Redaktor",
     "settings.autoSave": "Avtomatik yadda saxlama",
     "settings.autoSaveHint": "Redaktə rejimində dəyişiklikləri olan faylları hər dəqiqə avtomatik yadda saxla.",
+
+    // Dialogs, feedback and state labels (Phase 1)
+    "action.discard": "İmtina et",
+    "dialog.discard.keepEditing": "Redaktə etməyə davam edin",
+    "dialog.save.titleMany_other": "Bağlamadan əvvəl {count} faylda dəyişikliklər yadda saxlanılsın?",
+    "dialog.discard.title": "“{file}” üçün dəyişikliklər ləğv edilsin?",
+    "dialog.save.title": "Dəyişikliklər “{file}” faylında yadda saxlanılsın?",
+    "dialog.save.titleMany_one": "Bağlamadan əvvəl {count} faylda dəyişikliklər yadda saxlanılsın?",
+    "dialog.save.titleMany_two": "Bağlamadan əvvəl {count} faylda dəyişikliklər yadda saxlanılsın?",
+    "dialog.save.titleMany_few": "Bağlamadan əvvəl {count} faylda dəyişikliklər yadda saxlanılsın?",
+    "dialog.save.titleMany_many": "Bağlamadan əvvəl {count} faylda dəyişikliklər yadda saxlanılsın?",
+    "dialog.discard.message": "Dəyişiklikləriniz itiriləcək. Bu geri qaytarıla bilməz.",
+    "notify.error.title": "Nəsə xəta baş verdi.",
+    "notify.details": "Təfərrüatlar",
+    "theme.state.dark": "Qaranlıq mövzu",
+    "theme.state.light": "Yüngül mövzu",
+    "theme.state.system": "Sistem mövzusu",
+    "dialog.save.dontSave": "qənaət etməyin",
+    "dialog.recycle.confirm": "Zibil qutusuna köçürün",
+    "dialog.save.message": "Yadda saxlamasanız, dəyişiklikləriniz silinəcək.",
+    "dialog.recycle.title": "“{file}” Zibil qutusuna köçürülsün?",
+    "dialog.recycle.message": "Siz onu daha sonra Zibil qutusundan bərpa edə bilərsiniz.",
+    "notify.error.message": "Dəyişiklikləriniz hələ də buradadır. Ətraflı məlumat üçün təfərrüatları yoxlayın.",
 };

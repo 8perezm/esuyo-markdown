@@ -5,8 +5,6 @@ export const messages = {
     // Горна лента / меню
     "menu.tooltip": "Меню",
     "theme.toggle": "Превключване на тема",
-    "theme.switchToDark": "Превключване към тъмна тема",
-    "theme.switchToLight": "Превключване към светла тема",
     "file.new": "Нов файл",
     "file.newTooltip": "Нов файл",
     "folder.reload": "Презареждане на папката",
@@ -54,24 +52,9 @@ export const messages = {
 
     // Чести действия
     "action.cancel": "Отказ",
-    "action.delete": "Изтриване",
     "file.delete": "Изтриване на файл",
 
     // Диалози
-    "dialog.delete.title": "Изтриване на файл",
-    "dialog.delete.message": "Сигурни ли сте, че искате да изтриете този файл?",
-    "dialog.delete.hint": "Файлът ще бъде преместен в Кошчето за рециклиране.",
-    "dialog.dirty.title": "Незапазени промени",
-    "dialog.dirty.message_one": "„{file}“ има незапазени промени. Какво искате да направите?",
-    "dialog.dirty.message_other": "{count} файла имат незапазени промени. Изберете кои да бъдат запазени.",
-    "dialog.dirty.saveSelected": "Запази избраните",
-    "dialog.dirty.saveSelectedClose": "Запази избраните и затвори",
-    "dialog.dirty.saveSelectedSwitch": "Запази избраните и превключи",
-    "dialog.dirty.saveSelectedQuit": "Запази избраните и излези",
-    "dialog.dirty.discard": "Отхвърли",
-    "dialog.dirty.discardClose": "Отхвърли и затвори",
-    "dialog.dirty.discardSwitch": "Отхвърли и превключи",
-    "dialog.dirty.discardQuit": "Отхвърли и излези",
     "dialog.openFolder": "Изберете папка с Markdown файлове",
 
     // Грешки, показани в съобщения
@@ -113,4 +96,27 @@ export const messages = {
     "settings.editor": "Редактор",
     "settings.autoSave": "Автоматично записване",
     "settings.autoSaveHint": "Автоматично записвай файловете с незапазени промени в режим на редактиране веднъж в минута.",
+
+    // Dialogs, feedback and state labels (Phase 1)
+    "action.discard": "Отхвърли",
+    "dialog.discard.keepEditing": "Продължете да редактирате",
+    "dialog.discard.message": "Вашите промени ще бъдат загубени. Това не може да бъде отменено.",
+    "dialog.save.title": "Запазване на промените във „{file}“?",
+    "dialog.save.message": "Ако не запазите, вашите промени ще бъдат загубени.",
+    "dialog.discard.title": "Да се ​​отхвърлят ли промените в „{file}“?",
+    "dialog.save.titleMany_one": "Да се ​​запазят ли промените в {count} файл преди затваряне?",
+    "dialog.save.titleMany_two": "Да се ​​запазят ли промените в {count} файл преди затваряне?",
+    "dialog.save.titleMany_few": "Да се ​​запазят ли промените в {count} файл преди затваряне?",
+    "dialog.save.titleMany_many": "Да се ​​запазят ли промените в {count} файл преди затваряне?",
+    "dialog.save.titleMany_other": "Да се ​​запазят ли промените в {count} файла преди затваряне?",
+    "dialog.recycle.title": "Преместване на „{file}“ в кошчето?",
+    "notify.error.title": "Нещо се обърка.",
+    "notify.details": "Подробности",
+    "theme.state.light": "Лека тема",
+    "theme.state.dark": "Тъмна тема",
+    "theme.state.system": "Системна тема",
+    "dialog.save.dontSave": "Не спестявайте",
+    "dialog.recycle.confirm": "Преместете в кошчето",
+    "dialog.recycle.message": "Можете да го възстановите от кошчето по-късно.",
+    "notify.error.message": "Вашите промени все още са тук. Проверете подробностите за повече информация.",
 };

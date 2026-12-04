@@ -5,8 +5,6 @@ export const messages = {
     // Toppfält / meny
     "menu.tooltip": "Meny",
     "theme.toggle": "Växla tema",
-    "theme.switchToDark": "Byt till mörkt tema",
-    "theme.switchToLight": "Byt till ljust tema",
     "file.new": "Ny fil",
     "file.newTooltip": "Ny fil",
     "folder.reload": "Ladda om mapp",
@@ -54,24 +52,9 @@ export const messages = {
 
     // Vanliga åtgärder
     "action.cancel": "Avbryt",
-    "action.delete": "Ta bort",
     "file.delete": "Ta bort fil",
 
     // Dialoger
-    "dialog.delete.title": "Ta bort fil",
-    "dialog.delete.message": "Är du säker på att du vill ta bort den här filen?",
-    "dialog.delete.hint": "Filen flyttas till Papperskorgen.",
-    "dialog.dirty.title": "Osparade ändringar",
-    "dialog.dirty.message_one": "\"{file}\" har osparade ändringar. Vad vill du göra?",
-    "dialog.dirty.message_other": "{count} filer har osparade ändringar. Välj vilka som ska sparas.",
-    "dialog.dirty.saveSelected": "Spara valda",
-    "dialog.dirty.saveSelectedClose": "Spara valda och stäng",
-    "dialog.dirty.saveSelectedSwitch": "Spara valda och växla",
-    "dialog.dirty.saveSelectedQuit": "Spara valda och avsluta",
-    "dialog.dirty.discard": "Förkasta",
-    "dialog.dirty.discardClose": "Förkasta och stäng",
-    "dialog.dirty.discardSwitch": "Förkasta och växla",
-    "dialog.dirty.discardQuit": "Förkasta och avsluta",
     "dialog.openFolder": "Välj en mapp med Markdown-filer",
 
     // Fel som visas i varningar
@@ -113,4 +96,27 @@ export const messages = {
     "settings.editor": "Redigerare",
     "settings.autoSave": "Automatisk sparande",
     "settings.autoSaveHint": "Spara automatiskt filer med osparade ändringar i redigeringsläge en gång per minut.",
+
+    // Dialogs, feedback and state labels (Phase 1)
+    "action.discard": "Förkasta",
+    "dialog.save.title": "Vill du spara ändringar i \"{file}\"?",
+    "dialog.discard.title": "Vill du ignorera ändringar av \"{file}\"?",
+    "dialog.discard.keepEditing": "Fortsätt redigera",
+    "dialog.discard.message": "Dina ändringar kommer att gå förlorade. Detta kan inte ångras.",
+    "notify.error.title": "Något gick fel.",
+    "dialog.recycle.confirm": "Flytta till papperskorgen",
+    "dialog.save.dontSave": "Spara inte",
+    "dialog.recycle.message": "Du kan återställa den från papperskorgen senare.",
+    "dialog.save.titleMany_other": "Vill du spara ändringar i {count} filer innan du stänger?",
+    "dialog.recycle.title": "Flytta \"{fil}\" till papperskorgen?",
+    "dialog.save.message": "Om du inte sparar kommer dina ändringar att gå förlorade.",
+    "dialog.save.titleMany_one": "Vill du spara ändringar i {count} fil innan du stänger?",
+    "dialog.save.titleMany_two": "Vill du spara ändringar i {count} fil innan du stänger?",
+    "dialog.save.titleMany_few": "Vill du spara ändringar i {count} fil innan du stänger?",
+    "dialog.save.titleMany_many": "Vill du spara ändringar i {count} fil innan du stänger?",
+    "theme.state.dark": "Mörkt tema",
+    "notify.error.message": "Dina ändringar finns fortfarande kvar. Kontrollera detaljerna för mer information.",
+    "theme.state.light": "Lätt tema",
+    "theme.state.system": "Systemtema",
+    "notify.details": "Detaljer",
 };

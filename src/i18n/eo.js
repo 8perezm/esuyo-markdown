@@ -5,8 +5,6 @@ export const messages = {
     // Top bar / menu
     "menu.tooltip": "Menuo",
     "theme.toggle": "Baskuli temon",
-    "theme.switchToDark": "Ŝanĝi al malhela temo",
-    "theme.switchToLight": "Ŝanĝi al hela temo",
     "file.new": "Nova dosiero",
     "file.newTooltip": "Nova dosiero",
     "folder.reload": "Reŝargi dosierujon",
@@ -54,24 +52,9 @@ export const messages = {
 
     // Common actions
     "action.cancel": "Nuligi",
-    "action.delete": "Forigi",
     "file.delete": "Forigi dosieron",
 
     // Dialogs
-    "dialog.delete.title": "Forigi dosieron",
-    "dialog.delete.message": "Ĉu vi certas, ke vi volas forigi ĉi tiun dosieron?",
-    "dialog.delete.hint": "La dosiero estos movita al la recikla rubujo.",
-    "dialog.dirty.title": "Nekonservitaj ŝanĝoj",
-    "dialog.dirty.message_one": "“{file}” havas nekonservitajn ŝanĝojn. Kion vi volas fari?",
-    "dialog.dirty.message_other": "{count} dosieroj havas nekonservitajn ŝanĝojn. Elektu kiujn konservi.",
-    "dialog.dirty.saveSelected": "Konservi elektitajn",
-    "dialog.dirty.saveSelectedClose": "Konservi elektitajn & fermi",
-    "dialog.dirty.saveSelectedSwitch": "Konservi elektitajn & ŝanĝi",
-    "dialog.dirty.saveSelectedQuit": "Konservi elektitajn & ĉesi",
-    "dialog.dirty.discard": "Forĵeti",
-    "dialog.dirty.discardClose": "Forĵeti & fermi",
-    "dialog.dirty.discardSwitch": "Forĵeti & ŝanĝi",
-    "dialog.dirty.discardQuit": "Forĵeti & ĉesi",
     "dialog.openFolder": "Elektu dosierujon kun markdown-dosieroj",
 
     // Errors surfaced in alerts
@@ -113,4 +96,27 @@ export const messages = {
     "settings.editor": "Redaktilo",
     "settings.autoSave": "Aŭtomata konservado",
     "settings.autoSaveHint": "Aŭtomate konservi dosierojn kun nekonservitaj ŝanĝoj en redakta reĝimo unufoje minute.",
+
+    // Dialogs, feedback and state labels (Phase 1)
+    "action.discard": "Forĵeti",
+    "dialog.discard.keepEditing": "Daŭre redaktu",
+    "dialog.save.titleMany_other": "Ĉu konservi ŝanĝojn al {count} dosieroj antaŭ fermi?",
+    "dialog.save.title": "Ĉu konservi ŝanĝojn al “{file}”?",
+    "dialog.discard.title": "Ĉu forĵeti ŝanĝojn al “{dosiero}”?",
+    "dialog.recycle.title": "Ĉu movi \"{dosiero}\" al la Recikleujo?",
+    "dialog.save.message": "Se vi ne konservas, viaj ŝanĝoj estos perditaj.",
+    "dialog.discard.message": "Viaj ŝanĝoj estos perditaj. Ĉi tio ne povas esti malfarita.",
+    "dialog.save.titleMany_one": "Ĉu konservi ŝanĝojn al {count} dosiero antaŭ fermi?",
+    "dialog.save.titleMany_two": "Ĉu konservi ŝanĝojn al {count} dosiero antaŭ fermi?",
+    "dialog.save.titleMany_few": "Ĉu konservi ŝanĝojn al {count} dosiero antaŭ fermi?",
+    "dialog.save.titleMany_many": "Ĉu konservi ŝanĝojn al {count} dosiero antaŭ fermi?",
+    "notify.error.title": "Io misfunkciis.",
+    "theme.state.light": "Luma temo",
+    "notify.details": "Detaloj",
+    "theme.state.dark": "Malhela temo",
+    "theme.state.system": "Sistema temo",
+    "dialog.recycle.confirm": "Movu al Recycle Bin",
+    "dialog.save.dontSave": "Ne ŝparu",
+    "notify.error.message": "Viaj ŝanĝoj ankoraŭ estas ĉi tie. Kontrolu la detalojn por pliaj informoj.",
+    "dialog.recycle.message": "Vi povas restarigi ĝin el la Recycle Bin poste.",
 };

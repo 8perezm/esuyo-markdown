@@ -8,8 +8,6 @@ export const messages = {
     // Top bar / menu
     "menu.tooltip": "Menu",
     "theme.toggle": "Toggle theme",
-    "theme.switchToDark": "Switch to dark theme",
-    "theme.switchToLight": "Switch to light theme",
     "file.new": "New File",
     "file.newTooltip": "New file",
     "folder.reload": "Reload folder",
@@ -57,24 +55,9 @@ export const messages = {
 
     // Common actions
     "action.cancel": "Cancel",
-    "action.delete": "Delete",
     "file.delete": "Delete file",
 
     // Dialogs
-    "dialog.delete.title": "Delete File",
-    "dialog.delete.message": "Are you sure you want to delete this file?",
-    "dialog.delete.hint": "The file will be moved to the Recycle Bin.",
-    "dialog.dirty.title": "Unsaved changes",
-    "dialog.dirty.message_one": "“{file}” has unsaved changes. What would you like to do?",
-    "dialog.dirty.message_other": "{count} files have unsaved changes. Choose which ones to save.",
-    "dialog.dirty.saveSelected": "Save selected",
-    "dialog.dirty.saveSelectedClose": "Save selected & close",
-    "dialog.dirty.saveSelectedSwitch": "Save selected & switch",
-    "dialog.dirty.saveSelectedQuit": "Save selected & quit",
-    "dialog.dirty.discard": "Discard",
-    "dialog.dirty.discardClose": "Discard & close",
-    "dialog.dirty.discardSwitch": "Discard & switch",
-    "dialog.dirty.discardQuit": "Discard & quit",
     "dialog.openFolder": "Select a folder with markdown files",
 
     // Errors surfaced in alerts
@@ -116,4 +99,27 @@ export const messages = {
     "settings.editor": "Editor",
     "settings.autoSave": "Auto-save",
     "settings.autoSaveHint": "Automatically save files with unsaved changes in edit mode, once a minute.",
+
+    // Dialogs, feedback and state labels (Phase 1)
+    "action.discard": "Discard",
+    "dialog.discard.title": "Discard changes to “{file}”?",
+    "dialog.discard.message": "Your changes will be lost. This can’t be undone.",
+    "dialog.discard.keepEditing": "Keep editing",
+    "dialog.save.title": "Save changes to “{file}”?",
+    "dialog.save.titleMany_one": "Save changes to {count} file before closing?",
+    "dialog.save.titleMany_two": "Save changes to {count} file before closing?",
+    "dialog.save.titleMany_few": "Save changes to {count} file before closing?",
+    "dialog.save.titleMany_many": "Save changes to {count} file before closing?",
+    "dialog.save.titleMany_other": "Save changes to {count} files before closing?",
+    "dialog.save.message": "If you don’t save, your changes will be lost.",
+    "dialog.save.dontSave": "Don’t save",
+    "dialog.recycle.title": "Move “{file}” to the Recycle Bin?",
+    "dialog.recycle.message": "You can restore it from the Recycle Bin later.",
+    "dialog.recycle.confirm": "Move to Recycle Bin",
+    "notify.error.title": "Something went wrong.",
+    "notify.error.message": "Your changes are still here. Check the details for more information.",
+    "notify.details": "Details",
+    "theme.state.dark": "Dark theme",
+    "theme.state.light": "Light theme",
+    "theme.state.system": "System theme",
 };

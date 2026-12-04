@@ -5,8 +5,6 @@ export const messages = {
     // மேல் பட்டி / மெனு
     "menu.tooltip": "மெனு",
     "theme.toggle": "தீம் மாற்ற",
-    "theme.switchToDark": "இருண்ட தீமிற்கு மாற",
-    "theme.switchToLight": "வெளிர் தீமிற்கு மாற",
     "file.new": "புதிய கோப்பு",
     "file.newTooltip": "புதிய கோப்பு",
     "folder.reload": "கோப்புறையை மீண்டும் ஏற்ற",
@@ -54,24 +52,9 @@ export const messages = {
 
     // பொதுவான செயல்கள்
     "action.cancel": "ரத்து",
-    "action.delete": "நீக்கு",
     "file.delete": "கோப்பை நீக்கு",
 
     // உரையாடல்கள்
-    "dialog.delete.title": "கோப்பை நீக்கு",
-    "dialog.delete.message": "இந்தக் கோப்பை நீக்க விரும்புகிறீர்களா?",
-    "dialog.delete.hint": "கோப்பு மறுசுழற்சி கூடையில் நகர்த்தப்படும்.",
-    "dialog.dirty.title": "சேமிக்கப்படாத மாற்றங்கள்",
-    "dialog.dirty.message_one": "“{file}” இல் சேமிக்கப்படாத மாற்றங்கள் உள்ளன. என்ன செய்ய விரும்புகிறீர்கள்?",
-    "dialog.dirty.message_other": "{count} கோப்புகளில் சேமிக்கப்படாத மாற்றங்கள் உள்ளன. எவற்றைச் சேமிக்க வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்.",
-    "dialog.dirty.saveSelected": "தேர்ந்தெடுத்ததைச் சேமி",
-    "dialog.dirty.saveSelectedClose": "தேர்ந்தெடுத்ததைச் சேமித்து மூடு",
-    "dialog.dirty.saveSelectedSwitch": "தேர்ந்தெடுத்ததைச் சேமித்து மாறு",
-    "dialog.dirty.saveSelectedQuit": "தேர்ந்தெடுத்ததைச் சேமித்து வெளியேறு",
-    "dialog.dirty.discard": "நிராகரி",
-    "dialog.dirty.discardClose": "நிராகரித்து மூடு",
-    "dialog.dirty.discardSwitch": "நிராகரித்து மாறு",
-    "dialog.dirty.discardQuit": "நிராகரித்து வெளியேறு",
     "dialog.openFolder": "markdown கோப்புகள் உள்ள ஒரு கோப்புறையைத் தேர்ந்தெடுக்கவும்",
 
     // எச்சரிக்கைகளில் காணப்படும் பிழைகள்
@@ -113,4 +96,27 @@ export const messages = {
     "settings.editor": "திருத்தி",
     "settings.autoSave": "தானியங்கி சேமிப்பு",
     "settings.autoSaveHint": "திருத்தல் முறையில் சேமிக்கப்படாத மாற்றங்கள் உள்ள கோப்புகளை ஒவ்வொரு நிமிடமும் தானியங்கியாக சேமிக்கவும்.",
+
+    // Dialogs, feedback and state labels (Phase 1)
+    "action.discard": "நிராகரி",
+    "dialog.discard.title": "“{file}”க்கான மாற்றங்களை நிராகரிக்கவா?",
+    "dialog.discard.message": "உங்கள் மாற்றங்கள் இழக்கப்படும். இதை செயல்தவிர்க்க முடியாது.",
+    "dialog.discard.keepEditing": "தொடர்ந்து திருத்தவும்",
+    "dialog.recycle.message": "நீங்கள் அதை மறுசுழற்சி தொட்டியில் இருந்து பின்னர் மீட்டெடுக்கலாம்.",
+    "dialog.save.titleMany_other": "மூடும் முன் {count} கோப்புகளில் மாற்றங்களைச் சேமிக்கவா?",
+    "notify.error.title": "ஏதோ தவறாகிவிட்டது.",
+    "notify.details": "விவரங்கள்",
+    "theme.state.dark": "இருண்ட தீம்",
+    "notify.error.message": "உங்கள் மாற்றங்கள் இன்னும் உள்ளன. மேலும் தகவலுக்கு விவரங்களைச் சரிபார்க்கவும்.",
+    "dialog.save.title": "மாற்றங்களை “{file}” இல் சேமிக்கவா?",
+    "dialog.recycle.title": "மறுசுழற்சி தொட்டிக்கு “{file}” ஐ நகர்த்தவா?",
+    "theme.state.light": "ஒளி தீம்",
+    "theme.state.system": "கணினி தீம்",
+    "dialog.recycle.confirm": "மறுசுழற்சி தொட்டிக்கு நகர்த்தவும்",
+    "dialog.save.message": "நீங்கள் சேமிக்கவில்லை என்றால், உங்கள் மாற்றங்கள் இழக்கப்படும்.",
+    "dialog.save.titleMany_one": "மூடும் முன் {count} கோப்பில் மாற்றங்களைச் சேமிக்கவா?",
+    "dialog.save.titleMany_two": "மூடும் முன் {count} கோப்பில் மாற்றங்களைச் சேமிக்கவா?",
+    "dialog.save.titleMany_few": "மூடும் முன் {count} கோப்பில் மாற்றங்களைச் சேமிக்கவா?",
+    "dialog.save.titleMany_many": "மூடும் முன் {count} கோப்பில் மாற்றங்களைச் சேமிக்கவா?",
+    "dialog.save.dontSave": "சேமிக்க வேண்டாம்",
 };

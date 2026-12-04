@@ -21,9 +21,9 @@ Purpose: tech stack, process model, and request/data flow for Esuyo Markdown.
 |  src/main.js        |   JSON results / errors    |  lib.rs + main.rs|
 +---------------------+                            +------------------+
         |                                                    |
-        | Google Fonts CSS (only network use)                | OS filesystem
+        | Local fonts (src/fonts/)                           | OS filesystem
         v                                                    v
- fonts.googleapis.com                              picked folders + settings.json
+ bundled WOFF2 + OFL licences                       picked folders + settings.json
 ```
 
 - Dev: Vite serves on `http://localhost:1420` (`vite.config.js:24`, `src-tauri/tauri.conf.json:8`) and the Tauri window points at `devUrl`.
@@ -62,7 +62,7 @@ Two edit modes share one save path:
 ### Tabs, folder switches and quitting
 
 - The frontend keeps a `tabs[]` array keyed by absolute file path; `selectFile()` opens-or-focuses a tab. Each tab owns its draft state, edit/source mode, scroll ratios and (created lazily on first edit) its own Quill instance in a separate pane, so switching tabs preserves in-progress edits without a Markdown round-trip.
-- Closing a tab, switching to a different root folder, and quitting the app all share one unsaved-changes dialog (Save selected / Discard / Cancel). Folder switches and app exit abort if a file write fails.
+- Closing a tab, switching to a different root folder, and quitting the app all share one unsaved-changes dialog ("Save changes to …?" with Save / Don't save / Cancel, plus a checkbox list when several files are affected). Leaving Edit mode with unsaved changes asks "Discard changes to …?" first. Folder switches and app exit abort if a file write fails. Non-blocking errors go through `src/notify.js` (info bar or toast) rather than `alert()`.
 - Open tabs and the active tab are persisted per root folder in `settings.folder_tabs`; they are written on every tab mutation and before a folder switch, and restored in `openFolderByPath()` by matching the stored paths against the fresh scan. Drafts themselves are not persisted — restored tabs reload from disk.
 - Quitting uses `getCurrentWindow().onCloseRequested()`; it requires `core:window:allow-destroy` in `src-tauri/capabilities/default.json` (not part of `core:default`) so the window can actually close after the handler resolves.
 
@@ -74,8 +74,8 @@ Two edit modes share one save path:
 ### 5. Settings persistence
 
 - `get_settings` / `save_settings` (`src-tauri/src/lib.rs:87-115`) read/write `settings.json` under the OS app-data dir (`src-tauri/src/lib.rs:56-63`).
-- Shape: `AppSettings` (`src-tauri/src/lib.rs:16-40`) — `recent_folders` (capped at 10, deduped, slash-normalized), `theme`, three font families + three sizes, `use_gitignore` (defaults `true` via `default_true` for backward compat).
-- Frontend defaults when fields are missing: `Inter` / `Inter` / `JetBrains Mono`, sizes `16 / 32 / 14` (`src/main.js:356-361`). Default theme for fresh installs is `"dark"` (`src-tauri/src/lib.rs:90-93`).
+- Shape: `AppSettings` (`src-tauri/src/lib.rs:16-40`) — `recent_folders` (capped at 10, deduped, slash-normalized), `theme` (`system`/`light`/`dark`), three font families + three sizes, `use_gitignore` (defaults `true` via `default_true` for backward compat).
+- Frontend defaults when fields are missing: `Inter` / `Inter` / `JetBrains Mono`, sizes `16 / 32 / 14` (`src/main.js:356-361`). Default theme for fresh installs is `"system"` (`src-tauri/src/lib.rs`), resolved with `prefers-color-scheme`; legacy `"light"`/`"dark"` values are unchanged.
 
 ## Key modules
 

@@ -5,8 +5,6 @@ export const messages = {
     // Top bar / menu
     "menu.tooltip": "Imenyu",
     "theme.toggle": "Shintsha itimu",
-    "theme.switchToDark": "Shintshela kutimu emnyama",
-    "theme.switchToLight": "Shintshela kutimu ekhanyayo",
     "file.new": "Ifayela Elisha",
     "file.newTooltip": "Ifayela elisha",
     "folder.reload": "Layisha kabusha ifolda",
@@ -54,24 +52,9 @@ export const messages = {
 
     // Common actions
     "action.cancel": "Khansela",
-    "action.delete": "Susa",
     "file.delete": "Susa ifayela",
 
     // Dialogs
-    "dialog.delete.title": "Susa Ifayela",
-    "dialog.delete.message": "Ingabe uqinisekile ukuthi ufuna ukususa leli fayela?",
-    "dialog.delete.hint": "Ifayela lizothuthelwa emgqomweni wokugaywa kabusha.",
-    "dialog.dirty.title": "Izinguquko ezingalondoloziwe",
-    "dialog.dirty.message_one": "“{file}” inezinguquko ezingalondoloziwe. Ufuna ukwenzani?",
-    "dialog.dirty.message_other": "{count} amafayela anezinguquko ezingalondoloziwe. Khetha ukuthi imaphi okufanele ulondoloze.",
-    "dialog.dirty.saveSelected": "Londoloza akhethiwe",
-    "dialog.dirty.saveSelectedClose": "Londoloza akhethiwe & vala",
-    "dialog.dirty.saveSelectedSwitch": "Londoloza akhethiwe & shintsha",
-    "dialog.dirty.saveSelectedQuit": "Londoloza akhethiwe & phuma",
-    "dialog.dirty.discard": "Lahla",
-    "dialog.dirty.discardClose": "Lahla & vala",
-    "dialog.dirty.discardSwitch": "Lahla & shintsha",
-    "dialog.dirty.discardQuit": "Lahla & phuma",
     "dialog.openFolder": "Khetha ifolda enamafayela e-markdown",
 
     // Errors surfaced in alerts
@@ -113,4 +96,27 @@ export const messages = {
     "settings.editor": "Umhleli",
     "settings.autoSave": "Gcina ngokuzenzakalelayo",
     "settings.autoSaveHint": "Gcina ngokuzenzakalelayo amafayela anezinguquko ezingagciniwe kwimodi yokuhlela kanye ngomzuzu.",
+
+    // Dialogs, feedback and state labels (Phase 1)
+    "action.discard": "Lahla",
+    "dialog.discard.keepEditing": "Qhubeka nokuhlela",
+    "dialog.save.message": "Uma ungalondolozi, izinguquko zakho zizolahleka.",
+    "dialog.save.titleMany_one": "Londoloza izinguquko kufayela elithi {count} ngaphambi kokuvala?",
+    "dialog.save.titleMany_two": "Londoloza izinguquko kufayela elithi {count} ngaphambi kokuvala?",
+    "dialog.save.titleMany_few": "Londoloza izinguquko kufayela elithi {count} ngaphambi kokuvala?",
+    "dialog.save.titleMany_many": "Londoloza izinguquko kufayela elithi {count} ngaphambi kokuvala?",
+    "dialog.save.titleMany_other": "Londoloza izinguquko kumafayela angu-{count} ngaphambi kokuvala?",
+    "dialog.discard.title": "Lahla izinguquko kokuthi “{file}”?",
+    "dialog.save.title": "Londoloza izinguquko kokuthi “{file}”?",
+    "dialog.discard.message": "Izinguquko zakho zizolahleka. Lokhu akukwazi ukuhlehliswa.",
+    "notify.details": "Imininingwane",
+    "notify.error.title": "Kukhona into engahambanga kahle.",
+    "dialog.recycle.confirm": "Hambisa ku-Recycle Bin",
+    "theme.state.dark": "Itimu emnyama",
+    "theme.state.system": "Itimu yesistimu",
+    "theme.state.light": "Itimu ekhanyayo",
+    "dialog.save.dontSave": "Ungalondolozi",
+    "notify.error.message": "Izinguquko zakho zisekhona. Hlola imininingwane ukuze uthole ulwazi olwengeziwe.",
+    "dialog.recycle.message": "Ungayibuyisela ku-Recycle Bin kamuva.",
+    "dialog.recycle.title": "Hambisa okuthi “{file}” ku-Recycle Bin?",
 };

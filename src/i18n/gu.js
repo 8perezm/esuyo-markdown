@@ -5,8 +5,6 @@ export const messages = {
     // ઉપરની પટ્ટી / મેનુ
     "menu.tooltip": "મેનુ",
     "theme.toggle": "થીમ બદલો",
-    "theme.switchToDark": "ઘાટી થીમ પર જાઓ",
-    "theme.switchToLight": "હલકી થીમ પર જાઓ",
     "file.new": "નવી ફાઇલ",
     "file.newTooltip": "નવી ફાઇલ",
     "folder.reload": "ફોલ્ડર ફરીથી લોડ કરો",
@@ -54,24 +52,9 @@ export const messages = {
 
     // સામાન્ય કામગીરી
     "action.cancel": "રદ કરો",
-    "action.delete": "કાઢી નાખો",
     "file.delete": "ફાઇલ કાઢી નાખો",
 
     // સંવાદ
-    "dialog.delete.title": "ફાઇલ કાઢી નાખો",
-    "dialog.delete.message": "શું તમને ખરેખર આ ફાઇલ કાઢી નાખવી છે?",
-    "dialog.delete.hint": "ફાઇલ રિસાયકલ બિનમાં ખસેડવામાં આવશે.",
-    "dialog.dirty.title": "સાચવેલા નહીં એવા ફેરફારો",
-    "dialog.dirty.message_one": "“{file}” માં સાચવેલા નહીં એવા ફેરફારો છે. તમે શું કરવા માંગો છો?",
-    "dialog.dirty.message_other": "{count} ફાઇલોમાં સાચવેલા નહીં એવા ફેરફારો છે. કઈ ફાઇલો સાચવવી તે પસંદ કરો.",
-    "dialog.dirty.saveSelected": "પસંદ કરેલી સાચવો",
-    "dialog.dirty.saveSelectedClose": "પસંદ કરેલી સાચવો અને બંધ કરો",
-    "dialog.dirty.saveSelectedSwitch": "પસંદ કરેલી સાચવો અને બદલો",
-    "dialog.dirty.saveSelectedQuit": "પસંદ કરેલી સાચવો અને છોડો",
-    "dialog.dirty.discard": "છોડી દો",
-    "dialog.dirty.discardClose": "છોડીને બંધ કરો",
-    "dialog.dirty.discardSwitch": "છોડીને બદલો",
-    "dialog.dirty.discardQuit": "છોડીને બહાર નીકળો",
     "dialog.openFolder": "markdown ફાઇલો ધરાવતું ફોલ્ડર પસંદ કરો",
 
     // ચેતવણીઓમાં દેખાતી ભૂલો
@@ -113,4 +96,27 @@ export const messages = {
     "settings.editor": "સંપાદક",
     "settings.autoSave": "સ્વયંસંચાલિત સહેજણ",
     "settings.autoSaveHint": "સંપાદન સ્થિતિમાં અસહેજિત ફેરફારો ધરાવતી ફાઇલોને દર મિનિટે આપમેળે સહેજો.",
+
+    // Dialogs, feedback and state labels (Phase 1)
+    "action.discard": "છોડી દો",
+    "dialog.discard.title": "“{file}” માં ફેરફારો કાઢી નાખીએ?",
+    "dialog.discard.keepEditing": "સંપાદન કરતા રહો",
+    "dialog.save.title": "ફેરફારોને “{file}”માં સાચવીએ?",
+    "dialog.discard.message": "તમારા ફેરફારો ખોવાઈ જશે. આ પૂર્વવત્ કરી શકાતું નથી.",
+    "dialog.save.message": "જો તમે સાચવશો નહીં, તો તમારા ફેરફારો ખોવાઈ જશે.",
+    "dialog.save.titleMany_one": "બંધ કરતા પહેલા {count} ફાઇલમાં ફેરફારો સાચવીએ?",
+    "dialog.save.titleMany_two": "બંધ કરતા પહેલા {count} ફાઇલમાં ફેરફારો સાચવીએ?",
+    "dialog.save.titleMany_few": "બંધ કરતા પહેલા {count} ફાઇલમાં ફેરફારો સાચવીએ?",
+    "dialog.save.titleMany_many": "બંધ કરતા પહેલા {count} ફાઇલમાં ફેરફારો સાચવીએ?",
+    "dialog.save.titleMany_other": "બંધ કરતા પહેલા {count} ફાઇલોમાં ફેરફારો સાચવીએ?",
+    "dialog.save.dontSave": "સાચવશો નહીં",
+    "notify.error.title": "કંઈક ખોટું થયું.",
+    "notify.details": "વિગતો",
+    "theme.state.dark": "ડાર્ક થીમ",
+    "dialog.recycle.title": "“{file}”ને રિસાઇકલ બિનમાં ખસેડીએ?",
+    "theme.state.system": "સિસ્ટમ થીમ",
+    "theme.state.light": "લાઇટ થીમ",
+    "dialog.recycle.confirm": "રિસાયકલ બિન પર ખસેડો",
+    "notify.error.message": "તમારા ફેરફારો હજુ પણ અહીં છે. વધુ માહિતી માટે વિગતો તપાસો.",
+    "dialog.recycle.message": "તમે તેને પછીથી રિસાઇકલ બિનમાંથી પુનઃસ્થાપિત કરી શકો છો.",
 };

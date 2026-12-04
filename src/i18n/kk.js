@@ -5,8 +5,6 @@ export const messages = {
     // Жоғарғы панель / мәзір
     "menu.tooltip": "Мәзір",
     "theme.toggle": "Тақырыпты ауыстыру",
-    "theme.switchToDark": "Қараңғы тақырыпқа өту",
-    "theme.switchToLight": "Ашық тақырыпқа өту",
     "file.new": "Жаңа файл",
     "file.newTooltip": "Жаңа файл",
     "folder.reload": "Қалтаны қайта жүктеу",
@@ -54,24 +52,9 @@ export const messages = {
 
     // Жалпы әрекеттер
     "action.cancel": "Болдырмау",
-    "action.delete": "Жою",
     "file.delete": "Файлды жою",
 
     // Диалогтар
-    "dialog.delete.title": "Файлды жою",
-    "dialog.delete.message": "Бұл файлды жоюға сенімдісіз бе?",
-    "dialog.delete.hint": "Файл Қоқыс жәшігіне жылжытылады.",
-    "dialog.dirty.title": "Сақталмаған өзгерістер",
-    "dialog.dirty.message_one": "“{file}” файлында сақталмаған өзгерістер бар. Не істеу керек?",
-    "dialog.dirty.message_other": "{count} файлда сақталмаған өзгерістер бар. Қайсыларын сақтау керектігін таңдаңыз.",
-    "dialog.dirty.saveSelected": "Таңдалғандарды сақтау",
-    "dialog.dirty.saveSelectedClose": "Таңдалғандарды сақтау және жабу",
-    "dialog.dirty.saveSelectedSwitch": "Таңдалғандарды сақтау және ауыстыру",
-    "dialog.dirty.saveSelectedQuit": "Таңдалғандарды сақтау және шығу",
-    "dialog.dirty.discard": "Бас тарту",
-    "dialog.dirty.discardClose": "Бас тарту және жабу",
-    "dialog.dirty.discardSwitch": "Бас тарту және ауыстыру",
-    "dialog.dirty.discardQuit": "Бас тарту және шығу",
     "dialog.openFolder": "Markdown файлдары бар қалтаны таңдаңыз",
 
     // Ескертулерде көрсетілетін қателер
@@ -113,4 +96,27 @@ export const messages = {
     "settings.editor": "Редактор",
     "settings.autoSave": "Автоматты сақтау",
     "settings.autoSaveHint": "Өңдеу режимінде сақталмаған өзгерістері бар файлдарды минутына бір рет автоматты түрде сақтау.",
+
+    // Dialogs, feedback and state labels (Phase 1)
+    "action.discard": "Бас тарту",
+    "dialog.discard.keepEditing": "Өңдеуді жалғастырыңыз",
+    "dialog.save.dontSave": "Сақтамаңыз",
+    "dialog.discard.message": "Өзгерістеріңіз жоғалады. Мұны қайтару мүмкін емес.",
+    "dialog.discard.title": "\"{file}\" өзгертулері жойылсын ба?",
+    "dialog.recycle.message": "Оны кейінірек қоқыс жәшігінен қалпына келтіруге болады.",
+    "dialog.save.message": "Сақтамасаңыз, өзгертулеріңіз жоғалады.",
+    "dialog.save.titleMany_other": "Жабу алдында {count} файлға өзгертулер сақталсын ба?",
+    "dialog.save.titleMany_one": "Жабу алдында {count} файлына өзгертулер сақталсын ба?",
+    "dialog.save.titleMany_two": "Жабу алдында {count} файлына өзгертулер сақталсын ба?",
+    "dialog.save.titleMany_few": "Жабу алдында {count} файлына өзгертулер сақталсын ба?",
+    "dialog.save.titleMany_many": "Жабу алдында {count} файлына өзгертулер сақталсын ба?",
+    "dialog.recycle.title": "\"{file}\" қоқыс жәшігіне жылжыту керек пе?",
+    "dialog.save.title": "Өзгерістерді \"{file}\" файлына сақтау керек пе?",
+    "notify.details": "Мәліметтер",
+    "notify.error.title": "Бірдеңе дұрыс болмады.",
+    "theme.state.dark": "Қараңғы тақырып",
+    "theme.state.system": "Жүйе тақырыбы",
+    "dialog.recycle.confirm": "Себетке жылжытыңыз",
+    "theme.state.light": "Жеңіл тақырып",
+    "notify.error.message": "Өзгерістеріңіз әлі де осында. Қосымша ақпарат алу үшін мәліметтерді тексеріңіз.",
 };

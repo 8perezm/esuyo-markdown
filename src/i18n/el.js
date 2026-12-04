@@ -5,8 +5,6 @@ export const messages = {
     // Επάνω γραμμή / μενού
     "menu.tooltip": "Μενού",
     "theme.toggle": "Εναλλαγή θέματος",
-    "theme.switchToDark": "Μετάβαση σε σκοτεινό θέμα",
-    "theme.switchToLight": "Μετάβαση σε φωτεινό θέμα",
     "file.new": "Νέο αρχείο",
     "file.newTooltip": "Νέο αρχείο",
     "folder.reload": "Επαναφόρτωση φακέλου",
@@ -54,24 +52,9 @@ export const messages = {
 
     // Κοινές ενέργειες
     "action.cancel": "Άκυρο",
-    "action.delete": "Διαγραφή",
     "file.delete": "Διαγραφή αρχείου",
 
     // Παράθυρα διαλόγου
-    "dialog.delete.title": "Διαγραφή αρχείου",
-    "dialog.delete.message": "Είστε βέβαιοι ότι θέλετε να διαγράψετε αυτό το αρχείο;",
-    "dialog.delete.hint": "Το αρχείο θα μετακινηθεί στον Κάδο Ανακύκλωσης.",
-    "dialog.dirty.title": "Μη αποθηκευμένες αλλαγές",
-    "dialog.dirty.message_one": "Το «{file}» έχει μη αποθηκευμένες αλλαγές. Τι θα θέλατε να κάνετε;",
-    "dialog.dirty.message_other": "{count} αρχεία έχουν μη αποθηκευμένες αλλαγές. Επιλέξτε ποια θέλετε να αποθηκεύσετε.",
-    "dialog.dirty.saveSelected": "Αποθήκευση επιλεγμένων",
-    "dialog.dirty.saveSelectedClose": "Αποθήκευση επιλεγμένων και κλείσιμο",
-    "dialog.dirty.saveSelectedSwitch": "Αποθήκευση επιλεγμένων και εναλλαγή",
-    "dialog.dirty.saveSelectedQuit": "Αποθήκευση επιλεγμένων και έξοδος",
-    "dialog.dirty.discard": "Απόρριψη",
-    "dialog.dirty.discardClose": "Απόρριψη και κλείσιμο",
-    "dialog.dirty.discardSwitch": "Απόρριψη και εναλλαγή",
-    "dialog.dirty.discardQuit": "Απόρριψη και έξοδος",
     "dialog.openFolder": "Επιλέξτε έναν φάκελο με αρχεία Markdown",
 
     // Σφάλματα που εμφανίζονται σε ειδοποιήσεις
@@ -113,4 +96,27 @@ export const messages = {
     "settings.editor": "Επεξεργαστής",
     "settings.autoSave": "Αυτόματη αποθήκευση",
     "settings.autoSaveHint": "Αυτόματη αποθήκευση των αρχείων με μη αποθηκευμένες αλλαγές στη λειτουργία επεξεργασίας μία φορά το λεπτό.",
+
+    // Dialogs, feedback and state labels (Phase 1)
+    "action.discard": "Απόρριψη",
+    "dialog.discard.keepEditing": "Συνεχίστε την επεξεργασία",
+    "dialog.save.dontSave": "Μην αποθηκεύετε",
+    "dialog.discard.title": "Απόρριψη αλλαγών στο \"{file}\";",
+    "dialog.save.message": "Εάν δεν αποθηκεύσετε, οι αλλαγές σας θα χαθούν.",
+    "dialog.save.title": "Αποθήκευση αλλαγών στο \"{file}\";",
+    "dialog.save.titleMany_one": "Αποθήκευση αλλαγών στο αρχείο {count} πριν κλείσει;",
+    "dialog.save.titleMany_two": "Αποθήκευση αλλαγών στο αρχείο {count} πριν κλείσει;",
+    "dialog.save.titleMany_few": "Αποθήκευση αλλαγών στο αρχείο {count} πριν κλείσει;",
+    "dialog.save.titleMany_many": "Αποθήκευση αλλαγών στο αρχείο {count} πριν κλείσει;",
+    "dialog.discard.message": "Οι αλλαγές σας θα χαθούν. Αυτό δεν μπορεί να αναιρεθεί.",
+    "dialog.save.titleMany_other": "Αποθήκευση αλλαγών σε {count} αρχεία πριν κλείσετε;",
+    "notify.error.title": "Κάτι πήγε στραβά.",
+    "notify.details": "Καθέκαστα",
+    "theme.state.light": "Ελαφρύ θέμα",
+    "theme.state.dark": "Σκοτεινό θέμα",
+    "theme.state.system": "Θέμα συστήματος",
+    "dialog.recycle.confirm": "Μεταβείτε στον Κάδο Ανακύκλωσης",
+    "dialog.recycle.title": "Μετακίνηση του \"{file}\" στον Κάδο Ανακύκλωσης;",
+    "dialog.recycle.message": "Μπορείτε να το επαναφέρετε από τον Κάδο Ανακύκλωσης αργότερα.",
+    "notify.error.message": "Οι αλλαγές σας είναι ακόμα εδώ. Ελέγξτε τις λεπτομέρειες για περισσότερες πληροφορίες.",
 };

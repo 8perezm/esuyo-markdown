@@ -9,9 +9,11 @@ esuyo-markdown/
 ├── package-lock.json
 ├── vite.config.js              # Dev server (port 1420 strict), HMR, optimizeDeps prebundle
 ├── src/
-│   ├── main.js                 # All frontend logic: scan/render/edit/save/settings (~1596 lines)
+│   ├── main.js                 # Frontend logic: scan/render/edit/save/settings/tabs
+│   ├── notify.js               # Inline info bar + toast helper (replaces alert())
 │   ├── style.css               # App chrome: sidebar, layout, menu, settings, dialogs
-│   └── markdown-theme.css      # Rendered-Markdown typography only (separate from app chrome)
+│   ├── markdown-theme.css      # Rendered-Markdown typography only (separate from app chrome)
+│   └── fonts/                  # Bundled Inter/Merriweather/JetBrains Mono WOFF2 + OFL licences
 ├── src-tauri/
 │   ├── Cargo.toml              # Rust deps: tauri v2, dialog plugin, serde, walkdir, trash
 │   ├── tauri.conf.json         # productName, version, identifier, devUrl, bundle targets
@@ -36,7 +38,7 @@ esuyo-markdown/
 │   ├── test-table-better.html  # Manual table-editing fixture (open in browser, no runner)
 │   └── test-editor-view.html   # Manual editor-view fixture (open in browser, no runner)
 ├── .github/workflows/publish.yml  # Version-bump → matrix build → Release → Store submit
-├── PRIVACY.md                  # Privacy policy (local-only, Google Fonts exception)
+├── PRIVACY.md                  # Privacy policy (local-only; bundled fonts, no startup network use)
 ├── LICENSE                     # GNU AGPL v3
 └── docs/
     ├── architecture.md         # Stack + data flow (this set)

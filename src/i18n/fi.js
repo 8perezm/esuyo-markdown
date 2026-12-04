@@ -5,8 +5,6 @@ export const messages = {
     // Yläpalkki / valikko
     "menu.tooltip": "Valikko",
     "theme.toggle": "Vaihda teemaa",
-    "theme.switchToDark": "Vaihda tummaan teemaan",
-    "theme.switchToLight": "Vaihda vaaleaan teemaan",
     "file.new": "Uusi tiedosto",
     "file.newTooltip": "Uusi tiedosto",
     "folder.reload": "Lataa kansio uudelleen",
@@ -54,24 +52,9 @@ export const messages = {
 
     // Yleiset toiminnot
     "action.cancel": "Peruuta",
-    "action.delete": "Poista",
     "file.delete": "Poista tiedosto",
 
     // Valintaikkunat
-    "dialog.delete.title": "Poista tiedosto",
-    "dialog.delete.message": "Haluatko varmasti poistaa tämän tiedoston?",
-    "dialog.delete.hint": "Tiedosto siirretään Roskakoriin.",
-    "dialog.dirty.title": "Tallentamattomat muutokset",
-    "dialog.dirty.message_one": "\"{file}\" sisältää tallentamattomia muutoksia. Mitä haluat tehdä?",
-    "dialog.dirty.message_other": "{count} tiedostossa on tallentamattomia muutoksia. Valitse, mitkä tallennetaan.",
-    "dialog.dirty.saveSelected": "Tallenna valitut",
-    "dialog.dirty.saveSelectedClose": "Tallenna valitut ja sulje",
-    "dialog.dirty.saveSelectedSwitch": "Tallenna valitut ja vaihda",
-    "dialog.dirty.saveSelectedQuit": "Tallenna valitut ja poistu",
-    "dialog.dirty.discard": "Hylkää",
-    "dialog.dirty.discardClose": "Hylkää ja sulje",
-    "dialog.dirty.discardSwitch": "Hylkää ja vaihda",
-    "dialog.dirty.discardQuit": "Hylkää ja poistu",
     "dialog.openFolder": "Valitse kansio, jossa on Markdown-tiedostoja",
 
     // Virheet ilmoituksissa
@@ -113,4 +96,27 @@ export const messages = {
     "settings.editor": "Editori",
     "settings.autoSave": "Automaattinen tallennus",
     "settings.autoSaveHint": "Tallenna automaattisesti muokkaustilassa olevat tallentamattomat muutokset kerran minuutissa.",
+
+    // Dialogs, feedback and state labels (Phase 1)
+    "action.discard": "Hylkää",
+    "dialog.save.titleMany_other": "Tallennetaanko muutokset {count} tiedostoon ennen sulkemista?",
+    "dialog.discard.title": "Hylätäänkö tiedostoon {file} tehdyt muutokset?",
+    "dialog.save.titleMany_one": "Tallennetaanko muutokset {count} tiedostoon ennen sulkemista?",
+    "dialog.save.titleMany_two": "Tallennetaanko muutokset {count} tiedostoon ennen sulkemista?",
+    "dialog.save.titleMany_few": "Tallennetaanko muutokset {count} tiedostoon ennen sulkemista?",
+    "dialog.save.titleMany_many": "Tallennetaanko muutokset {count} tiedostoon ennen sulkemista?",
+    "dialog.save.message": "Jos et tallenna, muutokset menetetään.",
+    "notify.error.title": "Jotain meni pieleen.",
+    "dialog.save.title": "Tallennetaanko muutokset tiedostoon \"{file}\"?",
+    "notify.details": "Yksityiskohdat",
+    "theme.state.dark": "Tumma teema",
+    "theme.state.light": "Kevyt teema",
+    "theme.state.system": "Järjestelmän teema",
+    "dialog.discard.keepEditing": "Jatka muokkaamista",
+    "dialog.discard.message": "Muutokset menetetään. Tätä ei voi kumota.",
+    "dialog.recycle.confirm": "Siirrä roskakoriin",
+    "dialog.save.dontSave": "Älä tallenna",
+    "dialog.recycle.title": "Siirretäänkö tiedosto \"{file}\" roskakoriin?",
+    "notify.error.message": "Muuttuksesi ovat edelleen täällä. Tarkista tiedot saadaksesi lisätietoja.",
+    "dialog.recycle.message": "Voit palauttaa sen roskakorista myöhemmin.",
 };
