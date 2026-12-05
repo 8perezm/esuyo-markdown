@@ -9,7 +9,7 @@ on:
       - "docs/**"
       - "images/**"
       - "store-assets/**"
-      - "README.md"
+      - "**.md"
 
 # Cancel in-progress runs for the same branch so we don't
 # publish duplicate releases if a new commit arrives quickly.

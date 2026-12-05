@@ -2,18 +2,25 @@
 
 ## What this is
 
-Esuyo Markdown — a local-only desktop Markdown reader/editor. Tauri v2 app: Rust backend (`src-tauri/`) + vanilla JS/Vite frontend (`src/`). No framework, no test runner.
+Esuyo Markdown — a local-only desktop Markdown reader/editor. Tauri v2 app: Rust backend (`src-tauri/`) + vanilla JS/Vite frontend (`src/`). No framework, no test runner. Windows is the main target; CI also builds macOS and Linux.
 
 ## Layout
 
-- `index.html` — app shell (sidebar, viewer, editor, settings, dialogs)
-- `src/main.js` — all frontend logic (~2000 lines, single file)
-- `src/style.css` — app chrome; `src/markdown-theme.css` — rendered Markdown typography
+- `index.html` — app shell (menu/title bar, sidebar, viewer/editor tabs, settings page, status bar, dialogs)
+- `src/main.js` — most frontend logic (large: folder scan, rendering, modes, Quill setup, save, tabs, file operations). Prefer a focused module for new, self-contained behaviour
+- `src/` modules:
+  - `commands.js` (command registry), `keyboard.js` (shortcut dispatcher), `menus.js` (menu bar, context menus), `palette.js` (quick open, command palette)
+  - `markdown-roundtrip.js` (keeps Markdown intact through the editor), `disk-guard.js` (stops saves overwriting outside changes), `find.js` (find and replace)
+  - `settings-page.js`, `notify.js` (info bar and toast), `titlebar.js` (Windows caption buttons), `icons.js`
+- `src/style.css` — app chrome; `src/markdown-theme.css` — rendered Markdown typography; `src/fonts/` — bundled fonts and licences
 - `src/i18n/` — one flat key→string dictionary per supported LTR locale (`*.js`), plus locale resolution / `t()` / `tp()` (`index.js`); adding a locale means adding a dictionary and registering it in `index.js`
-- `src-tauri/src/lib.rs` — all Tauri commands, settings, scan/ignore logic (`main.rs` is a thin entry point)
-- `src-tauri/tauri.conf.json` — product name/version, `devUrl` port 1420, bundle config
-- `docs/` — architecture, dev, build, reference docs; `*-plan.md` files are proposals, not implemented behavior; `microsoft-store-languages*.{md,js}` is the generated partner-site language checklist + auto-tick helper
-- `scripts/` — build helpers (`build-msix.ps1`) and `scripts/i18n/` — the Microsoft language-list source, checklist generator, and auto-tick test
+- `src-tauri/src/` — `lib.rs` (file and settings commands, scan/ignore logic), `watcher.rs` (file watching), `snap.rs` (Windows Snap Layouts); `main.rs` is a thin entry point
+- `src-tauri/tauri.conf.json` — product name/version, `devUrl` port 1420, bundle config. `tauri.windows.conf.json` (undecorated window) repeats the whole window entry, so change window settings in both
+- `sample/` — demo Markdown folder; `test/` — manual HTML fixtures
+- `docs/` — architecture, development, build, reference. `TODO.md` lists open problems; `concepts-differences.md` records where the app departs from the mockups; `*-plan.md` files are proposals, not implemented behavior; `microsoft-store-languages*.{md,js}` is the generated partner-site language checklist + auto-tick helper
+- `concepts/` — UI mockups, the redesign brief and its reviews
+- `store-assets/` — Microsoft Store images; `scripts/capture.mjs` regenerates them and the README screenshots in `images/` (see `docs/store-imagery.md`)
+- `scripts/` — `build-msix.ps1`, `i18n/` (Microsoft language list, checklist generator, auto-tick test), `store/` (Store listing tooling)
 - `dist/`, `src-tauri/target/`, `src-tauri/gen/`, `Cargo.lock` are generated/ignored
 
 ## Commands
@@ -27,9 +34,10 @@ npx tauri build        # bundled desktop app
 cd src-tauri; cargo check
 ```
 
-On Windows use the GNU Rust target (`stable-x86_64-pc-windows-gnu`) with `w64devkit` on `PATH` for `dlltool.exe`; run from an Administrator terminal (Defender can block Cargo build scripts). Path setup:
+On Windows use the GNU Rust target with `w64devkit` on `PATH` for `dlltool.exe`; run from an Administrator terminal if Defender blocks Cargo build scripts. Setup:
 
 ```powershell
+$env:RUSTUP_TOOLCHAIN = "stable-x86_64-pc-windows-gnu"
 $env:Path += ";C:\tools\w64devkit\w64devkit\bin;$env:USERPROFILE\.cargo\bin"
 ```
 
@@ -37,14 +45,42 @@ Full docs: `docs/development.md`, `docs/build-and-deployment.md`.
 
 ## Conventions & gotchas
 
-- Frontend↔backend boundary is `invoke()` in `main.js` ↔ `#[tauri::command]` fns in `lib.rs`. Register new commands in `generate_handler!`. Rust errors surface as rejected promises in DevTools.
+- Frontend↔backend boundary is `invoke()` ↔ `#[tauri::command]` fns. Register new commands in `generate_handler!`. Rust errors surface as rejected promises in DevTools. New window, dialog or plugin APIs need a permission in `src-tauri/capabilities/default.json`.
+- App actions go in the registry in `commands.js`; menus, palette, shortcuts and the shortcuts dialog all read it. Don't add separate global `keydown` handlers.
+- Report problems with `notify()`, not `alert()`.
+- Treat document content as untrusted. Don't add ways for it to reach the live page as HTML without cleaning it; use `DOMParser` when you only need to inspect it.
+- Writes to disk must keep going through the tab save path, which serializes writes and checks `disk-guard.js` first.
 - `vite.config.js` port is strict (1420) and must match `tauri.conf.json` `devUrl`. New frontend deps that get optimized should be added to `optimizeDeps.include` to avoid stale "Outdated Optimize Dep" 504s.
 - Keep settings schema changes backward-compatible: use `#[serde(default)]` on new `AppSettings` fields. Settings live in OS app-data `settings.json`; paths are normalized to forward slashes; recent folders capped at 10, tab lists at 30.
-- File discovery uses `.gitignore` + a built-in ignore list (`BUILTIN_IGNORE_DIRS` in `lib.rs`); flat list and tree view share `should_visit` so they stay consistent.
-- Table round-trips are fragile: relevant code is `parseMarkdownForEditor`, `getEditorMarkdown`, `cleanHtmlForTurndown`/`stripTableTemporaryArtifacts` in `main.js`.
-- All user-facing text goes through i18n: static HTML uses `data-i18n` / `data-i18n-title` / `data-i18n-aria-label` attributes, JS uses `t()` / `tp()`. Whenever you add, remove, reword, or fix application text (labels, tooltips, dialogs, alerts, empty states, About, settings/font labels), update the key in **every** dictionary in `src/i18n/` — keys must stay in sync, missing keys fall back to English with a dev warning. Use whole-sentence keys (never concatenate translated fragments or glue on a translated verb); plural keys use `_one` / `_other` suffixes via `tp()` (add `_two` / `_few` / `_many` where the locale's `Intl.PluralRules` needs them). Only LTR locales are supported — do not add RTL dictionaries. Keep interpolated filenames/user data in `textContent`, never `innerHTML`.
-- Version `0.1.11` is duplicated in `package.json`, `Cargo.toml`, and `tauri.conf.json` — bump all three together.
+- File discovery uses `.gitignore` + a built-in ignore list (`BUILTIN_IGNORE_DIRS` in `lib.rs`). The scanner, tree and watcher must stay consistent.
+- All user-facing text goes through i18n: static HTML uses `data-i18n` / `data-i18n-title` / `data-i18n-placeholder` / `data-i18n-aria-label` attributes, JS uses `t()` / `tp()`. Whenever you add, remove, reword, or fix application text (labels, tooltips, dialogs, empty states, About, settings/font labels), update the key in **every** dictionary in `src/i18n/` — keys must stay in sync, missing keys fall back to English with a dev warning. Use whole-sentence keys (never concatenate translated fragments or glue on a translated verb); plural keys use `_one` / `_other` suffixes via `tp()` (add `_zero` / `_two` / `_few` / `_many` where the locale needs them). Only LTR locales are supported — do not add RTL dictionaries. Keep interpolated filenames/user data in `textContent`, never `innerHTML`.
+
+## Edit mode and Markdown fidelity
+
+Saving from Edit mode converts editor HTML back to Markdown, and has damaged files before. Take care with `parseMarkdownForEditor`, `convertEditor`, `getEditorMarkdown` and `stripTableTemporaryArtifacts` in `main.js`, and with `markdown-roundtrip.js`.
+
+- Quill's `getSemanticHTML()` returns every space as `&nbsp;`. Keep `restoreSpaces()` in the conversion.
+- Only edited blocks are converted. Untouched blocks are copied from the original text, including front matter, comments, link definitions and line endings.
+- If an edited block holds something the editor can't represent, the save is held until the user chooses **Save anyway** or reverts. Never bypass this, including from auto-save.
+- Anything the editor should keep needs both an editor format and a Turndown rule.
+- Tables are especially fragile.
 
 ## Testing
 
-No automated tests. Verify manually: `cargo check`, `npm run build`, then `npx tauri dev` and exercise `sample/` (open folder, read/edit/source mode, save, new file, delete to Recycle Bin, theme/fonts, `.gitignore` toggle). HTML fixtures: `test/test-table-better.html`, `test/test-editor-view.html`.
+No automated tests. Verify manually: `cargo check`, `npm run build`, then `npx tauri dev` and exercise `sample/` (open folder, read/edit/source mode, save, new file, rename, delete to Recycle Bin, find and replace, settings, theme/fonts, `.gitignore` toggle). HTML fixtures: `test/test-table-better.html`, `test/test-editor-view.html`.
+
+- For any change near editing or saving: **edit and save** files in Edit mode, then diff them. Only the edited lines should change. Opening and switching modes is not enough.
+- Work on copies of `sample/` files, not the tracked ones.
+- `npx tauri dev --config store-assets/scripts/capture.conf.json` runs a copy with its own settings, leaving your real ones alone. Only one copy can use port 1420.
+- A running `tauri dev` reloads when files change, which drops unsaved edits in that window.
+
+## Documentation
+
+- Update `docs/architecture.md`, `docs/project-structure.md` and `docs/reference.md` when modules, commands, settings or shortcuts change.
+- After visible UI changes, regenerate the screenshots and check `docs/store-listing.md` still matches.
+
+## Releases
+
+- Remotes: `origin` (Azure DevOps) and `public` (GitHub).
+- A push to `main` on GitHub builds all three platforms and **publishes a release** (`.github/workflows/publish.yml`). Pushes that change only Markdown files (`*.md`, in any folder) or files under `docs/`, `images/` or `store-assets/` are skipped; use `[skip ci]` for other pushes that shouldn't release.
+- The version is in `package.json`, `src-tauri/Cargo.toml` and `src-tauri/tauri.conf.json`. The release job bumps the patch number and commits it to GitHub's `main`, so fetch `public` before pushing. If you change it by hand, change all three.
