@@ -10,7 +10,7 @@ Three files must agree (all currently `0.1.10`):
 - `src-tauri/tauri.conf.json:4`
 - `src-tauri/Cargo.toml:3`
 
-CI auto-increments the **patch** number on every push to `main` and writes it into all three before building (`.github/workflows/publish.yml:30-41`, `:66-84`).
+CI auto-increments the **patch** number on every push to `main` and writes it into all three before building (`.github/workflows/publish.yml:34-48`, `:72-91`). A push that changes only `docs/`, `images/`, `store-assets/` or `README.md` does not run the workflow.
 
 ## Local production build
 

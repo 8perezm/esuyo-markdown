@@ -3,6 +3,13 @@ name: Build and Publish
 on:
   push:
     branches: [main]
+    # No release when a push changes nothing but these. A push that also
+    # touches any other file still builds and publishes.
+    paths-ignore:
+      - "docs/**"
+      - "images/**"
+      - "store-assets/**"
+      - "README.md"
 
 # Cancel in-progress runs for the same branch so we don't
 # publish duplicate releases if a new commit arrives quickly.
