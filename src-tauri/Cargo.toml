@@ -23,6 +23,17 @@ trash = "3"
 notify = "8.2.2"
 notify-debouncer-full = "0.7.0"
 
+# Snap Layouts on the custom title bar's maximise button (src/snap.rs).
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
 [profile.release]
 panic = "abort"
 codegen-units = 1

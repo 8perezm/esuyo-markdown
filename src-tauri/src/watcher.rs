@@ -162,8 +162,8 @@ fn is_gitignore(path: &Path) -> bool {
     path.file_name().and_then(|n| n.to_str()) == Some(".gitignore")
 }
 
-/// True when the path itself, or any directory between it and the root, is
-/// excluded by the same ignore rules the scanner uses.
+/// True when the path is, or lies in, a directory excluded by the ignore rules
+/// the scanner uses. Like the scanner, the rules only filter directories.
 fn is_ignored_path(path: &Path, root: &Path, use_gitignore: bool, patterns: &[String]) -> bool {
     if !use_gitignore {
         return false;
@@ -171,6 +171,11 @@ fn is_ignored_path(path: &Path, root: &Path, use_gitignore: bool, patterns: &[St
     for ancestor in path.ancestors() {
         if ancestor == root {
             break;
+        }
+        // A file is never filtered by its own name. A removed one can only be
+        // told apart from a folder by its extension.
+        if ancestor == path && (is_markdown(path) || path.is_file()) {
+            continue;
         }
         if ancestor.starts_with(root) && is_ignored_dir(ancestor, root, use_gitignore, patterns) {
             return true;

@@ -5,6 +5,7 @@ use std::path::{Path, PathBuf};
 use tauri::{Manager, State};
 use walkdir::WalkDir;
 
+mod snap;
 mod watcher;
 pub use watcher::{start_watching, stop_watching};
 use watcher::{
@@ -16,6 +17,8 @@ pub struct MarkdownFile {
     pub name: String,
     pub path: String,
     pub relative_path: String,
+    /// Last change, in milliseconds since the Unix epoch; 0 when unknown.
+    pub modified: u64,
 }
 
 /// The set of tabs last open in one root folder. Paths are absolute and
@@ -66,6 +69,12 @@ pub struct AppSettings {
     /// "list" (flat file list) or "tree" (file-explorer style).
     #[serde(default = "default_file_view")]
     pub file_view: String,
+    /// Order of the files in the sidebar: "name" or "modified" (newest first).
+    #[serde(default = "default_file_sort")]
+    pub file_sort: String,
+    /// Sidebar width in CSS pixels.
+    #[serde(default = "default_sidebar_width")]
+    pub sidebar_width: u32,
     /// In tree view, include directories that contain no markdown files.
     #[serde(default)]
     pub tree_show_all_dirs: bool,
@@ -124,6 +133,14 @@ fn default_theme() -> String {
 
 fn default_file_view() -> String {
     "list".to_string()
+}
+
+fn default_file_sort() -> String {
+    "name".to_string()
+}
+
+fn default_sidebar_width() -> u32 {
+    264
 }
 
 fn default_zoom_level() -> u32 {
@@ -390,10 +407,18 @@ fn scan_md_files(folder_path: &str, use_gitignore: bool) -> Result<Vec<MarkdownF
                     .to_string_lossy()
                     .to_string();
 
+                let modified = entry
+                    .metadata()
+                    .ok()
+                    .and_then(|meta| meta.modified().ok())
+                    .and_then(|time| time.duration_since(std::time::UNIX_EPOCH).ok())
+                    .map_or(0, |age| age.as_millis() as u64);
+
                 files.push(MarkdownFile {
                     name,
                     path: abs_path,
                     relative_path: relative,
+                    modified,
                 });
             }
         }
@@ -808,7 +833,8 @@ pub fn run() {
             save_settings,
             get_app_version,
             start_watching,
-            stop_watching
+            stop_watching,
+            snap::set_maximize_button_bounds
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
