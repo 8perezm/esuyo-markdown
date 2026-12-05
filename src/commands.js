@@ -34,7 +34,10 @@ export function createCommands(ctx) {
         { id: "file.closeTab", labelKey: "menu.file.closeTab", shortcut: "Ctrl+W", keys: ["mod+w"], when: hasTab, run: () => ctx.closeTab() },
         { id: "file.closeFolder", labelKey: "folder.close", run: () => ctx.closeFolder() },
         { id: "file.reveal", labelKey: "menu.file.reveal", icon: "reveal", when: hasTab, run: () => ctx.reveal() },
-        { id: "file.delete", labelKey: "menu.file.delete", shortcut: "Del", keys: ["delete"], icon: "trash", danger: true, when: hasTab, run: () => ctx.deleteFile() },
+        // Del is deliberately scoped to the focused file tree (see the tree's
+        // keydown handler). A global binding would delete the active document
+        // from anywhere, including while the Settings page is open.
+        { id: "file.delete", labelKey: "menu.file.delete", shortcut: "Del", icon: "trash", danger: true, when: hasTab, run: () => ctx.deleteFile() },
         { id: "file.settings", labelKey: "settings.title", shortcut: "Ctrl+,", keys: ["mod+,"], icon: "settings", always: true, run: () => ctx.openSettings() },
         { id: "file.exit", labelKey: "menu.file.exit", run: () => ctx.exit(), shortcut: "Alt+F4" },
 
@@ -45,8 +48,8 @@ export function createCommands(ctx) {
         { id: "edit.copy", labelKey: "menu.edit.copy", shortcut: "Ctrl+C", keys: ["mod+c"], run: () => ctx.editorCommand("copy") },
         { id: "edit.paste", labelKey: "menu.edit.paste", shortcut: "Ctrl+V", keys: ["mod+v"], run: () => ctx.editorCommand("paste") },
         { id: "edit.selectAll", labelKey: "menu.edit.selectAll", shortcut: "Ctrl+A", keys: ["mod+a"], run: () => ctx.editorCommand("selectAll") },
-        { id: "edit.find", labelKey: "menu.edit.find", shortcut: "Ctrl+F", keys: ["mod+f"], icon: "search", run: () => ctx.find() },
-        { id: "edit.replace", labelKey: "menu.edit.replace", shortcut: "Ctrl+H", keys: ["mod+h"], run: () => ctx.replace() },
+        // Find and replace are provided by the WebView (Ctrl+F / Ctrl+H);
+        // the app must not capture those keystrokes or expose dead stubs.
 
         // ── View ──────────────────────────────────────────────────────────────
         { id: "view.read", labelKey: "mode.read", shortcut: "Ctrl+E", keys: ["mod+e"], radio: () => ctx.tabMode() === "read", when: hasTab, run: () => ctx.setMode("read") },
@@ -59,16 +62,20 @@ export function createCommands(ctx) {
         { id: "theme.light", labelKey: "settings.theme.light", radio: () => ctx.theme() === "light", run: () => ctx.setTheme("light") },
         { id: "theme.dark", labelKey: "settings.theme.dark", radio: () => ctx.theme() === "dark", run: () => ctx.setTheme("dark") },
         { id: "view.zoom", labelKey: "menu.view.zoom", sub: "zoom", always: true },
-        { id: "view.zoomIn", labelKey: "status.zoomIn", shortcut: "Ctrl++", keys: ["mod++"], always: true, run: () => ctx.zoom(1) },
-        { id: "view.zoomOut", labelKey: "status.zoomOut", shortcut: "Ctrl+−", keys: ["mod+-"], always: true, run: () => ctx.zoom(-1) },
+        { id: "view.zoomIn", labelKey: "status.zoomIn", shortcut: "Ctrl++", keys: ["mod++", "mod+shift++"], always: true, run: () => ctx.zoom(1) },
+        { id: "view.zoomOut", labelKey: "status.zoomOut", shortcut: "Ctrl+−", keys: ["mod+-", "mod+shift+-"], always: true, run: () => ctx.zoom(-1) },
         { id: "view.resetZoom", labelKey: "status.resetZoom", shortcut: "Ctrl+0", keys: ["mod+0"], always: true, run: () => ctx.zoom(0) },
+        // Ctrl+0 resets zoom; headings use 1/2/3 and Paragraph has no shortcut.
+        { id: "format.h1", labelKey: "format.heading1", shortcut: "Ctrl+1", keys: ["mod+1"], run: () => ctx.setHeading(1) },
+        { id: "format.h2", labelKey: "format.heading2", shortcut: "Ctrl+2", keys: ["mod+2"], run: () => ctx.setHeading(2) },
+        { id: "format.h3", labelKey: "format.heading3", shortcut: "Ctrl+3", keys: ["mod+3"], run: () => ctx.setHeading(3) },
         { id: "view.refresh", labelKey: "menu.view.refresh", shortcut: "F5", keys: ["f5"], icon: "refresh", always: true, run: () => ctx.rescan() },
 
         // ── Go ────────────────────────────────────────────────────────────────
         { id: "go.toFile", labelKey: "settings.shortcuts.goToFile", shortcut: "Ctrl+P", keys: ["mod+p"], icon: "search", always: true, run: () => ctx.palette("files") },
         { id: "go.commands", labelKey: "settings.shortcuts.commandPalette", shortcut: "Ctrl+Shift+P", keys: ["mod+shift+p"], icon: "command", always: true, run: () => ctx.palette("commands") },
         { id: "go.nextTab", labelKey: "settings.shortcuts.nextTab", shortcut: "Ctrl+Tab", keys: ["mod+tab", "mod+pagedown"], always: true, run: () => ctx.cycleTab(1) },
-        { id: "go.prevTab", labelKey: "menu.go.prevTab", shortcut: "Ctrl+PageUp", keys: ["mod+pageup"], always: true, run: () => ctx.cycleTab(-1) },
+        { id: "go.prevTab", labelKey: "menu.go.prevTab", shortcut: "Ctrl+PageUp", keys: ["mod+pageup", "mod+shift+tab"], always: true, run: () => ctx.cycleTab(-1) },
 
         // ── Help ──────────────────────────────────────────────────────────────
         { id: "help.shortcuts", labelKey: "menu.help.shortcuts", shortcut: "Ctrl+K Ctrl+S", icon: "keyboard", always: true, run: () => ctx.shortcutsDialog() },

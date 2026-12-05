@@ -33,15 +33,15 @@ export function createSettingsPage(ctx) {
 
         // Fonts
         const fontMap = {
-            body: ["font-default-select", "font-default-size"],
-            head: ["font-header-select", "font-header-size"],
-            code: ["font-code-select", "font-code-size"],
+            default: ["font-default-select", "font-default-size", "Inter", 16],
+            header: ["font-header-select", "font-header-size", "Merriweather", 26],
+            code: ["font-code-select", "font-code-size", "JetBrains Mono", 14],
         };
-        for (const [kind, [selectId, sizeId]] of Object.entries(fontMap)) {
+        for (const [key, [selectId, sizeId, fallbackFont, fallbackSize]] of Object.entries(fontMap)) {
             const select = $(selectId);
             const size = $(sizeId);
             if (!select || !size) continue;
-            const font = s[`${kind}_font`] || (kind === "code" ? "JetBrains Mono" : kind === "head" ? "Merriweather" : "Inter");
+            const font = s[`${key}_font`] || fallbackFont;
             if (!Array.from(select.options).some((o) => o.value === font)) {
                 const opt = document.createElement("option");
                 opt.value = font;
@@ -49,7 +49,7 @@ export function createSettingsPage(ctx) {
                 select.insertBefore(opt, select.firstChild);
             }
             select.value = font;
-            size.value = s[`${kind}_font_size`] || (kind === "code" ? 14 : kind === "head" ? 26 : 16);
+            size.value = s[`${key}_font_size`] || fallbackSize;
         }
         updatePreview();
 
@@ -105,9 +105,13 @@ export function createSettingsPage(ctx) {
         if (!preview) return;
         const s = ctx.settings();
         const fallback = { "Source Sans 3": "sans-serif", Georgia: "serif", Merriweather: "Georgia, serif", "JetBrains Mono": "monospace", "Cascadia Code": "monospace", Consolas: "monospace", "Fira Code": "monospace" };
-        for (const [kind, key] of [["body", "body"], ["head", "head"], ["code", "code"]]) {
-            const family = s[`${key}_font`] || (kind === "code" ? "JetBrains Mono" : kind === "head" ? "Merriweather" : "Inter");
-            const size = s[`${key}_font_size`] || (kind === "code" ? 14 : kind === "head" ? 26 : 16);
+        for (const [kind, key, fallbackFont, fallbackSize] of [
+            ["body", "default", "Inter", 16],
+            ["head", "header", "Merriweather", 26],
+            ["code", "code", "JetBrains Mono", 14],
+        ]) {
+            const family = s[`${key}_font`] || fallbackFont;
+            const size = s[`${key}_font_size`] || fallbackSize;
             preview.style.setProperty(`--pf-${kind}`, `"${family}", ${fallback[family] || "sans-serif"}`);
             preview.style.setProperty(`--ps-${kind}`, `${size}px`);
         }
@@ -124,7 +128,17 @@ export function createSettingsPage(ctx) {
     }
 
     // ── Navigation ──
-    $("settings-back").addEventListener("click", () => ctx.close());
+    function closePage() {
+        if (!open) return false;
+        open = false;
+        page.classList.add("hidden");
+        location.hash = previousHash || "";
+        return true;
+    }
+    function closeSettings() {
+        if (closePage()) ctx.close();
+    }
+    $("settings-back").addEventListener("click", closeSettings);
     window.addEventListener("hashchange", () => {
         if (open) route();
     });
@@ -132,11 +146,32 @@ export function createSettingsPage(ctx) {
 
     findInput.addEventListener("input", () => {
         const q = findInput.value.trim().toLowerCase();
-        if (!q) return;
-        const match = sections.find((s) => s.textContent.toLowerCase().includes(q));
-        if (match) {
-            location.hash = match.id;
-            showSection(match.id);
+        let visibleSections = 0;
+        sections.forEach((section) => {
+            let matches = false;
+            section.querySelectorAll(".setting-card").forEach((card) => {
+                const found = !q || card.textContent.toLowerCase().includes(q);
+                card.classList.toggle("hidden", !found);
+                if (found) matches = true;
+            });
+            section.querySelectorAll("h2, p.setting-desc, table").forEach((el) => {
+                el.classList.toggle("hidden", Boolean(q) && !matches);
+            });
+            section.classList.toggle("hidden", Boolean(q) && !matches);
+            if (!section.classList.contains("hidden")) visibleSections += 1;
+        });
+        navLinks.forEach((a) => {
+            const section = sections.find((s) => s.id === a.dataset.sec);
+            a.classList.toggle("hidden", Boolean(q) && section?.classList.contains("hidden"));
+        });
+        const empty = $("settings-find-empty");
+        if (empty) empty.classList.toggle("hidden", !q || visibleSections > 0);
+        if (q && visibleSections) {
+            const first = sections.find((s) => !s.classList.contains("hidden"));
+            if (first) {
+                location.hash = first.id;
+                showSection(first.id);
+            }
         }
     });
 
@@ -166,33 +201,33 @@ export function createSettingsPage(ctx) {
     // ── Fonts ──
     function bindFontSelect(id, key) {
         $(id).addEventListener("change", (e) => {
-            ctx.applyFonts(key, e.target.value, null);
+            ctx.applyFonts(`${key}_font`, e.target.value, null);
             updatePreview();
             ctx.persist();
         });
     }
-    bindFontSelect("font-default-select", "body");
-    bindFontSelect("font-header-select", "head");
-    bindFontSelect("font-code-select", "code");
+    bindFontSelect("font-default-select", "default_font");
+    bindFontSelect("font-header-select", "header_font");
+    bindFontSelect("font-code-select", "code_font");
 
     function bindFontSize(id, key) {
         $(id).addEventListener("change", (e) => {
-            const min = key === "head" ? 14 : 10;
-            const max = key === "head" ? 48 : key === "code" ? 28 : 32;
+            const min = key === "header" ? 14 : 10;
+            const max = key === "header" ? 48 : key === "code" ? 28 : 32;
             const n = Math.max(min, Math.min(max, Number(e.target.value) || min));
             e.target.value = n;
-            ctx.applyFonts(key, null, n);
+            ctx.applyFonts(`${key}_font`, null, n);
             updatePreview();
             ctx.persist();
         });
     }
-    bindFontSize("font-default-size", "body");
-    bindFontSize("font-header-size", "head");
+    bindFontSize("font-default-size", "default");
+    bindFontSize("font-header-size", "header");
     bindFontSize("font-code-size", "code");
 
-    for (const [kind, minusId, plusId] of [["body", "font-default-minus", "font-default-plus"], ["head", "font-header-minus", "font-header-plus"], ["code", "font-code-minus", "font-code-plus"]]) {
+    for (const [kind, minusId, plusId] of [["default", "font-default-minus", "font-default-plus"], ["header", "font-header-minus", "font-header-plus"], ["code", "font-code-minus", "font-code-plus"]]) {
         const step = (delta) => {
-            const input = $(kind === "body" ? "font-default-size" : kind === "head" ? "font-header-size" : "font-code-size");
+            const input = $(`font-${kind}-size`);
             input.value = Math.max(8, Math.min(48, Number(input.value) + delta));
             input.dispatchEvent(new Event("change"));
         };
@@ -293,10 +328,6 @@ export function createSettingsPage(ctx) {
         ctx.onLocaleChanged();
         refresh();
     });
-    $("restart-now").addEventListener("click", () => {
-        ctx.applyLocaleAndReload();
-    });
-
     // ── About ──
     $("copy-version").addEventListener("click", async () => {
         const version = await ctx.getVersion();
@@ -327,17 +358,11 @@ export function createSettingsPage(ctx) {
             route();
             $("settings-back").focus();
         },
-        close() {
-            if (!open) return;
-            open = false;
-            page.classList.add("hidden");
-            location.hash = previousHash || "";
-            ctx.close();
-        },
+        close: closeSettings,
         refresh,
         handleEscape() {
             if (!open) return false;
-            this.close();
+            closeSettings();
             return true;
         },
     };

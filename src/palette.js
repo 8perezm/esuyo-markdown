@@ -96,14 +96,15 @@ export function createPalette(ctx) {
         return ctx.files().map((file, index) => {
             const name = file.name || (file.path || "").split(/[\\/]/).pop() || "";
             const rel = file.relative_path || file.path || "";
+            const path = file.path || rel;
             const nameMatch = fuzzyScore(name, query);
             const pathMatch = fuzzyScore(rel, query);
             if (!nameMatch && !pathMatch) return null;
             const match = nameMatch || pathMatch;
-            const recency = recent.indexOf(file.path || rel);
+            const recency = recent.indexOf(path);
             const recentBoost = recency < 0 ? 0 : 100 - recency;
             return {
-                kind: "file", index, name, rel,
+                kind: "file", index, name, rel, path,
                 score: match.score + recentBoost + (nameMatch ? 5 : 0),
                 indices: nameMatch ? match.indices : [],
             };
@@ -158,7 +159,7 @@ export function createPalette(ctx) {
         close();
         if (item.kind === "command") ctx.runCommand(item.cmd.id);
         else {
-            ctx.recordOpen?.(item.rel || item.name);
+            ctx.recordOpen?.(item.path || item.rel || item.name);
             ctx.openFile(item.index);
         }
     }

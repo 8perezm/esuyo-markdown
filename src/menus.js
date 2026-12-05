@@ -11,8 +11,8 @@ const MENUS = {
     ],
     Edit: [
         "edit.undo", "edit.redo", "-",
-        "edit.cut", "edit.copy", "edit.paste", "edit.selectAll", "-",
-        "edit.find", "edit.replace",
+        "edit.cut", "edit.copy", "edit.paste", "edit.selectAll",
+        // Find lives in the WebView's own Ctrl+F bar; no in-app stub.
     ],
     View: [
         "view.read", "view.edit", "view.source", "-",
@@ -38,6 +38,7 @@ export function createMenuBar(ctx, commands) {
     let openItem = null;
     let invoker = null;
     let openedByHover = false;
+    let mnemonicUsed = false;
 
     bar.innerHTML = "";
     bar.setAttribute("role", "menubar");
@@ -118,20 +119,6 @@ export function createMenuBar(ctx, commands) {
                 sep.className = "menu-sep";
                 sep.setAttribute("role", "separator");
                 menu.appendChild(sep);
-                continue;
-            }
-            if (id === "file.openRecent") {
-                const wrapper = document.createElement("div");
-                wrapper.className = "menu-sub";
-                const parent = makeItem(commands.get(id), inSubmenu);
-                parent.addEventListener("mouseenter", () => showSubmenu(parent, { sub: "recent" }));
-                parent.addEventListener("click", (e) => {
-                    e.stopPropagation();
-                    if (wrapper.querySelector(":scope > .menu")) wrapper.querySelector(":scope > .menu").remove();
-                    else buildRecentSub(wrapper, parent);
-                });
-                wrapper.append(parent);
-                menu.appendChild(wrapper);
                 continue;
             }
             const cmd = commands.get(id);
@@ -237,28 +224,52 @@ export function createMenuBar(ctx, commands) {
         button.setAttribute("role", "menuitem");
         button.setAttribute("aria-haspopup", "menu");
         button.setAttribute("aria-expanded", "false");
-        button.textContent = t("menuBar." + name.toLowerCase());
+        // Let applyTranslations() relabel the top-level buttons whenever the
+        // locale changes, just like the rest of the static shell.
+        button.dataset.i18n = "menuBar." + name.toLowerCase();
+        button.textContent = t(button.dataset.i18n);
         button.addEventListener("click", (e) => {
             e.stopPropagation();
             if (openItem === item && !openedByHover) close();
             else open(name);
         });
         button.addEventListener("mouseenter", () => { if (openItem && openItem !== item) open(name, false, true); });
-        button.addEventListener("keydown", (e) => {
-            if (e.key === "ArrowDown") { e.preventDefault(); open(name, true); }
-            else if (e.key === "ArrowRight") { e.preventDefault(); bar.querySelector(".mb-btn:focus")?.parentElement?.nextElementSibling?.querySelector(".mb-btn")?.focus(); }
-            else if (e.key === "ArrowLeft") { e.preventDefault(); bar.querySelector(".mb-btn:focus")?.parentElement?.previousElementSibling?.querySelector(".mb-btn")?.focus(); }
-        });
         item.appendChild(button);
         bar.appendChild(item);
     }
 
-    bar.addEventListener("keydown", (e) => {
+    function switchMenu(direction) {
         if (!openItem) return;
-        const menu = openItem.querySelector(":scope > .menu");
+        const menus = Array.from(bar.querySelectorAll(".mb-item"));
+        const i = menus.indexOf(openItem);
+        const next = menus[(i + direction + menus.length) % menus.length];
+        close(false);
+        open(next.dataset.menu, true);
+    }
+
+    bar.addEventListener("keydown", (e) => {
+        const active = document.activeElement;
+        if (active?.classList?.contains("mb-btn")) {
+            const name = active.parentElement.dataset.menu;
+            if (e.key === "ArrowDown") { e.preventDefault(); open(name, true); }
+            else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+                e.preventDefault();
+                const buttons = Array.from(bar.querySelectorAll(".mb-btn"));
+                const i = buttons.indexOf(active);
+                const next = buttons[(i + (e.key === "ArrowRight" ? 1 : -1) + buttons.length) % buttons.length];
+                const wasOpen = Boolean(openItem);
+                close(false);
+                next.focus();
+                if (wasOpen) open(next.parentElement.dataset.menu, true);
+            }
+            return;
+        }
+        if (!openItem) return;
+        const inSubmenu = Boolean(active?.closest(".menu-sub"));
+        const menu = active?.closest(".menu") || openItem.querySelector(":scope > .menu");
         if (!menu) return;
         const items = visible(menu);
-        const index = items.indexOf(document.activeElement);
+        const index = items.indexOf(active);
         if (e.key === "ArrowDown") {
             e.preventDefault();
             items[(index + 1) % items.length]?.focus();
@@ -276,15 +287,17 @@ export function createMenuBar(ctx, commands) {
             close();
         } else if (e.key === "ArrowLeft") {
             e.preventDefault();
-            const sub = document.activeElement?.closest(".menu-sub");
-            if (sub && openItem.contains(sub)) hideSubmenu(sub.querySelector(".menu-item"));
-            else close();
+            if (inSubmenu) {
+                const parentBtn = active.closest(".menu-sub").querySelector(":scope > .menu-item");
+                hideSubmenu(parentBtn);
+                parentBtn.focus();
+            } else switchMenu(-1);
         } else if (e.key === "ArrowRight") {
-            const parent = document.activeElement?.closest(".menu-sub");
-            if (parent) {
-                e.preventDefault();
-                showSubmenu(parent.querySelector(".menu-item"), commands.get(parent.querySelector(".menu-item").dataset.cmd), true);
-            }
+            e.preventDefault();
+            const parent = active?.closest(".menu-sub");
+            if (parent) showSubmenu(parent.querySelector(".menu-item"), commands.get(parent.querySelector(".menu-item").dataset.cmd), true);
+            else if (active?.getAttribute("aria-haspopup") === "menu") showSubmenu(active, commands.get(active.dataset.cmd), true);
+            else switchMenu(1);
         }
     });
 
@@ -298,23 +311,31 @@ export function createMenuBar(ctx, commands) {
         isOpen: () => Boolean(openItem),
         focusBar: () => bar.querySelector(".mb-btn")?.focus(),
         handleKey(e) {
-            if (e.altKey && !e.ctrlKey && !e.metaKey) {
+            // Only letter mnemonics on keydown; bare Alt must not cancel
+            // Alt+Tab or Alt+numeric sequences.
+            if (e.altKey && !e.ctrlKey && !e.metaKey && e.key.length === 1) {
                 const map = { KeyF: "File", KeyE: "Edit", KeyV: "View", KeyH: "Help" };
                 const name = map[e.code] || map["Key" + e.key.toUpperCase()];
                 if (name) {
+                    mnemonicUsed = true;
                     e.preventDefault();
                     open(name, true);
-                    return true;
-                }
-                if (e.key === "Alt") {
-                    e.preventDefault();
-                    bar.querySelector(".mb-btn")?.focus();
                     return true;
                 }
             }
             return false;
         },
+        handleAltKeyUp(e) {
+            if (e.key !== "Alt") return false;
+            if (mnemonicUsed) { mnemonicUsed = false; return false; }
+            if (openItem) return false;
+            bar.querySelector(".mb-btn")?.focus();
+            return false;
+        },
         refresh() {
+            bar.querySelectorAll(".mb-btn").forEach((b) => {
+                b.textContent = t("menuBar." + b.parentElement.dataset.menu.toLowerCase());
+            });
             if (!openItem) return;
             const name = openItem.dataset.menu;
             const focused = document.activeElement?.dataset?.cmd;

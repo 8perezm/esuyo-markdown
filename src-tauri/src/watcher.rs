@@ -25,7 +25,7 @@ use std::{
     sync::{Arc, Mutex},
     time::{Duration, Instant},
 };
-use tauri::{AppHandle, Emitter, State};
+use tauri::{AppHandle, Emitter, Manager};
 
 /// The one watcher for the open folder. `None` means nothing is being watched.
 #[derive(Default)]
@@ -312,20 +312,37 @@ fn stop_existing(watchers: &Watchers) {
 }
 
 /// Starts (or replaces) the watcher for `folder_path`.
+///
+/// The blocking setup (stopping the old watcher and walking the tree) runs on
+/// a blocking thread so opening a large folder cannot stall the UI.
 #[tauri::command]
-pub fn start_watching(
+pub async fn start_watching(
     app: AppHandle,
+    folder_path: String,
+    use_gitignore: bool,
+) -> Result<(), String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let watchers = app.state::<Watchers>();
+        let writes = app.state::<SelfWrites>();
+        start_watching_sync(&app, &folder_path, use_gitignore, &watchers, &writes)
+    })
+    .await
+    .map_err(|e| format!("Watcher task failed: {}", e))?
+}
+
+fn start_watching_sync(
+    app: &AppHandle,
     folder_path: &str,
     use_gitignore: bool,
-    watchers: State<'_, Watchers>,
-    writes: State<'_, SelfWrites>,
+    watchers: &Watchers,
+    writes: &SelfWrites,
 ) -> Result<(), String> {
     let root = PathBuf::from(folder_path);
     if !root.is_dir() {
         return Err(format!("Directory not found: {}", folder_path));
     }
 
-    stop_existing(watchers.inner());
+    stop_existing(watchers);
     writes
         .lock()
         .unwrap_or_else(|e| e.into_inner())
@@ -340,7 +357,7 @@ pub fn start_watching(
 
     let callback_app = app.clone();
     let callback_root = root.clone();
-    let callback_writes = writes.inner().clone();
+    let callback_writes = writes.clone();
     let callback_patterns = patterns.clone();
 
     let mut debouncer = new_debouncer(
@@ -397,14 +414,16 @@ pub fn start_watching(
 
 /// Stops the current watcher and forgets any pending self-write markers.
 #[tauri::command]
-pub fn stop_watching(
-    watchers: State<'_, Watchers>,
-    writes: State<'_, SelfWrites>,
-) -> Result<(), String> {
-    stop_existing(watchers.inner());
-    writes
-        .lock()
-        .unwrap_or_else(|e| e.into_inner())
-        .clear();
-    Ok(())
+pub async fn stop_watching(app: AppHandle) -> Result<(), String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let watchers = app.state::<Watchers>();
+        let writes = app.state::<SelfWrites>();
+        stop_existing(&watchers);
+        writes
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .clear();
+    })
+    .await
+    .map_err(|e| format!("Watcher task failed: {}", e))
 }

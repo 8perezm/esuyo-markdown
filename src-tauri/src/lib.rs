@@ -32,6 +32,7 @@ pub struct FolderTabs {
 #[derive(Debug, Serialize, Deserialize, Default)]
 pub struct AppSettings {
     /// Last opened folders, newest first. Capped to 10.
+    #[serde(default)]
     pub recent_folders: Vec<String>,
     /// Tabs last open in each root folder, keyed by normalized folder path.
     #[serde(default)]
@@ -204,11 +205,10 @@ async fn pick_folder(app: tauri::AppHandle) -> Result<Option<String>, String> {
 fn get_settings(app: tauri::AppHandle) -> Result<AppSettings, String> {
     let path = settings_path(&app)?;
     if !path.exists() {
-        return Ok(AppSettings {
-            theme: default_theme(),
-            auto_save: true,
-            ..Default::default()
-        });
+        // Deserializing "{}" applies every #[serde(default)] / default_fn, so a
+        // fresh install gets the same defaults as an old file that is missing
+        // the new fields. Derived Default would yield "", 0 and false.
+        return serde_json::from_str("{}").map_err(|e| format!("Default settings: {}", e));
     }
     let raw = fs::read_to_string(&path).map_err(|e| format!("Read settings: {}", e))?;
     serde_json::from_str(&raw).map_err(|e| format!("Parse settings: {}", e))
@@ -488,12 +488,7 @@ fn rename_file(from: &str, to: &str, writes: State<'_, SelfWrites>) -> Result<()
     }
     let from_normalized = normalize_forward_slashes(from);
     let to_normalized = normalize_forward_slashes(to);
-    let same_path = if cfg!(target_os = "windows") || cfg!(target_os = "macos") {
-        from_normalized.eq_ignore_ascii_case(&to_normalized)
-    } else {
-        from_normalized == to_normalized
-    };
-    if same_path {
+    if from_normalized == to_normalized {
         return Err("Source and destination are the same file".into());
     }
     let source = Path::new(from);
@@ -501,10 +496,51 @@ fn rename_file(from: &str, to: &str, writes: State<'_, SelfWrites>) -> Result<()
         return Err(format!("File not found: {}", from));
     }
     let destination = Path::new(to);
-    if destination.exists() {
+    let name = destination
+        .file_name()
+        .and_then(|n| n.to_str())
+        .ok_or_else(|| "The destination file name is not valid UTF-8".to_string())?;
+    let extension = Path::new(name)
+        .extension()
+        .and_then(|e| e.to_str())
+        .unwrap_or("")
+        .to_ascii_lowercase();
+    if extension != "md" && extension != "markdown" {
+        return Err("A markdown file must keep a .md extension".into());
+    }
+    let stem = name.split('.').next().unwrap_or(name).trim_end_matches([' ', '.']);
+    if cfg!(target_os = "windows") {
+        let upper = stem.to_ascii_uppercase();
+        let device = upper.split('.').next().unwrap_or(&upper);
+        let numeric = device.len() == 4
+            && (device.starts_with("COM") || device.starts_with("LPT"))
+            && device.as_bytes()[3].is_ascii_digit()
+            && device.as_bytes()[3] != b'0';
+        if ["CON", "PRN", "AUX", "NUL"].contains(&device) || numeric {
+            return Err("That file name is reserved on Windows".into());
+        }
+    }
+    // A case-only rename is legitimate. On case-insensitive filesystems the
+    // destination "exists" (it is the source), so go through a temporary name.
+    let case_only = from_normalized.eq_ignore_ascii_case(&to_normalized);
+    if destination.exists() && !case_only {
         return Err(format!("A file or folder already exists at: {}", to));
     }
-    fs::rename(source, destination).map_err(|e| format!("Failed to rename file: {}", e))?;
+    if case_only {
+        let parent = destination.parent().unwrap_or_else(|| Path::new(""));
+        let stamp = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_nanos())
+            .unwrap_or(0);
+        let temp = parent.join(format!(".esuyo-rename-{}-{}", std::process::id(), stamp));
+        fs::rename(source, &temp).map_err(|e| format!("Failed to rename file: {}", e))?;
+        if let Err(e) = fs::rename(&temp, destination) {
+            let _ = fs::rename(&temp, source);
+            return Err(format!("Failed to rename file: {}", e));
+        }
+    } else {
+        fs::rename(source, destination).map_err(|e| format!("Failed to rename file: {}", e))?;
+    }
     // Silence both the removal of the old path and the creation of the new one.
     forget_path(source, &writes);
     remember_removed(source, &writes);
@@ -581,7 +617,7 @@ fn reveal_in_explorer(path: &str) -> Result<(), String> {
     if cfg!(target_os = "windows") {
         let windows_path = path.replace('/', "\\");
         let _child = std::process::Command::new("explorer")
-            .arg(format!("/select,{}", windows_path))
+            .arg(format!("/select,\"{}\"", windows_path))
             .spawn()
             .map_err(|e| format!("Failed to open File Explorer: {}", e))?;
         Ok(())
@@ -650,10 +686,21 @@ fn restore_from_trash(
         .collect();
 
     if matches.is_empty() {
+        // Only fall back to a name match within the same parent folder. Restoring
+        // every item with that name from anywhere would overwrite unrelated files.
         if let Some(file_name) = Path::new(target).file_name().and_then(|n| n.to_str()) {
+            let parent = Path::new(target).parent();
             matches = items
                 .iter()
                 .filter(|item| item.name.eq_ignore_ascii_case(file_name))
+                .filter(|item| {
+                    parent
+                        .map(|p| {
+                            normalize_forward_slashes(&item.original_parent.to_string_lossy())
+                                .eq_ignore_ascii_case(&normalize_forward_slashes(&p.to_string_lossy()))
+                        })
+                        .unwrap_or(false)
+                })
                 .cloned()
                 .collect();
         }
@@ -666,7 +713,11 @@ fn restore_from_trash(
         ));
     }
 
-    trash::os_limited::restore_all(matches)
+    // Restore exactly one item, the most recently deleted. Restoring several
+    // items that share an original path fails with RestoreTwins anyway.
+    matches.sort_by_key(|item| item.time_deleted);
+    let item = matches.pop().unwrap();
+    trash::os_limited::restore_all(vec![item])
         .map_err(|e| format!("Failed to restore file from the Recycle Bin: {}", e))?;
     remember_file(Path::new(&normalized_target), &writes);
     Ok(())

@@ -124,8 +124,10 @@
                     <p class="hint" data-i18n="empty.noFolderHint">Click "Open Folder" to browse for a directory
                         containing markdown files.</p>
                 </div>
-                <ul id="file-list" class="hidden"></ul>
-                <ul id="file-tree" class="hidden"></ul>
+                <ul id="file-list" class="hidden" role="listbox" data-i18n-aria-label="sidebar.files"
+                    aria-label="Files"></ul>
+                <ul id="file-tree" class="hidden" role="tree" data-i18n-aria-label="sidebar.files"
+                    aria-label="Files"></ul>
                 <div id="outline-list" class="outline-list hidden"></div>
             </div>
         </aside>
@@ -157,7 +159,8 @@
             </div>
             <div id="markdown-viewer" class="hidden">
                 <div id="editor-bar">
-                    <nav id="breadcrumbs" class="crumbs" aria-label="File location"></nav>
+                    <nav id="breadcrumbs" class="crumbs" data-i18n-aria-label="breadcrumbs.ariaLabel"
+                        aria-label="File location"></nav>
                     <div id="mode-switch" class="segmented" role="radiogroup" data-i18n-aria-label="mode.group"
                         aria-label="Document mode">
                         <button type="button" role="radio" data-mode="read" aria-checked="true"
@@ -242,26 +245,6 @@
                 <div class="spinner"></div>
                 <p data-i18n="loading.scanning">Scanning folder...</p>
             </div>
-            <div id="infobar" class="infobar hidden" role="status"></div>
-
-            <div id="confirm-overlay" class="confirm-overlay hidden" role="dialog" aria-modal="true"
-                aria-labelledby="confirm-title">
-                <div class="confirm-panel">
-                    <div class="confirm-header">
-                        <h2 id="confirm-title"></h2>
-                    </div>
-                    <div class="confirm-body">
-                        <p id="confirm-message"></p>
-                        <p class="confirm-file-name"><strong id="confirm-file-name"></strong></p>
-                    </div>
-                    <div class="confirm-actions">
-                        <button id="confirm-delete-btn" class="btn btn-danger"
-                            data-i18n="dialog.recycle.confirm">Move to Recycle Bin</button>
-                        <button id="confirm-cancel-btn" class="btn btn-cancel-confirm"
-                            data-i18n="action.cancel">Cancel</button>
-                    </div>
-                </div>
-            </div>
             <div id="dirty-overlay" class="confirm-overlay hidden" role="dialog" aria-modal="true"
                 aria-labelledby="dirty-title">
                 <div class="confirm-panel dirty-panel">
@@ -317,7 +300,8 @@
 
             <!-- ══ Settings page ══ -->
             <div id="settings-page" class="settings-page hidden">
-                <nav class="settings-nav" aria-label="Settings categories">
+                <nav class="settings-nav" data-i18n-aria-label="settings.nav.ariaLabel"
+                    aria-label="Settings categories">
                     <button id="settings-back" class="settings-back" data-i18n-title="settings.back"
                         title="Back to documents">
                         <span data-icon="arrow-left"></span>
@@ -344,6 +328,7 @@
                 </nav>
                 <div id="settings-content" class="settings-content">
                     <div class="settings-inner">
+                        <p id="settings-find-empty" class="setting-desc hidden" data-i18n="settings.findEmpty">No settings match your search.</p>
                         <section id="appearance">
                             <h1 data-i18n="settings.nav.appearance">Appearance</h1>
                             <div class="setting-card setting-card-top">
@@ -467,12 +452,12 @@
                                         </span>
                                     </div>
                                 </div>
-                                <div class="font-preview" aria-label="Font preview">
+                                <div class="font-preview" data-i18n-aria-label="settings.fontPreview"
+                                    aria-label="Preview">
                                     <div class="preview-cap" data-i18n="settings.fontPreview">Preview</div>
-                                    <div id="preview-heading" class="preview-h">London, United Kingdom</div>
-                                    <div id="preview-body" class="preview-p">London is the capital of the United
-                                        Kingdom and one of the world's most influential cities.</div>
-                                    <div id="preview-code" class="preview-c">const city = "London";</div>
+                                    <div id="preview-heading" class="preview-h" data-i18n="settings.fontPreviewHeading">London, United Kingdom</div>
+                                    <div id="preview-body" class="preview-p" data-i18n="settings.fontPreviewBody">London is the capital of the United Kingdom and one of the world's most influential cities.</div>
+                                    <div id="preview-code" class="preview-c" data-i18n="settings.fontPreviewCode">const city = "London";</div>
                                 </div>
                             </div>
                         </section>
@@ -596,7 +581,7 @@
                                         <button type="button" role="radio" data-heading-style="atx"
                                             aria-checked="true">#</button>
                                         <button type="button" role="radio" data-heading-style="setext"
-                                            aria-checked="false">Setext</button>
+                                            aria-checked="false" data-i18n="settings.headingStyleSetext">Setext</button>
                                     </div>
                                 </div>
                             </div>
@@ -662,18 +647,10 @@
                                 <span data-icon="globe"></span>
                                 <div class="setting-text">
                                     <div class="setting-title" data-i18n="settings.displayLanguage">Display language</div>
-                                    <div class="setting-desc" data-i18n="settings.languageHint">Changes take effect after
-                                        the app reloads.</div>
+                                    <div class="setting-desc" data-i18n="settings.languageHint">Changes apply immediately.</div>
                                 </div>
                                 <select id="language-select" class="setting-select"
                                     data-i18n-aria-label="settings.displayLanguage" aria-label="Display language"></select>
-                            </div>
-                            <div id="lang-bar" class="setting-infobar hidden">
-                                <span data-icon="info"></span>
-                                <span class="setting-info-msg" data-i18n="settings.restartInfo">Restart Esuyo Markdown to
-                                    finish changing the language.</span>
-                                <button type="button" class="btn" id="restart-now"
-                                    data-i18n="settings.restartNow">Restart now</button>
                             </div>
                         </section>
 
