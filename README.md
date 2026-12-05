@@ -19,15 +19,18 @@ Esuyo Markdown is a desktop app for people who keep notes, docs, or wikis as Mar
 
 - Open any folder and browse all `.md` and `.markdown` files recursively, as a flat list or a collapsible folder tree (with an option to show folders that contain no Markdown)
 - Clean rendered reading view with syntax-highlighted code blocks and GFM tables
-- Rich-text editing (bold, lists, tables, code) plus a raw Markdown source mode
-- Tabs: clicking a file opens it in a tab (filename + × to close); unsaved drafts are kept per tab, and the tabs last open in each project are restored when you reopen that folder
-- New file, Save, Save As, and Delete (deleted files go to the Recycle Bin / Trash)
+- **Read · Edit · Source** modes per tab: files open in Read mode by default, rich-text editing keeps its formatting bar, and switching back to Read preserves unsaved drafts
+- Status bar with save state, auto-save, word count, line endings, and zoom controls
+- Auto-save roughly 1.5 s after the last edit (or on a fixed interval), in Edit and Source modes
+- Tabs: clicking a file opens it in a tab (dirty tabs show a dot that turns into × on hover); middle-click closes a tab, and the tab menu offers Close others / Close to the right / Copy path / Reveal in File Explorer. Tabs are restored per folder
+- Sidebar folder switcher, Files / Outline switch, file filter (matches names and paths), and keyboard-navigable tree
+- New file, rename (inline), duplicate, Save, Save As, and Delete to the Recycle Bin / Trash with an **Undo** toast
 - Switching projects (or quitting) offers to save any unsaved tabs first
-- Light and dark themes with customizable body, heading, and code fonts and sizes
+- A full Settings page (with find-as-you-type) for theme (System / Light / Dark), page width, zoom, fonts, editor behaviour, file discovery, language, and shortcuts
 - Respects `.gitignore` (toggleable) and skips folders like `node_modules` and `.git`
 - Collapsible sidebar, recent-folders menu, and persistent settings
-- Keyboard navigation: `↑` / `↓` to move between files, `Ctrl/⌘ + N` for new file, `Ctrl/⌘ + S` to save while editing, `Ctrl/⌘ + W` to close a tab, `Ctrl/⌘ + Tab` to switch tabs
-- Fully offline except Google Fonts loading, no accounts, no telemetry
+- Keyboard navigation: `↑` / `↓` in the tree move between rows, `Ctrl/⌘ + N` for new file, `Ctrl/⌘ + S` to save, `Ctrl/⌘ + W` to close a tab, `Ctrl/⌘ + Tab` to switch tabs, `Ctrl/⌘ + E` to toggle Read / Edit, `Ctrl/⌘ + /` for Source, `Ctrl/⌘ + ,` for Settings
+- Fully offline for the default fonts; optional Google Fonts only when you pick one, no accounts, no telemetry
 
 ## Prerequisites
 
@@ -55,34 +58,34 @@ Want to try it with sample content? This repo ships a `sample/` folder with 11 M
 
 No environment variables or config files are required. Everything is set inside the app:
 
-- **Open Settings** from the `···` menu → **Settings**.
-- **Appearance:** switch Light / Dark with the sun/moon button in the sidebar header, or from Settings.
-- **Fonts:** pick Body, Heading, and Code fonts (Google Fonts) plus sizes. Font files load from Google Fonts, so an internet connection is needed for non-system fonts.
-- **File Discovery:** `Use .gitignore` (on by default), uncheck to also list Markdown files inside ignored folders such as `node_modules`.
-- Settings (theme, fonts, recent folders) are stored locally in `settings.json` in your OS app-data directory and never leave your device.
+- **Open Settings** from the `···` menu → **Settings**, or press `Ctrl/⌘ + ,`. The page has sections for Appearance, Editing, Files & folders, Language, Keyboard shortcuts, and About; use the back button or `Esc` to return to the document.
+- **Appearance:** choose System (the default), Light, or Dark; set page width, default zoom, and font families/sizes with a live preview. The bundled default fonts (Inter, Merriweather, JetBrains Mono) work offline; optional Google Fonts load only when you pick one.
+- **Editing:** choose whether files open in Read or Edit mode, toggle auto-save and its timing, spell check, the formatting bar, and Markdown bullet/emphasis/heading style.
+- **File Discovery:** `Use .gitignore` (on by default), uncheck to also list Markdown files inside ignored folders such as `node_modules`. `Show all folders` and `Restore tabs on reopen` are in the same section.
+- Settings (theme, fonts, recent folders) are stored locally in `settings.json` in your OS app-data directory and never leave your device. Settings apply immediately — there is no Save button.
 
 ## Quick Start / Usage
 
-1. Click **Open Folder** in the sidebar (or `···` → **Open Folder**) and pick a directory containing Markdown files.
-2. Browse files in the left sidebar; click one to open it in a tab. Use `↑` / `↓` to move between files. Each tab keeps its own edits until you save or close it; closing a tab with unsaved changes offers Save / Discard / Cancel. Switch between the flat list and the folder tree with the two buttons above the file list; in tree view, **All folders** also shows directories without Markdown files. Right-click a folder and choose **New markdown file here** to create a file in it.
-3. Click **Edit** (top-right of the reading view) to edit in rich text. Check **Source** to edit raw Markdown instead; uncheck to return to rich text.
-4. Click **Save** (or `Ctrl/⌘ + S`) to write back to disk, **Save As** from the `···` menu to save a copy, or **Cancel** to discard changes.
-5. Click **New File** (`···` → **New File**, or `Ctrl/⌘ + N`) to create a file, or the trash icon to delete the current file (it moves to the Recycle Bin / Trash, not permanent delete).
-6. Use the sidebar toggle to collapse the file list, and the reload button to re-scan the folder after external changes.
+1. Click **Open Folder** from the folder switcher in the sidebar (or `···` → **Open Folder**) and pick a directory containing Markdown files.
+2. Browse files in the left sidebar; click one to open it in a tab. In the tree, `↑` / `↓` move between rows, `←` / `→` collapse / expand folders, `Enter` opens a file, `F2` renames it and `Del` deletes it. Switch the sidebar between **Files** and **Outline**, and filter the file list with the search box (`Ctrl/⌘ + Shift + F`); `Esc` clears the filter. Use the `···` view-options menu to switch between flat list and tree, show all folders, or toggle `.gitignore`.
+3. Files open in **Read** mode. Switch to **Edit** (`Ctrl/⌘ + E`) for rich text with a formatting bar, or **Source** (`Ctrl/⌘ + /`) for raw Markdown. Going back to Read keeps your edits; use **Revert** from the `···` menu to discard them.
+4. Click **Save** (or `Ctrl/⌘ + S`) to write back to disk, or **Save As** (`Ctrl/⌘ + Shift + S`) to save a copy. With auto-save on, edits are written automatically shortly after you stop typing.
+5. Click **New File** (`···` → **New File**, or `Ctrl/⌘ + N`) to create a file and rename it inline. Right-click a file to Rename, Duplicate, Copy path, Reveal in File Explorer, or Move to Recycle Bin. After a delete, use **Undo** in the toast to restore it.
+6. Use the sidebar toggle to collapse the file list, and press `F5` to re-scan the folder after external changes.
 
 ## Troubleshooting / FAQ
 
 **No files listed after opening a folder?**
-The folder may only contain Markdown inside ignored directories. Uncheck `Use .gitignore` in Settings, or press the reload button in the sidebar header.
+The folder may only contain Markdown inside ignored directories. Uncheck `Use .gitignore` in Settings, or press `F5` to re-scan.
 
 **My code blocks look plain?**
 The language is auto-detected; blocks without a language tag (bare ` ``` `) render as plaintext. Add a language (e.g. ` ```js `) for highlighting.
 
 **I deleted a file by accident, is it gone?**
-No. Delete moves the file to your OS Recycle Bin / Trash. Restore it from there.
+No. Delete moves the file to your OS Recycle Bin / Trash; the toast offers **Undo** for a short time, and you can always restore it from the Recycle Bin.
 
 **Fonts don't change / look wrong offline?**
-Custom fonts load from Google Fonts (`fonts.googleapis.com`). Offline, the app falls back to system fonts. Pick a system font or reconnect to apply web fonts.
+The bundled defaults (Inter, Merriweather, JetBrains Mono) render offline. Only fonts you pick from the Google Fonts list need a connection; offline the app quietly falls back to the bundled or system font.
 
 **Does the app upload my notes anywhere?**
 No. Files and settings stay on your disk. The only network request is font loading. See `PRIVACY.md`.

@@ -13,172 +13,93 @@
     <div id="app">
         <aside id="sidebar">
             <div id="sidebar-header">
-                <div id="app-title-row">
-                    <div id="header-actions">
-                        <button id="menu-btn" class="icon-btn" data-i18n-title="menu.tooltip"
-                            data-i18n-aria-label="menu.tooltip" title="Menu" aria-label="Menu">
-                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                                <circle cx="3" cy="8" r="1.5" fill="currentColor" />
-                                <circle cx="8" cy="8" r="1.5" fill="currentColor" />
-                                <circle cx="13" cy="8" r="1.5" fill="currentColor" />
-                            </svg>
-                        </button>
-                        <button id="theme-toggle" class="icon-btn" title="Theme" aria-label="Theme">
-                            <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                                <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.5" fill="none" />
-                                <path
-                                    d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.41 1.41M11.54 11.54l1.41 1.41M3.05 12.95l1.41-1.41M11.54 4.46l1.41-1.41"
-                                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-                            </svg>
-                            <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 16 16" fill="none"
-                                style="display:none">
-                                <path
-                                    d="M13 9.5A5.5 5.5 0 016.5 3a.5.5 0 00-.7-.5 6.5 6.5 0 109.7 6.5.5.5 0 00-.5-.7 5.5 5.5 0 00-2-1.8z"
-                                    fill="currentColor" />
-                            </svg>
-                        </button>
-                        <button id="new-file-btn" class="icon-btn" data-i18n-title="file.newTooltip"
-                            data-i18n-aria-label="file.newTooltip" title="New file" aria-label="New file"
-                            style="display:none">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
-                                <polyline points="14 2 14 8 20 8" />
-                                <line x1="12" y1="12" x2="12" y2="18" />
-                                <line x1="9" y1="15" x2="15" y2="15" />
-                            </svg>
-                        </button>
-                        <button id="reload-btn" class="icon-btn" data-i18n-title="folder.reload"
-                            data-i18n-aria-label="folder.reload" title="Reload folder" aria-label="Reload folder"
-                            style="display:none">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
-                                <path d="M21 3v5h-5" />
-                                <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
-                                <path d="M3 21v-5h5" />
-                            </svg>
-                        </button>
-                    </div>
+                <div class="sb-head">
+                    <button id="folder-switch" class="folder-switch" data-i18n-title="folder.switch"
+                        data-i18n-aria-label="folder.switch" title="Switch folder" aria-label="Switch folder"
+                        aria-haspopup="menu" aria-expanded="false">
+                        <span class="folder-switch-icon" data-icon="folder"></span>
+                        <span id="folder-switch-name" class="folder-switch-name"></span>
+                        <span class="folder-switch-chev" data-icon="chevron-down"></span>
+                    </button>
+                    <button id="new-file-btn" class="icon-btn" data-i18n-title="file.newTooltip"
+                        data-i18n-aria-label="file.newTooltip" title="New file" aria-label="New file"
+                        style="display:none">
+                        <span data-icon="file-plus"></span>
+                    </button>
+                    <button id="collapse-all-btn" class="icon-btn" data-i18n-title="sidebar.collapseAll"
+                        data-i18n-aria-label="sidebar.collapseAll" title="Collapse all folders"
+                        aria-label="Collapse all folders">
+                        <span data-icon="collapse"></span>
+                    </button>
+                    <button id="sidebar-more-btn" class="icon-btn" data-i18n-title="sidebar.viewOptions"
+                        data-i18n-aria-label="sidebar.viewOptions" title="View options" aria-label="View options"
+                        aria-haspopup="menu" aria-expanded="false">
+                        <span data-icon="more"></span>
+                    </button>
                 </div>
-                <button id="open-folder-btn" class="btn-primary">
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                        <path
-                            d="M2 4.5V12A1.5 1.5 0 003.5 13.5h9A1.5 1.5 0 0014 12V5.5A1.5 1.5 0 0012.5 4H8.707l-1-1H3.5A1.5 1.5 0 002 4.5z"
-                            stroke="currentColor" stroke-width="1.5" fill="none" />
-                    </svg>
-                    <span data-i18n="folder.open">Open Folder</span>
-                </button>
-                <div id="menu-dropdown" class="menu-dropdown hidden" role="menu" data-i18n-aria-label="menu.tooltip"
-                    aria-label="Menu">
-                    <button type="button" role="menuitem" id="menu-save-item" class="menu-item hidden"
-                        data-action="save">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
-                            <polyline points="17,21 17,13 7,13 7,21" />
-                            <polyline points="7,3 7,8 15,8" />
-                        </svg>
-                        <span data-i18n="action.save">Save</span>
-                    </button>
-                    <button type="button" role="menuitem" id="menu-save-as-item" class="menu-item hidden"
-                        data-action="save-as">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
-                            <polyline points="17,21 17,13 7,13 7,21" />
-                            <polyline points="7,3 7,8 15,8" />
-                            <path d="M12 13v8" />
-                            <path d="M9 16h6" />
-                        </svg>
-                        <span data-i18n="action.saveAs">Save As</span>
-                    </button>
-                    <div id="menu-edit-divider" class="menu-divider hidden"></div>
-                    <button type="button" role="menuitem" id="menu-new-file-item" class="menu-item"
-                        data-action="new-file">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
-                            <polyline points="14 2 14 8 20 8" />
-                            <line x1="12" y1="12" x2="12" y2="18" />
-                            <line x1="9" y1="15" x2="15" y2="15" />
-                        </svg>
-                        <span data-i18n="file.new">New File</span>
-                    </button>
-                    <button type="button" role="menuitem" id="menu-open-folder-item" class="menu-item hidden"
+                <div id="folder-menu" class="menu-dropdown hidden" role="menu" data-i18n-aria-label="folder.switch"
+                    aria-label="Switch folder">
+                    <button type="button" role="menuitem" id="menu-open-folder-item" class="menu-item"
                         data-action="open-folder">
-                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-                            <path
-                                d="M2 4.5V12A1.5 1.5 0 003.5 13.5h9A1.5 1.5 0 0014 12V5.5A1.5 1.5 0 0012.5 4H8.707l-1-1H3.5A1.5 1.5 0 002 4.5z"
-                                stroke="currentColor" stroke-width="1.5" fill="none" />
-                        </svg>
+                        <span data-icon="folder"></span>
                         <span data-i18n="folder.open">Open Folder</span>
+                        <kbd>Ctrl+O</kbd>
                     </button>
-                    <button type="button" role="menuitem" id="menu-settings-item" class="menu-item"
-                        data-action="settings">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="3" />
-                            <path
-                                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-                        </svg>
-                        <span data-i18n="settings.title">Settings</span>
+                    <button type="button" role="menuitem" id="menu-close-folder-item" class="menu-item"
+                        data-action="close-folder">
+                        <span data-icon="x"></span>
+                        <span data-i18n="folder.close">Close folder</span>
                     </button>
                     <div class="menu-divider"></div>
                     <div class="menu-section-title" data-i18n="menu.recentFolders">Recent Folders</div>
                     <ul id="recent-folders-list" class="recent-list" role="group">
                         <li class="recent-empty" data-i18n="menu.noRecentFolders">No recent folders</li>
                     </ul>
+                </div>
+                <div id="sidebar-options-menu" class="menu-dropdown hidden" role="menu"
+                    data-i18n-aria-label="sidebar.viewOptions" aria-label="View options">
+                    <button type="button" role="menuitem" id="view-list-item" class="menu-item" data-view="list">
+                        <span data-icon="files"></span>
+                        <span data-i18n="view.flatList">Flat list</span>
+                    </button>
+                    <button type="button" role="menuitem" id="view-tree-item" class="menu-item" data-view="tree">
+                        <span data-icon="outline"></span>
+                        <span data-i18n="view.treeView">Tree view</span>
+                    </button>
                     <div class="menu-divider"></div>
-                    <button type="button" role="menuitem" id="menu-about-item" class="menu-item" data-action="about">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="10" />
-                            <line x1="12" y1="16" x2="12" y2="12" />
-                            <line x1="12" y1="8" x2="12.01" y2="8" />
-                        </svg>
-                        <span data-i18n="about.title">About</span>
+                    <button type="button" role="menuitem" id="tree-all-dirs-item" class="menu-item checkbox-item"
+                        aria-checked="false">
+                        <span data-i18n="view.allDirs">All folders</span>
+                    </button>
+                    <button type="button" role="menuitem" id="use-gitignore-item" class="menu-item checkbox-item"
+                        aria-checked="true">
+                        <span data-i18n="settings.useGitignore">Use .gitignore</span>
                     </button>
                 </div>
+                <div id="sb-tabs" class="sb-tabs" role="tablist" data-i18n-aria-label="sidebar.files"
+                    aria-label="Sidebar view">
+                    <button type="button" class="sb-tab" role="tab" id="sb-tab-files" aria-selected="true"
+                        data-pane="files">
+                        <span data-icon="files"></span>
+                        <span data-i18n="sidebar.files">Files</span>
+                    </button>
+                    <button type="button" class="sb-tab" role="tab" id="sb-tab-outline" aria-selected="false"
+                        data-pane="outline">
+                        <span data-icon="outline"></span>
+                        <span data-i18n="sidebar.outline">Outline</span>
+                    </button>
+                </div>
+                <label id="filter-wrap" class="filter">
+                    <span data-icon="filter"></span>
+                    <input id="sidebar-filter" type="search" data-i18n-placeholder="filter.placeholder"
+                        data-i18n-aria-label="filter.placeholder" placeholder="Filter files" aria-label="Filter files"
+                        autocomplete="off" />
+                    <kbd>Ctrl+Shift+F</kbd>
+                </label>
             </div>
             <div id="current-folder-bar" class="hidden" tabindex="-1">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <path
-                        d="M2 4.5V12A1.5 1.5 0 003.5 13.5h9A1.5 1.5 0 0014 12V5.5A1.5 1.5 0 0012.5 4H8.707l-1-1H3.5A1.5 1.5 0 002 4.5z"
-                        stroke="currentColor" stroke-width="1.5" fill="none" />
-                </svg>
+                <span data-icon="folder"></span>
                 <span id="current-folder-name"></span>
-            </div>
-            <div id="file-view-bar" class="hidden">
-                <div class="view-toggle" role="group" data-i18n-aria-label="view.group" aria-label="File navigation view">
-                    <button type="button" id="view-list-btn" class="view-toggle-btn" data-i18n-title="view.flatList"
-                        data-i18n-aria-label="view.flatList" title="Flat list" aria-label="Flat list" aria-pressed="true">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="8" y1="6" x2="21" y2="6" />
-                            <line x1="8" y1="12" x2="21" y2="12" />
-                            <line x1="8" y1="18" x2="21" y2="18" />
-                            <line x1="3" y1="6" x2="3.01" y2="6" />
-                            <line x1="3" y1="12" x2="3.01" y2="12" />
-                            <line x1="3" y1="18" x2="3.01" y2="18" />
-                        </svg>
-                    </button>
-                    <button type="button" id="view-tree-btn" class="view-toggle-btn" data-i18n-title="view.treeView"
-                        data-i18n-aria-label="view.treeView" title="Tree view" aria-label="Tree view" aria-pressed="false">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M3 4v6a2 2 0 0 0 2 2h5" />
-                            <path d="M3 20v-4a2 2 0 0 1 2-2" />
-                            <rect x="10" y="9" width="11" height="6" rx="1" />
-                            <line x1="13" y1="12" x2="18" y2="12" />
-                        </svg>
-                    </button>
-                </div>
-                <label id="tree-all-dirs" class="tree-all-dirs hidden" data-i18n-title="view.allDirsTooltip"
-                    title="Show folders without markdown files">
-                    <input type="checkbox" id="tree-all-dirs-checkbox" />
-                    <span data-i18n="view.allDirs">All folders</span>
-                </label>
             </div>
             <div id="file-list-container">
                 <div id="empty-state" class="empty-state">
@@ -188,70 +109,116 @@
                 </div>
                 <ul id="file-list" class="hidden"></ul>
                 <ul id="file-tree" class="hidden"></ul>
+                <div id="outline-list" class="outline-list hidden"></div>
             </div>
         </aside>
         <button id="sidebar-toggle" class="sidebar-toggle" data-i18n-title="sidebar.toggle"
             data-i18n-aria-label="sidebar.toggle" title="Toggle sidebar" aria-label="Toggle sidebar">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <rect x="1" y="2" width="14" height="12" rx="1.5" stroke="currentColor" stroke-width="1.5"
-                    fill="none" />
-                <line x1="5.5" y1="2" x2="5.5" y2="14" stroke="currentColor" stroke-width="1.5" />
-            </svg>
+            <span data-icon="plus"></span>
         </button>
         <main id="content">
-            <div id="tab-bar" class="hidden" role="tablist" data-i18n-aria-label="tabs.ariaLabel" aria-label="Open files"></div>
-            <div id="welcome" class="welcome">
-                <h2 data-i18n="welcome.title">Welcome to Esuyo Markdown</h2>
-                <p data-i18n="welcome.hint">Open a folder to browse and read markdown files.</p>
+            <div id="tab-bar" class="hidden" role="tablist" data-i18n-aria-label="tabs.ariaLabel"
+                aria-label="Open files"></div>
+            <div id="welcome" class="start-page hidden">
+                <div class="start-inner">
+                    <h1 data-i18n="welcome.title">Welcome to Esuyo Markdown</h1>
+                    <p class="start-sub" data-i18n="start.subtitle">Open a folder to browse and read Markdown files.</p>
+                    <div class="start-grid">
+                        <section>
+                            <h2 data-i18n="start.openFolder">Open folder…</h2>
+                            <button id="start-open-folder" class="btn btn-primary">
+                                <span data-icon="folder"></span>
+                                <span data-i18n="folder.open">Open Folder</span>
+                            </button>
+                            <h2 data-i18n="start.recent">Recent folders</h2>
+                            <ul id="start-recent-list" class="recent-list"></ul>
+                        </section>
+                        <section>
+                            <h2 data-i18n="start.tips">Tips</h2>
+                            <p data-i18n="start.tip1">Press Ctrl+E to edit and Ctrl+/ to see the source.</p>
+                            <p data-i18n="start.tip2">Press Ctrl+P to jump to any file.</p>
+                            <p data-i18n="start.tip3">Right-click a file for more actions.</p>
+                        </section>
+                    </div>
+                </div>
             </div>
             <div id="markdown-viewer" class="hidden">
                 <div id="editor-bar">
-                    <span id="current-file-path" class="file-path"></span>
-                    <label id="source-checkbox-label" class="checkbox-label source-toggle" style="display:none">
-                        <input type="checkbox" id="source-checkbox" />
-                        <span data-i18n="editor.source">Source</span>
-                    </label>
-                    <button id="delete-file-btn" class="btn delete-btn" data-i18n-title="file.delete"
-                        data-i18n-aria-label="file.delete" title="Delete file" aria-label="Delete file"
-                        style="display:none">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="3 6 5 6 21 6" />
-                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                            <line x1="10" y1="11" x2="10" y2="17" />
-                            <line x1="14" y1="11" x2="14" y2="17" />
-                        </svg>
-                    </button>
-                    <div id="edit-actions" class="edit-actions">
-                        <button id="cancel-btn" class="btn btn-cancel" data-i18n-title="action.cancel"
-                            data-i18n-aria-label="action.cancel" title="Cancel" aria-label="Cancel">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M18 6 6 18M6 6l12 12" />
-                            </svg>
-                            <span data-i18n="action.cancel">Cancel</span>
+                    <nav id="breadcrumbs" class="crumbs" aria-label="File location"></nav>
+                    <div id="mode-switch" class="segmented" role="radiogroup" data-i18n-aria-label="mode.group"
+                        aria-label="Document mode">
+                        <button type="button" role="radio" data-mode="read" aria-checked="true"
+                            data-i18n-title="mode.read">
+                            <span data-icon="eye"></span>
+                            <span data-i18n="mode.read">Read</span>
                         </button>
-                        <button id="save-btn" class="btn btn-save" data-i18n-title="action.save"
-                            data-i18n-aria-label="action.save" title="Save" aria-label="Save">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M20 6 9 17l-5-5" />
-                            </svg>
-                            <span data-i18n="action.save">Save</span>
+                        <button type="button" role="radio" data-mode="edit" aria-checked="false"
+                            data-i18n-title="mode.edit">
+                            <span data-icon="pencil"></span>
+                            <span data-i18n="mode.edit">Edit</span>
+                        </button>
+                        <button type="button" role="radio" data-mode="source" aria-checked="false"
+                            data-i18n-title="mode.source">
+                            <span data-icon="code"></span>
+                            <span data-i18n="mode.source">Source</span>
                         </button>
                     </div>
-                    <button id="edit-toggle-btn" class="btn edit-toggle" data-i18n-title="editor.edit"
-                        data-i18n-aria-label="editor.edit" title="Toggle edit mode" aria-label="Toggle edit mode">
-                        <svg id="edit-icon-pen" width="14" height="14" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
-                        </svg>
-                        <span data-i18n="editor.edit">Edit</span>
+                    <button id="doc-more-btn" class="icon-btn" data-i18n-title="action.more"
+                        data-i18n-aria-label="action.more" title="More actions" aria-label="More actions"
+                        aria-haspopup="menu" aria-expanded="false">
+                        <span data-icon="more"></span>
                     </button>
-                    <button id="zoom-indicator" class="zoom-indicator" data-i18n-title="zoom.tooltip"
-                        data-i18n-aria-label="zoom.resetAria"
-                        title="Zoom: Ctrl + mouse wheel, Ctrl + / Ctrl -, Ctrl 0. Click to reset to 100%."
-                        aria-label="Reset zoom to 100%">100%</button>
+                    <div id="doc-more-menu" class="menu-dropdown hidden" role="menu"
+                        data-i18n-aria-label="action.more" aria-label="More actions">
+                        <button type="button" role="menuitem" id="menu-save-item" class="menu-item"
+                            data-action="save">
+                            <span data-icon="save"></span>
+                            <span data-i18n="action.save">Save</span><kbd>Ctrl+S</kbd>
+                        </button>
+                        <button type="button" role="menuitem" id="menu-save-as-item" class="menu-item"
+                            data-action="save-as">
+                            <span data-icon="save"></span>
+                            <span data-i18n="action.saveAs">Save As</span><kbd>Ctrl+Shift+S</kbd>
+                        </button>
+                        <button type="button" role="menuitem" id="menu-revert-item" class="menu-item"
+                            data-action="revert">
+                            <span data-icon="undo"></span>
+                            <span data-i18n="action.revert">Revert</span>
+                        </button>
+                        <div class="menu-divider"></div>
+                        <button type="button" role="menuitem" id="menu-rename-item" class="menu-item"
+                            data-action="rename">
+                            <span data-icon="rename"></span>
+                            <span data-i18n="context.rename">Rename</span><kbd>F2</kbd>
+                        </button>
+                        <button type="button" role="menuitem" id="menu-duplicate-item" class="menu-item"
+                            data-action="duplicate">
+                            <span data-icon="copy"></span>
+                            <span data-i18n="context.duplicate">Duplicate</span>
+                        </button>
+                        <button type="button" role="menuitem" id="menu-copy-path-item" class="menu-item"
+                            data-action="copy-path">
+                            <span data-icon="copy"></span>
+                            <span data-i18n="context.copyPath">Copy path</span>
+                        </button>
+                        <button type="button" role="menuitem" id="menu-reveal-item" class="menu-item"
+                            data-action="reveal">
+                            <span data-icon="reveal"></span>
+                            <span data-i18n="context.reveal">Reveal in File Explorer</span>
+                        </button>
+                        <div class="menu-divider"></div>
+                        <button type="button" role="menuitem" id="menu-delete-item" class="menu-item"
+                            data-action="delete">
+                            <span data-icon="trash"></span>
+                            <span data-i18n="dialog.recycle.confirm">Move to Recycle Bin</span><kbd>Del</kbd>
+                        </button>
+                        <div class="menu-divider"></div>
+                        <button type="button" role="menuitem" id="menu-settings-item" class="menu-item"
+                            data-action="settings">
+                            <span data-icon="settings"></span>
+                            <span data-i18n="settings.title">Settings</span><kbd>Ctrl+,</kbd>
+                        </button>
+                    </div>
                 </div>
                 <div id="rendered-content" class="markdown-body">
                     <div id="rendered-content-inner"></div>
@@ -262,6 +229,8 @@
                 <div class="spinner"></div>
                 <p data-i18n="loading.scanning">Scanning folder...</p>
             </div>
+            <div id="infobar" class="infobar hidden" role="status"></div>
+
             <div id="confirm-overlay" class="confirm-overlay hidden" role="dialog" aria-modal="true"
                 aria-labelledby="confirm-title">
                 <div class="confirm-panel">
@@ -315,163 +284,561 @@
                     </div>
                 </div>
             </div>
-            <div id="settings-overlay" class="settings-overlay hidden">
-                <div class="settings-panel">
-                    <div class="settings-header">
-                        <h2 data-i18n="settings.title">Settings</h2>
-                        <button id="settings-close-btn" class="icon-btn" data-i18n-title="settings.close"
-                            data-i18n-aria-label="settings.close" title="Close settings" aria-label="Close settings">
-                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                                <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5"
-                                    stroke-linecap="round" />
-                            </svg>
-                        </button>
+            <div id="revert-overlay" class="confirm-overlay hidden" role="dialog" aria-modal="true"
+                aria-labelledby="revert-title">
+                <div class="confirm-panel">
+                    <div class="confirm-header">
+                        <h2 id="revert-title"></h2>
                     </div>
-                    <div class="settings-body">
-                        <div class="settings-section">
-                            <h3 class="settings-section-title" data-i18n="settings.fileDiscovery">File Discovery</h3>
-                            <div class="settings-field settings-field-checkbox">
-                                <label class="checkbox-label" for="use-gitignore-checkbox">
-                                    <input type="checkbox" id="use-gitignore-checkbox" checked />
-                                    <span data-i18n="settings.useGitignore">Use .gitignore</span>
-                                </label>
-                                <p class="settings-hint" data-i18n="settings.useGitignoreHint">Skip files and folders
-                                    matched by .gitignore. Uncheck to include ignored files in the list.</p>
-                            </div>
-                        </div>
-                        <div class="settings-section">
-                            <h3 class="settings-section-title" data-i18n="settings.editor">Editor</h3>
-                            <div class="settings-field settings-field-checkbox">
-                                <label class="checkbox-label" for="auto-save-checkbox">
-                                    <input type="checkbox" id="auto-save-checkbox" checked />
-                                    <span data-i18n="settings.autoSave">Auto-save</span>
-                                </label>
-                                <p class="settings-hint" data-i18n="settings.autoSaveHint">Automatically save files
-                                    with unsaved changes in edit mode, once a minute.</p>
-                            </div>
-                        </div>
-                        <div class="settings-section">
-                            <h3 class="settings-section-title" data-i18n="settings.language">Language</h3>
-                            <div class="settings-field">
-                                <label for="language-select" data-i18n="settings.displayLanguage">Display
-                                    language</label>
-                                <select id="language-select" class="settings-select"></select>
-                                <p class="settings-hint" data-i18n="settings.languageHint">Changes take effect after
-                                    the app reloads.</p>
-                            </div>
-                        </div>
-                        <div class="settings-section">
-                            <h3 class="settings-section-title" data-i18n="settings.fonts">Fonts</h3>
-                            <div class="settings-field-row">
-                                <div class="settings-field">
-                                    <label for="font-default-select" data-i18n="settings.bodyFont">Body Font</label>
-                                    <select id="font-default-select" class="settings-select"></select>
-                                </div>
-                                <div class="settings-field settings-field-size">
-                                    <label for="font-default-size" data-i18n="settings.size">Size</label>
-                                    <input type="number" id="font-default-size" class="settings-number" min="10"
-                                        max="32" step="1" />
-                                </div>
-                            </div>
-                            <div class="settings-field-row">
-                                <div class="settings-field">
-                                    <label for="font-header-select" data-i18n="settings.headingFont">Heading Font</label>
-                                    <select id="font-header-select" class="settings-select"></select>
-                                </div>
-                                <div class="settings-field settings-field-size">
-                                    <label for="font-header-size" data-i18n="settings.size">Size</label>
-                                    <input type="number" id="font-header-size" class="settings-number" min="14" max="48"
-                                        step="1" />
-                                </div>
-                            </div>
-                            <div class="settings-field-row">
-                                <div class="settings-field">
-                                    <label for="font-code-select" data-i18n="settings.codeFont">Code Font</label>
-                                    <select id="font-code-select" class="settings-select"></select>
-                                </div>
-                                <div class="settings-field settings-field-size">
-                                    <label for="font-code-size" data-i18n="settings.size">Size</label>
-                                    <input type="number" id="font-code-size" class="settings-number" min="10" max="28"
-                                        step="1" />
-                                </div>
-                            </div>
-                        </div>
+                    <div class="confirm-body">
+                        <p id="revert-message"></p>
+                    </div>
+                    <div class="confirm-actions">
+                        <button id="revert-cancel-btn" class="btn btn-primary"
+                            data-i18n="action.cancel">Cancel</button>
+                        <button id="revert-confirm-btn" class="btn btn-danger"
+                            data-i18n="action.revert">Revert</button>
                     </div>
                 </div>
             </div>
-            <div id="about-overlay" class="settings-overlay hidden">
-                <div class="settings-panel about-panel">
-                    <div class="settings-header">
-                        <h2 data-i18n="about.titleFull">About Esuyo Markdown</h2>
-                        <button id="about-close-btn" class="icon-btn" data-i18n-title="about.close"
-                            data-i18n-aria-label="about.close" title="Close" aria-label="Close">
-                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                                <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5"
-                                    stroke-linecap="round" />
-                            </svg>
-                        </button>
-                    </div>
-                    <div class="about-body">
-                        <div class="about-app">
-                            <div class="about-logo" aria-hidden="true">E</div>
-                            <div class="about-app-info">
-                                <div class="about-app-name">Esuyo Markdown</div>
-                                <div class="about-app-version"><span data-i18n="about.version">Version</span> <span
-                                        id="about-version">—</span></div>
+
+            <!-- ══ Settings page ══ -->
+            <div id="settings-page" class="settings-page hidden">
+                <nav class="settings-nav" aria-label="Settings categories">
+                    <button id="settings-back" class="settings-back" data-i18n-title="settings.back"
+                        title="Back to documents">
+                        <span data-icon="arrow-left"></span>
+                        <b data-i18n="settings.title">Settings</b>
+                    </button>
+                    <label class="settings-find">
+                        <span data-icon="search"></span>
+                        <input id="settings-find" type="search" data-i18n-placeholder="settings.find"
+                            data-i18n-aria-label="settings.find" placeholder="Find a setting" aria-label="Find a setting"
+                            autocomplete="off" />
+                    </label>
+                    <a href="#appearance" data-sec="appearance"><span data-icon="palette"></span><span
+                            data-i18n="settings.nav.appearance">Appearance</span></a>
+                    <a href="#editor" data-sec="editor"><span data-icon="pencil"></span><span
+                            data-i18n="settings.nav.editor">Editing</span></a>
+                    <a href="#files" data-sec="files"><span data-icon="folder"></span><span
+                            data-i18n="settings.nav.files">Files &amp; folders</span></a>
+                    <a href="#language" data-sec="language"><span data-icon="globe"></span><span
+                            data-i18n="settings.nav.language">Language</span></a>
+                    <a href="#shortcuts" data-sec="shortcuts"><span data-icon="keyboard"></span><span
+                            data-i18n="settings.nav.shortcuts">Keyboard shortcuts</span></a>
+                    <a href="#about" data-sec="about"><span data-icon="info"></span><span
+                            data-i18n="settings.nav.about">About</span></a>
+                </nav>
+                <div id="settings-content" class="settings-content">
+                    <div class="settings-inner">
+                        <section id="appearance">
+                            <h1 data-i18n="settings.nav.appearance">Appearance</h1>
+                            <div class="setting-card setting-card-top">
+                                <span data-icon="sun"></span>
+                                <div class="setting-text">
+                                    <div class="setting-title" data-i18n="settings.theme.title">App theme</div>
+                                    <div class="setting-desc" data-i18n="settings.theme.description">Choose light or
+                                        dark, or follow your Windows setting.</div>
+                                </div>
                             </div>
-                        </div>
-                        <div class="about-section">
-                            <div class="about-row">
-                                <span class="about-label" data-i18n="about.license">License</span>
-                                <span class="about-value">GNU Affero General Public License v3.0 (AGPL-3.0)</span>
+                            <div class="theme-cards" role="radiogroup" data-i18n-aria-label="settings.theme.title"
+                                aria-label="App theme">
+                                <button type="button" class="theme-card" role="radio" data-theme-opt="system"
+                                    aria-checked="true">
+                                    <span class="theme-preview half"></span>
+                                    <span class="theme-label"><span class="theme-radio"></span><span
+                                            data-i18n="settings.theme.system">Use system setting</span></span>
+                                </button>
+                                <button type="button" class="theme-card" role="radio" data-theme-opt="light"
+                                    aria-checked="false">
+                                    <span class="theme-preview light"></span>
+                                    <span class="theme-label"><span class="theme-radio"></span><span
+                                            data-i18n="settings.theme.light">Light</span></span>
+                                </button>
+                                <button type="button" class="theme-card" role="radio" data-theme-opt="dark"
+                                    aria-checked="false">
+                                    <span class="theme-preview dark"></span>
+                                    <span class="theme-label"><span class="theme-radio"></span><span
+                                            data-i18n="settings.theme.dark">Dark</span></span>
+                                </button>
                             </div>
-                        </div>
-                        <div class="about-section">
-                            <div class="about-link-row">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                    <path
-                                        d="M12 .297a12 12 0 00-3.793 23.397c.6.11.82-.26.82-.578v-2.03c-3.338.726-4.043-1.61-4.043-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.746.083-.73.083-.73 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.303-5.467-1.333-5.467-5.93 0-1.31.468-2.38 1.235-3.22-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.3 1.23a11.5 11.5 0 016.003 0c2.29-1.552 3.297-1.23 3.297-1.23.653 1.652.242 2.873.118 3.176.77.84 1.233 1.91 1.233 3.22 0 4.61-2.807 5.624-5.48 5.92.43.372.823 1.102.823 2.222v3.293c0 .32.216.694.825.576A12.002 12.002 0 0012 .297z" />
-                                </svg>
-                                <div class="about-link-text">
-                                    <a id="about-github-link" class="about-link"
+                            <h2 data-i18n="settings.reading">Reading</h2>
+                            <div class="setting-group">
+                                <div class="setting-card">
+                                    <span data-icon="width"></span>
+                                    <div class="setting-text">
+                                        <div class="setting-title" data-i18n="settings.pageWidth">Page width</div>
+                                        <div class="setting-desc" data-i18n="settings.pageWidthHint">How wide the text
+                                            column is when reading and editing.</div>
+                                    </div>
+                                    <div class="seg" role="radiogroup" data-i18n-aria-label="settings.pageWidth"
+                                        aria-label="Page width">
+                                        <button type="button" role="radio" data-width="narrow"
+                                            aria-checked="false"><span data-i18n="settings.width.narrow">Narrow</span></button>
+                                        <button type="button" role="radio" data-width="medium"
+                                            aria-checked="true"><span data-i18n="settings.width.medium">Medium</span></button>
+                                        <button type="button" role="radio" data-width="wide"
+                                            aria-checked="false"><span data-i18n="settings.width.wide">Wide</span></button>
+                                        <button type="button" role="radio" data-width="full"
+                                            aria-checked="false"><span data-i18n="settings.width.full">Full</span></button>
+                                    </div>
+                                </div>
+                                <div class="setting-card">
+                                    <span data-icon="zoom"></span>
+                                    <div class="setting-text">
+                                        <div class="setting-title" data-i18n="settings.defaultZoom">Default zoom</div>
+                                    </div>
+                                    <select id="default-zoom-select" class="setting-select"
+                                        data-i18n-aria-label="settings.defaultZoom" aria-label="Default zoom">
+                                        <option value="90">90%</option>
+                                        <option value="100" selected>100%</option>
+                                        <option value="110">110%</option>
+                                        <option value="125">125%</option>
+                                        <option value="150">150%</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <h2 data-i18n="settings.fonts">Fonts</h2>
+                            <div class="setting-card setting-card-top">
+                                <span data-icon="type"></span>
+                                <div class="setting-text">
+                                    <div class="setting-title" data-i18n="settings.fonts">Document fonts</div>
+                                    <div class="setting-desc" data-i18n="settings.fonts.description">Fonts for the
+                                        documents you read and edit. The app chrome uses the Windows font.</div>
+                                </div>
+                                <button type="button" id="font-reset" class="link-btn"
+                                    data-i18n="settings.resetFonts">Reset to defaults</button>
+                            </div>
+                            <div class="font-grid">
+                                <div class="font-rows">
+                                    <div class="font-row">
+                                        <label for="font-default-select" data-i18n="settings.bodyText">Body text</label>
+                                        <select id="font-default-select" class="setting-select"></select>
+                                        <span class="stepper">
+                                            <button type="button" class="icon-btn" id="font-default-minus"
+                                                data-i18n-aria-label="settings.bodyText" aria-label="Body text"><span
+                                                    data-icon="minus"></span></button>
+                                            <input id="font-default-size" class="num" type="number" min="10" max="32"
+                                                step="1" />
+                                            <button type="button" class="icon-btn" id="font-default-plus"
+                                                data-i18n-aria-label="settings.bodyText" aria-label="Body text"><span
+                                                    data-icon="plus"></span></button>
+                                        </span>
+                                    </div>
+                                    <div class="font-row">
+                                        <label for="font-header-select" data-i18n="settings.headings">Headings</label>
+                                        <select id="font-header-select" class="setting-select"></select>
+                                        <span class="stepper">
+                                            <button type="button" class="icon-btn" id="font-header-minus"
+                                                data-i18n-aria-label="settings.headings" aria-label="Headings"><span
+                                                    data-icon="minus"></span></button>
+                                            <input id="font-header-size" class="num" type="number" min="14" max="48"
+                                                step="1" />
+                                            <button type="button" class="icon-btn" id="font-header-plus"
+                                                data-i18n-aria-label="settings.headings" aria-label="Headings"><span
+                                                    data-icon="plus"></span></button>
+                                        </span>
+                                    </div>
+                                    <div class="font-row">
+                                        <label for="font-code-select" data-i18n="settings.code">Code</label>
+                                        <select id="font-code-select" class="setting-select"></select>
+                                        <span class="stepper">
+                                            <button type="button" class="icon-btn" id="font-code-minus"
+                                                data-i18n-aria-label="settings.code" aria-label="Code"><span
+                                                    data-icon="minus"></span></button>
+                                            <input id="font-code-size" class="num" type="number" min="10" max="28"
+                                                step="1" />
+                                            <button type="button" class="icon-btn" id="font-code-plus"
+                                                data-i18n-aria-label="settings.code" aria-label="Code"><span
+                                                    data-icon="plus"></span></button>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="font-preview" aria-label="Font preview">
+                                    <div class="preview-cap" data-i18n="settings.fontPreview">Preview</div>
+                                    <div id="preview-heading" class="preview-h">London, United Kingdom</div>
+                                    <div id="preview-body" class="preview-p">London is the capital of the United
+                                        Kingdom and one of the world's most influential cities.</div>
+                                    <div id="preview-code" class="preview-c">const city = "London";</div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section id="editor">
+                            <h1 data-i18n="settings.nav.editor">Editing</h1>
+                            <div class="setting-group">
+                                <div class="setting-card">
+                                    <span data-icon="eye"></span>
+                                    <div class="setting-text">
+                                        <div class="setting-title" data-i18n="settings.openFilesIn">Open files in</div>
+                                        <div class="setting-desc" data-i18n="settings.openFilesInHint">The mode a file
+                                            starts in when you open it.</div>
+                                    </div>
+                                    <select id="open-mode-select" class="setting-select"
+                                        data-i18n-aria-label="settings.openFilesIn" aria-label="Open files in">
+                                        <option value="read" selected data-i18n="mode.read">Read</option>
+                                        <option value="edit" data-i18n="mode.edit">Edit</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <h2 data-i18n="settings.saving">Saving</h2>
+                            <div class="setting-group">
+                                <div class="setting-card">
+                                    <span data-icon="save"></span>
+                                    <div class="setting-text">
+                                        <div class="setting-title" data-i18n="settings.autoSave">Auto-save</div>
+                                        <div class="setting-desc" data-i18n="settings.autoSaveHint">Save changes for
+                                            you. You can still save any time with Ctrl+S.</div>
+                                    </div>
+                                    <label class="switch">
+                                        <span id="auto-save-state" class="switch-state" data-i18n="settings.on">On</span>
+                                        <input type="checkbox" id="auto-save-checkbox" checked />
+                                        <span class="track"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-card setting-sub" id="autosave-when-card">
+                                    <div class="setting-text">
+                                        <div class="setting-title" data-i18n="settings.autoSaveWhen">Save</div>
+                                        <div class="setting-desc" data-i18n="settings.autoSaveWhenHint">When auto-save
+                                            writes your changes.</div>
+                                    </div>
+                                    <select id="auto-save-mode-select" class="setting-select"
+                                        data-i18n-aria-label="settings.autoSaveWhen" aria-label="When to auto-save">
+                                        <option value="after_delay" selected
+                                            data-i18n="settings.autoSave.afterDelay">A moment after I stop typing</option>
+                                        <option value="interval" data-i18n="settings.autoSave.interval">Every minute
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+                            <h2 data-i18n="settings.writing">Writing</h2>
+                            <div class="setting-group">
+                                <div class="setting-card">
+                                    <span data-icon="spell"></span>
+                                    <div class="setting-text">
+                                        <div class="setting-title" data-i18n="settings.spellcheck">Spell check</div>
+                                        <div class="setting-desc" data-i18n="settings.spellcheckHint">Underline
+                                            misspelled words while editing.</div>
+                                    </div>
+                                    <label class="switch">
+                                        <span id="spellcheck-state" class="switch-state" data-i18n="settings.off">Off</span>
+                                        <input type="checkbox" id="spellcheck-checkbox" />
+                                        <span class="track"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-card">
+                                    <span data-icon="toolbar"></span>
+                                    <div class="setting-text">
+                                        <div class="setting-title" data-i18n="settings.formattingBar">Formatting bar
+                                        </div>
+                                        <div class="setting-desc" data-i18n="settings.formattingBarHint">Show bold,
+                                            headings, lists and more above the document in Edit mode.</div>
+                                    </div>
+                                    <label class="switch">
+                                        <span id="format-bar-state" class="switch-state"
+                                            data-i18n="settings.on">On</span>
+                                        <input type="checkbox" id="format-bar-checkbox" checked />
+                                        <span class="track"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            <h2 data-i18n="settings.markdownStyle">Markdown style</h2>
+                            <div class="setting-group">
+                                <div class="setting-card">
+                                    <span data-icon="list"></span>
+                                    <div class="setting-text">
+                                        <div class="setting-title" data-i18n="settings.bulletCharacter">Bullet character
+                                        </div>
+                                    </div>
+                                    <div class="seg" role="radiogroup"
+                                        data-i18n-aria-label="settings.bulletCharacter"
+                                        aria-label="Bullet character">
+                                        <button type="button" role="radio" data-bullet="-" aria-checked="true">-</button>
+                                        <button type="button" role="radio" data-bullet="*"
+                                            aria-checked="false">*</button>
+                                        <button type="button" role="radio" data-bullet="+"
+                                            aria-checked="false">+</button>
+                                    </div>
+                                </div>
+                                <div class="setting-card">
+                                    <span data-icon="italic"></span>
+                                    <div class="setting-text">
+                                        <div class="setting-title" data-i18n="settings.emphasisCharacter">Italic style
+                                        </div>
+                                    </div>
+                                    <div class="seg" role="radiogroup"
+                                        data-i18n-aria-label="settings.emphasisCharacter" aria-label="Italic style">
+                                        <button type="button" role="radio" data-emphasis="*" aria-checked="true">*italic*</button>
+                                        <button type="button" role="radio" data-emphasis="_"
+                                            aria-checked="false">_italic_</button>
+                                    </div>
+                                </div>
+                                <div class="setting-card">
+                                    <span data-icon="outline"></span>
+                                    <div class="setting-text">
+                                        <div class="setting-title" data-i18n="settings.headingStyle">Heading style</div>
+                                    </div>
+                                    <div class="seg" role="radiogroup" data-i18n-aria-label="settings.headingStyle"
+                                        aria-label="Heading style">
+                                        <button type="button" role="radio" data-heading-style="atx"
+                                            aria-checked="true">#</button>
+                                        <button type="button" role="radio" data-heading-style="setext"
+                                            aria-checked="false">Setext</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section id="files">
+                            <h1 data-i18n="settings.nav.files">Files &amp; folders</h1>
+                            <div class="setting-group">
+                                <div class="setting-card">
+                                    <span data-icon="globe"></span>
+                                    <div class="setting-text">
+                                        <div class="setting-title" data-i18n="settings.useGitignore">Hide files ignored
+                                            by .gitignore</div>
+                                        <div class="setting-desc" data-i18n="settings.useGitignoreHint">Skip files and
+                                            folders matched by .gitignore.</div>
+                                    </div>
+                                    <label class="switch">
+                                        <span id="gitignore-state" class="switch-state"
+                                            data-i18n="settings.on">On</span>
+                                        <input type="checkbox" id="use-gitignore-checkbox" checked />
+                                        <span class="track"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-card">
+                                    <span data-icon="folder"></span>
+                                    <div class="setting-text">
+                                        <div class="setting-title" data-i18n="settings.showAllDirs">Show folders without
+                                            Markdown files</div>
+                                        <div class="setting-desc" data-i18n="settings.showAllDirsHint">Applies to the
+                                            tree view.</div>
+                                    </div>
+                                    <label class="switch">
+                                        <span id="all-dirs-state" class="switch-state"
+                                            data-i18n="settings.off">Off</span>
+                                        <input type="checkbox" id="tree-all-dirs-checkbox" />
+                                        <span class="track"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            <h2 data-i18n="settings.startup">Startup</h2>
+                            <div class="setting-group">
+                                <div class="setting-card">
+                                    <span data-icon="files"></span>
+                                    <div class="setting-text">
+                                        <div class="setting-title" data-i18n="settings.restoreTabs">Reopen the last
+                                            folder and tabs</div>
+                                        <div class="setting-desc" data-i18n="settings.restoreTabsHint">Start where you
+                                            left off.</div>
+                                    </div>
+                                    <label class="switch">
+                                        <span id="restore-tabs-state" class="switch-state"
+                                            data-i18n="settings.on">On</span>
+                                        <input type="checkbox" id="restore-tabs-checkbox" checked />
+                                        <span class="track"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section id="language">
+                            <h1 data-i18n="settings.nav.language">Language</h1>
+                            <div class="setting-card">
+                                <span data-icon="globe"></span>
+                                <div class="setting-text">
+                                    <div class="setting-title" data-i18n="settings.displayLanguage">Display language</div>
+                                    <div class="setting-desc" data-i18n="settings.languageHint">Changes take effect after
+                                        the app reloads.</div>
+                                </div>
+                                <select id="language-select" class="setting-select"
+                                    data-i18n-aria-label="settings.displayLanguage" aria-label="Display language"></select>
+                            </div>
+                            <div id="lang-bar" class="setting-infobar hidden">
+                                <span data-icon="info"></span>
+                                <span class="setting-info-msg" data-i18n="settings.restartInfo">Restart Esuyo Markdown to
+                                    finish changing the language.</span>
+                                <button type="button" class="btn" id="restart-now"
+                                    data-i18n="settings.restartNow">Restart now</button>
+                            </div>
+                        </section>
+
+                        <section id="shortcuts">
+                            <h1 data-i18n="settings.nav.shortcuts">Keyboard shortcuts</h1>
+                            <p class="setting-desc" data-i18n="settings.shortcutsHint">Shortcuts work while the matching
+                                pane has focus.</p>
+                            <table class="keys-table">
+                                <thead>
+                                    <tr>
+                                        <th data-i18n="settings.nav.shortcuts">Keyboard shortcuts</th>
+                                        <th data-i18n="settings.shortcuts.key">Shortcut</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="shortcuts-body"></tbody>
+                            </table>
+                        </section>
+
+                        <section id="about">
+                            <h1 data-i18n="settings.nav.about">About</h1>
+                            <div class="setting-card about-card">
+                                <div class="about-logo" aria-hidden="true">MD</div>
+                                <div class="setting-text">
+                                    <div class="about-name">Esuyo Markdown</div>
+                                    <div class="setting-desc"><span data-i18n="about.version">Version</span> <span
+                                            id="about-version">—</span></div>
+                                </div>
+                                <button type="button" id="copy-version" class="btn"
+                                    data-i18n="settings.about.copyVersion">Copy version info</button>
+                            </div>
+                            <div class="setting-group">
+                                <div class="setting-card">
+                                    <span data-icon="shield"></span>
+                                    <div class="setting-text">
+                                        <div class="setting-title" data-i18n="settings.about.privacy">Privacy</div>
+                                        <div class="setting-desc" data-i18n="settings.about.privacyHint">Esuyo Markdown
+                                            works offline and never uploads your files.</div>
+                                    </div>
+                                    <a id="about-privacy-link" class="link"
+                                        href="https://github.com/8perezm/esuyo-markdown/blob/main/PRIVACY.md"
+                                        target="_blank" rel="noopener noreferrer"
+                                        data-i18n="settings.about.privacyLink">Privacy statement</a>
+                                </div>
+                                <div class="setting-card">
+                                    <span data-icon="scale"></span>
+                                    <div class="setting-text">
+                                        <div class="setting-title" data-i18n="about.license">License</div>
+                                        <div class="setting-desc" data-i18n="settings.about.licenseHint">GNU Affero
+                                            General Public License v3.0 (AGPL-3.0)</div>
+                                    </div>
+                                    <a id="about-license-link" class="link"
+                                        href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank"
+                                        rel="noopener noreferrer" data-i18n="settings.about.licenseLink">View license</a>
+                                </div>
+                                <div class="setting-card">
+                                    <span data-icon="code"></span>
+                                    <div class="setting-text">
+                                        <div class="setting-title" data-i18n="settings.about.source">Source code</div>
+                                        <div class="setting-desc">github.com/8perezm/esuyo-markdown</div>
+                                    </div>
+                                    <a id="about-github-link" class="link"
                                         href="https://github.com/8perezm/esuyo-markdown" target="_blank"
-                                        rel="noopener noreferrer" data-i18n="about.github">GitHub repository</a>
-                                    <span class="about-url">https://github.com/8perezm/esuyo-markdown</span>
+                                        rel="noopener noreferrer" data-i18n="settings.about.sourceLink">Open on GitHub</a>
+                                </div>
+                                <div class="setting-card">
+                                    <span data-icon="bug"></span>
+                                    <div class="setting-text">
+                                        <div class="setting-title" data-i18n="settings.about.issues">Report a problem or
+                                            suggest a feature</div>
+                                    </div>
+                                    <a id="about-issues-link" class="link"
+                                        href="https://github.com/8perezm/esuyo-markdown/issues" target="_blank"
+                                        rel="noopener noreferrer" data-i18n="settings.about.issuesLink">Open an issue</a>
                                 </div>
                             </div>
-                            <div class="about-link-row">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M4 4h11a1 1 0 011 1v14a1 1 0 01-1 1H4a1 1 0 01-1-1V5a1 1 0 011-1z" />
-                                    <path d="M16 9h3a1 1 0 011 1v9a1 1 0 01-1 1h-3" />
-                                    <path d="M7 8h5M7 12h5M7 16h5" />
-                                </svg>
-                                <div class="about-link-text">
-                                    <a id="about-store-link" class="about-link"
-                                        href="https://apps.microsoft.com/detail/9NFR3W513LVR?hl=en-us&amp;gl=GB&amp;ocid=pdpshare"
-                                        target="_blank" rel="noopener noreferrer" data-i18n="about.store">Microsoft
-                                        Store</a>
-                                    <span class="about-url">https://apps.microsoft.com/detail/9NFR3W513LVR?hl=en-us&amp;gl=GB&amp;ocid=pdpshare</span>
-                                </div>
-                            </div>
-                        </div>
+                        </section>
                     </div>
                 </div>
             </div>
         </main>
     </div>
 
-    <div id="folder-context-menu" class="folder-context-menu hidden" role="menu" data-i18n-aria-label="menu.tooltip"
-        aria-label="Menu">
-        <button type="button" role="menuitem" id="context-new-file" class="folder-context-item">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
-                <polyline points="14 2 14 8 20 8" />
-                <line x1="12" y1="12" x2="12" y2="18" />
-                <line x1="9" y1="15" x2="15" y2="15" />
-            </svg>
+    <footer id="status-bar">
+        <button type="button" id="save-state" class="status-item save-state"
+            data-i18n-title="status.saved" title="Saved"><span data-icon="check"></span><span
+                id="save-state-text" data-i18n="status.saved">Saved</span></button>
+        <button type="button" id="autosave-btn" class="status-item"
+            data-i18n-title="status.autoSaveOn" title="Auto-save: On">Auto-save: On</button>
+        <span class="status-spacer"></span>
+        <span id="cursor-pos" class="status-item" hidden></span>
+        <span id="word-count" class="status-item" hidden></span>
+        <span class="status-div"></span>
+        <span id="line-endings" class="status-item" data-i18n-title="status.lineEndings"
+            title="Line endings">CRLF</span>
+        <span class="status-item" data-i18n-title="status.encoding" title="Encoding">UTF-8</span>
+        <span class="status-div"></span>
+        <div class="zoom-group" role="group" data-i18n-aria-label="status.zoom" aria-label="Zoom">
+            <button type="button" id="zoom-out" class="status-item" data-i18n-title="status.zoomOut"
+                data-i18n-aria-label="status.zoomOut" title="Zoom out" aria-label="Zoom out"><span
+                    data-icon="minus"></span></button>
+            <button type="button" id="zoom-val" class="status-item zoom-value"
+                data-i18n-title="status.resetZoom" title="Reset zoom to 100%">100%</button>
+            <button type="button" id="zoom-in" class="status-item" data-i18n-title="status.zoomIn"
+                data-i18n-aria-label="status.zoomIn" title="Zoom in" aria-label="Zoom in"><span
+                    data-icon="plus"></span></button>
+        </div>
+    </footer>
+
+    <!-- Flyouts -->
+    <div id="folder-context-menu" class="folder-context-menu hidden" role="menu" data-i18n-aria-label="action.more"
+        aria-label="More actions">
+        <button type="button" role="menuitem" id="context-new-file" class="menu-item">
+            <span data-icon="file-plus"></span>
             <span data-i18n="context.newFileHere">New markdown file here</span>
+        </button>
+        <button type="button" role="menuitem" id="context-reveal-dir" class="menu-item">
+            <span data-icon="reveal"></span>
+            <span data-i18n="context.reveal">Reveal in File Explorer</span>
+        </button>
+        <button type="button" role="menuitem" id="context-copy-dir-path" class="menu-item">
+            <span data-icon="copy"></span>
+            <span data-i18n="context.copyPath">Copy path</span>
+        </button>
+    </div>
+    <div id="file-context-menu" class="folder-context-menu hidden" role="menu" data-i18n-aria-label="action.more"
+        aria-label="More actions">
+        <button type="button" role="menuitem" id="file-context-open" class="menu-item">
+            <span data-icon="eye"></span>
+            <span data-i18n="context.open">Open</span>
+        </button>
+        <button type="button" role="menuitem" id="file-context-rename" class="menu-item">
+            <span data-icon="rename"></span>
+            <span data-i18n="context.rename">Rename</span><kbd>F2</kbd>
+        </button>
+        <button type="button" role="menuitem" id="file-context-duplicate" class="menu-item">
+            <span data-icon="copy"></span>
+            <span data-i18n="context.duplicate">Duplicate</span>
+        </button>
+        <button type="button" role="menuitem" id="file-context-copy-path" class="menu-item">
+            <span data-icon="copy"></span>
+            <span data-i18n="context.copyPath">Copy path</span>
+        </button>
+        <button type="button" role="menuitem" id="file-context-copy-relative" class="menu-item">
+            <span data-icon="copy"></span>
+            <span data-i18n="context.copyRelativePath">Copy relative path</span>
+        </button>
+        <button type="button" role="menuitem" id="file-context-reveal" class="menu-item">
+            <span data-icon="reveal"></span>
+            <span data-i18n="context.reveal">Reveal in File Explorer</span>
+        </button>
+        <div class="menu-divider"></div>
+        <button type="button" role="menuitem" id="file-context-delete" class="menu-item danger">
+            <span data-icon="trash"></span>
+            <span data-i18n="dialog.recycle.confirm">Move to Recycle Bin</span><kbd>Del</kbd>
+        </button>
+    </div>
+    <div id="tab-context-menu" class="folder-context-menu hidden" role="menu" data-i18n-aria-label="action.more"
+        aria-label="More actions">
+        <button type="button" role="menuitem" id="tab-context-close" class="menu-item">
+            <span data-icon="x"></span>
+            <span data-i18n="action.close">Close</span>
+        </button>
+        <button type="button" role="menuitem" id="tab-context-close-others" class="menu-item">
+            <span data-icon="files"></span>
+            <span data-i18n="context.closeOthers">Close others</span>
+        </button>
+        <button type="button" role="menuitem" id="tab-context-close-right" class="menu-item">
+            <span data-icon="files"></span>
+            <span data-i18n="context.closeToRight">Close to the right</span>
+        </button>
+        <div class="menu-divider"></div>
+        <button type="button" role="menuitem" id="tab-context-copy-path" class="menu-item">
+            <span data-icon="copy"></span>
+            <span data-i18n="context.copyPath">Copy path</span>
+        </button>
+        <button type="button" role="menuitem" id="tab-context-reveal" class="menu-item">
+            <span data-icon="reveal"></span>
+            <span data-i18n="context.reveal">Reveal in File Explorer</span>
         </button>
     </div>
 

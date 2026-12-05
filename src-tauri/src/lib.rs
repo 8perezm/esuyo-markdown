@@ -72,6 +72,36 @@ pub struct AppSettings {
     /// keeps existing settings.json files valid.
     #[serde(default)]
     pub locale: Option<String>,
+    /// When unsaved edits are written: "after_delay" or "interval".
+    #[serde(default = "default_auto_save_mode")]
+    pub auto_save_mode: String,
+    /// Mode used when a file is opened: "read" or "edit".
+    #[serde(default = "default_open_in_mode")]
+    pub open_in_mode: String,
+    /// Browser spellchecking in the editor.
+    #[serde(default)]
+    pub spellcheck: bool,
+    /// Show the formatting toolbar while editing.
+    #[serde(default = "default_true")]
+    pub show_formatting_bar: bool,
+    /// Rendered page width: "narrow" | "medium" | "wide" | "full".
+    #[serde(default = "default_page_width")]
+    pub page_width: String,
+    /// Initial UI zoom in percent (100 = normal).
+    #[serde(default = "default_zoom")]
+    pub default_zoom: u32,
+    /// Restore each folder's tabs and active tab when it is reopened.
+    #[serde(default = "default_true")]
+    pub restore_tabs: bool,
+    /// Marker used for new markdown list items.
+    #[serde(default = "default_markdown_bullet")]
+    pub markdown_bullet: String,
+    /// Marker used for emphasis / italic text.
+    #[serde(default = "default_markdown_emphasis")]
+    pub markdown_emphasis: String,
+    /// Heading style: "atx" (#) or "setext" (underlined).
+    #[serde(default = "default_markdown_heading_style")]
+    pub markdown_heading_style: String,
 }
 
 fn default_true() -> bool {
@@ -88,6 +118,40 @@ fn default_file_view() -> String {
 
 fn default_zoom_level() -> u32 {
     100
+}
+
+fn default_auto_save_mode() -> String {
+    "after_delay".to_string()
+}
+
+fn default_open_in_mode() -> String {
+    "read".to_string()
+}
+
+fn default_page_width() -> String {
+    "medium".to_string()
+}
+
+fn default_zoom() -> u32 {
+    100
+}
+
+fn default_markdown_bullet() -> String {
+    "-".to_string()
+}
+
+fn default_markdown_emphasis() -> String {
+    "*".to_string()
+}
+
+fn default_markdown_heading_style() -> String {
+    "atx".to_string()
+}
+
+/// Forward slashes are used for all paths handed to the frontend so they can
+/// be compared with markdown link targets regardless of the host OS.
+fn normalize_forward_slashes(path: &str) -> String {
+    path.replace('\\', "/")
 }
 
 // ── Built-in ignore list ────────────────────────────────────────────────────
@@ -388,6 +452,196 @@ fn delete_file(file_path: &str) -> Result<(), String> {
     Ok(())
 }
 
+/// Renames (or moves) a file from one absolute path to another.
+#[tauri::command]
+fn rename_file(from: &str, to: &str) -> Result<(), String> {
+    let from = from.trim();
+    let to = to.trim();
+    if from.is_empty() || to.is_empty() {
+        return Err("Both the source and destination paths are required".into());
+    }
+    let from_normalized = normalize_forward_slashes(from);
+    let to_normalized = normalize_forward_slashes(to);
+    let same_path = if cfg!(target_os = "windows") || cfg!(target_os = "macos") {
+        from_normalized.eq_ignore_ascii_case(&to_normalized)
+    } else {
+        from_normalized == to_normalized
+    };
+    if same_path {
+        return Err("Source and destination are the same file".into());
+    }
+    let source = Path::new(from);
+    if !source.exists() {
+        return Err(format!("File not found: {}", from));
+    }
+    let destination = Path::new(to);
+    if destination.exists() {
+        return Err(format!("A file or folder already exists at: {}", to));
+    }
+    fs::rename(source, destination).map_err(|e| format!("Failed to rename file: {}", e))
+}
+
+/// Copies a file next to itself as "name copy.md", "name copy 2.md", etc.,
+/// keeping the original extension. Returns the new absolute path.
+#[tauri::command]
+fn duplicate_file(path: &str) -> Result<String, String> {
+    let path = path.trim();
+    if path.is_empty() {
+        return Err("A file path is required".into());
+    }
+    let source = PathBuf::from(path);
+    if !source.is_file() {
+        return Err(format!("File not found: {}", path));
+    }
+    let absolute = if source.is_absolute() {
+        source.clone()
+    } else {
+        std::env::current_dir()
+            .map_err(|e| format!("Failed to resolve current directory: {}", e))?
+            .join(&source)
+    };
+    let parent = absolute.parent().unwrap_or_else(|| Path::new(""));
+    let file_name = absolute
+        .file_name()
+        .and_then(|n| n.to_str())
+        .ok_or_else(|| "The file name is not valid UTF-8".to_string())?;
+    let stem = absolute
+        .file_stem()
+        .and_then(|s| s.to_str())
+        .unwrap_or(file_name);
+    let extension = absolute
+        .extension()
+        .and_then(|e| e.to_str())
+        .unwrap_or("");
+    let suffix = if extension.is_empty() {
+        String::new()
+    } else {
+        format!(".{}", extension)
+    };
+    let copy_name = |number: usize| {
+        if number == 1 {
+            format!("{} copy{}", stem, suffix)
+        } else {
+            format!("{} copy {}{}", stem, number, suffix)
+        }
+    };
+
+    let mut candidate = parent.join(copy_name(1));
+    let mut number = 2;
+    while candidate.exists() {
+        candidate = parent.join(copy_name(number));
+        number += 1;
+    }
+    fs::copy(&source, &candidate).map_err(|e| format!("Failed to duplicate file: {}", e))?;
+    Ok(normalize_forward_slashes(&candidate.to_string_lossy()))
+}
+
+/// Reveals a file in the OS file manager. Failures to spawn the file manager
+/// are reported, but a non-zero exit code is not (explorer.exe in particular
+/// returns one even when it handled the request).
+#[tauri::command]
+fn reveal_in_explorer(path: &str) -> Result<(), String> {
+    let path = path.trim();
+    if path.is_empty() {
+        return Err("A file path is required".into());
+    }
+
+    if cfg!(target_os = "windows") {
+        let windows_path = path.replace('/', "\\");
+        let _child = std::process::Command::new("explorer")
+            .arg(format!("/select,{}", windows_path))
+            .spawn()
+            .map_err(|e| format!("Failed to open File Explorer: {}", e))?;
+        Ok(())
+    } else if cfg!(target_os = "macos") {
+        let status = std::process::Command::new("open")
+            .arg("-R")
+            .arg(path)
+            .status()
+            .map_err(|e| format!("Failed to reveal file in Finder: {}", e))?;
+        if status.success() {
+            Ok(())
+        } else {
+            Err(format!(
+                "Failed to reveal file in Finder (exit code {:?})",
+                status.code()
+            ))
+        }
+    } else {
+        let parent = Path::new(path)
+            .parent()
+            .filter(|p| !p.as_os_str().is_empty())
+            .unwrap_or_else(|| Path::new("."));
+        let status = std::process::Command::new("xdg-open")
+            .arg(parent)
+            .status()
+            .map_err(|e| format!("Failed to open the file manager: {}", e))?;
+        if status.success() {
+            Ok(())
+        } else {
+            Err(format!(
+                "Failed to open the file manager (exit code {:?})",
+                status.code()
+            ))
+        }
+    }
+}
+
+/// Finds a file in the OS trash by its original path (falling back to its
+/// file name) and restores it to that location.
+#[tauri::command]
+#[cfg(any(target_os = "windows", target_os = "linux"))]
+fn restore_from_trash(original_path: &str) -> Result<(), String> {
+    let target = original_path.trim();
+    if target.is_empty() {
+        return Err("An original file path is required".into());
+    }
+    let normalized_target = normalize_forward_slashes(target)
+        .trim_end_matches('/')
+        .to_string();
+
+    let items = trash::os_limited::list()
+        .map_err(|e| format!("Failed to list items in the Recycle Bin: {}", e))?;
+
+    let mut matches: Vec<trash::TrashItem> = items
+        .iter()
+        .filter(|item| {
+            let origin = normalize_forward_slashes(&item.original_path().to_string_lossy());
+            origin
+                .trim_end_matches('/')
+                .eq_ignore_ascii_case(&normalized_target)
+        })
+        .cloned()
+        .collect();
+
+    if matches.is_empty() {
+        if let Some(file_name) = Path::new(target).file_name().and_then(|n| n.to_str()) {
+            matches = items
+                .iter()
+                .filter(|item| item.name.eq_ignore_ascii_case(file_name))
+                .cloned()
+                .collect();
+        }
+    }
+
+    if matches.is_empty() {
+        return Err(format!(
+            "File not found in the Recycle Bin: {}",
+            original_path
+        ));
+    }
+
+    trash::os_limited::restore_all(matches)
+        .map_err(|e| format!("Failed to restore file from the Recycle Bin: {}", e))
+}
+
+#[tauri::command]
+#[cfg(not(any(target_os = "windows", target_os = "linux")))]
+fn restore_from_trash(original_path: &str) -> Result<(), String> {
+    let _ = original_path;
+    Err("Restoring from the Recycle Bin is not supported on this platform".into())
+}
+
 /// Opens a save dialog and returns the selected file path.
 #[tauri::command]
 async fn pick_save_file(app: tauri::AppHandle) -> Result<Option<String>, String> {
@@ -428,6 +682,10 @@ pub fn run() {
             read_file,
             write_file,
             delete_file,
+            rename_file,
+            duplicate_file,
+            reveal_in_explorer,
+            restore_from_trash,
             pick_save_file,
             get_settings,
             save_settings,

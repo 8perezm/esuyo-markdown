@@ -9,7 +9,8 @@ Purpose: tech stack, process model, and request/data flow for Esuyo Markdown.
 - **Markdown read path:** `marked@18` + `marked-highlight@2` + `highlight.js@11` (`package.json:14-17`, `src/main.js:3-5`, `src/main.js:22-30`).
 - **WYSIWYG edit path:** `quill@2` + `quill-table-better@1` + `quilljs-markdown@1` (`package.json:18-20`, `src/main.js:6-18`).
 - **HTML → Markdown save path:** `turndown@7` + `turndown-plugin-gfm@1` with GFM tables (`src/main.js:12-13`, `src/main.js:1081-1092`).
-- **Backend crates:** `walkdir` (recursive scan), `trash` (Recycle Bin delete), `serde`/`serde_json` (settings) — `src-tauri/Cargo.toml:18-21`.
+- **Backend crates:** `walkdir` (recursive scan), `trash` (Recycle Bin delete/restore), `serde`/`serde_json` (settings) — `src-tauri/Cargo.toml`.
+- **Frontend helpers:** `src/notify.js` (info bar/toast), `src/icons.js` (inline SVG helper), `src/settings-page.js` (full-page settings controller).
 - **Native dialogs:** `tauri-plugin-dialog@2` (`src-tauri/Cargo.toml:17`, `package.json:13`).
 
 ## Process model
@@ -18,7 +19,8 @@ Purpose: tech stack, process model, and request/data flow for Esuyo Markdown.
 +---------------------+     Tauri invoke (IPC)     +------------------+
 |  Webview (frontend) | --------------------------> |  Rust backend    |
 |  index.html +       | <-------------------------- |  src-tauri/src/  |
-|  src/main.js        |   JSON results / errors    |  lib.rs + main.rs|
+|  src/main.js,       |   JSON results / errors    |  lib.rs + main.rs|
+|  settings-page.js   |                            |                  |
 +---------------------+                            +------------------+
         |                                                    |
         | Local fonts (src/fonts/)                           | OS filesystem
@@ -34,8 +36,8 @@ Purpose: tech stack, process model, and request/data flow for Esuyo Markdown.
 
 ### 1. Open folder → list files
 
-1. User clicks **Open Folder** (`index.html:66-73`).
-2. Frontend calls `pick_folder` (Rust opens native dialog via `tauri-plugin-dialog`, `src-tauri/src/lib.rs:67-83`).
+1. User clicks **Open Folder** in the sidebar folder switcher (or the `···` menu / `Ctrl+O`).
+2. Frontend calls `pick_folder` (Rust opens native dialog via `tauri-plugin-dialog`).
 3. Frontend calls `scan_md_files({ folderPath, use_gitignore })` (`src/main.js:759` `openFolderByPath`).
 4. Rust walks the tree with `WalkDir::follow_links(true)` (`src-tauri/src/lib.rs:192-194`), filters to `.md` / `.markdown` (`src-tauri/src/lib.rs:218`), sorts case-insensitively by `relative_path` (`src-tauri/src/lib.rs:240`), returns `Vec<MarkdownFile>` (`src-tauri/src/lib.rs:9-13`).
 5. Frontend renders the sidebar list and calls `read_file` for the selected file.
@@ -52,40 +54,47 @@ Ignore rules (only when `use_gitignore == true`):
 
 ### 3. Edit → save
 
-Two edit modes share one save path:
+Files open in **Read** mode by default (`open_in_mode` setting). The per-tab mode switch (Read · Edit · Source) calls `setTabMode(tab, mode)`; leaving Edit/Source for Read preserves `tab.dirty` and the draft text, and renders from `getTabMarkdown(tab)` rather than from disk. Both edit modes share one save path:
 
-- **WYSIWYG:** Quill Snow with `table-better` module and `quilljs-markdown` shortcuts (`src/main.js:1268`, `src/main.js:1406-1412`). Markdown is pre-converted to Quill-safe HTML first (`src/main.js:53-130` `parseMarkdownForEditor` — flattens `<thead>` into `<tbody>`, lifts code language to `data-language`).
-- **Source:** raw Markdown textarea toggled by `#source-checkbox` (`index.html:161-164`, `src/main.js:1166-1172`).
-- On save, live editor HTML is cleaned (`src/main.js:215-280` strips `table-temporary` blots, unwraps `<p>` in cells) then `turndown.turndown(html)` produces GFM Markdown (`src/main.js:207-213`).
-- `write_file({ filePath, content })` writes bytes (`src-tauri/src/lib.rs:258-261`). **Save As** uses `pick_save_file` (default name `untitled.md`, `src-tauri/src/lib.rs:276-294`) then `write_file`.
+- **WYSIWYG (Edit):** Quill Snow with `table-better` module and `quilljs-markdown` shortcuts. Markdown is pre-converted to Quill-safe HTML first (`parseMarkdownForEditor` — flattens `<thead>` into `<tbody>`, lifts code language to `data-language`). Each tab gets its own Quill instance and a generated formatting bar (block picker, inline formats, undo/redo).
+- **Source:** raw Markdown textarea in the tab's pane (`switchToSourceMode`).
+- On save, live editor HTML is cleaned (`stripTableTemporaryArtifacts` — removes `table-temporary` blots, unwraps `<p>` in cells) then `turndown.turndown(html)` produces GFM Markdown. Bullet/emphasis/heading style follow the corresponding settings.
+- `write_file({ filePath, content })` writes bytes. **Save As** uses `pick_save_file` then `write_file`. Save works in every mode, including Read for a tab with unsaved edits.
+- Debounced auto-save (`auto_save_mode: after_delay` ≈ 1.5 s, or `interval` ≈ 60 s) writes dirty tabs when no dialog is open and no save is in progress.
 
 ### Tabs, folder switches and quitting
 
-- The frontend keeps a `tabs[]` array keyed by absolute file path; `selectFile()` opens-or-focuses a tab. Each tab owns its draft state, edit/source mode, scroll ratios and (created lazily on first edit) its own Quill instance in a separate pane, so switching tabs preserves in-progress edits without a Markdown round-trip.
+- The frontend keeps a `tabs[]` array keyed by absolute file path; `selectFile()` opens-or-focuses a tab. Each tab owns its draft state, read/edit/source mode, scroll ratios and (created lazily on first edit) its own Quill instance in a separate pane, so switching tabs preserves in-progress edits without a Markdown round-trip. The active tab visually joins the document panel; dirty tabs show a dot that becomes × on hover, and middle-click closes a tab. The tab menu offers Close, Close others, Close to the right, Copy path and Reveal in File Explorer.
 - Closing a tab, switching to a different root folder, and quitting the app all share one unsaved-changes dialog ("Save changes to …?" with Save / Don't save / Cancel, plus a checkbox list when several files are affected). Leaving Edit mode with unsaved changes asks "Discard changes to …?" first. Folder switches and app exit abort if a file write fails. Non-blocking errors go through `src/notify.js` (info bar or toast) rather than `alert()`.
 - Open tabs and the active tab are persisted per root folder in `settings.folder_tabs`; they are written on every tab mutation and before a folder switch, and restored in `openFolderByPath()` by matching the stored paths against the fresh scan. Drafts themselves are not persisted — restored tabs reload from disk.
 - Quitting uses `getCurrentWindow().onCloseRequested()`; it requires `core:window:allow-destroy` in `src-tauri/capabilities/default.json` (not part of `core:default`) so the window can actually close after the handler resolves.
 
 ### 4. Other mutations
 
-- **New file:** `createNewFile` (`src/main.js:786`) prompts / saves `untitled.md`-style content via `write_file`, then re-scans the parent folder.
-- **Delete:** `delete_file` moves to OS Recycle Bin via the `trash` crate (`src-tauri/src/lib.rs:265-272`); confirmation overlay is `index.html:209-223`.
+- **New file:** creates `Untitled.md` (then `Untitled 2.md`, …) in the selected folder or the root, shows it in the tree with the base name selected for inline rename, and opens it in Edit mode after the rename is confirmed. The root folder never changes.
+- **Rename / duplicate / reveal:** `rename_file(from, to)` (fails if the destination exists, updates open tab paths), `duplicate_file(path)` (returns `name copy.md`, `name copy 2.md`, …), and `reveal_in_explorer(path)` (OS file manager via `Command`, no shell plugin).
+- **Delete / undo:** `delete_file` moves to the OS Recycle Bin immediately via the `trash` crate, then a toast offers **Undo** (~8 s) backed by `restore_from_trash(original_path)` (`trash::os_limited::list()` + `restore_all()` on Windows/Linux).
+- **Sidebar:** folder switcher with recent folders, Files/Outline segmented view (outline from rendered headings in Read, from markdown in Edit/Source, with an `IntersectionObserver` for the current heading), client-side file filter, and a tree with roving tabindex and ↑/↓/←/→/Enter/F2/Del support. `F5` rescans manually.
 
 ### 5. Settings persistence
 
 - `get_settings` / `save_settings` (`src-tauri/src/lib.rs:87-115`) read/write `settings.json` under the OS app-data dir (`src-tauri/src/lib.rs:56-63`).
-- Shape: `AppSettings` (`src-tauri/src/lib.rs:16-40`) — `recent_folders` (capped at 10, deduped, slash-normalized), `theme` (`system`/`light`/`dark`), three font families + three sizes, `use_gitignore` (defaults `true` via `default_true` for backward compat).
-- Frontend defaults when fields are missing: `Inter` / `Inter` / `JetBrains Mono`, sizes `16 / 32 / 14` (`src/main.js:356-361`). Default theme for fresh installs is `"system"` (`src-tauri/src/lib.rs`), resolved with `prefers-color-scheme`; legacy `"light"`/`"dark"` values are unchanged.
+- Shape: `AppSettings` — `recent_folders` (capped at 10, deduped, slash-normalized), `folder_tabs`, `theme` (`system`/`light`/`dark`), three font families + three sizes, `use_gitignore`, `file_view`, `tree_show_all_dirs`, `locale`, `auto_save`, `auto_save_mode`, `open_in_mode`, `spellcheck`, `show_formatting_bar`, `page_width`, `default_zoom`, `restore_tabs`, `markdown_bullet`, `markdown_emphasis`, `markdown_heading_style`. Every field uses `#[serde(default)]` or a `default = "…"` function, so old `settings.json` files still load.
+- Frontend defaults when fields are missing: `Inter` / `Merriweather` / `JetBrains Mono`, sizes `16 / 26 / 14` (`src/settings-page.js`). Default theme for fresh installs is `"system"`, resolved with `prefers-color-scheme`; legacy `"light"`/`"dark"` values are unchanged.
+- Settings are edited in a full page (`src/settings-page.js`) reached from the `···` menu or `Ctrl+,`, with hash sections, a find box, an Esc/back return, and no Save button. Language changes apply live; fonts are bundled by default and user-picked Google Fonts fail quietly offline.
 
 ## Key modules
 
 | Area | File | Role |
 |------|------|------|
-| App entry | `index.html:289` | Loads `/src/main.js` as module; defines sidebar, viewer, editor, settings, confirm overlays |
-| Frontend logic | `src/main.js` (~1596 lines) | Folder open/scan, render, Quill setup, Turndown save, settings UI, keyboard nav |
-| App chrome | `src/style.css` | Sidebar, layout, menu, settings, dialogs |
+| App entry | `index.html` | Loads `/src/main.js` as module; defines sidebar, viewer, editor tabs, settings page, status bar, dialogs |
+| Frontend logic | `src/main.js` | Folder open/scan, render, mode switch, Quill setup, Turndown save, tabs, file ops, keyboard nav |
+| Settings page | `src/settings-page.js` | Full-page settings controller: sections, routing, find, immediate persistence |
+| Notifications | `src/notify.js` | Inline info bar + toast (with optional Undo action), replaces `alert()` |
+| Icons | `src/icons.js` | Inline SVG icon hydration from `data-icon` attributes |
+| App chrome | `src/style.css` | Sidebar, layout, tabs, status bar, menus, settings, dialogs |
 | Markdown presentation | `src/markdown-theme.css` | User-facing rendered Markdown typography (separate from app chrome) |
-| Rust commands | `src-tauri/src/lib.rs:300-309` | `invoke_handler` registers all 8 commands |
+| Rust commands | `src-tauri/src/lib.rs` | `invoke_handler` registers all 12 commands |
 | Rust entry | `src-tauri/src/main.rs:4-6` | Calls `esuyo_markdown_lib::run()`; hides console on Windows release |
 | Dev server | `vite.config.js` | Port `1420` strict, HMR `1421` on mobile, ignores `src-tauri/**`, pre-bundles Quill/marked/turndown |
 | Bundle config | `src-tauri/tauri.conf.json` | `productName`, `identifier com.esuyo.markdown`, window `1200×800`, `targets: all` |

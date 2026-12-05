@@ -2,7 +2,7 @@
 
 Purpose: exact IPC contracts between `src/main.js` and `src-tauri/src/lib.rs`.
 
-All commands are registered in `src-tauri/src/lib.rs:300-309`. Errors are returned as `Result<_, String>` and surface as rejected `invoke()` promises in JS.
+All commands are registered in `src-tauri/src/lib.rs` in `generate_handler!` (12 commands). Errors are returned as `Result<_, String>` and surface as rejected `invoke()` promises in JS.
 
 ## Commands
 
@@ -40,7 +40,23 @@ Moves the file to the OS Recycle Bin/Trash via the `trash` crate (`src-tauri/src
 
 ### `pick_save_file() → Option<String>`
 
-Save dialog titled `Save As` with default name `untitled.md` (`src-tauri/src/lib.rs:276-294`). Returns the chosen path or `null`.
+Save dialog titled `Save As` with default name `untitled.md`. Returns the chosen path or `null`.
+
+### `rename_file(from: string, to: string) → void`
+
+Renames/moves a file. Rejects empty paths, identical source and destination (case-insensitively on Windows/macOS), a missing source and an existing destination. The frontend updates any open tab's path on success.
+
+### `duplicate_file(path: string) → string`
+
+Copies a file next to itself as `name copy.md`, then `name copy 2.md`, and so on. Returns the new normalized absolute path.
+
+### `reveal_in_explorer(path: string) → void`
+
+Reveals/selects a file in the OS file manager: `explorer /select,<path>` on Windows, `open -R` on macOS, and `xdg-open <parent>` on Linux. No extra plugin or shell capability is needed.
+
+### `restore_from_trash(original_path: string) → void`
+
+Finds a file in the OS trash by its original path (falling back to its file name) and restores it. Implemented on Windows and Linux via `trash::os_limited::list()` / `restore_all()`; on other platforms the frontend hides Undo.
 
 ### `get_settings() → AppSettings`
 
@@ -64,32 +80,55 @@ Normalizes (`\` → `/`), dedupes, caps `recent_folders` at 10, then pretty-writ
 | `code_font_size` | `number \| null` | px; fallback `14` |
 | `zoom_level` | `number` | Percentage multiplier on the font sizes above: `50 \| 67 \| 75 \| 80 \| 90 \| 100 \| 110 \| 125 \| 150 \| 175 \| 200 \| 250 \| 300`. `#[serde(default = "default_zoom_level")]` — old files without the key load as `100` |
 | `use_gitignore` | `boolean` | `#[serde(default = "default_true")]` — old files without the key load as `true` |
-| `auto_save` | `boolean` | `#[serde(default = "default_true")]` — old files without the key load as `true`. Frontend writes dirty edit-mode tabs to disk once a minute when enabled |
+| `file_view` | `"list" \| "tree"` | `#[serde(default = "default_file_view")]` → `list` |
+| `tree_show_all_dirs` | `boolean` | `#[serde(default)]` → `false` |
+| `locale` | `string \| null` | `#[serde(default)]` → follow the OS |
+| `auto_save` | `boolean` | `#[serde(default = "default_true")]` → `true`; enabled writes dirty tabs to disk after a debounce |
+| `auto_save_mode` | `"after_delay" \| "interval"` | `#[serde(default = "default_auto_save_mode")]` → `after_delay` (about 1.5 s after the last edit); `interval` keeps the old 60 s behaviour |
+| `open_in_mode` | `"read" \| "edit"` | `#[serde(default = "default_open_in_mode")]` → `read` |
+| `spellcheck` | `boolean` | `#[serde(default)]` → `false` |
+| `show_formatting_bar` | `boolean` | `#[serde(default = "default_true")]` → `true` |
+| `page_width` | `"narrow" \| "medium" \| "wide" \| "full"` | `#[serde(default = "default_page_width")]` → `medium` (640 / 800 / 1040 / unlimited base px, scaled by zoom) |
+| `default_zoom` | `number` | `#[serde(default = "default_zoom")]` → `100`; applied to `zoom_level` at startup |
+| `restore_tabs` | `boolean` | `#[serde(default = "default_true")]` → `true` |
+| `markdown_bullet` | `string` | `#[serde(default = "default_markdown_bullet")]` → `-` |
+| `markdown_emphasis` | `string` | `#[serde(default = "default_markdown_emphasis")]` → `*` |
+| `markdown_heading_style` | `"atx" \| "setext"` | `#[serde(default = "default_markdown_heading_style")]` → `atx` |
 | `folder_tabs` | `object` | `#[serde(default)]` — per-folder tab state: normalized folder path → `{ tabs: string[], active: string \| null }`. Paths normalized to `/`, max 30 tabs per folder, entries pruned when the folder leaves `recent_folders` |
 
-JS-side defaults are applied in `src/main.js:356-361`. Storage path is `<app_data_dir>/settings.json` (`src-tauri/src/lib.rs:56-63`).
+Every field added since the original release uses a `#[serde(default)]` or `default = "…"` function, so an older `settings.json` still loads. JS-side defaults are applied in `src/main.js` and `src/settings-page.js`. Storage path is `<app_data_dir>/settings.json`.
 
-## Frontend keyboard shortcuts (`src/main.js:1054-1075`)
+## Frontend keyboard shortcuts
 
 | Keys | Action | Condition |
 |------|--------|-----------|
-| `ArrowDown` / `ArrowUp` | Scroll the document (no file switching) | Always; never intercepted by the global handler |
-| `Ctrl/⌘ + N` | New file | Outside text fields only |
-| `Ctrl/⌘ + S` | Save active tab (stays in edit mode) | Always, including while typing |
+| `ArrowDown` / `ArrowUp` | Move between visible tree rows (sidebar tree focused); scroll the document elsewhere | Tree only; never intercepted globally |
+| `ArrowLeft` / `ArrowRight` | Collapse / expand a tree folder | Tree focused |
+| `Enter` / `F2` / `Del` | Open / rename / delete the selected tree file | Tree focused |
+| `Ctrl/⌘ + N` | New file | Always |
+| `Ctrl/⌘ + O` | Open folder | Always |
+| `Ctrl/⌘ + S` / `Ctrl/⌘ + Shift + S` | Save active tab / Save As | Always, including while typing |
 | `Ctrl/⌘ + W` | Close active tab (offers to save if dirty) | Always |
 | `Ctrl/⌘ + Tab` / `Ctrl/⌘ + PageDown` | Next tab | Always |
 | `Ctrl/⌘ + PageUp` | Previous tab | Always |
+| `Ctrl/⌘ + E` | Toggle Read ↔ Edit | Outside text fields |
+| `Ctrl/⌘ + /` | Toggle Source | Outside text fields |
+| `Ctrl/⌘ + Shift + L` | Toggle sidebar | Always |
+| `Ctrl/⌘ + Shift + F` | Focus file filter | Always |
+| `F5` | Rescan the current folder | Always |
+| `Ctrl/⌘ + ,` | Open Settings | Always |
 | `Ctrl/⌘ + +` (or `=`) | Zoom in one step | Always |
 | `Ctrl/⌘ + -` | Zoom out one step | Always |
 | `Ctrl/⌘ + 0` | Reset zoom to `100%` | Always |
 | `Ctrl/⌘ + mouse wheel` | Zoom in / out (up / down), throttled; works anywhere in the app | Always |
+| `Esc` | Close a menu/dialog/Settings, or clear the filter | Context-dependent |
 
-Zoom is applied by scaling `--md-font-size`, `--md-heading-base-size` and `--md-code-font-size` on `:root`, so it affects both the rendered Markdown view and the WYSIWYG/source editors. It also scales `--content-max-width` (from an 800px base) so the reading column widens with the text, capped at `100%` of the available window width via `min()`. The `100%` indicator in the editor bar is clickable to reset.
+Zoom is applied by scaling `--md-font-size`, `--md-heading-base-size` and `--md-code-font-size` on `:root`, so it affects both the rendered Markdown view and the WYSIWYG/source editors. It also scales the reading column, whose base width comes from the `page_width` setting (640 / 800 / 1040 px or unlimited), capped at `100%` of the available window width. The `100%` indicator in the status bar is clickable to reset.
 
 Global shortcuts ignore text fields, `<select>`s and `contenteditable` regions except `Ctrl+S`, `Ctrl+W`, `Ctrl+P`, `Ctrl+Shift+P`, `Ctrl+Tab` and zoom. Arrow keys are never intercepted so they scroll the document and work normally in fields. The ⋯ menu and folder context menu are focusable `role="menuitem"` buttons with ↑/↓/Home/End/Esc navigation and focus returned to the invoker. Middle-clicking a tab also closes it.
 
-Errors no longer use `alert()`: `src/notify.js` shows an inline info bar or a toast, with the raw error behind a "Details" disclosure. Undo-safe confirmations ask "Discard changes to …?" before leaving Edit mode with unsaved changes, and the unsaved-changes and Recycle Bin dialogs use question titles with verb buttons in Windows order. The three default fonts (Inter, Merriweather, JetBrains Mono) are bundled under `src/fonts/` with their OFL licences; no Google Fonts request happens at startup.
+Errors no longer use `alert()`: `src/notify.js` shows an inline info bar or a toast, with the raw error behind a "Details" disclosure. Deleting a file moves it to the Recycle Bin immediately and offers **Undo** in a toast for about 8 s; the unsaved-changes dialog uses question titles with verb buttons in Windows order, and **Revert** (with its own confirmation) is the only way to discard edits without closing a tab. Modes are per tab; going back to Read keeps unsaved drafts. The status bar shows save state, auto-save, Ln/Col (Source only), word count, detected line endings, UTF-8 and zoom. The three default fonts (Inter, Merriweather, JetBrains Mono) are bundled under `src/fonts/` with their OFL licences; no Google Fonts request happens at startup.
 
 ## Capabilities (`src-tauri/capabilities/default.json`)
 
-Window `main` is granted `core:default`, `core:window:allow-destroy` (required so the close-requested handler can quit after resolving unsaved tabs), `dialog:allow-open`, `dialog:allow-save`, `dialog:default`. No other plugins (shell, http, fs-extra) are enabled — file access goes only through the 8 commands above.
+Window `main` is granted `core:default`, `core:window:allow-destroy` (required so the close-requested handler can quit after resolving unsaved tabs), `dialog:allow-open`, `dialog:allow-save`, `dialog:default`. No other plugins (shell, http, fs-extra) are enabled — file access goes only through the 12 commands above. `reveal_in_explorer` uses the OS `Command` API directly rather than a shell plugin.
