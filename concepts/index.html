@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>UI concepts — Esuyo Markdown</title>
+<link rel="stylesheet" href="shared.css" />
+<style>
+  body { overflow: auto; background: var(--bg-window); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 48px 40px 96px; }
+  .eyebrow { font-size: 12px; font-weight: 600; color: var(--accent); letter-spacing: .04em; }
+  h1 { font: 600 34px/1.2 var(--font-display); margin: 6px 0 10px; }
+  .lede { font-size: 15px; line-height: 1.6; color: var(--text-2); max-width: 780px; }
+  .lede b { color: var(--text); }
+  h2 { font: 600 20px var(--font-display); margin: 48px 0 14px; }
+
+  .concepts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .concept {
+    display: flex; flex-direction: column;
+    border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg-surface);
+    overflow: hidden; color: inherit; text-decoration: none;
+    transition: box-shadow .15s, transform .15s;
+  }
+  .concept:hover { box-shadow: var(--shadow-flyout); transform: translateY(-2px); }
+  .concept .cover { color: inherit; text-decoration: none; display: block; }
+  .try-wrap { padding: 0 16px 16px; margin-top: -6px; }
+  .thumb { position: relative; height: 210px; overflow: hidden; border-bottom: 1px solid var(--border); background: var(--bg-window); }
+  .thumb iframe { position: absolute; top: 0; left: 0; width: 1440px; height: 900px; border: 0; transform: scale(.25); transform-origin: 0 0; pointer-events: none; }
+  .concept .body { padding: 14px 16px 16px; }
+  .concept h3 { font-size: 15px; font-weight: 600; }
+  .concept p { margin-top: 4px; color: var(--text-2); line-height: 1.5; }
+  .try { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .try a { padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); text-decoration: none; font-size: 12px; }
+  .try a:hover { background: var(--accent); color: var(--accent-text); }
+
+  table { width: 100%; border-collapse: collapse; background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--border); line-height: 1.45; }
+  th { font-size: 12px; font-weight: 600; color: var(--text-2); background: var(--bg-subtle); }
+  td:first-child { white-space: nowrap; }
+  td code { font: 12px var(--font-mono); color: var(--text-2); }
+  .p { display: inline-block; min-width: 26px; text-align: center; font: 700 11px var(--font-ui); padding: 2px 6px; border-radius: 4px; }
+  .p1 { background: color-mix(in srgb, var(--danger) 16%, transparent); color: var(--danger); }
+  .p2 { background: color-mix(in srgb, #d18a00 20%, transparent); color: #a86600; }
+  [data-theme="dark"] .p2 { color: #ffc14d; }
+  .p3 { background: var(--bg-pressed); color: var(--text-2); }
+
+  .phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .phase { padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg-surface); }
+  .phase h3 { font-size: 14px; font-weight: 600; }
+  .phase .sub { color: var(--text-3); font-size: 12px; margin: 2px 0 10px; }
+  .phase ul { padding-left: 18px; display: grid; gap: 5px; line-height: 1.45; color: var(--text-2); }
+
+  .refs { color: var(--text-2); line-height: 1.7; }
+  .foot { margin-top: 40px; color: var(--text-3); font-size: 12px; }
+  .theme-btn { position: fixed; top: 16px; right: 16px; }
+</style>
+</head>
+<body>
+<button class="btn theme-btn" id="theme">Dark theme</button>
+<div class="wrap">
+  <div class="eyebrow">ESUYO MARKDOWN · UI REVIEW</div>
+  <h1>Making the app feel like a standard Windows editor</h1>
+  <p class="lede">
+    The app works, but it doesn't use the patterns people already know from Notepad, Word, VS Code and Typora.
+    Commands sit in a “⋯” overflow menu. Editing is a separate mode you cancel or save. Destructive actions sit next to everyday ones.
+    There's no status bar, no shortcuts shown anywhere, and no way to jump to a file by name.
+    These concepts keep everything the app does today and the brand colours.
+    They <b>move controls to the places people look for them</b> and <b>make the existing features easier to find</b>.
+  </p>
+
+  <h2>Concepts</h2>
+  <div class="concepts">
+    <div class="concept"><a class="cover" href="01-main-window.html">
+      <div class="thumb"><iframe src="01-main-window.html?notes=off" tabindex="-1" title="Main window preview" loading="lazy"></iframe></div>
+      <div class="body">
+        <h3>1 · Main window</h3>
+        <p>A menu bar, quick open, a folder switcher, a Files/Outline sidebar, a Read · Edit · Source switch and a status bar. Fully clickable.</p>
+      </div>
+    </a><div class="try-wrap">
+        <div class="try">
+          <a href="01-main-window.html?demo=edit">Edit mode</a>
+          <a href="01-main-window.html?demo=palette">Ctrl+P</a>
+          <a href="01-main-window.html?demo=context">Right-click</a>
+          <a href="01-main-window.html?demo=menu">Menus</a>
+          <a href="01-main-window.html?demo=outline&amp;theme=dark">Outline, dark</a>
+          <a href="01-main-window.html?demo=start">Start page</a>
+        </div></div></div>
+    <div class="concept"><a class="cover" href="02-settings.html">
+      <div class="thumb"><iframe src="02-settings.html?notes=off" tabindex="-1" title="Settings preview" loading="lazy"></iframe></div>
+      <div class="body">
+        <h3>2 · Settings</h3>
+        <p>A Windows-style settings page with categories, theme cards that include System, a live font preview, auto-save options and About.</p>
+      </div>
+    </a><div class="try-wrap">
+        <div class="try">
+          <a href="02-settings.html#appearance">Appearance</a>
+          <a href="02-settings.html#editor">Editing</a>
+          <a href="02-settings.html#files">Files</a>
+          <a href="02-settings.html#about">About</a>
+        </div></div></div>
+    <a class="concept" href="03-dialogs.html">
+      <div class="thumb"><iframe src="03-dialogs.html" tabindex="-1" title="Dialogs preview" loading="lazy"></iframe></div>
+      <div class="body">
+        <h3>3 · Dialogs &amp; feedback</h3>
+        <p>Today's dialogs beside proposed ones: unsaved changes, delete with Undo, new file, error messages, and files changed outside the app.</p>
+      </div>
+    </a>
+  </div>
+
+  <h2>What feels clunky today, and the fix</h2>
+  <table>
+    <thead><tr><th>Priority</th><th>Today</th><th>Where</th><th>Proposal</th></tr></thead>
+    <tbody>
+      <tr><td><span class="p p1">P1</span></td><td><b>Cancel throws away edits</b> without asking.</td><td><code>cancelBtn → exitEditMode()</code></td><td>Read · Edit · Source become views of one document. Unsaved state stays until you save or revert, and Revert asks first.</td></tr>
+      <tr><td><span class="p p1">P1</span></td><td><b>↑/↓ switch files</b> outside Edit mode. They can't scroll the document, and they even fire while a settings field has focus.</td><td><code>main.js</code> global <code>keydown</code></td><td>Arrow keys scroll. Move between files with the sidebar (keyboard tree navigation) or Ctrl+P.</td></tr>
+      <tr><td><span class="p p1">P1</span></td><td><b>Menu items are <code>&lt;div&gt;</code>s</b> with no role or tabindex, so you can't reach them with the keyboard. There are no focus rings on most controls.</td><td><code>index.html #menu-dropdown</code></td><td>Use <code>&lt;button role="menuitem"&gt;</code>, arrow-key navigation, Alt+F/E/V/H, and a <code>:focus-visible</code> ring everywhere.</td></tr>
+      <tr><td><span class="p p2">P2</span></td><td>A <b>“⋯” menu</b> mixes Save, Save As, New, Open, Settings, Recent and About. No shortcuts are shown.</td><td><code>#menu-btn</code></td><td>A <b>File · Edit · View · Help</b> menu bar with shortcuts beside every command, plus a command palette.</td></tr>
+      <tr><td><span class="p p2">P2</span></td><td><b>Delete</b> (🗑) sits beside Edit on every document. There's no Undo, and no right-click menu on files.</td><td><code>#delete-file-btn</code></td><td>A file context menu (Rename, Duplicate, Copy path, Reveal in File Explorer, Move to Recycle Bin), the Del key, and an Undo toast.</td></tr>
+      <tr><td><span class="p p2">P2</span></td><td>No <b>save state</b> is shown. Auto-save runs silently once a minute, and only in Edit mode.</td><td><code>autoSaveDirtyTabs()</code></td><td>A status bar showing Saved, Unsaved or Saving, an Auto-save toggle, and word count. Save a moment after typing stops.</td></tr>
+      <tr><td><span class="p p2">P2</span></td><td>No way to <b>find a file by name</b>. Large folders mean scrolling.</td><td>—</td><td>Ctrl+P quick open, and a filter box in the sidebar.</td></tr>
+      <tr><td><span class="p p2">P2</span></td><td><b>Errors use <code>alert()</code></b> (8 call sites) and show raw Rust error strings.</td><td><code>main.js</code></td><td>Inline info bars and toasts that offer a next step.</td></tr>
+      <tr><td><span class="p p2">P2</span></td><td>The <b>unsaved-changes dialog</b> has a statement for a title, a checklist with one row, buttons like “Save selected &amp; close”, and Cancel first.</td><td><code>#dirty-overlay</code></td><td>“Save changes to ‘london.md’?” with Save / Don’t save / Cancel, in Windows order.</td></tr>
+      <tr><td><span class="p p2">P2</span></td><td><b>New file</b> makes the new file's folder the workspace root.</td><td><code>createNewFile()</code></td><td>Create the file inline in the tree with its name selected, and keep the root. If no folder is open, open an untitled tab.</td></tr>
+      <tr><td><span class="p p3">P3</span></td><td>The <b>sun/moon icon</b> shows the action rather than the current state. There's no “follow Windows” option.</td><td><code>applyTheme()</code></td><td>View → Theme, and Settings → Appearance, with System, Light and Dark.</td></tr>
+      <tr><td><span class="p p3">P3</span></td><td>The <b>↻ reload button</b> is needed because the app doesn't watch the folder.</td><td><code>#reload-btn</code></td><td>Watch the folder for changes, show an info bar when an open file changes, and keep F5 as a fallback.</td></tr>
+      <tr><td><span class="p p3">P3</span></td><td><b>Source</b> is a checkbox. The <b>zoom “100%”</b> floats in the editor bar. The sidebar toggle overlaps the tab strip (a 44 px padding hack).</td><td><code>#editor-bar</code>, <code>#tab-bar</code></td><td>One segmented mode switch. Zoom goes in the status bar, and the sidebar toggle in the title bar.</td></tr>
+      <tr><td><span class="p p3">P3</span></td><td><b>No outline</b> for long documents. The breadcrumb is a monospace path.</td><td>—</td><td>A Files / Outline sidebar switch, and a clickable breadcrumb.</td></tr>
+      <tr><td><span class="p p3">P3</span></td><td><b>Fonts load from Google</b> at runtime, even though the app is described as local-only and offline.</td><td><code>index.html</code>, <code>loadGoogleFont()</code></td><td>Bundle the WOFF2 files under <code>src/fonts/</code>. Use Segoe UI Variable for the app's own interface.</td></tr>
+      <tr><td><span class="p p3">P3</span></td><td><b>Settings</b> is one modal with checkboxes. <b>About</b> is a second modal showing raw URLs.</td><td><code>#settings-overlay</code></td><td>A settings page with categories. Toggle switches apply right away. About moves into Settings.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Suggested rollout</h2>
+  <div class="phases">
+    <div class="phase">
+      <h3>Phase 1 · Fixes</h3>
+      <div class="sub">Small changes, little layout risk</div>
+      <ul>
+        <li>Ask before Cancel discards changes, or rename it to “Done” and keep the changes.</li>
+        <li>Remove the global ↑/↓ file switching.</li>
+        <li>Make menu items focusable buttons, and add <code>:focus-visible</code> rings.</li>
+        <li>Rewrite the dialogs: question titles, verb buttons, Windows order.</li>
+        <li>Replace <code>alert()</code> with a <code>notify()</code> toast or info bar.</li>
+        <li>Bundle the fonts locally.</li>
+      </ul>
+    </div>
+    <div class="phase">
+      <h3>Phase 2 · Layout</h3>
+      <div class="sub">The biggest visible improvement</div>
+      <ul>
+        <li>The Read · Edit · Source switch, with Edit no longer a separate form.</li>
+        <li>A status bar with save state, auto-save, word count and zoom.</li>
+        <li>A sidebar header with the folder switcher, new file, collapse and view options.</li>
+        <li>A right-click menu for files (Rename, Reveal, Delete), the Del and F2 keys, and an Undo toast.</li>
+        <li>A filter box and Ctrl+P quick open.</li>
+        <li>System theme, with the theme control moved into View.</li>
+      </ul>
+    </div>
+    <div class="phase">
+      <h3>Phase 3 · Shell</h3>
+      <div class="sub">Needs work on the Rust side</div>
+      <ul>
+        <li>A custom title bar with File · Edit · View · Help menus. Use <code>decorations: false</code> and keep Windows 11 Snap Layouts working.</li>
+        <li>A command palette.</li>
+        <li>The Outline pane, with scroll tracking.</li>
+        <li>Folder watching with the <code>notify</code> crate.</li>
+        <li>The settings page.</li>
+        <li>Creating files inline in the tree, and untitled tabs.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Patterns these concepts borrow</h2>
+  <p class="refs">
+    <b>Windows 11 Notepad</b>: the menu bar, status bar zoom and Ln/Col, and settings as a page.
+    <b>VS Code</b>: Ctrl+P, the command palette, the explorer's right-click menu, and the dot that turns into × on a tab.
+    <b>Typora and Obsidian</b>: the Read/Edit/Source switch, Ctrl+E, Ctrl+/, and the outline pane.
+    <b>Fluent design guidance</b>: ContentDialog wording and button order, toggle switches for settings that apply right away, InfoBar, and SettingsCard rows.
+  </p>
+
+  <p class="foot">These are static HTML mockups with no build step. Open any file in a browser. They use made-up data from <code>sample/</code> and don't connect to Tauri. Implementation notes are in <code>concepts/README.md</code>.</p>
+</div>
+<script>
+const b = document.getElementById('theme');
+b.addEventListener('click', () => {
+  const dark = document.documentElement.dataset.theme !== 'dark';
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  b.textContent = dark ? 'Light theme' : 'Dark theme';
+  document.querySelectorAll('.thumb iframe').forEach(f => { try { f.contentWindow.document.documentElement.dataset.theme = dark ? 'dark' : 'light'; } catch {} });
+});
+</script>
+</body>
+</html>

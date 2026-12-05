@@ -1,0 +1,290 @@
+/* ==========================================================================
+   Esuyo Markdown — UI concept tokens & shared components
+   Self-contained: open any concepts/*.html directly in a browser.
+   ========================================================================== */
+
+:root {
+  /* Chrome uses the platform font so the app feels native on Windows.
+     Reading content keeps its user-configurable fonts. */
+  --font-ui: "Segoe UI Variable Text", "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", Inter, system-ui, sans-serif;
+  --font-read: Inter, "Segoe UI", system-ui, sans-serif;
+  --font-head: Merriweather, Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-lg: 8px;
+
+  --titlebar-h: 40px;
+  --tab-h: 34px;
+  --toolbar-h: 40px;
+  --statusbar-h: 26px;
+  --row-h: 28px;
+
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+/* ---------- Light (default) ---------- */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-window: #f3f3f3;      /* Mica-ish base behind chrome */
+  --bg-chrome: #f3f3f3;
+  --bg-sidebar: #f7f7f7;
+  --bg-surface: #ffffff;     /* document, dialogs, menus */
+  --bg-subtle: #f6f7f9;
+  --bg-hover: rgba(0, 0, 0, .045);
+  --bg-pressed: rgba(0, 0, 0, .075);
+  --bg-selected: rgba(74, 108, 247, .10);
+  --border: #e3e3e3;
+  --border-strong: #d0d0d0;
+  --text: #1b1b1b;
+  --text-2: #5c5c5c;
+  --text-3: #8a8a8a;
+  --accent: #4a6cf7;
+  --accent-hover: #3a5ce7;
+  --accent-text: #ffffff;
+  --accent-soft: rgba(74, 108, 247, .12);
+  --danger: #c42b1c;
+  --danger-hover: #a52317;
+  --success: #0f7b0f;
+  --warning: #9d5d00;
+  --focus: #1b1b1b;
+  --shadow-flyout: 0 8px 16px rgba(0, 0, 0, .14), 0 0 0 1px rgba(0, 0, 0, .06);
+  --shadow-dialog: 0 32px 64px rgba(0, 0, 0, .19), 0 2px 21px rgba(0, 0, 0, .15);
+  --scrim: rgba(0, 0, 0, .30);
+  --code-bg: #f3f4f6;
+  --quote-bg: #f6f7fb;
+}
+
+/* ---------- Dark ---------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-window: #202020;
+  --bg-chrome: #202020;
+  --bg-sidebar: #1c1c1c;
+  --bg-surface: #272727;
+  --bg-subtle: #2b2b2b;
+  --bg-hover: rgba(255, 255, 255, .06);
+  --bg-pressed: rgba(255, 255, 255, .09);
+  --bg-selected: rgba(123, 150, 255, .16);
+  --border: #333333;
+  --border-strong: #454545;
+  --text: #f1f1f1;
+  --text-2: #c5c5c5;
+  --text-3: #8f8f8f;
+  --accent: #7b96ff;
+  --accent-hover: #93a9ff;
+  --accent-text: #0b0f1f;
+  --accent-soft: rgba(123, 150, 255, .16);
+  --danger: #ff6b5e;
+  --danger-hover: #ff8a7f;
+  --success: #6ccb5f;
+  --warning: #fce100;
+  --focus: #ffffff;
+  --shadow-flyout: 0 8px 16px rgba(0, 0, 0, .4), 0 0 0 1px rgba(255, 255, 255, .06);
+  --shadow-dialog: 0 32px 64px rgba(0, 0, 0, .5), 0 2px 21px rgba(0, 0, 0, .4);
+  --scrim: rgba(0, 0, 0, .5);
+  --code-bg: #1f1f1f;
+  --quote-bg: #2a2b30;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--text);
+  background: var(--bg-window);
+  -webkit-font-smoothing: antialiased;
+}
+
+button { font: inherit; color: inherit; }
+svg { flex-shrink: 0; }
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 96px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--text);
+  font-size: 13px;
+  cursor: default;
+}
+.btn:hover { background: var(--bg-subtle); }
+.btn:active { background: var(--bg-pressed); }
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+.btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn.danger {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+}
+.btn.danger:hover { background: var(--danger-hover); }
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-2);
+  cursor: default;
+}
+.icon-btn:hover { background: var(--bg-hover); color: var(--text); }
+.icon-btn:active { background: var(--bg-pressed); }
+.icon-btn[aria-pressed="true"] { background: var(--bg-pressed); color: var(--text); }
+
+kbd, .kbd {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  color: var(--text-3);
+  letter-spacing: .02em;
+}
+
+/* ---------- Flyout menus ---------- */
+.menu {
+  position: absolute;
+  z-index: 50;
+  min-width: 240px;
+  padding: 4px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-flyout);
+  animation: menu-in .12s var(--ease);
+}
+@keyframes menu-in { from { opacity: 0; transform: translateY(-4px); } }
+.menu[hidden] { display: none; }
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  text-align: left;
+  cursor: default;
+}
+.menu-item:hover, .menu-item:focus-visible { background: var(--bg-hover); outline: none; }
+.menu-item .label { flex: 1; }
+.menu-item .kbd { margin-left: 24px; }
+.menu-item .ico { width: 16px; display: inline-flex; justify-content: center; color: var(--text-2); }
+.menu-item.danger { color: var(--danger); }
+.menu-item.danger .ico { color: var(--danger); }
+.menu-item[aria-disabled="true"] { color: var(--text-3); pointer-events: none; }
+.menu-item .check { width: 16px; color: var(--accent); visibility: hidden; }
+.menu-item[aria-checked="true"] .check { visibility: visible; }
+.menu-sep { height: 1px; margin: 4px 6px; background: var(--border); }
+.menu-heading {
+  padding: 6px 10px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-3);
+}
+.menu-sub { position: relative; }
+.menu-sub > .menu { top: -4px; left: calc(100% + 2px); }
+
+/* ---------- Dialog ---------- */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--scrim);
+  animation: fade .15s var(--ease);
+}
+.scrim[hidden] { display: none; }
+@keyframes fade { from { opacity: 0; } }
+.dialog {
+  width: min(460px, calc(100vw - 32px));
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-dialog);
+  overflow: hidden;
+  animation: dialog-in .18s var(--ease);
+}
+@keyframes dialog-in { from { opacity: 0; transform: scale(.97); } }
+.dialog-body { padding: 24px; }
+.dialog-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.dialog-body p { line-height: 1.5; color: var(--text); }
+.dialog-body p + p { margin-top: 8px; }
+.dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 20px 24px;
+  background: var(--bg-window);
+  border-top: 1px solid var(--border);
+}
+.dialog-footer .btn { flex: 1 1 0; white-space: nowrap; }
+
+/* ---------- Concept annotations ---------- */
+.note-pin {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ff8a00;
+  color: #fff;
+  font: 700 10px/1 var(--font-ui);
+  box-shadow: 0 0 0 2px var(--bg-surface);
+}
+body:not(.show-notes) .note-pin { display: none; }
+
+.concept-nav {
+  position: fixed;
+  right: 12px;
+  bottom: 38px;
+  z-index: 200;
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .3);
+  font-size: 12px;
+}
+.concept-nav a, .concept-nav button {
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #ddd;
+  text-decoration: none;
+  cursor: pointer;
+}
+.concept-nav a:hover, .concept-nav button:hover { background: #333; color: #fff; }
+.concept-nav .on { background: #ff8a00; color: #fff; }

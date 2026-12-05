@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Concept 3 — Dialogs &amp; feedback · Esuyo Markdown</title>
+<link rel="stylesheet" href="shared.css" />
+<style>
+  body { overflow: auto; background: var(--bg-window); padding: 40px 48px 120px; }
+  .wrap { max-width: 1240px; margin: 0 auto; }
+  header h1 { font: 600 30px var(--font-display); }
+  header p { color: var(--text-2); margin-top: 6px; max-width: 760px; line-height: 1.55; font-size: 14px; }
+
+  .case { margin-top: 44px; }
+  .case h2 { font: 600 18px var(--font-display); display: flex; align-items: center; gap: 10px; }
+  .case .why { color: var(--text-2); margin: 6px 0 14px; max-width: 900px; line-height: 1.55; font-size: 13.5px; }
+  .case .why b { color: var(--text); }
+  .sev { font: 600 11px var(--font-ui); padding: 2px 8px; border-radius: 999px; }
+  .sev.high { background: color-mix(in srgb, var(--danger) 15%, transparent); color: var(--danger); }
+  .sev.med { background: color-mix(in srgb, #d18a00 18%, transparent); color: #b06f00; }
+  [data-theme="dark"] .sev.med { color: #ffc14d; }
+  .sev.new { background: var(--accent-soft); color: var(--accent); }
+
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .stage {
+    position: relative;
+    display: grid; place-items: center;
+    min-height: 300px; padding: 40px 24px 28px;
+    border-radius: var(--radius-lg); border: 1px solid var(--border);
+    background:
+      linear-gradient(var(--scrim), var(--scrim)),
+      repeating-linear-gradient(0deg, var(--bg-subtle) 0 22px, var(--bg-surface) 22px 44px);
+  }
+  .stage.plain { background: var(--bg-surface); }
+  .stage .tag {
+    position: absolute; top: 10px; left: 12px;
+    font: 600 11px var(--font-ui); letter-spacing: .04em; padding: 3px 8px; border-radius: 4px;
+  }
+  .stage.before .tag { background: #6b6b6b; color: #fff; }
+  .stage.after .tag { background: var(--accent); color: var(--accent-text); }
+  .issues { margin-top: 10px; display: grid; gap: 4px; color: var(--text-2); font-size: 12.5px; line-height: 1.45; }
+  .issues li { list-style: none; padding-left: 18px; position: relative; }
+  .issues li::before { position: absolute; left: 0; font-weight: 700; }
+  .issues.bad li::before { content: "✕"; color: var(--danger); }
+  .issues.good li::before { content: "✓"; color: var(--success); }
+
+  /* ── "Today" mock: mirrors src/style.css (.confirm-panel etc.) ── */
+  .old {
+    width: 460px; border-radius: 10px; overflow: hidden;
+    background: var(--bg-surface); box-shadow: 0 16px 48px rgba(0,0,0,.3);
+    font-family: Inter, "Segoe UI", sans-serif; font-size: 13px;
+  }
+  .old .h { padding: 20px 24px 0; font-weight: 600; font-size: 16px; }
+  .old .b { padding: 12px 24px 4px; color: var(--text-2); line-height: 1.5; }
+  .old .b strong { color: var(--text); }
+  .old .hint { font-size: 12px; opacity: .7; margin-top: 6px; }
+  .old .acts { display: flex; justify-content: flex-end; gap: 8px; padding: 16px 24px 20px; }
+  .old .ob { white-space: nowrap; height: 32px; padding: 0 14px; border-radius: 6px; border: 1px solid var(--border); background: transparent; font: inherit; color: var(--text); }
+  .old .ob.danger { background: #e5484d; border-color: #e5484d; color: #fff; }
+  .old .ob.pri { background: #4a6cf7; border-color: #4a6cf7; color: #fff; }
+  .old .list { margin-top: 10px; border: 1px solid var(--border); border-radius: 6px; }
+  .old .list label { display: flex; gap: 8px; align-items: center; padding: 8px 12px; color: var(--text); }
+  .old .list label + label { border-top: 1px solid var(--border); }
+  .old .list .p { margin-left: auto; font: 11px var(--font-mono); opacity: .55; }
+
+  .old-bar {
+    display: flex; align-items: center; gap: 10px; width: 100%; max-width: 540px;
+    height: 48px; padding: 0 12px; border-radius: 8px;
+    background: var(--bg-surface); border: 1px solid var(--border);
+    font-family: Inter, sans-serif; font-size: 13px;
+  }
+  .old-bar .fp { font: 12px var(--font-mono); color: var(--text-2); flex: 1; }
+  .old-bar label { display: flex; gap: 6px; align-items: center; }
+  .old-bar .ob { height: 30px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--border); background: transparent; font: inherit; color: var(--text); display: inline-flex; align-items: center; gap: 6px; }
+  .old-bar .ob.save { color: #2f9e44; }
+  .ring { box-shadow: 0 0 0 3px #e5484d; }
+
+  .native-alert {
+    width: 420px; background: #fff; color: #000; border: 1px solid #bbb; box-shadow: 0 10px 30px rgba(0,0,0,.3);
+    font: 12px "Segoe UI", sans-serif;
+  }
+  .native-alert .t { padding: 8px 12px; border-bottom: 1px solid #ddd; background: #f3f3f3; }
+  .native-alert .m { padding: 20px 16px; }
+  .native-alert .a { padding: 10px 16px; text-align: right; background: #f3f3f3; }
+  .native-alert button { min-width: 80px; height: 26px; border: 1px solid #0067c0; background: #fff; }
+
+  /* ── "Proposed" pieces ── */
+  .dialog { width: 440px; }
+  .dialog-title { font-size: 18px; }
+  .dialog .file-list { margin-top: 14px; border: 1px solid var(--border); border-radius: var(--radius); }
+  .dialog .file-list label { display: flex; align-items: center; gap: 10px; padding: 8px 12px; }
+  .dialog .file-list label + label { border-top: 1px solid var(--border); }
+  .dialog .file-list input { accent-color: var(--accent); width: 16px; height: 16px; }
+  .dialog .file-list .p { margin-left: auto; color: var(--text-3); font-size: 12px; }
+
+  .mini-app { width: 100%; max-width: 560px; border-radius: var(--radius-lg); border: 1px solid var(--border); background: var(--bg-surface); overflow: hidden; box-shadow: var(--shadow-flyout); }
+  .mini-bar { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 10px 0 14px; border-bottom: 1px solid var(--border); }
+  .mini-bar .crumb { flex: 1; color: var(--text-2); }
+  .mini-bar .crumb b { color: var(--text); font-weight: 600; }
+  .seg { display: inline-flex; padding: 2px; gap: 2px; border-radius: var(--radius); background: var(--bg-pressed); }
+  .seg span { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: var(--radius-sm); color: var(--text-2); }
+  .seg span.on { background: var(--bg-surface); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.1); }
+  .mini-body { padding: 18px 22px; font-family: Inter, sans-serif; line-height: 1.6; }
+  .mini-body h3 { font: 700 18px Merriweather, Georgia, serif; margin-bottom: 6px; }
+  .mini-status { display: flex; gap: 14px; padding: 4px 12px; border-top: 1px solid var(--border); background: var(--bg-window); font-size: 12px; color: var(--text-2); }
+  .mini-status .d::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--warning); }
+  .infobar { display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-bottom: 1px solid var(--border); background: color-mix(in srgb, var(--accent) 8%, var(--bg-surface)); }
+  .infobar.err { background: color-mix(in srgb, var(--danger) 8%, var(--bg-surface)); }
+  .infobar .msg { flex: 1; }
+  .infobar .btn { min-width: 0; height: 28px; }
+  .toast { display: flex; align-items: center; gap: 14px; padding: 10px 10px 10px 16px; border-radius: var(--radius-lg); background: var(--bg-surface); box-shadow: var(--shadow-flyout); }
+  .toast .btn { min-width: 0; height: 28px; }
+  .tree-mini { width: 260px; padding: 8px 6px; border-radius: var(--radius-lg); background: var(--bg-window); border: 1px solid var(--border); }
+  .tree-mini .r { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 8px; border-radius: var(--radius-sm); }
+  .tree-mini .r.sel { background: var(--bg-selected); }
+  .tree-mini .r input { flex: 1; height: 22px; padding: 0 4px; border: 1px solid var(--accent); border-radius: 3px; font: inherit; background: var(--bg-surface); color: var(--text); outline: 0; }
+  .tree-mini .r .muted { color: var(--text-3); }
+  .stack { display: grid; gap: 14px; justify-items: center; width: 100%; }
+
+  .principles { margin-top: 48px; padding: 20px 24px; border-radius: var(--radius-lg); background: var(--bg-surface); border: 1px solid var(--border); }
+  .principles h2 { font: 600 16px var(--font-display); margin-bottom: 10px; }
+  .principles ol { padding-left: 20px; display: grid; gap: 6px; line-height: 1.5; color: var(--text-2); }
+  .principles b { color: var(--text); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Dialogs, confirmations &amp; feedback</h1>
+    <p>Each row shows today's behaviour, taken from <code>index.html</code>, <code>style.css</code> and <code>main.js</code>, beside the proposed one. The wording and button order follow the Windows guidelines: the title is a question, buttons are named for what they do, the primary button comes first, and Cancel comes last.</p>
+  </header>
+
+  <!-- 1 ─ Cancel discards edits -->
+  <section class="case">
+    <h2>1 · Leaving Edit mode <span class="sev high">Data loss risk</span></h2>
+    <p class="why">In Edit mode the bar shows <b>Cancel</b> and <b>Save</b>. <code>cancelBtn</code> calls <code>exitEditMode()</code>, which sets <code>tab.dirty = false</code> and destroys the editor. <b>Your unsaved edits are thrown away with no confirmation.</b> “Cancel” sounds harmless, and it sits right next to Save.</p>
+    <div class="pair">
+      <div>
+        <div class="stage before plain"><span class="tag">TODAY</span>
+          <div class="old-bar"><span class="fp">london.md</span><label><input type="checkbox"> Source</label><span class="ob">🗑</span><span class="ob ring">✕ Cancel</span><span class="ob save">✓ Save</span></div>
+        </div>
+        <ul class="issues bad"><li>One click on Cancel loses every change since you started editing. Ctrl+Z can't bring them back.</li><li>Edit becomes a separate "form" mode that you have to submit or cancel.</li><li>Delete (🗑) sits next to the editing buttons.</li></ul>
+      </div>
+      <div>
+        <div class="stage after plain"><span class="tag">PROPOSED</span>
+          <div class="stack">
+            <div class="mini-app">
+              <div class="mini-bar"><span class="crumb">sample › europe › <b>london.md</b></span><span class="seg"><span>Read</span><span class="on">Edit</span><span>Source</span></span></div>
+              <div class="mini-body"><h3>London, United Kingdom</h3>London is the capital of the United Kingdom…</div>
+              <div class="mini-status"><span class="d">Unsaved changes</span><span>Auto-save: On</span></div>
+            </div>
+          </div>
+        </div>
+        <ul class="issues good"><li>Read, Edit and Source are views of the same document. Switching never throws away changes.</li><li>Unsaved state shows as a dot on the tab and in the status bar. Save with Ctrl+S or let auto-save do it.</li><li>To throw changes away on purpose, use <b>File → Revert file</b>, which asks first.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 ─ Close one dirty tab -->
+  <section class="case">
+    <h2>2 · Closing a tab with unsaved changes <span class="sev med">Confusing</span></h2>
+    <p class="why">The same multi-file dialog appears even when only one file is affected. It has a checklist with a single row, and verb-glued buttons such as “Save selected &amp; close”. If you untick the only file and click Save, nothing is saved.</p>
+    <div class="pair">
+      <div>
+        <div class="stage before"><span class="tag">TODAY</span>
+          <div class="old">
+            <div class="h">Unsaved changes</div>
+            <div class="b">“london.md” has unsaved changes. What would you like to do?
+              <div class="list"><label><input type="checkbox" checked> <b>london.md</b><span class="p">europe/london.md</span></label></div>
+            </div>
+            <div class="acts"><button class="ob">Cancel</button><button class="ob">Discard &amp; close</button><button class="ob pri">Save selected &amp; close</button></div>
+          </div>
+        </div>
+        <ul class="issues bad"><li>The title is a statement, not a question, so people have to read the whole dialog.</li><li>The checklist is redundant for one file.</li><li>Cancel comes first, which is the macOS order. On Windows the primary button comes first.</li></ul>
+      </div>
+      <div>
+        <div class="stage after"><span class="tag">PROPOSED</span>
+          <div class="dialog">
+            <div class="dialog-body"><div class="dialog-title">Save changes to “london.md”?</div><p>If you don’t save, your changes will be lost.</p></div>
+            <div class="dialog-footer"><button class="btn primary">Save</button><button class="btn">Don’t save</button><button class="btn">Cancel</button></div>
+          </div>
+        </div>
+        <ul class="issues good"><li>The same wording as Notepad, Word and VS Code. People already know it.</li><li>Enter saves and Esc cancels.</li><li>Fewer strings to translate: <code>dialog.save.title</code>, <code>.message</code>, <code>.dontSave</code>.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 ─ Quit with several dirty files -->
+  <section class="case">
+    <h2>3 · Quitting with several unsaved files</h2>
+    <p class="why">A checklist makes sense here. Give it a question for a title and the same three buttons.</p>
+    <div class="pair">
+      <div>
+        <div class="stage before"><span class="tag">TODAY</span>
+          <div class="old">
+            <div class="h">Unsaved changes</div>
+            <div class="b">3 files have unsaved changes. Choose which ones to save.
+              <div class="list"><label><input type="checkbox" checked> <b>london.md</b><span class="p">europe/london.md</span></label><label><input type="checkbox" checked> <b>paris.md</b><span class="p">europe/paris.md</span></label><label><input type="checkbox" checked> <b>tokyo.md</b><span class="p">asia/tokyo.md</span></label></div>
+            </div>
+            <div class="acts"><button class="ob">Cancel</button><button class="ob">Discard &amp; quit</button><button class="ob pri">Save selected &amp; quit</button></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="stage after"><span class="tag">PROPOSED</span>
+          <div class="dialog">
+            <div class="dialog-body"><div class="dialog-title">Save changes to 3 files before closing?</div>
+              <div class="file-list"><label><input type="checkbox" checked> london.md<span class="p">europe</span></label><label><input type="checkbox" checked> paris.md<span class="p">europe</span></label><label><input type="checkbox" checked> tokyo.md<span class="p">asia</span></label></div>
+            </div>
+            <div class="dialog-footer"><button class="btn primary">Save</button><button class="btn">Don’t save</button><button class="btn">Cancel</button></div>
+          </div>
+        </div>
+        <ul class="issues good"><li>With auto-save on, this dialog rarely appears.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 ─ Delete -->
+  <section class="case">
+    <h2>4 · Deleting a file</h2>
+    <p class="why">Delete is a trash icon in the document toolbar, next to Edit. The dialog asks “Are you sure…?” and tells you only in small print that the file goes to the Recycle Bin.</p>
+    <div class="pair">
+      <div>
+        <div class="stage before"><span class="tag">TODAY</span>
+          <div class="old">
+            <div class="h">Delete File</div>
+            <div class="b">Are you sure you want to delete this file?<div style="margin-top:8px"><strong>europe/london.md</strong></div><div class="hint">The file will be moved to the Recycle Bin.</div></div>
+            <div class="acts"><button class="ob">Cancel</button><button class="ob danger">Delete</button></div>
+          </div>
+        </div>
+        <ul class="issues bad"><li>A destructive action sits one click away from Edit, on every document.</li><li>There's no way to undo it from inside the app.</li><li>You can't delete from the sidebar with right-click or the Del key.</li></ul>
+      </div>
+      <div>
+        <div class="stage after"><span class="tag">PROPOSED</span>
+          <div class="stack">
+            <div class="dialog">
+              <div class="dialog-body"><div class="dialog-title">Move “london.md” to the Recycle Bin?</div><p>You can restore it from the Recycle Bin later.</p></div>
+              <div class="dialog-footer"><button class="btn danger">Move to Recycle Bin</button><button class="btn">Cancel</button></div>
+            </div>
+            <div class="toast"><span>Moved <b>london.md</b> to the Recycle Bin</span><button class="btn">Undo</button></div>
+          </div>
+        </div>
+        <ul class="issues good"><li>You start it from the right-click menu, the Del key in the sidebar, File → Move to Recycle Bin, or the ⋯ menu.</li><li>The button says exactly what will happen.</li><li>An Undo toast restores the file. The <code>trash</code> crate supports restore on Windows through <code>os_limited::restore_all</code>.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 ─ New file -->
+  <section class="case">
+    <h2>5 · Creating a new file <span class="sev med">Unexpected</span></h2>
+    <p class="why"><code>createNewFile()</code> opens the system Save dialog, writes the file, and then <b>calls <code>openFolderByPath(parentDir)</code></b>. If you create the file in a subfolder, that subfolder becomes the workspace root, and you lose your place in the tree.</p>
+    <div class="pair">
+      <div>
+        <div class="stage before plain"><span class="tag">TODAY</span>
+          <div class="stack">
+            <div class="native-alert" style="width: 380px"><div class="t">Save As</div><div class="m">📁 sample › europe<br><br>File name: <u>untitled.md</u></div><div class="a"><button>Save</button> <button>Cancel</button></div></div>
+            <div style="color: var(--text-2)">↓ Afterwards the sidebar root becomes <b>europe/</b></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="stage after plain"><span class="tag">PROPOSED</span>
+          <div class="tree-mini">
+            <div class="r"><span class="muted">⌄</span> 📂 europe</div>
+            <div class="r" style="padding-left: 30px">📄 berlin<span class="muted">.md</span></div>
+            <div class="r sel" style="padding-left: 30px">📄 <input value="untitled-1.md" /></div>
+            <div class="r" style="padding-left: 30px">📄 london<span class="muted">.md</span></div>
+          </div>
+        </div>
+        <ul class="issues good"><li>Ctrl+N, or right-click → <b>New file here</b>, creates <code>untitled-1.md</code> inline with its name selected. Type a name, press Enter, and the file opens in Edit mode.</li><li>The workspace root never changes. If no folder is open, Ctrl+N opens an untitled tab, and Save asks where to put it, like Notepad.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 ─ Errors -->
+  <section class="case">
+    <h2>6 · Error messages</h2>
+    <p class="why">Eight code paths call <code>window.alert()</code>, for example <code>error.saveFile</code>, <code>error.openFolder</code> and <code>error.deleteFile</code>. That shows a WebView dialog with a generic title, a raw Rust error string and a single OK button. It blocks the whole app and offers no way forward.</p>
+    <div class="pair">
+      <div>
+        <div class="stage before plain"><span class="tag">TODAY</span>
+          <div class="native-alert"><div class="t">tauri.localhost says</div><div class="m">Failed to save file: Os { code: 5, kind: PermissionDenied, message: "Access is denied." }</div><div class="a"><button>OK</button></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="stage after plain"><span class="tag">PROPOSED</span>
+          <div class="mini-app">
+            <div class="mini-bar"><span class="crumb">sample › europe › <b>london.md</b></span></div>
+            <div class="infobar err"><span style="color: var(--danger)">⛔</span><span class="msg"><b>Couldn’t save london.md.</b> Windows denied access to the file.</span><button class="btn primary">Save as…</button><button class="btn">Try again</button></div>
+            <div class="mini-body" style="color: var(--text-2)">Your changes are still here. Nothing is lost.</div>
+          </div>
+        </div>
+        <ul class="issues good"><li>The message appears in context, beside the file it's about, and doesn't block the rest of the app.</li><li>It says what happened in plain words, then offers a next step. Technical details go behind “Copy details”.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 ─ External change -->
+  <section class="case">
+    <h2>7 · A file changes outside the app <span class="sev new">New</span></h2>
+    <p class="why">Today you have to press the ↻ button in the sidebar header to rescan. An open document never notices when another program changes it, so saving can silently overwrite someone else's edit.</p>
+    <div class="pair">
+      <div>
+        <div class="stage before plain"><span class="tag">TODAY</span>
+          <div style="color: var(--text-2); text-align:center; line-height:1.6">No notification.<br>The tab keeps showing the old content.<br>Saving overwrites the newer file on disk.</div>
+        </div>
+      </div>
+      <div>
+        <div class="stage after plain"><span class="tag">PROPOSED</span>
+          <div class="mini-app">
+            <div class="mini-bar"><span class="crumb">sample › europe › <b>paris.md</b></span></div>
+            <div class="infobar"><span style="color: var(--accent)">ℹ</span><span class="msg"><b>paris.md</b> changed outside Esuyo Markdown.</span><button class="btn primary">Reload</button><button class="btn">Keep mine</button></div>
+            <div class="mini-body"><h3>Paris, France</h3>Paris is known as the City of Light…</div>
+          </div>
+        </div>
+        <ul class="issues good"><li>Use the <code>notify</code> crate, or <code>tauri-plugin-fs</code>'s watch, to watch the open folder. The tree updates on its own.</li><li>A tab with no unsaved changes reloads silently. A tab with unsaved changes gets this info bar.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="principles">
+    <h2>House rules for future dialogs</h2>
+    <ol>
+      <li><b>Avoid a dialog when you can.</b> Prefer undo (a toast), auto-save, or an inline info bar.</li>
+      <li><b>Make the title a question</b> that names the object: “Save changes to ‘london.md’?”</li>
+      <li><b>Name buttons with verbs</b> for what they do: Save, Don’t save, Move to Recycle Bin. Avoid OK and Yes/No.</li>
+      <li><b>Windows order</b>: primary button first, Cancel last. Enter runs the primary button and Esc cancels. Destructive buttons are red, and they never get focus by default unless the action can be undone.</li>
+      <li><b>Use one string key per sentence</b> (this already matches AGENTS.md). Don't build button labels from fragments like “Save selected &amp; close”.</li>
+      <li><b>Use no native <code>alert()</code></b>. Route errors through one <code>notify({ kind, message, actions })</code> helper.</li>
+    </ol>
+  </div>
+</div>
+
+<div class="concept-nav">
+  <button id="cn-theme">Dark</button>
+  <a href="02-settings.html">← Settings</a>
+  <a href="index.html">Overview</a>
+  <a href="01-main-window.html">Main window</a>
+</div>
+<script>
+const b = document.getElementById('cn-theme');
+b.addEventListener('click', () => {
+  const d = document.documentElement.dataset.theme === 'dark';
+  document.documentElement.dataset.theme = d ? 'light' : 'dark';
+  b.textContent = d ? 'Dark' : 'Light';
+});
+</script>
+</body>
+</html>

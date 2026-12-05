@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Concept 1 — Main window · Esuyo Markdown</title>
+<link rel="stylesheet" href="shared.css" />
+<style>
+  body { overflow: hidden; }
+
+  .window {
+    display: grid;
+    grid-template-rows: var(--titlebar-h) 1fr var(--statusbar-h);
+    height: 100vh;
+    background: var(--bg-window);
+  }
+
+  /* ───────── Title bar ───────── */
+  .titlebar {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr auto 1fr auto;
+    align-items: center;
+    background: var(--bg-chrome);
+    user-select: none;
+  }
+  .tb-left { display: flex; align-items: center; gap: 2px; padding-left: 8px; }
+  .app-icon {
+    display: grid; place-items: center;
+    width: 20px; height: 20px; margin: 0 8px 0 4px;
+    border-radius: 4px;
+    background: linear-gradient(135deg, #6c8cff, #4a6cf7);
+    color: #fff; font: 700 8px/1 var(--font-ui); letter-spacing: .02em;
+  }
+  .menubar { display: flex; align-items: center; margin-left: 4px; }
+  .menubar > .mb-item { position: relative; }
+  .mb-btn {
+    height: 28px; padding: 0 10px;
+    border: 0; border-radius: var(--radius-sm);
+    background: transparent; cursor: default;
+  }
+  .mb-btn:hover, .mb-btn[aria-expanded="true"] { background: var(--bg-hover); }
+  .mb-item > .menu { top: 32px; left: 0; }
+
+  .cmd-center {
+    grid-column: 3;
+    display: flex; align-items: center; gap: 8px;
+    width: min(440px, 38vw); height: 28px; padding: 0 10px;
+    border: 1px solid var(--border); border-radius: var(--radius);
+    background: var(--bg-surface); color: var(--text-3);
+    cursor: default;
+  }
+  .cmd-center:hover { border-color: var(--border-strong); color: var(--text-2); }
+  .cmd-center .ph { flex: 1; text-align: left; }
+
+  .captions { grid-column: 5; display: flex; height: 100%; }
+  .caption {
+    display: grid; place-items: center;
+    width: 46px; height: 100%; border: 0; background: transparent; color: var(--text);
+  }
+  .caption:hover { background: var(--bg-hover); }
+  .caption.close:hover { background: #c42b1c; color: #fff; }
+
+  /* ───────── Body ───────── */
+  .body { display: flex; min-height: 0; }
+
+  .sidebar {
+    position: relative;
+    display: flex; flex-direction: column;
+    width: 264px; min-width: 180px; max-width: 480px;
+    background: var(--bg-window);
+  }
+  .sidebar[hidden] { display: none; }
+
+  .sb-head {
+    display: flex; align-items: center; gap: 2px;
+    height: 40px; padding: 0 6px 0 8px;
+  }
+  .folder-switch {
+    display: flex; align-items: center; gap: 6px;
+    min-width: 0; flex: 1; height: 30px; padding: 0 8px;
+    border: 0; border-radius: var(--radius-sm); background: transparent;
+    font-weight: 600; text-align: left; cursor: default;
+  }
+  .folder-switch:hover { background: var(--bg-hover); }
+  .folder-switch .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .folder-switch .chev { color: var(--text-3); }
+
+  .sb-tabs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+    margin: 0 10px 8px; padding: 2px;
+    border-radius: var(--radius); background: var(--bg-pressed);
+  }
+  .sb-tab {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    height: 26px; border: 0; border-radius: var(--radius-sm);
+    background: transparent; color: var(--text-2); cursor: default;
+  }
+  .sb-tab[aria-selected="true"] {
+    background: var(--bg-surface); color: var(--text);
+    box-shadow: 0 1px 2px rgba(0,0,0,.08);
+  }
+
+  .filter {
+    display: flex; align-items: center; gap: 6px;
+    margin: 0 10px 6px; height: 30px; padding: 0 8px;
+    border: 1px solid var(--border); border-bottom-color: var(--border-strong);
+    border-radius: var(--radius-sm); background: var(--bg-surface); color: var(--text-3);
+  }
+  .filter:focus-within { border-bottom: 2px solid var(--accent); }
+  .filter input {
+    flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
+    font: inherit; color: var(--text);
+  }
+
+  .sb-scroll { flex: 1; overflow: auto; padding: 2px 6px 12px; }
+  .sb-scroll::-webkit-scrollbar { width: 8px; }
+  .sb-scroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
+
+  .tree, .tree ul { list-style: none; }
+  .row {
+    position: relative;
+    display: flex; align-items: center; gap: 6px;
+    height: var(--row-h); padding-right: 8px;
+    border-radius: var(--radius-sm);
+    color: var(--text); cursor: default; white-space: nowrap;
+  }
+  .row:hover { background: var(--bg-hover); }
+  .row.active { background: var(--bg-selected); }
+  .row.active::before {
+    content: ""; position: absolute; left: 0; top: 7px; bottom: 7px;
+    width: 3px; border-radius: 2px; background: var(--accent);
+  }
+  .row .chev { width: 16px; display: inline-flex; color: var(--text-3); transition: transform .12s; }
+  .row.collapsed .chev { transform: rotate(-90deg); }
+  .row .ico { display: inline-flex; color: var(--text-3); }
+  .row.dir .ico { color: #d8a520; }
+  .row .lbl { overflow: hidden; text-overflow: ellipsis; }
+  .row .ext { color: var(--text-3); }
+  .row .hint { margin-left: auto; padding-left: 8px; color: var(--text-3); font-size: 11px; overflow: hidden; text-overflow: ellipsis; }
+  .row mark { background: var(--accent-soft); color: inherit; border-radius: 2px; }
+  .row .dirty-dot { width: 8px; height: 8px; margin-left: auto; border-radius: 50%; background: var(--text-2); }
+  .row input.rename {
+    flex: 1; min-width: 0; height: 22px; padding: 0 4px;
+    border: 1px solid var(--accent); border-radius: 3px; outline: 0;
+    background: var(--bg-surface); font: inherit; color: var(--text);
+  }
+
+  .outline-item {
+    display: block; width: 100%;
+    padding: 5px 8px; border: 0; border-radius: var(--radius-sm);
+    background: transparent; text-align: left; color: var(--text-2);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: default;
+  }
+  .outline-item:hover { background: var(--bg-hover); color: var(--text); }
+  .outline-item.l1 { color: var(--text); font-weight: 600; }
+  .outline-item.current { color: var(--accent); font-weight: 600; background: var(--bg-selected); }
+  .outline-item.l3 { padding-left: 24px; }
+
+  .sb-empty { padding: 24px 16px; text-align: center; color: var(--text-2); line-height: 1.5; }
+  .sb-empty .btn { margin-top: 12px; }
+
+  .splitter { width: 4px; margin-left: -2px; margin-right: -2px; cursor: col-resize; z-index: 5; }
+  .splitter:hover, .splitter.drag { background: var(--accent); }
+
+  /* ───────── Document column ───────── */
+  .doc {
+    flex: 1; min-width: 0;
+    display: flex; flex-direction: column;
+  }
+  .doc-panel {
+    flex: 1; min-height: 0;
+    display: flex; flex-direction: column;
+    background: var(--bg-surface);
+    border: 1px solid var(--border); border-right: 0; border-bottom: 0;
+    border-top-left-radius: var(--radius-lg);
+  }
+  .sidebar[hidden] + .splitter + .doc .doc-panel { border-left: 0; border-top-left-radius: 0; }
+
+  .tabstrip {
+    display: flex; align-items: flex-end; gap: 2px;
+    height: 38px; padding: 4px 6px 0;
+    margin-bottom: -1px; z-index: 1;
+    overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
+  }
+  .tab {
+    position: relative;
+    display: flex; align-items: center; gap: 8px;
+    min-width: 120px; max-width: 220px; height: var(--tab-h); padding: 0 6px 0 12px;
+    border-radius: var(--radius) var(--radius) 0 0;
+    color: var(--text-2); cursor: default; user-select: none;
+  }
+  .tab:hover { background: var(--bg-hover); }
+  .tab.active { background: var(--bg-surface); color: var(--text); box-shadow: 0 0 0 1px var(--border); clip-path: inset(-1px -1px -1px -1px); }
+  .tab.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--bg-surface); }
+  .tab .ico { display: inline-flex; color: var(--text-3); }
+  .tab .name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tab .x {
+    display: grid; place-items: center; width: 22px; height: 22px;
+    border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-2);
+    opacity: 0;
+  }
+  .tab:hover .x, .tab.active .x { opacity: 1; }
+  .tab .x:hover { background: var(--bg-pressed); }
+  .tab .x .dot { display: none; width: 8px; height: 8px; border-radius: 50%; background: var(--text); }
+  .tab.dirty .x { opacity: 1; }
+  .tab.dirty .x .dot { display: block; }
+  .tab.dirty .x svg { display: none; }
+  .tab.dirty .x:hover .dot { display: none; }
+  .tab.dirty .x:hover svg { display: block; }
+  .tab-new { align-self: center; margin-left: 2px; }
+
+  .doc-toolbar {
+    display: flex; align-items: center; gap: 8px;
+    height: var(--toolbar-h); padding: 0 8px 0 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .crumbs { display: flex; align-items: center; gap: 2px; min-width: 0; flex: 1; color: var(--text-2); }
+  .crumb {
+    padding: 3px 6px; border: 0; border-radius: var(--radius-sm); background: transparent;
+    white-space: nowrap; cursor: default;
+  }
+  .crumb:hover { background: var(--bg-hover); color: var(--text); }
+  .crumb.last { color: var(--text); font-weight: 600; }
+  .crumbs .sep { color: var(--text-3); display: inline-flex; }
+
+  .segmented {
+    display: inline-flex; padding: 2px; gap: 2px;
+    border-radius: var(--radius); background: var(--bg-pressed);
+  }
+  .segmented button {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 26px; padding: 0 10px;
+    border: 0; border-radius: var(--radius-sm); background: transparent;
+    color: var(--text-2); cursor: default;
+  }
+  .segmented button:hover { color: var(--text); }
+  .segmented button[aria-checked="true"] {
+    background: var(--bg-surface); color: var(--text);
+    box-shadow: 0 1px 2px rgba(0,0,0,.1);
+  }
+  .toolbar-more { position: relative; }
+  .toolbar-more > .menu { right: 0; top: 34px; }
+
+  .format-bar {
+    display: flex; align-items: center; gap: 2px;
+    height: 40px; padding: 0 10px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-surface);
+  }
+  .format-bar[hidden] { display: none; }
+  .format-bar .vsep { width: 1px; height: 20px; margin: 0 6px; background: var(--border); }
+  .format-bar .spacer { flex: 1; }
+  .block-select { position: relative; }
+  .block-btn {
+    display: inline-flex; align-items: center; justify-content: space-between; gap: 8px;
+    width: 128px; height: 28px; padding: 0 8px;
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    background: var(--bg-surface); cursor: default;
+  }
+  .block-btn:hover { background: var(--bg-subtle); }
+  .block-select .menu { top: 32px; left: 0; min-width: 200px; }
+  .block-select .menu .sample-h1 { font: 700 17px var(--font-head); }
+  .block-select .menu .sample-h2 { font: 700 15px var(--font-head); }
+  .block-select .menu .sample-h3 { font: 700 13px var(--font-head); }
+  .block-select .menu .sample-q { color: var(--text-2); font-style: italic; }
+  .block-select .menu .sample-c { font-family: var(--font-mono); font-size: 12px; }
+
+  .infobar {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 14px; border-bottom: 1px solid var(--border);
+    background: color-mix(in srgb, var(--accent) 8%, var(--bg-surface));
+  }
+  .infobar[hidden] { display: none; }
+  .infobar .msg { flex: 1; }
+  .infobar .btn { min-width: 0; height: 28px; }
+
+  .doc-view { position: relative; flex: 1; min-height: 0; }
+  .doc-scroll { position: absolute; inset: 0; overflow: auto; }
+  .doc-scroll::-webkit-scrollbar { width: 12px; }
+  .doc-scroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 6px; border: 3px solid var(--bg-surface); }
+
+  /* Reading typography (stand-in for markdown-theme.css) */
+  .md {
+    max-width: calc(760px * var(--zoom, 1));
+    margin: 0 auto; padding: 40px 48px 120px;
+    font-family: var(--font-read);
+    font-size: calc(16px * var(--zoom, 1));
+    line-height: 1.7; color: var(--text);
+    outline: none;
+  }
+  .md[contenteditable="true"] { caret-color: var(--accent); }
+  .md h1, .md h2, .md h3 { font-family: var(--font-head); line-height: 1.3; scroll-margin-top: 16px; }
+  .md h1 { font-size: 2em; margin: 0 0 .6em; }
+  .md h2 { font-size: 1.4em; margin: 1.6em 0 .5em; padding-bottom: .3em; border-bottom: 1px solid var(--border); }
+  .md h3 { font-size: 1.15em; margin: 1.4em 0 .4em; }
+  .md p { margin: 0 0 1em; }
+  .md hr { border: 0; border-top: 1px solid var(--border); margin: 2em 0; }
+  .md ul, .md ol { margin: 0 0 1em; padding-left: 1.6em; }
+  .md li { margin: .25em 0; }
+  .md li > ul { margin: .25em 0 0; }
+  .md blockquote {
+    margin: 0 0 1em; padding: .8em 1.2em;
+    border-left: 4px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0;
+    background: var(--quote-bg); color: var(--text-2);
+  }
+  .md blockquote p { margin: 0; }
+  .md code { font-family: var(--font-mono); font-size: .88em; padding: .15em .4em; border-radius: 4px; background: var(--code-bg); }
+  .md a { color: var(--accent); text-decoration: none; }
+  .md a:hover { text-decoration: underline; }
+  .md table { width: 100%; border-collapse: collapse; margin: 0 0 1.2em; font-size: .94em; }
+  .md th, .md td { padding: .55em .9em; border: 1px solid var(--border); text-align: left; }
+  .md th { background: var(--bg-subtle); font-weight: 600; }
+
+  .source {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    padding: 32px max(48px, calc(50% - 400px));
+    border: 0; outline: 0; resize: none;
+    background: var(--bg-surface); color: var(--text);
+    font: calc(14px * var(--zoom, 1))/1.7 var(--font-mono);
+    tab-size: 4;
+  }
+  .source[hidden] { display: none; }
+
+  /* Start page */
+  .start {
+    position: absolute; inset: 0; overflow: auto;
+    display: grid; place-items: center;
+    background: var(--bg-surface);
+  }
+  .start[hidden] { display: none; }
+  .start-inner { width: min(720px, 90%); padding: 48px 0; }
+  .start h1 { font: 600 28px var(--font-display); margin-bottom: 4px; }
+  .start .sub { color: var(--text-2); margin-bottom: 32px; }
+  .start-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .start h2 { font-size: 13px; font-weight: 600; margin-bottom: 10px; }
+  .start-link {
+    display: flex; align-items: center; gap: 10px; width: 100%;
+    padding: 6px 8px; margin-left: -8px; border: 0; border-radius: var(--radius-sm);
+    background: transparent; text-align: left; color: var(--accent); cursor: default;
+  }
+  .start-link:hover { background: var(--bg-hover); }
+  .start-link .path { color: var(--text-3); margin-left: auto; font-size: 12px; }
+  .start-link .kbd { margin-left: auto; }
+  .tips { margin-top: 32px; padding: 16px; border-radius: var(--radius-lg); background: var(--bg-subtle); color: var(--text-2); line-height: 1.8; }
+  .tips b { color: var(--text); font-weight: 600; }
+
+  /* ───────── Status bar ───────── */
+  .statusbar {
+    display: flex; align-items: center; gap: 2px;
+    padding: 0 8px; font-size: 12px; color: var(--text-2);
+    background: var(--bg-chrome); border-top: 1px solid var(--border);
+    user-select: none;
+  }
+  .sb-item {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 22px; padding: 0 8px;
+    border: 0; border-radius: var(--radius-sm); background: transparent; color: inherit; cursor: default;
+    white-space: nowrap;
+  }
+  button.sb-item:hover { background: var(--bg-hover); color: var(--text); }
+  .sb-spacer { flex: 1; }
+  .sb-div { width: 1px; height: 14px; background: var(--border); margin: 0 2px; }
+  .save-state.saved { color: var(--text-2); }
+  .save-state.dirty::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--warning); }
+  .save-state.saving { color: var(--accent); }
+  .zoom { display: inline-flex; align-items: center; }
+  .zoom .sb-item { padding: 0 6px; }
+  .zoom .val { min-width: 44px; justify-content: center; }
+
+  /* ───────── Command palette ───────── */
+  .palette-scrim { position: fixed; inset: 0; z-index: 90; }
+  .palette-scrim[hidden] { display: none; }
+  .palette {
+    position: absolute; top: 46px; left: 50%; transform: translateX(-50%);
+    width: min(560px, 90vw);
+    border-radius: var(--radius-lg); background: var(--bg-surface);
+    box-shadow: var(--shadow-dialog); overflow: hidden;
+
+  }
+  .palette input {
+    width: 100%; height: 44px; padding: 0 16px;
+    border: 0; border-bottom: 1px solid var(--border); outline: 0;
+    background: transparent; font: 14px var(--font-ui); color: var(--text);
+  }
+  .palette ul { list-style: none; max-height: 360px; overflow: auto; padding: 4px; }
+  .palette li {
+    display: flex; align-items: center; gap: 10px;
+    height: 34px; padding: 0 10px; border-radius: var(--radius-sm); cursor: default;
+  }
+  .palette li .ico { display: inline-flex; color: var(--text-3); }
+  .palette li .path { color: var(--text-3); font-size: 12px; }
+  .palette li .kbd { margin-left: auto; }
+  .palette li.sel { background: var(--bg-selected); }
+  .palette .group { padding: 8px 10px 4px; font-size: 11px; font-weight: 600; color: var(--text-3); height: auto; }
+  .palette .foot { display: flex; gap: 16px; padding: 8px 14px; border-top: 1px solid var(--border); color: var(--text-3); font-size: 11px; }
+
+  /* ───────── Toast ───────── */
+  .toast {
+    position: fixed; left: 50%; bottom: 44px; z-index: 120; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 14px;
+    padding: 10px 10px 10px 16px; border-radius: var(--radius-lg);
+    background: var(--bg-surface); box-shadow: var(--shadow-flyout);
+    animation: menu-in .15s var(--ease);
+  }
+  .toast[hidden] { display: none; }
+  .toast .btn { min-width: 0; height: 28px; }
+
+  /* Shortcuts dialog */
+  .shortcuts { width: min(640px, 92vw); }
+  .sc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 32px; }
+  .sc-grid h3 { grid-column: 1 / -1; margin: 12px 0 4px; font-size: 12px; color: var(--text-3); font-weight: 600; }
+  .sc-row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid var(--border); }
+  .sc-row kbd { padding: 1px 6px; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 4px; color: var(--text-2); }
+
+  /* ───────── Notes ───────── */
+  .pinwrap { position: relative; }
+  .note-pin { position: absolute; z-index: 40; pointer-events: none; }
+  body.show-notes .window { margin-right: 340px; }
+  body.show-notes .concept-nav { right: 352px; }
+  .notes-panel {
+    position: fixed; right: 0; top: 0; bottom: 0; z-index: 150;
+    width: 340px; overflow: auto;
+    padding: 18px;
+    background: #1b1b1f; color: #eaeaea; box-shadow: 0 12px 40px rgba(0,0,0,.35);
+    font-size: 12.5px; line-height: 1.5;
+  }
+  body:not(.show-notes) .notes-panel { display: none; }
+  .notes-panel h2 { font-size: 14px; margin-bottom: 4px; }
+  .notes-panel .lead { color: #aaa; margin-bottom: 12px; }
+  .notes-panel ol { list-style: none; display: grid; gap: 10px; }
+  .notes-panel li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; }
+  .notes-panel li .note-pin { position: static; box-shadow: none; }
+  .notes-panel b { color: #fff; }
+  .notes-panel .was { display: block; color: #999; font-size: 11.5px; }
+</style>
+</head>
+<body class="show-notes">
+
+<div class="window">
+  <!-- ═════════ TITLE BAR ═════════ -->
+  <header class="titlebar" data-tauri-drag-region>
+    <div class="tb-left pinwrap">
+      <span class="app-icon" aria-hidden="true">MD</span>
+      <button class="icon-btn" id="toggle-sidebar" title="Toggle sidebar (Ctrl+Shift+L)" aria-label="Toggle sidebar" aria-pressed="true" data-icon="sidebar"></button>
+      <nav class="menubar" id="menubar" role="menubar" aria-label="Main menu"></nav>
+      <span class="note-pin" style="left: 252px; top: 11px">1</span>
+    </div>
+    <button class="cmd-center pinwrap" id="cmd-center" title="Go to file or run a command (Ctrl+P)">
+      <span data-icon="search"></span>
+      <span class="ph">Search files and commands</span>
+      <span class="kbd">Ctrl+P</span>
+      <span class="note-pin" style="right: -8px; top: -6px">2</span>
+    </button>
+    <div class="captions" aria-hidden="true">
+      <button class="caption" tabindex="-1"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 5h10" stroke="currentColor"/></svg></button>
+      <button class="caption" tabindex="-1"><svg width="10" height="10" viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9" fill="none" stroke="currentColor"/></svg></button>
+      <button class="caption close" tabindex="-1"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 0l10 10M10 0 0 10" stroke="currentColor"/></svg></button>
+    </div>
+  </header>
+
+  <div class="body">
+    <!-- ═════════ SIDEBAR ═════════ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sb-head pinwrap">
+        <button class="folder-switch" id="folder-switch" title="C:/Users/you/Documents/sample — switch folder">
+          <span data-icon="folder" style="color:#d8a520"></span>
+          <span class="name">sample</span>
+          <span class="chev" data-icon="chevron-down"></span>
+        </button>
+        <button class="icon-btn" id="sb-new" title="New file (Ctrl+N)" aria-label="New file" data-icon="file-plus"></button>
+        <button class="icon-btn" id="sb-collapse" title="Collapse all folders" aria-label="Collapse all folders" data-icon="collapse"></button>
+        <button class="icon-btn" id="sb-more" title="View options" aria-label="View options" data-icon="more"></button>
+        <span class="note-pin" style="left: 2px; top: -2px">3</span>
+      </div>
+      <div class="sb-tabs pinwrap" role="tablist" aria-label="Sidebar view">
+        <button class="sb-tab" role="tab" aria-selected="true" data-pane="files"><span data-icon="files"></span>Files</button>
+        <button class="sb-tab" role="tab" aria-selected="false" data-pane="outline"><span data-icon="outline"></span>Outline</button>
+        <span class="note-pin" style="right: -6px; top: -8px">4</span>
+      </div>
+      <label class="filter pinwrap" id="filter-wrap">
+        <span data-icon="filter"></span>
+        <input id="filter" placeholder="Filter files" aria-label="Filter files" />
+        <span class="kbd" id="filter-kbd">Ctrl+Shift+F</span>
+        <span class="note-pin" style="right: -6px; top: -8px">5</span>
+      </label>
+      <div class="sb-scroll" id="sb-scroll"></div>
+    </aside>
+    <div class="splitter" id="splitter" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+    <!-- ═════════ DOCUMENT ═════════ -->
+    <main class="doc">
+      <div class="tabstrip pinwrap" id="tabstrip" role="tablist" aria-label="Open files"></div>
+      <div class="doc-panel">
+      <div class="doc-toolbar" id="doc-toolbar">
+        <nav class="crumbs pinwrap" id="crumbs" aria-label="File location"></nav>
+        <div class="segmented pinwrap" role="radiogroup" aria-label="Document mode" id="modes">
+          <button role="radio" data-mode="read" title="Read (Ctrl+E)"><span data-icon="eye"></span>Read</button>
+          <button role="radio" data-mode="edit" title="Edit (Ctrl+E)"><span data-icon="pencil"></span>Edit</button>
+          <button role="radio" data-mode="source" title="Markdown source (Ctrl+/)"><span data-icon="code"></span>Source</button>
+          <span class="note-pin" style="left: -8px; top: -8px">8</span>
+        </div>
+        <div class="toolbar-more">
+          <button class="icon-btn" id="doc-more" title="More actions" aria-label="More actions" data-icon="more"></button>
+        </div>
+      </div>
+      <div class="format-bar pinwrap" id="format-bar" hidden role="toolbar" aria-label="Formatting">
+        <div class="block-select">
+          <button class="block-btn" id="block-btn"><span id="block-label">Paragraph</span><span data-icon="chevron-down"></span></button>
+        </div>
+        <span class="vsep"></span>
+        <button class="icon-btn" data-cmd="bold" title="Bold (Ctrl+B)" data-icon="bold"></button>
+        <button class="icon-btn" data-cmd="italic" title="Italic (Ctrl+I)" data-icon="italic"></button>
+        <button class="icon-btn" data-cmd="underline" title="Underline (Ctrl+U)" data-icon="underline"></button>
+        <button class="icon-btn" data-cmd="strikeThrough" title="Strikethrough (Ctrl+Shift+X)" data-icon="strike"></button>
+        <button class="icon-btn" data-cmd="code" title="Inline code (Ctrl+`)" data-icon="code"></button>
+        <span class="vsep"></span>
+        <button class="icon-btn" data-cmd="createLink" title="Insert link (Ctrl+K)" data-icon="link"></button>
+        <button class="icon-btn" data-cmd="image" title="Insert image" data-icon="image"></button>
+        <button class="icon-btn" data-cmd="table" title="Insert table" data-icon="table"></button>
+        <span class="vsep"></span>
+        <button class="icon-btn" data-cmd="insertUnorderedList" title="Bulleted list (Ctrl+Shift+8)" data-icon="list"></button>
+        <button class="icon-btn" data-cmd="insertOrderedList" title="Numbered list (Ctrl+Shift+7)" data-icon="list-ordered"></button>
+        <button class="icon-btn" data-cmd="quote" title="Quote (Ctrl+Shift+Q)" data-icon="quote"></button>
+        <span class="vsep"></span>
+        <button class="icon-btn" data-cmd="removeFormat" title="Clear formatting (Ctrl+Space)" data-icon="eraser"></button>
+        <span class="spacer"></span>
+        <button class="icon-btn" data-cmd="undo" title="Undo (Ctrl+Z)" data-icon="undo"></button>
+        <button class="icon-btn" data-cmd="redo" title="Redo (Ctrl+Y)" data-icon="redo"></button>
+        <span class="note-pin" style="left: 2px; top: -6px">9</span>
+      </div>
+      <div class="infobar" id="infobar" hidden>
+        <span data-icon="info" style="color:var(--accent)"></span>
+        <span class="msg"><b>paris.md</b> was changed outside Esuyo Markdown.</span>
+        <button class="btn primary" id="ib-reload">Reload</button>
+        <button class="btn" id="ib-keep">Keep my version</button>
+        <button class="icon-btn" id="ib-close" aria-label="Dismiss" data-icon="x"></button>
+      </div>
+      <div class="doc-view">
+        <div class="doc-scroll" id="doc-scroll"><article class="md" id="md"></article></div>
+        <textarea class="source" id="source" spellcheck="false" hidden aria-label="Markdown source"></textarea>
+        <section class="start" id="start" hidden></section>
+      </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ═════════ STATUS BAR ═════════ -->
+  <footer class="statusbar pinwrap" id="statusbar">
+    <span class="sb-item save-state saved" id="save-state">Saved</span>
+    <button class="sb-item" id="autosave-btn" title="Auto-save saves changes a moment after you stop typing. Click to turn off.">Auto-save: On</button>
+    <span class="sb-spacer"></span>
+    <span class="sb-item" id="cursor-pos" hidden></span>
+    <span class="sb-item" id="word-count"></span>
+    <span class="sb-div"></span>
+    <span class="sb-item" title="Line endings">CRLF</span>
+    <span class="sb-item" title="Encoding">UTF-8</span>
+    <span class="sb-div"></span>
+    <div class="zoom" role="group" aria-label="Zoom">
+      <button class="sb-item" id="zoom-out" title="Zoom out (Ctrl+−)" aria-label="Zoom out" data-icon="minus"></button>
+      <button class="sb-item val" id="zoom-val" title="Reset zoom (Ctrl+0)">100%</button>
+      <button class="sb-item" id="zoom-in" title="Zoom in (Ctrl++)" aria-label="Zoom in" data-icon="plus"></button>
+    </div>
+    <span class="note-pin" style="left: 12px; top: -10px">10</span>
+    <span class="note-pin" id="pin-zoom" style="right: 30px; top: -10px">11</span>
+  </footer>
+</div>
+
+<!-- Flyouts -->
+<div class="menu" id="ctx-menu" role="menu" hidden></div>
+
+<div class="palette-scrim" id="palette-scrim" hidden>
+  <div class="palette" role="dialog" aria-label="Command palette">
+    <input id="palette-input" placeholder="Type a file name, or > for commands" autocomplete="off" />
+    <ul id="palette-list" role="listbox"></ul>
+    <div class="foot"><span>↑↓ to navigate</span><span>Enter to open</span><span>&gt; commands</span><span>Esc to close</span></div>
+  </div>
+</div>
+
+<div class="scrim" id="dialog-scrim" hidden></div>
+<div class="toast" id="toast" hidden></div>
+
+<!-- Concept controls -->
+<div class="concept-nav">
+  <button id="cn-notes" class="on">Notes</button>
+  <button id="cn-theme">Dark</button>
+  <button id="cn-start">Start page</button>
+  <button id="cn-infobar">File changed</button>
+  <a href="index.html">Overview</a>
+  <a href="02-settings.html">Settings →</a>
+</div>
+
+<aside class="notes-panel" aria-label="Concept notes">
+  <h2>What changed in this concept</h2>
+  <p class="lead">Numbers match the orange pins. Try it: right-click files, press Ctrl+P, switch modes, type, close a dirty tab.</p>
+  <ol>
+    <li><span class="note-pin">1</span><div><b>Menu bar: File · Edit · View · Help</b> in a custom title bar, with shortcuts shown next to every command.<span class="was">Was: a “⋯” button mixing Save, New, Settings, Recent and About, with no shortcuts shown.</span></div></li>
+    <li><span class="note-pin">2</span><div><b>Quick open / command palette</b> (Ctrl+P, or Ctrl+Shift+P for commands). Find any file or action by typing.<span class="was">Was: none. The only way to find a file was scrolling.</span></div></li>
+    <li><span class="note-pin">3</span><div><b>Folder switcher</b>: the folder name is a button that lists recent folders. New file, collapse all and view options sit next to it.<span class="was">Was: a big “Open Folder” button, plus Recent Folders hidden in the “⋯” menu.</span></div></li>
+    <li><span class="note-pin">4</span><div><b>Files / Outline</b> switch. The outline lists the document's headings and follows your scroll position.<span class="was">Was: no outline.</span></div></li>
+    <li><span class="note-pin">5</span><div><b>Filter box</b>: type to narrow the list and see where each match lives. Tree or flat list, and “show empty folders”, move to the ⋯ view options.<span class="was">Was: a list/tree toggle and an “All folders” checkbox always on screen.</span></div></li>
+    <li><span class="note-pin">6</span><div><b>Tabs follow familiar rules</b>: a dot means unsaved changes and turns into × when you hover it. Middle-click closes a tab. Right-click offers Close others and Copy path.</div></li>
+    <li><span class="note-pin">7</span><div><b>Breadcrumb</b>: click a folder to show it in the tree.<span class="was">Was: a plain monospace path.</span></div></li>
+    <li><span class="note-pin">8</span><div><b>Read · Edit · Source</b> as one switch. You never leave the document to edit it. Save with Ctrl+S, undo with Ctrl+Z, revert from the File menu.<span class="was">Was: Edit, then Cancel or Save buttons (Cancel threw away your changes), and Source as a checkbox.</span></div></li>
+    <li><span class="note-pin">9</span><div><b>Formatting bar</b>: a style picker (Paragraph, Heading 1–3, Quote, Code) replaces separate H1/H2/H3 buttons. Every tooltip shows its shortcut, and Undo/Redo are always there.</div></li>
+    <li><span class="note-pin">10</span><div><b>Status bar</b>: shows Saved, Unsaved or Saving, and Auto-save on or off. In Source mode it also shows line and column. Word count and reading time are always there.<span class="was">Was: no save status. Auto-save ran silently once a minute.</span></div></li>
+    <li><span class="note-pin">11</span><div><b>Zoom in the status bar</b> with − and +, like Notepad and Word.<span class="was">Was: a floating “100%” button in the editor bar.</span></div></li>
+    <li><span class="note-pin">·</span><div><b>Moved out of the main toolbar:</b> Delete (now in the right-click menu, the ⋯ menu and the Del key, with an Undo toast). Theme (now under View → Theme, with a System option). Reload (now automatic, with an info bar when a file changes outside the app, and F5).</div></li>
+  </ol>
+</aside>
+
+<script>
+/* ═══════════════════════ Icons ═══════════════════════ */
+const ICONS = {
+  sidebar: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  'chevron-down': '<path d="m6 9 6 6 6-6"/>',
+  'chevron-right': '<path d="m9 18 6-6-6-6"/>',
+  file: '<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>',
+  'file-plus': '<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M14 2v6h6M12 18v-6M9 15h6"/>',
+  files: '<path d="M15.5 2H8.6a1.6 1.6 0 0 0-1.6 1.6v12.8A1.6 1.6 0 0 0 8.6 18h9.8a1.6 1.6 0 0 0 1.6-1.6V6.5z"/><path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22h9.8"/><path d="M15 2v5h5"/>',
+  folder: '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
+  'folder-open': '<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>',
+  plus: '<path d="M5 12h14M12 5v14"/>',
+  minus: '<path d="M5 12h14"/>',
+  more: '<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
+  x: '<path d="M18 6 6 18M6 6l12 12"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  collapse: '<path d="m7 20 5-5 5 5M7 4l5 5 5-5"/>',
+  filter: '<path d="M3 6h18M7 12h10M10 18h4"/>',
+  outline: '<path d="M21 12h-8M21 6H8M21 18h-8M3 6v4c0 1.1.9 2 2 2h3M3 10v6c0 1.1.9 2 2 2h3"/>',
+  eye: '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+  pencil: '<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
+  code: '<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>',
+  bold: '<path d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8"/>',
+  italic: '<path d="M19 4h-9M14 20H5M15 4 9 20"/>',
+  underline: '<path d="M6 4v6a6 6 0 0 0 12 0V4M4 20h16"/>',
+  strike: '<path d="M16 4H9a3 3 0 0 0-2.83 4M14 12a4 4 0 0 1 0 8H6M4 12h16"/>',
+  link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+  image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>',
+  table: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>',
+  list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+  'list-ordered': '<path d="M10 6h11M10 12h11M10 18h11M4 6h1v4M4 10h2M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/>',
+  quote: '<path d="M17 6H3M21 12H8M21 18H8M3 12v6"/>',
+  eraser: '<path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21M22 21H7M5 11l9 9"/>',
+  undo: '<path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>',
+  redo: '<path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/>',
+  trash: '<path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+  copy: '<rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  reveal: '<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+  rename: '<path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  refresh: '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M3 21v-5h5"/>',
+  settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+  info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+  keyboard: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  command: '<path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/>',
+};
+function icon(name, size = 16) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ''}</svg>`;
+}
+function hydrateIcons(root = document) {
+  root.querySelectorAll('[data-icon]').forEach(el => {
+    if (!el.dataset.hydrated) { el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon)); el.dataset.hydrated = '1'; }
+  });
+}
+
+/* ═══════════════════════ Sample data ═══════════════════════ */
+const FILES = [
+  'welcome.md',
+  'africa/index.md', 'africa/cairo.md', 'africa/nairobi.md',
+  'americas/index.md', 'americas/brasilia.md', 'americas/buenos-aires.md', 'americas/ottawa.md', 'americas/washington-dc.md',
+  'asia/index.md', 'asia/beijing.md', 'asia/new-delhi.md', 'asia/seoul.md', 'asia/tokyo.md',
+  'asia/southeast-asia/index.md', 'asia/southeast-asia/bangkok.md', 'asia/southeast-asia/singapore.md',
+  'europe/index.md', 'europe/berlin.md', 'europe/london.md', 'europe/madrid.md', 'europe/paris.md', 'europe/rome.md', 'europe/vienna.md',
+  'oceania/index.md', 'oceania/canberra.md',
+];
+
+const DOCS = {
+  'europe/london.md': `# 🏰 London, United Kingdom
+
+**Population:** 8.9 million (metro: 14 million)\\
+**Language:** English\\
+**Currency:** Pound Sterling (£)
+
+---
+
+## 🎡 About London
+
+London is the capital of the United Kingdom and one of the world's most influential cities — a global hub for finance, culture, and history spanning **two millennia**.
+
+> "When a man is tired of London, he is tired of life." — *Samuel Johnson*
+
+## 🏛️ Must-See Landmarks
+
+- **Big Ben** (Elizabeth Tower) — Completed 1859, 96 m tall
+- **Tower of London** — Historic castle, home of the Crown Jewels
+- **Buckingham Palace** — Royal residence since 1837
+   - Changing of the Guard: daily at 11:00
+- **London Eye** — 135 m observation wheel on the South Bank
+- **Tower Bridge** — Victorian bascule bridge (built 1894)
+
+## 🌳 Parks & Green Spaces
+
+| Park | Area | Highlights |
+|------|------|------------|
+| Hyde Park | 142 ha | Speaker's Corner, Serpentine lake |
+| Regent's Park | 166 ha | London Zoo, Open Air Theatre |
+| Richmond Park | 955 ha | Wild deer, sunset views |
+| Hampstead Heath | 320 ha | Parliament Hill viewpoint |
+
+## 🍽️ Food to Try
+
+- Full English Breakfast 🥓🍳
+- Fish and Chips 🐟🍟
+- Sunday Roast 🥩🥔
+- Afternoon Tea ☕🧁
+- Pie and Mash 🥧
+
+## 📅 Quick Facts
+
+1. The London Underground (the "Tube") opened in **1863** — world's first metro
+2. London has **four UNESCO World Heritage Sites**
+3. Over **300 languages** are spoken in London schools
+4. The City of London (the "Square Mile") has its own government and police
+5. The original London Bridge is now in **Arizona, USA**
+
+---
+
+[⬅ Back to Europe](index.md) · [⬅ Back to welcome](../welcome.md)
+`,
+  'europe/paris.md': `# 🗼 Paris, France
+
+**Population:** 2.1 million (metro: 12 million)\\
+**Language:** French\\
+**Currency:** Euro (€)
+
+## 🥐 About Paris
+
+Paris is known as the *City of Light* — a centre of art, fashion and gastronomy on the banks of the **Seine**.
+
+## 🏛️ Landmarks
+
+- **Eiffel Tower** — 330 m, completed 1889
+- **Louvre** — the world's most-visited museum
+- **Notre-Dame** — Gothic cathedral, reopened 2024
+
+## 🚇 Getting Around
+
+The Métro has **16 lines** and over **300 stations**.
+`,
+  'welcome.md': `# 👋 Welcome to Esuyo Markdown
+
+This sample folder shows how Esuyo Markdown reads a tree of Markdown files.
+
+## Try these
+
+- Press **Ctrl+P** and type \`tok\` to jump to Tokyo
+- Press **Ctrl+E** to start editing, **Ctrl+/** for Markdown source
+- Right-click a file for Rename, Reveal in File Explorer and Delete
+
+## Regions
+
+1. [Africa](africa/index.md)
+2. [Americas](americas/index.md)
+3. [Asia](asia/index.md)
+4. [Europe](europe/index.md)
+5. [Oceania](oceania/index.md)
+`,
+};
+function titleCase(s) { return s.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()); }
+function docFor(path) {
+  if (DOCS[path]) return DOCS[path];
+  const parts = path.split('/');
+  const base = parts.pop().replace(/\.md$/, '');
+  const name = base === 'index' ? titleCase(parts.pop() || 'Home') : titleCase(base);
+  return `# ${name}\n\nThis is placeholder text for **${name}** in the concept.\n\n## Overview\n\nOpen *London*, *Paris* or *Welcome* for a full sample.\n\n## Notes\n\n- First item\n- Second item\n`;
+}
+
+/* ═══════════════════════ Mini Markdown ⇄ HTML ═══════════════════════ */
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function inline(s) {
+  return esc(s)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/~~([^~]+)~~/g, '<s>$1</s>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+}
+function slug(s) { return s.toLowerCase().replace(/<[^>]+>/g, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, ''); }
+function mdToHtml(md) {
+  const lines = md.replace(/\r/g, '').split('\n');
+  let html = '', i = 0;
+  while (i < lines.length) {
+    const line = lines[i];
+    if (!line.trim()) { i++; continue; }
+    let m;
+    if ((m = line.match(/^(#{1,6})\s+(.*)$/))) {
+      const lvl = m[1].length; html += `<h${lvl} id="${slug(m[2])}">${inline(m[2])}</h${lvl}>`; i++; continue;
+    }
+    if (/^(-{3,}|\*{3,})\s*$/.test(line)) { html += '<hr>'; i++; continue; }
+    if (line.startsWith('>')) {
+      const buf = [];
+      while (i < lines.length && lines[i].startsWith('>')) buf.push(lines[i++].replace(/^>\s?/, ''));
+      html += `<blockquote><p>${inline(buf.join(' '))}</p></blockquote>`; continue;
+    }
+    if (line.startsWith('|') && /^\|[\s:|-]+\|\s*$/.test(lines[i + 1] || '')) {
+      const cells = r => r.trim().replace(/^\||\|$/g, '').split('|').map(c => inline(c.trim()));
+      html += '<table><thead><tr>' + cells(line).map(c => `<th>${c}</th>`).join('') + '</tr></thead><tbody>';
+      i += 2;
+      while (i < lines.length && lines[i].startsWith('|')) html += '<tr>' + cells(lines[i++]).map(c => `<td>${c}</td>`).join('') + '</tr>';
+      html += '</tbody></table>'; continue;
+    }
+    if (/^\s*([-*]|\d+\.)\s+/.test(line)) {
+      const ordered = /^\s*\d+\./.test(line);
+      const tag = ordered ? 'ol' : 'ul';
+      html += `<${tag}>`;
+      let open = false, nested = false;
+      while (i < lines.length && /^\s*([-*]|\d+\.)\s+/.test(lines[i])) {
+        const l = lines[i++];
+        const indent = l.match(/^\s*/)[0].length;
+        const text = inline(l.replace(/^\s*([-*]|\d+\.)\s+/, ''));
+        if (indent >= 2 && open) {
+          if (!nested) { html += '<ul>'; nested = true; }
+          html += `<li>${text}</li>`;
+        } else {
+          if (nested) { html += '</ul>'; nested = false; }
+          if (open) html += '</li>';
+          html += `<li>${text}`; open = true;
+        }
+      }
+      if (nested) html += '</ul>';
+      if (open) html += '</li>';
+      html += `</${tag}>`; continue;
+    }
+    const buf = [];
+    while (i < lines.length && lines[i].trim() && !/^(#|>|\||\s*([-*]|\d+\.)\s|-{3,})/.test(lines[i])) buf.push(lines[i++]);
+    const hardBreak = /(\s{2,}|\\)$/;
+    html += '<p>' + buf.map((l, k) => inline(l.replace(hardBreak, '')) + (hardBreak.test(l) && k < buf.length - 1 ? '<br>' : ' ')).join('').trim() + '</p>';
+  }
+  return html;
+}
+function nodeToMd(node) {
+  if (node.nodeType === 3) return node.textContent;
+  if (node.nodeType !== 1) return '';
+  const kids = () => [...node.childNodes].map(nodeToMd).join('');
+  switch (node.tagName) {
+    case 'STRONG': case 'B': return `**${kids()}**`;
+    case 'EM': case 'I': return `*${kids()}*`;
+    case 'S': case 'STRIKE': return `~~${kids()}~~`;
+    case 'U': return `<u>${kids()}</u>`;
+    case 'CODE': return '`' + node.textContent + '`';
+    case 'A': return `[${kids()}](${node.getAttribute('href') || ''})`;
+    case 'BR': return '\\\n';
+    default: return kids();
+  }
+}
+function listToMd(list, depth = 0) {
+  const ordered = list.tagName === 'OL';
+  return [...list.children].map((li, k) => {
+    const nestedLists = [...li.children].filter(c => c.tagName === 'UL' || c.tagName === 'OL');
+    const text = [...li.childNodes].filter(c => !nestedLists.includes(c)).map(nodeToMd).join('').trim();
+    const marker = ordered ? `${k + 1}.` : '-';
+    return '   '.repeat(depth) + `${marker} ${text}` + nestedLists.map(n => '\n' + listToMd(n, depth + 1)).join('');
+  }).join('\n');
+}
+function htmlToMd(root) {
+  const out = [];
+  for (const el of root.children) {
+    const tag = el.tagName;
+    if (/^H[1-6]$/.test(tag)) out.push('#'.repeat(+tag[1]) + ' ' + nodeToMd(el).trim());
+    else if (tag === 'P' || tag === 'DIV') out.push(nodeToMd(el).trim());
+    else if (tag === 'HR') out.push('---');
+    else if (tag === 'BLOCKQUOTE') out.push('> ' + nodeToMd(el).trim());
+    else if (tag === 'PRE') out.push('```\n' + el.textContent + '\n```');
+    else if (tag === 'UL' || tag === 'OL') out.push(listToMd(el));
+    else if (tag === 'TABLE') {
+      const rows = [...el.querySelectorAll('tr')].map(tr => '| ' + [...tr.children].map(c => nodeToMd(c).trim()).join(' | ') + ' |');
+      const n = el.querySelector('tr')?.children.length || 1;
+      rows.splice(1, 0, '|' + '------|'.repeat(n));
+      out.push(rows.join('\n'));
+    }
+  }
+  return out.filter(Boolean).join('\n\n') + '\n';
+}
+
+/* ═══════════════════════ State ═══════════════════════ */
+const $ = s => document.querySelector(s);
+const state = {
+  files: [...FILES],
+  expanded: new Set(['europe']),
+  view: 'tree',            // tree | flat
+  showEmpty: false,
+  pane: 'files',
+  filter: '',
+  tabs: [],
+  active: -1,
+  zoom: 1,
+  autosave: true,
+  theme: 'light',          // light | dark | system
+  sidebar: true,
+};
+let autosaveTimer = null;
+
+function openFile(path, { focus = true } = {}) {
+  let idx = state.tabs.findIndex(t => t.path === path);
+  if (idx < 0) {
+    state.tabs.push({ path, md: docFor(path), mode: 'read', dirty: false, scroll: 0 });
+    idx = state.tabs.length - 1;
+  }
+  activate(idx);
+}
+function activeTab() { return state.tabs[state.active]; }
+
+function captureEdits() {
+  const t = activeTab();
+  if (!t) return;
+  if (t.mode === 'edit') t.md = htmlToMd($('#md'));
+  if (t.mode === 'source') t.md = $('#source').value;
+  t.scroll = $('#doc-scroll').scrollTop;
+}
+
+function activate(idx) {
+  captureEdits();
+  state.active = idx;
+  renderAll();
+}
+
+function setMode(mode) {
+  const t = activeTab();
+  if (!t || t.mode === mode) return;
+  captureEdits();
+  t.mode = mode;
+  renderDoc(true);
+  renderStatus();
+  if (mode === 'edit') $('#md').focus();
+  if (mode === 'source') { const ta = $('#source'); ta.setSelectionRange(0, 0); ta.focus(); ta.scrollTop = 0; }
+}
+
+function markDirty() {
+  const t = activeTab();
+  if (!t) return;
+  if (!t.dirty) { t.dirty = true; renderTabs(); renderTree(); }
+  renderStatus();
+  clearTimeout(autosaveTimer);
+  if (state.autosave) autosaveTimer = setTimeout(() => saveTab(state.active, true), 2500);
+}
+
+function saveTab(idx, auto = false) {
+  const t = state.tabs[idx];
+  if (!t || !t.dirty) return;
+  if (idx === state.active) captureEdits();
+  const el = $('#save-state');
+  el.className = 'sb-item save-state saving';
+  el.textContent = auto ? 'Auto-saving…' : 'Saving…';
+  setTimeout(() => {
+    t.dirty = false;
+    renderTabs(); renderTree(); renderStatus();
+    if (!auto) toast(`Saved <b>${esc(baseName(t.path))}</b>`);
+  }, 350);
+}
+
+function closeTab(idx, force = false) {
+  const t = state.tabs[idx];
+  if (!t) return;
+  if (t.dirty && !force) { askSave(idx); return; }
+  if (idx === state.active) captureEdits();
+  state.tabs.splice(idx, 1);
+  if (state.active >= state.tabs.length) state.active = state.tabs.length - 1;
+  else if (idx < state.active) state.active--;
+  renderAll();
+}
+
+/* ═══════════════════════ Rendering ═══════════════════════ */
+const baseName = p => p.split('/').pop();
+
+function buildTree(paths) {
+  const root = { name: '', path: '', dirs: new Map(), files: [] };
+  for (const p of paths) {
+    const parts = p.split('/');
+    let node = root;
+    parts.slice(0, -1).forEach((seg, k) => {
+      const path = parts.slice(0, k + 1).join('/');
+      if (!node.dirs.has(seg)) node.dirs.set(seg, { name: seg, path, dirs: new Map(), files: [] });
+      node = node.dirs.get(seg);
+    });
+    node.files.push(p);
+  }
+  if (state.showEmpty) root.dirs.set('drafts', { name: 'drafts', path: 'drafts', dirs: new Map(), files: [] });
+  return root;
+}
+
+function fileLabel(path, highlight = '') {
+  const name = baseName(path);
+  const stem = name.replace(/\.md$/, '');
+  let text = esc(stem);
+  if (highlight) {
+    const k = stem.toLowerCase().indexOf(highlight.toLowerCase());
+    if (k >= 0) text = esc(stem.slice(0, k)) + '<mark>' + esc(stem.slice(k, k + highlight.length)) + '</mark>' + esc(stem.slice(k + highlight.length));
+  }
+  return `<span class="lbl">${text}<span class="ext">.md</span></span>`;
+}
+
+function renderTree() {
+  const host = $('#sb-scroll');
+  $('#filter-wrap').style.display = state.pane === 'files' ? '' : 'none';
+  if (state.pane === 'outline') return renderOutline();
+  const activePath = activeTab()?.path;
+  const dirtySet = new Set(state.tabs.filter(t => t.dirty).map(t => t.path));
+  const fileRow = (p, depth, hint = '') => `
+    <li><div class="row file${p === activePath ? ' active' : ''}" data-path="${p}" style="padding-left:${10 + depth * 14 + 16}px" tabindex="-1" title="${p}">
+      <span class="ico">${icon('file')}</span>${fileLabel(p, state.filter)}${hint ? `<span class="hint">${esc(hint)}</span>` : ''}${dirtySet.has(p) ? '<span class="dirty-dot" title="Unsaved changes"></span>' : ''}
+    </div></li>`;
+
+  if (state.filter) {
+    const q = state.filter.toLowerCase();
+    const hits = state.files.filter(p => baseName(p).toLowerCase().includes(q));
+    host.innerHTML = hits.length
+      ? `<ul class="tree">${hits.map(p => fileRow(p, -1, p.split('/').slice(0, -1).join('/') || 'sample')).join('')}</ul>`
+      : `<div class="sb-empty">No files match “${esc(state.filter)}”.</div>`;
+    return;
+  }
+  if (state.view === 'flat') {
+    host.innerHTML = `<ul class="tree">${state.files.map(p => fileRow(p, -1, p.split('/').slice(0, -1).join('/'))).join('')}</ul>`;
+    return;
+  }
+  const walk = (node, depth) => {
+    let h = '';
+    for (const d of [...node.dirs.values()].sort((a, b) => a.name.localeCompare(b.name))) {
+      const open = state.expanded.has(d.path);
+      h += `<li><div class="row dir${open ? '' : ' collapsed'}" data-dir="${d.path}" style="padding-left:${10 + depth * 14}px" tabindex="-1">
+        <span class="chev">${icon('chevron-down', 14)}</span><span class="ico">${icon(open ? 'folder-open' : 'folder')}</span><span class="lbl">${esc(d.name)}</span></div>
+        ${open ? `<ul>${walk(d, depth + 1)}</ul>` : ''}</li>`;
+    }
+    for (const f of node.files.sort()) h += fileRow(f, depth);
+    return h;
+  };
+  host.innerHTML = `<ul class="tree">${walk(buildTree(state.files), 0)}</ul>`;
+}
+
+function renderOutline() {
+  const host = $('#sb-scroll');
+  const t = activeTab();
+  if (!t) { host.innerHTML = '<div class="sb-empty">Open a document to see its outline.</div>'; return; }
+  const heads = [...$('#md').querySelectorAll('h1, h2, h3')];
+  if (t.mode === 'source' || !heads.length) {
+    const md = t.mode === 'source' ? $('#source').value : t.md;
+    const hs = [...md.matchAll(/^(#{1,3})\s+(.*)$/gm)];
+    host.innerHTML = hs.map(m => `<button class="outline-item l${m[1].length}" data-slug="${slug(m[2])}">${esc(m[2])}</button>`).join('') || '<div class="sb-empty">No headings yet.</div>';
+    return;
+  }
+  host.innerHTML = heads.map(h => `<button class="outline-item l${h.tagName[1]}" data-slug="${h.id}">${esc(h.textContent)}</button>`).join('');
+  scrollSpy();
+}
+
+function scrollSpy() {
+  if (state.pane !== 'outline') return;
+  const sc = $('#doc-scroll');
+  let current = null;
+  for (const h of $('#md').querySelectorAll('h1, h2, h3')) {
+    if (h.offsetTop - sc.scrollTop <= 80) current = h.id;
+  }
+  document.querySelectorAll('.outline-item').forEach(b => b.classList.toggle('current', b.dataset.slug === current));
+}
+
+function renderTabs() {
+  const strip = $('#tabstrip');
+  strip.innerHTML = state.tabs.map((t, k) => `
+    <div class="tab${k === state.active ? ' active' : ''}${t.dirty ? ' dirty' : ''}" role="tab" aria-selected="${k === state.active}" data-idx="${k}" title="${t.path}${t.dirty ? ' • unsaved' : ''}">
+      <span class="ico">${icon('file', 14)}</span><span class="name">${esc(baseName(t.path))}</span>
+      <button class="x" data-close="${k}" aria-label="Close ${esc(baseName(t.path))} (Ctrl+W)" title="Close (Ctrl+W)"><span class="dot"></span>${icon('x', 14)}</button>
+    </div>`).join('') +
+    `<button class="icon-btn tab-new" id="tab-new" title="New file (Ctrl+N)" aria-label="New file">${icon('plus')}</button>` +
+    (state.tabs.length ? '<span class="note-pin" style="left: 0; top: 0">6</span>' : '');
+}
+
+function renderCrumbs() {
+  const t = activeTab();
+  const host = $('#crumbs');
+  if (!t) { host.innerHTML = ''; return; }
+  const parts = ['sample', ...t.path.split('/')];
+  host.innerHTML = parts.map((p, k) => {
+    const last = k === parts.length - 1;
+    const dir = parts.slice(1, k + 1).join('/');
+    return `<button class="crumb${last ? ' last' : ''}" ${last ? '' : `data-reveal="${dir}"`}>${esc(p)}</button>${last ? '' : `<span class="sep">${icon('chevron-right', 12)}</span>`}`;
+  }).join('') + '<span class="note-pin" style="left: -10px; top: -8px">7</span>';
+}
+
+let lastRendered = { tab: null, mode: null };
+function renderDoc(modeChanged = false, force = false) {
+  const t = activeTab();
+  const has = !!t;
+  $('#doc-toolbar').style.display = has ? '' : 'none';
+  $('#start').hidden = has;
+  $('#doc-scroll').style.display = has && t.mode !== 'source' ? '' : 'none';
+  $('#source').hidden = !has || t.mode !== 'source';
+  $('#format-bar').hidden = !has || t.mode !== 'edit';
+  if (!has) { lastRendered = { tab: null, mode: null }; renderStart(); return; }
+
+  document.querySelectorAll('#modes [role=radio]').forEach(b => b.setAttribute('aria-checked', b.dataset.mode === t.mode));
+  const md = $('#md');
+  const same = lastRendered.tab === t && lastRendered.mode === t.mode;
+  lastRendered = { tab: t, mode: t.mode };
+  if (same && !modeChanged && !force) { if (state.pane === 'outline') renderOutline(); return; }
+  if (t.mode === 'source') {
+    $('#source').value = t.md;
+  } else {
+    md.innerHTML = mdToHtml(t.md);
+    md.contentEditable = t.mode === 'edit';
+    md.spellcheck = t.mode === 'edit';
+    if (!modeChanged) $('#doc-scroll').scrollTop = t.scroll || 0;
+  }
+  if (state.pane === 'outline') renderOutline();
+}
+
+function renderStatus() {
+  const t = activeTab();
+  const st = $('#save-state');
+  const has = !!t;
+  ['#save-state', '#autosave-btn', '#word-count'].forEach(s => $(s).style.visibility = has ? '' : 'hidden');
+  $('#autosave-btn').textContent = 'Auto-save: ' + (state.autosave ? 'On' : 'Off');
+  if (!has) return;
+  if (t.mode === 'read' && !t.dirty) { st.className = 'sb-item save-state saved'; st.innerHTML = icon('check', 13) + 'Saved'; }
+  else if (t.dirty) { st.className = 'sb-item save-state dirty'; st.textContent = 'Unsaved changes'; }
+  else { st.className = 'sb-item save-state saved'; st.innerHTML = icon('check', 13) + 'Saved'; }
+  const text = (t.mode === 'source' ? $('#source').value : t.md).replace(/[#*>|`\-\[\]()]/g, ' ');
+  const words = (text.match(/[\p{L}\p{N}']+/gu) || []).length;
+  $('#word-count').textContent = `${words.toLocaleString()} words · ${Math.max(1, Math.round(words / 230))} min read`;
+  $('#cursor-pos').hidden = t.mode !== 'source';
+  if (t.mode === 'source') updateCursor();
+}
+
+function updateCursor() {
+  const ta = $('#source');
+  const before = ta.value.slice(0, ta.selectionStart).split('\n');
+  $('#cursor-pos').textContent = `Ln ${before.length}, Col ${before[before.length - 1].length + 1}`;
+}
+
+function renderStart() {
+  $('#start').innerHTML = `
+    <div class="start-inner">
+      <h1>Esuyo Markdown</h1>
+      <p class="sub">Read and edit the Markdown files on your PC.</p>
+      <div class="start-grid">
+        <div>
+          <h2>Start</h2>
+          <button class="start-link" data-act="new">${icon('file-plus')}New file<span class="kbd">Ctrl+N</span></button>
+          <button class="start-link" data-act="open-folder">${icon('folder-open')}Open folder…<span class="kbd">Ctrl+O</span></button>
+          <button class="start-link" data-act="palette">${icon('search')}Go to file…<span class="kbd">Ctrl+P</span></button>
+        </div>
+        <div>
+          <h2>Recent</h2>
+          <button class="start-link">sample<span class="path">C:/Users/you/Documents</span></button>
+          <button class="start-link">notes<span class="path">D:/Sync</span></button>
+          <button class="start-link">esuyo-markdown<span class="path">C:/SERVER/REPOS/Esuyo</span></button>
+          <button class="start-link">wiki<span class="path">C:/Work</span></button>
+        </div>
+      </div>
+      <div class="tips">
+        <b>Tip:</b> Press <b>Ctrl+E</b> in any document to start editing, and <b>Ctrl+/</b> to see the Markdown source.
+        Your changes save automatically. You can turn that off from the status bar.
+      </div>
+    </div>`;
+}
+
+function renderAll() {
+  renderTabs(); renderCrumbs(); renderDoc(); renderTree(); renderStatus();
+  document.title = activeTab() ? `${baseName(activeTab().path)} — Esuyo Markdown` : 'Esuyo Markdown';
+}
+
+/* ═══════════════════════ Menus ═══════════════════════ */
+const MENUS = {
+  File: () => [
+    { label: 'New file', kbd: 'Ctrl+N', icon: 'file-plus', run: newFile },
+    { label: 'Open folder…', kbd: 'Ctrl+O', icon: 'folder-open', run: () => toast('Opens the system folder picker') },
+    { label: 'Open recent', sub: [
+      { heading: 'Folders' },
+      { label: 'sample', hint: 'C:/Users/you/Documents' },
+      { label: 'notes', hint: 'D:/Sync' },
+      { label: 'esuyo-markdown', hint: 'C:/SERVER/REPOS/Esuyo' },
+      '-', { label: 'Clear recent list' } ] },
+    '-',
+    { label: 'Save', kbd: 'Ctrl+S', icon: 'check', run: () => saveTab(state.active), disabled: !activeTab()?.dirty },
+    { label: 'Save as…', kbd: 'Ctrl+Shift+S', disabled: !activeTab(), run: () => toast('Opens the system Save As dialog') },
+    { label: 'Revert file', disabled: !activeTab()?.dirty, run: revertActive },
+    '-',
+    { label: 'Close tab', kbd: 'Ctrl+W', disabled: !activeTab(), run: () => closeTab(state.active) },
+    { label: 'Close folder', run: () => toast('Returns to the start page') },
+    '-',
+    { label: 'Reveal in File Explorer', icon: 'reveal', disabled: !activeTab(), run: () => toast('Opens File Explorer with the file selected') },
+    { label: 'Move to Recycle Bin…', icon: 'trash', danger: true, disabled: !activeTab(), run: () => confirmDelete(activeTab().path) },
+    '-',
+    { label: 'Settings', kbd: 'Ctrl+,', icon: 'settings', run: () => location.href = '02-settings.html' },
+    '-',
+    { label: 'Exit', kbd: 'Alt+F4' },
+  ],
+  Edit: () => [
+    { label: 'Undo', kbd: 'Ctrl+Z', icon: 'undo', run: () => document.execCommand('undo') },
+    { label: 'Redo', kbd: 'Ctrl+Y', icon: 'redo', run: () => document.execCommand('redo') },
+    '-',
+    { label: 'Cut', kbd: 'Ctrl+X' }, { label: 'Copy', kbd: 'Ctrl+C' }, { label: 'Paste', kbd: 'Ctrl+V' },
+    { label: 'Select all', kbd: 'Ctrl+A' },
+    '-',
+    { label: 'Find…', kbd: 'Ctrl+F', icon: 'search', run: () => toast('In-document find bar (proposed)') },
+    { label: 'Replace…', kbd: 'Ctrl+H' },
+  ],
+  View: () => [
+    { label: 'Read', kbd: 'Ctrl+E', radio: activeTab()?.mode === 'read', run: () => setMode('read'), disabled: !activeTab() },
+    { label: 'Edit', kbd: 'Ctrl+E', radio: activeTab()?.mode === 'edit', run: () => setMode('edit'), disabled: !activeTab() },
+    { label: 'Markdown source', kbd: 'Ctrl+/', radio: activeTab()?.mode === 'source', run: () => setMode('source'), disabled: !activeTab() },
+    '-',
+    { label: 'Sidebar', kbd: 'Ctrl+Shift+L', checked: state.sidebar, run: toggleSidebar },
+    { label: 'Outline', checked: state.pane === 'outline', run: () => setPane(state.pane === 'outline' ? 'files' : 'outline') },
+    '-',
+    { label: 'Theme', icon: 'sun', sub: [
+      { label: 'Use system setting', radio: state.theme === 'system', run: () => setTheme('system') },
+      { label: 'Light', radio: state.theme === 'light', run: () => setTheme('light') },
+      { label: 'Dark', radio: state.theme === 'dark', run: () => setTheme('dark') } ] },
+    { label: 'Zoom', sub: [
+      { label: 'Zoom in', kbd: 'Ctrl++', run: () => zoom(1) },
+      { label: 'Zoom out', kbd: 'Ctrl+−', run: () => zoom(-1) },
+      { label: 'Reset zoom', kbd: 'Ctrl+0', run: () => zoom(0) } ] },
+    '-',
+    { label: 'Refresh folder', kbd: 'F5', icon: 'refresh', run: () => toast('Folder rescanned — normally automatic') },
+  ],
+  Help: () => [
+    { label: 'Keyboard shortcuts', kbd: 'Ctrl+K Ctrl+S', icon: 'keyboard', run: showShortcuts },
+    { label: 'Markdown guide' },
+    '-',
+    { label: 'Report an issue', icon: 'reveal' },
+    { label: 'Esuyo Markdown on GitHub', icon: 'reveal' },
+    '-',
+    { label: 'About Esuyo Markdown', icon: 'info', run: () => location.href = '02-settings.html#about' },
+  ],
+};
+
+function menuHtml(items) {
+  return items.map((it, k) => {
+    if (it === '-') return '<div class="menu-sep" role="separator"></div>';
+    if (it.heading) return `<div class="menu-heading">${esc(it.heading)}</div>`;
+    const mark = it.radio !== undefined || it.checked !== undefined
+      ? `<span class="check">${it.radio !== undefined ? '●' : icon('check', 14)}</span>` : `<span class="ico">${it.icon ? icon(it.icon) : ''}</span>`;
+    const role = it.radio !== undefined ? 'menuitemradio' : it.checked !== undefined ? 'menuitemcheckbox' : 'menuitem';
+    const checkedAttr = (it.radio || it.checked) ? ' aria-checked="true"' : (it.radio !== undefined || it.checked !== undefined ? ' aria-checked="false"' : '');
+    const inner = `${mark}<span class="label">${esc(it.label)}</span>${it.hint ? `<span class="kbd">${esc(it.hint)}</span>` : ''}${it.kbd ? `<span class="kbd">${it.kbd}</span>` : ''}${it.sub ? `<span class="kbd">${icon('chevron-right', 12)}</span>` : ''}`;
+    if (it.sub) return `<div class="menu-sub"><button class="menu-item" role="menuitem" aria-haspopup="menu" data-k="${k}">${inner}</button><div class="menu" role="menu" hidden>${menuHtml(it.sub)}</div></div>`;
+    return `<button class="menu-item${it.danger ? ' danger' : ''}" role="${role}"${checkedAttr} data-k="${k}"${it.disabled ? ' aria-disabled="true"' : ''}>${inner}</button>`;
+  }).join('');
+}
+
+function bindMenu(menuEl, items) {
+  menuEl.querySelectorAll(':scope > .menu-item, :scope > .menu-sub > .menu-item').forEach(btn => {
+    const it = items[+btn.dataset.k];
+    if (it.sub) {
+      const sub = btn.nextElementSibling;
+      bindMenu(sub, it.sub);
+      btn.parentElement.addEventListener('mouseenter', () => { sub.hidden = false; });
+      btn.parentElement.addEventListener('mouseleave', () => { sub.hidden = true; });
+      btn.addEventListener('click', e => { e.stopPropagation(); sub.hidden = !sub.hidden; });
+    } else {
+      btn.addEventListener('click', e => { e.stopPropagation(); closeMenus(); it.run?.(); });
+    }
+  });
+  menuEl.addEventListener('keydown', e => {
+    const items = [...menuEl.querySelectorAll(':scope > .menu-item:not([aria-disabled]), :scope > .menu-sub > .menu-item')];
+    const k = items.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') { e.preventDefault(); items[(k + 1) % items.length]?.focus(); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); items[(k - 1 + items.length) % items.length]?.focus(); }
+  });
+}
+
+let openMenu = null;
+function closeMenus() {
+  document.querySelectorAll('.mb-item > .menu').forEach(m => m.remove());
+  document.querySelectorAll('.mb-btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
+  $('#ctx-menu').hidden = true;
+  document.querySelectorAll('.block-select .menu, .toolbar-more .menu').forEach(m => m.remove());
+  openMenu = null;
+}
+function showBarMenu(name, focusFirst = false) {
+  closeMenus();
+  const wrap = document.querySelector(`.mb-item[data-menu="${name}"]`);
+  const items = MENUS[name]();
+  const m = document.createElement('div');
+  m.className = 'menu'; m.setAttribute('role', 'menu');
+  m.innerHTML = menuHtml(items);
+  wrap.appendChild(m);
+  bindMenu(m, items);
+  wrap.querySelector('.mb-btn').setAttribute('aria-expanded', 'true');
+  openMenu = name;
+  if (focusFirst) m.querySelector('.menu-item')?.focus();
+}
+function buildMenubar() {
+  $('#menubar').innerHTML = Object.keys(MENUS).map(n =>
+    `<div class="mb-item" data-menu="${n}"><button class="mb-btn" role="menuitem" aria-haspopup="menu" aria-expanded="false">${n}</button></div>`).join('');
+  document.querySelectorAll('.mb-item').forEach(w => {
+    const name = w.dataset.menu;
+    w.querySelector('.mb-btn').addEventListener('click', e => { e.stopPropagation(); openMenu === name ? closeMenus() : showBarMenu(name); });
+    w.addEventListener('mouseenter', () => { if (openMenu && openMenu !== name) showBarMenu(name); });
+  });
+}
+
+function showContextMenu(x, y, items) {
+  closeMenus();
+  const m = $('#ctx-menu');
+  m.innerHTML = menuHtml(items);
+  m.hidden = false;
+  bindMenu(m, items);
+  const r = m.getBoundingClientRect();
+  m.style.left = Math.min(x, innerWidth - r.width - 8) + 'px';
+  m.style.top = Math.min(y, innerHeight - r.height - 8) + 'px';
+}
+
+function fileMenuItems(path) {
+  return [
+    { label: 'Open', run: () => openFile(path) },
+    { label: 'Edit', kbd: 'Ctrl+E', icon: 'pencil', run: () => { openFile(path); setMode('edit'); } },
+    '-',
+    { label: 'Rename', kbd: 'F2', icon: 'rename', run: () => startRename(path) },
+    { label: 'Duplicate', icon: 'copy', run: () => { const p = path.replace(/\.md$/, ' copy.md'); state.files.push(p); renderTree(); openFile(p); } },
+    '-',
+    { label: 'Copy path', kbd: 'Ctrl+Shift+C', run: () => toast('Copied <b>C:/Users/you/Documents/sample/' + esc(path) + '</b>') },
+    { label: 'Copy relative path', run: () => toast('Copied <b>' + esc(path) + '</b>') },
+    { label: 'Reveal in File Explorer', kbd: 'Shift+Alt+R', icon: 'reveal', run: () => toast('Opens File Explorer with the file selected') },
+    '-',
+    { label: 'Move to Recycle Bin', kbd: 'Del', icon: 'trash', danger: true, run: () => confirmDelete(path) },
+  ];
+}
+function dirMenuItems(dir) {
+  return [
+    { label: 'New file here', icon: 'file-plus', run: () => newFile(dir) },
+    { label: 'New folder', icon: 'folder' },
+    '-',
+    { label: 'Rename', kbd: 'F2', icon: 'rename' },
+    { label: 'Reveal in File Explorer', icon: 'reveal', run: () => toast('Opens File Explorer') },
+    '-',
+    { label: 'Collapse all', icon: 'collapse', run: () => { state.expanded.clear(); renderTree(); } },
+  ];
+}
+function tabMenuItems(idx) {
+  return [
+    { label: 'Close', kbd: 'Ctrl+W', run: () => closeTab(idx) },
+    { label: 'Close others', run: () => { const keep = state.tabs[idx]; state.tabs = [keep]; state.active = 0; renderAll(); } },
+    { label: 'Close to the right', run: () => { state.tabs.splice(idx + 1); state.active = Math.min(state.active, idx); renderAll(); } },
+    '-',
+    { label: 'Copy path', icon: 'copy', run: () => toast('Path copied') },
+    { label: 'Reveal in sidebar', run: () => revealInTree(state.tabs[idx].path) },
+    { label: 'Reveal in File Explorer', icon: 'reveal' },
+  ];
+}
+
+/* ═══════════════════════ Actions ═══════════════════════ */
+function newFile(dir = activeTab()?.path.split('/').slice(0, -1).join('/') || '') {
+  let n = 1, p;
+  do { p = (dir ? dir + '/' : '') + `untitled-${n}.md`; n++; } while (state.files.includes(p));
+  state.files.push(p);
+  DOCS[p] = '# Untitled\n\n';
+  if (dir) state.expanded.add(dir.split('/')[0]), state.expanded.add(dir);
+  openFile(p);
+  setMode('edit');
+  startRename(p);
+}
+
+function startRename(path) {
+  setPane('files');
+  state.filter = ''; $('#filter').value = '';
+  revealInTree(path);
+  const row = document.querySelector(`.row.file[data-path="${CSS.escape(path)}"]`);
+  if (!row) return;
+  const lbl = row.querySelector('.lbl');
+  const input = document.createElement('input');
+  input.className = 'rename';
+  input.value = baseName(path);
+  lbl.replaceWith(input);
+  input.focus();
+  input.setSelectionRange(0, input.value.replace(/\.md$/, '').length);
+  const commit = ok => {
+    if (input.dataset.done) return; input.dataset.done = 1;
+    const name = input.value.trim();
+    if (ok && name && name !== baseName(path)) {
+      const np = path.split('/').slice(0, -1).concat(name.endsWith('.md') ? name : name + '.md').join('/');
+      state.files[state.files.indexOf(path)] = np;
+      state.tabs.forEach(t => { if (t.path === path) t.path = np; });
+      if (DOCS[path]) DOCS[np] = DOCS[path];
+    }
+    renderAll();
+  };
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') commit(true); if (e.key === 'Escape') commit(false); e.stopPropagation(); });
+  input.addEventListener('blur', () => commit(true));
+}
+
+function revealInTree(path) {
+  const parts = path.split('/');
+  for (let k = 1; k < parts.length; k++) state.expanded.add(parts.slice(0, k).join('/'));
+  if (state.pane !== 'files') setPane('files'); else renderTree();
+  const row = document.querySelector(`.row[data-path="${CSS.escape(path)}"], .row[data-dir="${CSS.escape(path)}"]`);
+  row?.scrollIntoView({ block: 'nearest' });
+}
+
+function revertActive() {
+  const t = activeTab();
+  if (!t) return;
+  t.md = docFor(t.path); t.dirty = false;
+  renderAll(); renderDoc(false, true);
+  toast('Reverted to the saved version');
+}
+
+let lastDeleted = null;
+function confirmDelete(path) {
+  closeMenus();
+  showDialog(`
+    <div class="dialog-body">
+      <div class="dialog-title">Move “${esc(baseName(path))}” to the Recycle Bin?</div>
+      <p>You can restore it from the Recycle Bin later.</p>
+    </div>
+    <div class="dialog-footer">
+      <button class="btn danger" data-res="ok" autofocus>Move to Recycle Bin</button>
+      <button class="btn" data-res="cancel">Cancel</button>
+    </div>`, res => {
+    if (res !== 'ok') return;
+    lastDeleted = { path, pos: state.files.indexOf(path) };
+    state.files = state.files.filter(p => p !== path);
+    const ti = state.tabs.findIndex(t => t.path === path);
+    if (ti >= 0) closeTab(ti, true); else renderTree();
+    toast(`Moved <b>${esc(baseName(path))}</b> to the Recycle Bin`, 'Undo', () => {
+      state.files.splice(lastDeleted.pos, 0, lastDeleted.path);
+      openFile(lastDeleted.path);
+    });
+  });
+}
+
+function askSave(idx) {
+  const t = state.tabs[idx];
+  showDialog(`
+    <div class="dialog-body">
+      <div class="dialog-title">Save changes to “${esc(baseName(t.path))}”?</div>
+      <p>If you don’t save, your changes will be lost.</p>
+    </div>
+    <div class="dialog-footer">
+      <button class="btn primary" data-res="save" autofocus>Save</button>
+      <button class="btn" data-res="discard">Don’t save</button>
+      <button class="btn" data-res="cancel">Cancel</button>
+    </div>`, res => {
+    if (res === 'save') { t.dirty = false; closeTab(idx, true); toast(`Saved <b>${esc(baseName(t.path))}</b>`); }
+    if (res === 'discard') closeTab(idx, true);
+  });
+}
+
+function showShortcuts() {
+  const groups = {
+    Files: [['Go to file', 'Ctrl+P'], ['Command palette', 'Ctrl+Shift+P'], ['New file', 'Ctrl+N'], ['Open folder', 'Ctrl+O'], ['Save', 'Ctrl+S'], ['Close tab', 'Ctrl+W'], ['Next / previous tab', 'Ctrl+Tab'], ['Rename file', 'F2']],
+    Viewing: [['Read ↔ Edit', 'Ctrl+E'], ['Markdown source', 'Ctrl+/'], ['Toggle sidebar', 'Ctrl+Shift+L'], ['Filter files', 'Ctrl+Shift+F'], ['Zoom in / out', 'Ctrl + / −'], ['Reset zoom', 'Ctrl+0']],
+    Formatting: [['Bold', 'Ctrl+B'], ['Italic', 'Ctrl+I'], ['Link', 'Ctrl+K'], ['Heading 1–3', 'Ctrl+1…3'], ['Paragraph', 'Ctrl+0 (in editor)'], ['Inline code', 'Ctrl+`']],
+  };
+  showDialog(`
+    <div class="dialog-body">
+      <div class="dialog-title">Keyboard shortcuts</div>
+      <div class="sc-grid">${Object.entries(groups).map(([g, rows]) => `<h3>${g}</h3>` + rows.map(([a, k]) => `<div class="sc-row"><span>${a}</span><kbd>${k}</kbd></div>`).join('')).join('')}</div>
+    </div>
+    <div class="dialog-footer"><button class="btn primary" data-res="ok" autofocus>Close</button></div>`, () => {}, 'shortcuts');
+}
+
+function showDialog(html, done, extraClass = '') {
+  const scrim = $('#dialog-scrim');
+  scrim.innerHTML = `<div class="dialog ${extraClass}" role="alertdialog" aria-modal="true">${html}</div>`;
+  scrim.hidden = false;
+  scrim.querySelector('[autofocus]')?.focus();
+  const finish = res => { scrim.hidden = true; scrim.innerHTML = ''; done(res); };
+  scrim.querySelectorAll('[data-res]').forEach(b => b.addEventListener('click', () => finish(b.dataset.res)));
+  scrim.onkeydown = e => { if (e.key === 'Escape') finish('cancel'); };
+}
+
+let toastTimer;
+function toast(html, actionLabel, action) {
+  const el = $('#toast');
+  el.innerHTML = `<span>${html}</span>${actionLabel ? `<button class="btn">${actionLabel}</button>` : ''}<button class="icon-btn" aria-label="Dismiss">${icon('x', 14)}</button>`;
+  el.hidden = false;
+  el.querySelectorAll('button').forEach((b, k) => b.addEventListener('click', () => { el.hidden = true; if (actionLabel && k === 0) action(); }));
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.hidden = true, actionLabel ? 6000 : 2200);
+}
+
+function setTheme(mode) {
+  state.theme = mode;
+  const resolved = mode === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : mode;
+  document.documentElement.dataset.theme = resolved;
+  $('#cn-theme').textContent = resolved === 'dark' ? 'Light' : 'Dark';
+}
+function toggleSidebar() {
+  state.sidebar = !state.sidebar;
+  $('#sidebar').hidden = !state.sidebar;
+  $('#splitter').style.display = state.sidebar ? '' : 'none';
+  $('#toggle-sidebar').setAttribute('aria-pressed', state.sidebar);
+}
+function setPane(p) {
+  state.pane = p;
+  document.querySelectorAll('.sb-tab').forEach(b => b.setAttribute('aria-selected', b.dataset.pane === p));
+  renderTree();
+}
+const ZOOMS = [.5, .67, .8, .9, 1, 1.1, 1.25, 1.5, 1.75, 2];
+function zoom(dir) {
+  const k = ZOOMS.indexOf(state.zoom);
+  state.zoom = dir === 0 ? 1 : ZOOMS[Math.max(0, Math.min(ZOOMS.length - 1, k + dir))];
+  document.documentElement.style.setProperty('--zoom', state.zoom);
+  $('#zoom-val').textContent = Math.round(state.zoom * 100) + '%';
+}
+
+/* ═══════════════════════ Command palette ═══════════════════════ */
+const COMMANDS = () => [
+  ['New file', 'Ctrl+N', newFile],
+  ['Open folder…', 'Ctrl+O', () => toast('Opens the system folder picker')],
+  ['Save', 'Ctrl+S', () => saveTab(state.active)],
+  ['View: Read', 'Ctrl+E', () => setMode('read')],
+  ['View: Edit', 'Ctrl+E', () => setMode('edit')],
+  ['View: Markdown source', 'Ctrl+/', () => setMode('source')],
+  ['View: Toggle sidebar', 'Ctrl+Shift+L', toggleSidebar],
+  ['View: Show outline', '', () => setPane('outline')],
+  ['Theme: Use system setting', '', () => setTheme('system')],
+  ['Theme: Light', '', () => setTheme('light')],
+  ['Theme: Dark', '', () => setTheme('dark')],
+  ['Zoom in', 'Ctrl++', () => zoom(1)], ['Zoom out', 'Ctrl+−', () => zoom(-1)], ['Reset zoom', 'Ctrl+0', () => zoom(0)],
+  ['File: Revert', '', revertActive],
+  ['File: Move to Recycle Bin', 'Del', () => activeTab() && confirmDelete(activeTab().path)],
+  ['File: Reveal in File Explorer', 'Shift+Alt+R', () => toast('Opens File Explorer')],
+  ['Preferences: Settings', 'Ctrl+,', () => location.href = '02-settings.html'],
+  ['Help: Keyboard shortcuts', '', showShortcuts],
+];
+let palItems = [], palSel = 0;
+function openPalette(prefix = '') {
+  closeMenus();
+  $('#palette-scrim').hidden = false;
+  const inp = $('#palette-input');
+  inp.value = prefix; inp.focus();
+  renderPalette();
+}
+function closePalette() { $('#palette-scrim').hidden = true; }
+function renderPalette() {
+  const q = $('#palette-input').value;
+  const list = $('#palette-list');
+  if (q.startsWith('>')) {
+    const qq = q.slice(1).trim().toLowerCase();
+    palItems = COMMANDS().filter(c => c[0].toLowerCase().includes(qq)).map(c => ({ html: `${esc(c[0])}<span class="kbd">${c[1]}</span>`, run: c[2] }));
+  } else {
+    const qq = q.trim().toLowerCase();
+    const recent = state.tabs.map(t => t.path);
+    let files = state.files.filter(p => !qq || p.toLowerCase().includes(qq));
+    files.sort((a, b) => (recent.includes(b) - recent.includes(a)) || (baseName(a).toLowerCase().startsWith(qq) ? -1 : 1));
+    palItems = files.slice(0, 12).map(p => ({ html: `<span class="ico">${icon('file', 14)}</span>${esc(baseName(p))}<span class="path">${esc(p.split('/').slice(0, -1).join('/'))}</span>${recent.includes(p) ? '<span class="kbd">open</span>' : ''}`, run: () => openFile(p) }));
+  }
+  palSel = Math.min(palSel, Math.max(0, palItems.length - 1));
+  list.innerHTML = palItems.length
+    ? palItems.map((it, k) => `<li role="option" data-k="${k}" class="${k === palSel ? 'sel' : ''}">${it.html}</li>`).join('')
+    : '<li class="group">No results</li>';
+  list.querySelectorAll('li[data-k]').forEach(li => {
+    li.addEventListener('mousemove', () => { palSel = +li.dataset.k; list.querySelectorAll('li').forEach(x => x.classList.toggle('sel', x === li)); });
+    li.addEventListener('click', () => { closePalette(); palItems[+li.dataset.k].run(); });
+  });
+}
+$('#palette-input').addEventListener('input', () => { palSel = 0; renderPalette(); });
+$('#palette-input').addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown') { e.preventDefault(); palSel = (palSel + 1) % palItems.length; renderPalette(); }
+  if (e.key === 'ArrowUp') { e.preventDefault(); palSel = (palSel - 1 + palItems.length) % palItems.length; renderPalette(); }
+  if (e.key === 'Enter' && palItems[palSel]) { closePalette(); palItems[palSel].run(); }
+  if (e.key === 'Escape') closePalette();
+});
+$('#palette-scrim').addEventListener('mousedown', e => { if (e.target.id === 'palette-scrim') closePalette(); });
+
+/* ═══════════════════════ Event wiring ═══════════════════════ */
+hydrateIcons();
+buildMenubar();
+
+document.addEventListener('click', e => {
+  if (!e.target.closest('.menu, .mb-item, .block-select, .toolbar-more')) closeMenus();
+});
+
+$('#cmd-center').addEventListener('click', () => openPalette());
+$('#toggle-sidebar').addEventListener('click', toggleSidebar);
+document.querySelectorAll('.sb-tab').forEach(b => b.addEventListener('click', () => setPane(b.dataset.pane)));
+$('#filter').addEventListener('input', e => { state.filter = e.target.value; renderTree(); });
+$('#filter').addEventListener('keydown', e => { if (e.key === 'Escape') { e.target.value = ''; state.filter = ''; renderTree(); } });
+
+$('#folder-switch').addEventListener('click', e => {
+  e.stopPropagation();
+  const r = e.currentTarget.getBoundingClientRect();
+  showContextMenu(r.left, r.bottom + 4, [
+    { heading: 'Recent folders' },
+    { label: 'sample', hint: 'C:/Users/you/Documents', checked: true },
+    { label: 'notes', hint: 'D:/Sync', checked: false },
+    { label: 'esuyo-markdown', hint: 'C:/SERVER/REPOS/Esuyo', checked: false },
+    '-',
+    { label: 'Open folder…', kbd: 'Ctrl+O', icon: 'folder-open', run: () => toast('Opens the system folder picker') },
+    { label: 'Reveal in File Explorer', icon: 'reveal' },
+    { label: 'Close folder', run: () => toast('Returns to the start page') },
+  ]);
+});
+$('#sb-new').addEventListener('click', () => newFile());
+$('#sb-collapse').addEventListener('click', () => { state.expanded.clear(); renderTree(); });
+$('#sb-more').addEventListener('click', e => {
+  e.stopPropagation();
+  const r = e.currentTarget.getBoundingClientRect();
+  showContextMenu(r.left - 200, r.bottom + 4, [
+    { heading: 'Show files as' },
+    { label: 'Tree', radio: state.view === 'tree', run: () => { state.view = 'tree'; renderTree(); } },
+    { label: 'Flat list', radio: state.view === 'flat', run: () => { state.view = 'flat'; renderTree(); } },
+    '-',
+    { label: 'Show folders without Markdown files', checked: state.showEmpty, run: () => { state.showEmpty = !state.showEmpty; renderTree(); } },
+    { label: 'Hide files ignored by .gitignore', checked: true },
+    '-',
+    { heading: 'Sort by' },
+    { label: 'Name', radio: true }, { label: 'Date modified', radio: false },
+  ]);
+});
+
+$('#sb-scroll').addEventListener('click', e => {
+  const row = e.target.closest('.row');
+  const out = e.target.closest('.outline-item');
+  if (out) {
+    const h = document.getElementById(out.dataset.slug);
+    if (h) $('#doc-scroll').scrollTo({ top: h.offsetTop - 16, behavior: 'smooth' });
+    return;
+  }
+  if (!row || e.target.closest('input')) return;
+  if (row.dataset.dir) {
+    const p = row.dataset.dir;
+    state.expanded.has(p) ? state.expanded.delete(p) : state.expanded.add(p);
+    renderTree();
+  } else openFile(row.dataset.path);
+});
+$('#sb-scroll').addEventListener('contextmenu', e => {
+  const row = e.target.closest('.row');
+  if (!row) return;
+  e.preventDefault();
+  showContextMenu(e.clientX, e.clientY, row.dataset.dir ? dirMenuItems(row.dataset.dir) : fileMenuItems(row.dataset.path));
+});
+$('#sb-scroll').addEventListener('keydown', e => {
+  const row = e.target.closest('.row');
+  if (!row?.dataset.path) return;
+  if (e.key === 'F2') { e.preventDefault(); startRename(row.dataset.path); }
+  if (e.key === 'Delete') { e.preventDefault(); confirmDelete(row.dataset.path); }
+});
+
+$('#tabstrip').addEventListener('click', e => {
+  if (e.target.id === 'tab-new' || e.target.closest('#tab-new')) return newFile();
+  const x = e.target.closest('[data-close]');
+  if (x) { e.stopPropagation(); return closeTab(+x.dataset.close); }
+  const tab = e.target.closest('.tab');
+  if (tab) activate(+tab.dataset.idx);
+});
+$('#tabstrip').addEventListener('auxclick', e => {
+  const tab = e.target.closest('.tab');
+  if (tab && e.button === 1) closeTab(+tab.dataset.idx);
+});
+$('#tabstrip').addEventListener('contextmenu', e => {
+  const tab = e.target.closest('.tab');
+  if (!tab) return;
+  e.preventDefault();
+  showContextMenu(e.clientX, e.clientY, tabMenuItems(+tab.dataset.idx));
+});
+
+$('#crumbs').addEventListener('click', e => {
+  const c = e.target.closest('[data-reveal]');
+  if (!c) return;
+  if (!state.sidebar) toggleSidebar();
+  revealInTree(c.dataset.reveal || activeTab().path);
+});
+
+document.querySelectorAll('#modes [role=radio]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+
+$('#doc-more').addEventListener('click', e => {
+  e.stopPropagation();
+  const r = e.currentTarget.getBoundingClientRect();
+  const p = activeTab()?.path;
+  if (!p) return;
+  showContextMenu(r.right - 260, r.bottom + 4, [
+    { label: 'Save', kbd: 'Ctrl+S', run: () => saveTab(state.active), disabled: !activeTab().dirty },
+    { label: 'Save as…', kbd: 'Ctrl+Shift+S' },
+    { label: 'Revert file', run: revertActive, disabled: !activeTab().dirty },
+    '-',
+    { label: 'Copy path', icon: 'copy', run: () => toast('Path copied') },
+    { label: 'Reveal in File Explorer', icon: 'reveal' },
+    { label: 'Print…' },
+    '-',
+    { label: 'Move to Recycle Bin', icon: 'trash', danger: true, run: () => confirmDelete(p) },
+  ]);
+});
+
+/* Edit mode: formatting */
+$('#block-btn').addEventListener('click', e => {
+  e.stopPropagation();
+  closeMenus();
+  const m = document.createElement('div');
+  m.className = 'menu'; m.setAttribute('role', 'menu');
+  const opts = [['Paragraph', 'p', '', 'Ctrl+0'], ['Heading 1', 'h1', 'sample-h1', 'Ctrl+1'], ['Heading 2', 'h2', 'sample-h2', 'Ctrl+2'], ['Heading 3', 'h3', 'sample-h3', 'Ctrl+3'], ['Quote', 'blockquote', 'sample-q', ''], ['Code block', 'pre', 'sample-c', '']];
+  m.innerHTML = opts.map(([l, tag, cls, k]) => `<button class="menu-item" data-tag="${tag}"><span class="label ${cls}">${l}</span><span class="kbd">${k}</span></button>`).join('');
+  e.currentTarget.parentElement.appendChild(m);
+  m.querySelectorAll('[data-tag]').forEach(b => b.addEventListener('mousedown', ev => {
+    ev.preventDefault();
+    document.execCommand('formatBlock', false, b.dataset.tag);
+    closeMenus(); markDirty(); updateBlockLabel();
+  }));
+});
+document.querySelectorAll('#format-bar [data-cmd]').forEach(b => {
+  b.addEventListener('mousedown', e => e.preventDefault());
+  b.addEventListener('click', () => {
+    const cmd = b.dataset.cmd;
+    if (cmd === 'code') document.execCommand('insertHTML', false, `<code>${esc(getSelection().toString() || 'code')}</code>`);
+    else if (cmd === 'quote') document.execCommand('formatBlock', false, 'blockquote');
+    else if (cmd === 'createLink') document.execCommand('createLink', false, 'https://');
+    else if (cmd === 'table') document.execCommand('insertHTML', false, '<table><thead><tr><th>Column</th><th>Column</th></tr></thead><tbody><tr><td>Cell</td><td>Cell</td></tr></tbody></table><p><br></p>');
+    else if (cmd === 'image') toast('Opens a file picker, then inserts ![alt](path)');
+    else document.execCommand(cmd);
+    if (cmd !== 'image') markDirty();
+  });
+});
+function updateBlockLabel() {
+  const node = getSelection().anchorNode;
+  const blk = node && (node.nodeType === 1 ? node : node.parentElement)?.closest('#md > *');
+  const map = { H1: 'Heading 1', H2: 'Heading 2', H3: 'Heading 3', BLOCKQUOTE: 'Quote', PRE: 'Code block', UL: 'Bulleted list', OL: 'Numbered list', TABLE: 'Table' };
+  $('#block-label').textContent = map[blk?.tagName] || 'Paragraph';
+}
+document.addEventListener('selectionchange', () => { if (activeTab()?.mode === 'edit') updateBlockLabel(); if (activeTab()?.mode === 'source') updateCursor(); });
+
+$('#md').addEventListener('input', markDirty);
+$('#md').addEventListener('click', e => {
+  const a = e.target.closest('a');
+  if (!a || activeTab()?.mode === 'edit') return;
+  e.preventDefault();
+  const href = a.getAttribute('href');
+  const dir = activeTab().path.split('/').slice(0, -1);
+  for (const seg of href.split('/')) seg === '..' ? dir.pop() : dir.push(seg);
+  const target = dir.join('/');
+  if (state.files.includes(target)) openFile(target);
+});
+$('#source').addEventListener('input', markDirty);
+$('#source').addEventListener('keydown', e => {
+  if (e.key === 'Tab') { e.preventDefault(); document.execCommand('insertText', false, '    '); }
+});
+$('#doc-scroll').addEventListener('scroll', scrollSpy);
+
+$('#autosave-btn').addEventListener('click', () => {
+  state.autosave = !state.autosave;
+  renderStatus();
+  toast(`Auto-save is <b>${state.autosave ? 'on' : 'off'}</b>`);
+  if (state.autosave && activeTab()?.dirty) markDirty();
+});
+$('#zoom-in').addEventListener('click', () => zoom(1));
+$('#zoom-out').addEventListener('click', () => zoom(-1));
+$('#zoom-val').addEventListener('click', () => zoom(0));
+
+$('#start').addEventListener('click', e => {
+  const a = e.target.closest('[data-act]');
+  if (!a) return;
+  if (a.dataset.act === 'new') newFile();
+  if (a.dataset.act === 'palette') openPalette();
+  if (a.dataset.act === 'open-folder') toast('Opens the system folder picker');
+});
+
+$('#ib-reload').addEventListener('click', () => { $('#infobar').hidden = true; toast('Reloaded from disk'); });
+$('#ib-keep').addEventListener('click', () => { $('#infobar').hidden = true; });
+$('#ib-close').addEventListener('click', () => { $('#infobar').hidden = true; });
+
+/* Splitter */
+(() => {
+  const sp = $('#splitter'), sb = $('#sidebar');
+  sp.addEventListener('pointerdown', e => {
+    sp.setPointerCapture(e.pointerId); sp.classList.add('drag');
+    const x0 = e.clientX, w0 = sb.offsetWidth;
+    const move = ev => sb.style.width = Math.max(180, Math.min(480, w0 + ev.clientX - x0)) + 'px';
+    sp.addEventListener('pointermove', move);
+    sp.addEventListener('pointerup', () => { sp.removeEventListener('pointermove', move); sp.classList.remove('drag'); }, { once: true });
+  });
+  sp.addEventListener('dblclick', () => sb.style.width = '264px');
+})();
+
+/* Global shortcuts */
+document.addEventListener('keydown', e => {
+  const mod = e.ctrlKey || e.metaKey;
+  const k = e.key.toLowerCase();
+  if (e.key === 'Escape') { closeMenus(); }
+  if (e.altKey && !mod && ['f', 'e', 'v', 'h'].includes(k)) {
+    e.preventDefault(); showBarMenu({ f: 'File', e: 'Edit', v: 'View', h: 'Help' }[k], true); return;
+  }
+  if (!mod) {
+    if (e.key === 'F5') { e.preventDefault(); toast('Folder rescanned — normally automatic'); }
+    return;
+  }
+  if (k === 'p') { e.preventDefault(); openPalette(e.shiftKey ? '>' : ''); }
+  else if (k === 's') { e.preventDefault(); saveTab(state.active); }
+  else if (k === 'w') { e.preventDefault(); if (state.active >= 0) closeTab(state.active); }
+  else if (k === 'n') { e.preventDefault(); newFile(); }
+  else if (k === 'e') { e.preventDefault(); const t = activeTab(); if (t) setMode(t.mode === 'read' ? 'edit' : 'read'); }
+  else if (k === '/') { e.preventDefault(); const t = activeTab(); if (t) setMode(t.mode === 'source' ? 'edit' : 'source'); }
+  else if (k === 'l' && e.shiftKey) { e.preventDefault(); toggleSidebar(); }
+  else if (k === 'f' && e.shiftKey) { e.preventDefault(); if (!state.sidebar) toggleSidebar(); setPane('files'); $('#filter').focus(); }
+  else if (k === ',') { e.preventDefault(); location.href = '02-settings.html'; }
+  else if (k === '=' || k === '+') { e.preventDefault(); zoom(1); }
+  else if (k === '-') { e.preventDefault(); zoom(-1); }
+  else if (k === '0' && activeTab()?.mode !== 'edit') { e.preventDefault(); zoom(0); }
+  else if (e.key === 'Tab') { e.preventDefault(); if (state.tabs.length > 1) activate((state.active + (e.shiftKey ? -1 : 1) + state.tabs.length) % state.tabs.length); }
+  else if (activeTab()?.mode === 'edit' && /^[0-3]$/.test(k)) { e.preventDefault(); document.execCommand('formatBlock', false, k === '0' ? 'p' : 'h' + k); markDirty(); updateBlockLabel(); }
+});
+
+/* Concept controls */
+$('#cn-notes').addEventListener('click', e => { document.body.classList.toggle('show-notes'); e.currentTarget.classList.toggle('on'); });
+$('#cn-theme').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+$('#cn-start').addEventListener('click', () => { captureEdits(); state.tabs = []; state.active = -1; renderAll(); });
+$('#cn-infobar').addEventListener('click', () => { if (!state.tabs.some(t => t.path === 'europe/paris.md')) openFile('europe/paris.md'); else activate(state.tabs.findIndex(t => t.path === 'europe/paris.md')); $('#infobar').hidden = false; });
+
+/* Initial state */
+const params = new URLSearchParams(location.search);
+if (params.get('theme')) setTheme(params.get('theme'));
+openFile('welcome.md');
+openFile('europe/paris.md');
+openFile('europe/london.md');
+
+/* Deep links for the overview page: ?demo=edit|source|outline|palette|commands|menu|context|dirty|start|filter */
+setTimeout(() => {
+  const demo = params.get('demo');
+  if (params.get('notes') === 'off') $('#cn-notes').click();
+  if (demo === 'edit' || demo === 'source') {
+    setMode(demo);
+    if (demo === 'edit') { const p = $('#md').querySelector('p'); p.append(' Edited.'); markDirty(); }
+  }
+  if (demo === 'outline') setPane('outline');
+  if (demo === 'palette') { openPalette('o'); }
+  if (demo === 'commands') { openPalette('>theme'); }
+  if (demo === 'menu') showBarMenu('View');
+  if (demo === 'context') { const r = document.querySelector('.row.active').getBoundingClientRect(); showContextMenu(r.left + 60, r.bottom, fileMenuItems('europe/london.md')); }
+  if (demo === 'dirty') { state.autosave = false; setMode('edit'); markDirty(); renderStatus(); askSave(state.active); }
+  if (demo === 'start') $('#cn-start').click();
+  if (demo === 'filter') { $('#filter').value = 'an'; state.filter = 'an'; renderTree(); }
+  if (demo === 'infobar') $('#cn-infobar').click();
+}, 50);
+</script>
+</body>
+</html>
