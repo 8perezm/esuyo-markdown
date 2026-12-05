@@ -31,6 +31,10 @@ import { createDiskGuard } from "./disk-guard.js";
 import { createKeyboard } from "./keyboard.js";
 import { createFind } from "./find.js";
 import { createTitleBar } from "./titlebar.js";
+import {
+    configureTurndown, createSourcePreserver, finishMarkdown, joinSplitBlocks,
+    prepareEditorHtml, registerEditorFormats, restoreSpaces,
+} from "./markdown-roundtrip.js";
 
 // Translate the static shell right away using the OS locale, so the first
 // paint is already localized. loadSettings() re-applies with the stored
@@ -39,6 +43,7 @@ applyLocale();
 hydrateIcons();
 
 Quill.register({ "modules/table-better": QuillTableBetter }, true);
+registerEditorFormats(Quill);
 
 // ── Markdown setup (do not replace: table and code-block round-trips depend
 //    on these exact transformations) ──────────────────────────────────────────
@@ -55,9 +60,7 @@ const marked = new Marked(
 
 function parseMarkdownForEditor(md) {
     const html = marked.parse(md);
-    if (!html.includes("<thead") && !html.includes("<th") && !html.includes("<pre>")) {
-        return html;
-    }
+    if (!/<th|<pre>|<br|type="checkbox"|\[!/.test(html)) return html;
     const doc = new DOMParser().parseFromString(html, "text/html");
     doc.querySelectorAll("thead").forEach((thead) => {
         thead.querySelectorAll("th").forEach((th) => {
@@ -84,6 +87,7 @@ function parseMarkdownForEditor(md) {
         const match = (code.getAttribute("class") || "").match(/language-(\S+)/);
         if (match) pre.setAttribute("data-language", match[1]);
     });
+    prepareEditorHtml(doc);
     return doc.body.innerHTML;
 }
 
@@ -112,6 +116,7 @@ const turndown = new TurndownService({
     linkStyle: "inlined",
 });
 turndown.use(gfm);
+configureTurndown(turndown);
 
 // ── Fonts ───────────────────────────────────────────────────────────────────
 
@@ -325,6 +330,12 @@ function createTab(file) {
         // Never saved: there is no file yet, and `path` is only a placeholder.
         untitled: false,
         saveErrorBar: null,
+        // See markdown-roundtrip.js: what saving the editor's text would lose.
+        preserver: null,
+        editorRisks: [],
+        carriedRisks: [],
+        acceptedRisks: new Set(),
+        lossBar: null,
         conflict: null,
         conflictBar: null,
         keptVersion: undefined,
@@ -454,7 +465,71 @@ function markTabDirty(tab) {
     // Refresh on every edit, not just the clean→dirty transition, so the
     // word count and status stay current while typing.
     updateStatusBar();
+    // Undone: nothing left to warn about.
+    if (tab.lossBar && getTabMarkdown(tab) !== null && !pendingLosses(tab).length) {
+        tab.lossBar.dismiss();
+        tab.lossBar = null;
+    }
     scheduleAutoSave(tab);
+}
+
+/** A textarea holds bare newlines; give a CRLF file its own endings back. */
+function withLineEndings(tab, markdown) {
+    if (!tab.content?.includes("\r\n")) return markdown;
+    return markdown.replace(/\r\n?/g, "\n").replace(/\n/g, "\r\n");
+}
+
+/** Edited parts the rich-text editor cannot keep as written, not yet accepted. */
+function pendingLosses(tab) {
+    const editing = tab.isEditMode && !tab.isSourceMode ? tab.editorRisks : [];
+    return [...new Set([...tab.carriedRisks, ...editing])].filter((risk) => !tab.acceptedRisks.has(risk));
+}
+
+/** The editor is going away: remember what its draft would lose. */
+function carryLosses(tab) {
+    if (tab.dirty) tab.carriedRisks = [...new Set([...tab.carriedRisks, ...tab.editorRisks])];
+    tab.editorRisks = [];
+}
+
+/** The tab's text is being replaced from disk, so nothing is pending any more. */
+function forgetLosses(tab) {
+    tab.lossBar?.dismiss();
+    tab.lossBar = null;
+    tab.editorRisks = [];
+    tab.carriedRisks = [];
+    tab.acceptedRisks.clear();
+}
+
+function raiseLossWarning(tab) {
+    if (tab.lossBar?.element.isConnected) return;
+    tab.lossBar = notify({
+        kind: "info",
+        placement: "bar",
+        timeout: 0,
+        title: t("notify.formatLoss.title"),
+        message: t("notify.formatLoss.message", { file: tab.fileName }),
+        actions: [
+            {
+                label: t("notify.formatLoss.saveAnyway"),
+                kind: "primary",
+                onClick: async () => {
+                    tab.lossBar = null;
+                    if (!tabs.includes(tab)) return;
+                    pendingLosses(tab).forEach((risk) => tab.acceptedRisks.add(risk));
+                    await saveTabToDisk(tab, { explicit: true, alertOnError: true });
+                },
+            },
+            {
+                label: t("menu.file.revert"),
+                onClick: async () => {
+                    tab.lossBar = null;
+                    if (!tabs.includes(tab)) return;
+                    await revertTab(tab);
+                    if (tabs.includes(tab) && tab.dirty) raiseLossWarning(tab);
+                },
+            },
+        ],
+    });
 }
 
 /** Current text of a tab, including drafts kept after switching to Read. */
@@ -463,7 +538,7 @@ function getTabMarkdown(tab) {
     if (tab.draftMarkdown !== null && tab.draftMarkdown !== undefined) return tab.draftMarkdown;
     if (tab.isSourceMode && tab.pane) {
         const textarea = tab.pane.querySelector("textarea.source-editor-pane");
-        if (textarea) return textarea.value;
+        if (textarea) return withLineEndings(tab, textarea.value);
     }
     if (!tab.isSourceMode && tab.quillEditor) return getEditorMarkdown(tab);
     return tab.rawMarkdownContent || tab.content || "";
@@ -497,6 +572,9 @@ function markTabSaved(tab, markdown, revision) {
     tab.missing = false;
     tab.saveErrorBar?.dismiss();
     tab.saveErrorBar = null;
+    tab.lossBar?.dismiss();
+    tab.lossBar = null;
+    tab.carriedRisks = [];
     diskGuard.reset(tab);
     if (tab.revision === revision) {
         tab.dirty = false;
@@ -534,6 +612,10 @@ async function saveTabToDisk(tab, opts = {}) {
             const wasMissing = tab.missing;
             const revision = tab.revision;
             const markdown = getTabMarkdown(tab);
+            if (markdown !== tab.content && pendingLosses(tab).length) {
+                raiseLossWarning(tab);
+                return false;
+            }
             await invoke("write_file", { filePath: tab.path, content: markdown });
             markTabSaved(tab, markdown, revision);
             // The watcher stays quiet about our own writes, so list a
@@ -553,6 +635,7 @@ async function saveTabToDisk(tab, opts = {}) {
 function discardTab(tab) {
     cancelAutoSave(tab);
     diskGuard.reset(tab);
+    forgetLosses(tab);
     destroyTabEditor(tab);
     const index = tabs.indexOf(tab);
     if (index >= 0) tabs.splice(index, 1);
@@ -929,6 +1012,7 @@ async function revertTab(tab) {
         const saved = await invoke("read_file", { filePath: tab.path });
         cancelAutoSave(tab);
         diskGuard.reset(tab);
+        forgetLosses(tab);
         destroyTabEditor(tab);
         tab.content = saved;
         tab.draftMarkdown = null;
@@ -1061,7 +1145,8 @@ function initQuillForTab(tab, markdown) {
     host.className = "quill-host";
     pane.appendChild(host);
 
-    const htmlContent = parseMarkdownForEditor(markdown);
+    const preserver = createSourcePreserver(markdown);
+    const htmlContent = parseMarkdownForEditor(preserver.body);
     const editor = new Quill(host, {
         modules: {
             toolbar: `#quill-toolbar-${tab.id}`,
@@ -1092,6 +1177,9 @@ function initQuillForTab(tab, markdown) {
         console.warn("QuillMarkdown initialization failed:", err);
     }
 
+    preserver.start(convertEditor(editor));
+    tab.preserver = preserver;
+    tab.editorRisks = [];
     tab.editorBaseline = getEditorMarkdown(tab);
     editor.on("text-change", () => markTabDirty(tab));
     editor.on("editor-change", () => updateBlockLabel(tab));
@@ -1106,6 +1194,7 @@ function switchToSourceMode(tab) {
     let markdown = getEditorMarkdown(tab);
     // An untouched file is shown as written, not as the editor re-renders it.
     if (!tab.dirty && markdown === tab.editorBaseline && tab.content !== null) markdown = tab.content;
+    carryLosses(tab);
     destroyQuillOnly(tab);
     const pane = ensureTabPane(tab);
     pane.innerHTML = "";
@@ -1126,7 +1215,7 @@ function switchToSourceMode(tab) {
     });
     pane.appendChild(textarea);
     // Read back from the textarea, which normalizes line endings.
-    tab.editorBaseline = textarea.value;
+    tab.editorBaseline = withLineEndings(tab, textarea.value);
     tab.rawMarkdownContent = textarea.value;
     tab.isSourceMode = true;
     showTabPane(tab);
@@ -1180,6 +1269,7 @@ function leaveEditorPreservingDraft(tab) {
     // normalizes markup, and an untouched file must stay as it is on disk.
     if (!tab.dirty && markdown !== tab.editorBaseline) markTabDirty(tab);
     tab.draftMarkdown = tab.dirty ? markdown : null;
+    carryLosses(tab);
     destroyTabEditor(tab);
 }
 
@@ -1213,12 +1303,18 @@ async function setTabMode(tab, mode) {
     persistCurrentTabs();
 }
 
-/** Convert the current Quill editor contents to Markdown. */
+/** The whole of a Quill editor, converted to Markdown. */
+function convertEditor(editor) {
+    const cleanedHtml = stripTableTemporaryArtifacts(restoreSpaces(editor.getSemanticHTML()));
+    return finishMarkdown(turndown.turndown(cleanedHtml));
+}
+
+/** The text to save: the original wherever nothing was edited. */
 function getEditorMarkdown(tab = getActiveTab()) {
     if (!tab || !tab.quillEditor) return tab ? tab.rawMarkdownContent : "";
-    const rawHtml = tab.quillEditor.getSemanticHTML();
-    const cleanedHtml = stripTableTemporaryArtifacts(rawHtml);
-    return turndown.turndown(cleanedHtml);
+    const { markdown, risks } = tab.preserver.merge(convertEditor(tab.quillEditor));
+    tab.editorRisks = risks;
+    return withLineEndings(tab, markdown);
 }
 
 /** Bold, links and so on inside inline code would be saved as literal
@@ -1247,7 +1343,9 @@ function stripTableTemporaryArtifacts(html) {
     const doc = new DOMParser().parseFromString(html, "text/html");
     doc.querySelectorAll("temporary.ql-table-temporary").forEach((el) => el.remove());
     doc.querySelectorAll("td > p, th > p").forEach((p) => {
-        p.replaceWith(doc.createTextNode(p.textContent));
+        if (p.previousSibling) p.before(" ");
+        p.querySelectorAll("br").forEach((br) => br.replaceWith(" "));
+        p.replaceWith(...p.childNodes);
     });
     doc.querySelectorAll("table").forEach((table) => {
         if (table.querySelectorAll("tr").length === 0) { table.remove(); return; }
@@ -1259,7 +1357,7 @@ function stripTableTemporaryArtifacts(html) {
         firstRow.querySelectorAll("td").forEach((td) => {
             const th = doc.createElement("th");
             for (const attr of td.attributes) th.setAttribute(attr.name, attr.value);
-            th.textContent = td.textContent;
+            th.append(...td.childNodes);
             td.replaceWith(th);
         });
         thead.appendChild(firstRow);
@@ -1274,6 +1372,7 @@ function stripTableTemporaryArtifacts(html) {
         pre.appendChild(code);
     });
     hoistCodeFormatting(doc);
+    joinSplitBlocks(doc);
     const body = doc.body;
     while (body.lastElementChild && body.lastElementChild.tagName === "P" && body.lastElementChild.innerHTML.trim() === "") {
         body.removeChild(body.lastElementChild);
@@ -3299,6 +3398,10 @@ async function saveTabAs(tab) {
         });
         if (!path || !tabs.includes(tab)) return null;
         const normalized = normalizePath(path);
+        // Saving over its own file is an ordinary save, with the same checks.
+        if (!tab.untitled && normalized === tab.normalizedPath) {
+            return (await saveTabToDisk(tab, { explicit: true, alertOnError: true })) ? true : null;
+        }
         // Writing over a file that is open with unsaved edits loses them.
         const other = tabs.find((x) => x !== tab && x.normalizedPath === normalized);
         if (other?.dirty && (await showDiscardDialog(other)) !== "discard") return null;
@@ -3542,6 +3645,7 @@ async function reloadTabFromFile(tab, force = false) {
         if (!tabs.includes(tab) || (!force && (tab.dirty || tab.saving))) return;
         cancelAutoSave(tab);
         diskGuard.reset(tab);
+        forgetLosses(tab);
         const mode = tabMode(tab);
         // Reopening the editor must not pull focus away from what has it.
         const focused = document.activeElement;

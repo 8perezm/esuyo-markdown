@@ -39,6 +39,10 @@ This note records where the shipped UI deliberately differs from them.
 
 ## Editing and keyboard
 
+- Edit mode cannot represent everything Markdown can. Only edited blocks are
+  rewritten; a rewritten block may change style (list spacing, table separator
+  row, wrapped lines joined). When it would lose something, saving waits for an
+  answer. The mockups have no such warning.
 - The image button embeds the picture in the document as a data URL, because the
   app does not load local image files.
 - Find and replace works in all three modes. Replace in Read mode switches to

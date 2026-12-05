@@ -2030,6 +2030,13 @@ html, body {
   color: var(--md-text-color) !important;
 }
 
+/* Checklist lines show their box in place of a bullet. */
+.ql-editor li[data-list=checked] > .ql-ui:before,
+.ql-editor li[data-list=unchecked] > .ql-ui:before {
+  color: var(--md-text-color) !important;
+  cursor: pointer;
+}
+
 /* Horizontal rules */
 .ql-editor hr {
   border: none !important;

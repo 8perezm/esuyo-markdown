@@ -60,7 +60,8 @@ Files open in **Read** mode by default (`open_in_mode` setting). The per-tab mod
 
 - **WYSIWYG (Edit):** Quill Snow with `table-better` module and `quilljs-markdown` shortcuts. Markdown is pre-converted to Quill-safe HTML first (`parseMarkdownForEditor` — flattens `<thead>` into `<tbody>`, lifts code language to `data-language`). Each tab gets its own Quill instance and a generated formatting bar (block picker, inline formats, undo/redo).
 - **Source:** raw Markdown textarea in the tab's pane (`switchToSourceMode`).
-- On save, live editor HTML is cleaned (`stripTableTemporaryArtifacts` — removes `table-temporary` blots, unwraps `<p>` in cells) then `turndown.turndown(html)` produces GFM Markdown. Bullet/emphasis/heading style follow the corresponding settings.
+- On save, live editor HTML is cleaned (`stripTableTemporaryArtifacts`, plus `restoreSpaces` because Quill exports every space as `&nbsp;`) and `turndown` produces GFM Markdown. Bullet, emphasis and heading style follow the corresponding settings.
+- `src/markdown-roundtrip.js` keeps files intact. It teaches the editor dividers, hard line breaks and task lists, and it only converts the blocks that were edited: every other block, including front matter, comments and link definitions, is copied from the original text, with its line endings. If an edited block holds something the editor cannot represent (compared by rendering both), the save is held until the user chooses **Save anyway** or reverts.
 - `write_file({ filePath, content })` writes bytes. **Save As** uses `pick_save_file` then `write_file`. Save works in every mode, including Read for a tab with unsaved edits.
 - Debounced auto-save (`auto_save_mode: after_delay` ≈ 1.5 s, or `interval` ≈ 60 s) writes dirty tabs when no modal dialog is open; the settings page does not pause it.
 - Writes are serialized per tab, and a tab only becomes clean if nothing was typed while it was writing. Before any write, `src/disk-guard.js` re-reads the file and refuses to overwrite a version the user has not seen or accepted.
@@ -115,6 +116,7 @@ Files open in **Read** mode by default (`open_in_mode` setting). The per-tab mod
 | Commands | `src/commands.js` | Single registry for menu items, palette entries, shortcuts and state checks |
 | Menus | `src/menus.js` | File/Edit/View/Help menu bar and context menus, with keyboard navigation |
 | Keyboard | `src/keyboard.js` | One shortcut dispatcher over the command registry |
+| Editor round trip | `src/markdown-roundtrip.js` | Editor formats, Turndown rules, keeping untouched text, detecting loss |
 | Find / replace | `src/find.js` | Find bar for Read, Edit and Source |
 | Title bar | `src/titlebar.js` | Caption buttons and maximise-button position (Windows) |
 | Palette | `src/palette.js` | Quick open (files) and command palette with fuzzy matching |

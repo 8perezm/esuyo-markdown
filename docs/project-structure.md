@@ -13,6 +13,7 @@ esuyo-markdown/
 │   ├── commands.js             # One command registry for menus, palette, shortcuts and dialogs
 │   ├── disk-guard.js           # Stops saves from overwriting files changed outside the app
 │   ├── menus.js                # Menu bar and context menus with keyboard nav
+│   ├── markdown-roundtrip.js   # Keeps Markdown intact through the rich-text editor
 │   ├── keyboard.js             # Single shortcut dispatcher over the registry
 │   ├── find.js                 # Find and replace in Read, Edit and Source
 │   ├── titlebar.js             # Custom title bar behaviour (Windows)

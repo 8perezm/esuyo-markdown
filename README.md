@@ -20,6 +20,7 @@ Esuyo Markdown is a desktop app for people who keep notes, docs, or wikis as Mar
 - Open any folder and browse all `.md` and `.markdown` files recursively, as a flat list or a collapsible folder tree (with an option to show folders that contain no Markdown)
 - Clean rendered reading view with syntax-highlighted code blocks and GFM tables
 - **Read · Edit · Source** modes per tab: files open in Read mode by default, rich-text editing keeps its formatting bar, and switching back to Read preserves unsaved drafts
+- Saving from Edit mode rewrites only the blocks you changed, and asks first if one holds formatting the editor can’t keep
 - Status bar with save state, auto-save, word count, line endings, and zoom controls
 - Auto-save roughly 1.5 s after the last edit (or on a fixed interval), in Edit and Source modes
 - Tabs: clicking a file opens it in a tab (dirty tabs show a dot that turns into × on hover); middle-click closes a tab, and the tab menu offers Close others / Close to the right / Copy path / Reveal in File Explorer. Tabs are restored per folder
