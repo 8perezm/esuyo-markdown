@@ -3,26 +3,20 @@ export const messages = {
     "app.title": "Esuyo Markdown",
 
     // Top bar / menu
-    "menu.tooltip": "मेनु",
-    "theme.toggle": "थिम परिवर्तन गर्नुहोस्",
     "file.new": "नयाँ फाइल",
     "file.newTooltip": "नयाँ फाइल",
-    "folder.reload": "फोल्डर रिफ्रेस गर्नुहोस्",
     "folder.open": "फोल्डर खोल्नुहोस्",
     "action.save": "सेभ गर्नुहोस्",
     "action.saveAs": "फरक नामले सेभ गर्नुहोस्",
     "settings.title": "सेटिङहरू",
     "menu.recentFolders": "हालैका फोल्डरहरू",
     "menu.noRecentFolders": "कुनै हालैको फोल्डर छैन",
-    "about.title": "बारेमा",
     "context.newFileHere": "यहाँ नयाँ Markdown फाइल",
 
     // File view / sidebar
-    "view.group": "फाइल नेभिगेसन दृश्य",
     "view.flatList": "समतल सूची",
     "view.treeView": "रूख दृश्य",
     "view.allDirs": "सबै फोल्डरहरू",
-    "view.allDirsTooltip": "Markdown फाइल नभएका फोल्डरहरू पनि देखाउनुहोस्",
     "sidebar.toggle": "साइडबार टगल गर्नुहोस्",
     "sidebar.show": "साइडबार देखाउनुहोस्",
     "sidebar.hide": "साइडबार लुकाउनुहोस्",
@@ -34,21 +28,15 @@ export const messages = {
     "empty.noFolderSelected": "कुनै फोल्डर चयन गरिएको छैन",
     "empty.noFolderHint": "Markdown फाइलहरू भएको डाइरेक्टरी खोज्न \"Open Folder\" मा क्लिक गर्नुहोस्।",
     "empty.noFilesFound": "कुनै Markdown फाइल फेला परेन",
-    "empty.noFilesHint": "यस फोल्डरमा कुनै .md वा .markdown फाइल छैन।",
     "welcome.title": "Esuyo Markdown मा स्वागत छ",
-    "welcome.hint": "Markdown फाइलहरू हेर्न र पढ्न एक फोल्डर खोल्नुहोस्।",
     "loading.scanning": "फोल्डर स्क्यान गर्दै...",
 
     // Reader / editor
     "editor.source": "स्रोत",
-    "editor.edit": "सम्पादन गर्नुहोस्",
     "editor.placeholder": "Markdown लेख्न सुरु गर्नुहोस्...",
     "editor.sourcePlaceholder": "कच्चा Markdown स्रोत सम्पादन गर्नुहोस्...",
     "viewer.fileMissing": "फाइल अब अवस्थित छैन: {file}",
-    "viewer.missingSuffix": " (हराइरहेको)",
     "viewer.outsideFolder": "{file} (फोल्डर बाहिर)",
-    "zoom.tooltip": "जुम: Ctrl + माउस ह्विल, Ctrl + / Ctrl -, Ctrl 0। 100% मा रिसेट गर्न क्लिक गर्नुहोस्।",
-    "zoom.resetAria": "जुम 100% मा रिसेट गर्नुहोस्",
     "zoom.normal": "जुम: 100% (सामान्य)। परिवर्तन गर्न Ctrl + माउस ह्विल वा Ctrl + / Ctrl - प्रयोग गर्नुहोस्।",
     "zoom.changed": "जुम: {zoom}%। 100% मा रिसेट गर्न क्लिक गर्नुहोस् वा Ctrl+0 थिच्नुहोस्।",
 
@@ -61,22 +49,11 @@ export const messages = {
 
     // Errors surfaced in alerts
     "error.saveCancelled": "{file} सेभ गर्न असफल भयो। कार्य रद्द गरियो।",
-    "error.openFolder": "फोल्डर खोल्दा त्रुटि: {error}",
-    "error.createFile": "फाइल सिर्जना गर्दा त्रुटि: {error}",
-    "error.deleteFile": "फाइल मेटाउँदा त्रुटि: {error}",
-    "error.saveFile": "{file} सेभ गर्न असफल भयो: {error}",
-    "error.saveFileAs": "फाइल सेभ गर्न असफल भयो: {error}",
 
     // Settings
-    "settings.close": "सेटिङहरू बन्द गर्नुहोस्",
-    "settings.fileDiscovery": "फाइल पत्ता लगाउने",
     "settings.useGitignore": ".gitignore प्रयोग गर्नुहोस्",
     "settings.useGitignoreHint": ".gitignore सँग मेल खाने फाइल र फोल्डरहरू छोड्नुहोस्। सूचीमा बेवास्ता गरिएका फाइलहरू समावेश गर्न चेक हटाउनुहोस्।",
     "settings.fonts": "फन्टहरू",
-    "settings.bodyFont": "मुख्य पाठ फन्ट",
-    "settings.headingFont": "शीर्षक फन्ट",
-    "settings.codeFont": "कोड फन्ट",
-    "settings.size": "आकार",
     "settings.language": "भाषा",
     "settings.displayLanguage": "प्रदर्शन भाषा",
     "settings.languageHint": "परिवर्तनहरू तुरुन्तै लागू हुन्छन्।",
@@ -86,16 +63,12 @@ export const messages = {
     "fonts.monospace": "मोनोस्पेस",
 
     // About
-    "about.titleFull": "Esuyo Markdown बारेमा",
     "about.close": "बन्द गर्नुहोस्",
     "about.version": "संस्करण",
     "about.unknownVersion": "अज्ञात",
     "about.license": "इजाजतपत्र",
-    "about.github": "GitHub भण्डार",
-    "about.store": "Microsoft Store",
 
     // Auto-save while editing
-    "settings.editor": "सम्पादक",
     "settings.autoSave": "स्वतः भण्डारण",
     "settings.autoSaveHint": "सम्पादन मोडमा नभण्डारिएका परिवर्तन भएका फाइलहरू हरेक मिनेट स्वतः भण्डारण गर्नुहोस्।",
 
@@ -116,11 +89,8 @@ export const messages = {
     "dialog.discard.message": "तपाईंका परिवर्तनहरू हराउनेछन्। यसलाई अन्डू गर्न सकिँदैन।",
     "dialog.save.dontSave": "बचत नगर्नुहोस्",
     "dialog.recycle.confirm": "रिसाइकल बिनमा सार्नुहोस्",
-    "theme.state.dark": "गाढा विषयवस्तु",
     "notify.error.message": "तपाईंका परिवर्तनहरू अझै पनि यहाँ छन्। थप जानकारीको लागि विवरणहरू जाँच गर्नुहोस्।",
     "dialog.recycle.title": "\"{file}\" लाई रिसायकल बिनमा सार्ने हो?",
-    "theme.state.system": "प्रणाली विषयवस्तु",
-    "theme.state.light": "हल्का विषयवस्तु",
 
     // New UI, settings and notification labels (Phase 2)
     "folder.close": "फोल्डर बन्द गर्नुहोस्",
@@ -149,7 +119,6 @@ export const messages = {
     "context.closeToRight": "दायाँको नजिक",
     "dialog.revert.title": "\"{file}\" लाई सुरक्षित गरिएको संस्करणमा उल्टाउने हो?",
     "dialog.revert.message": "तपाईंका बचत नगरिएका परिवर्तनहरू हराउनेछन्। यसलाई अन्डू गर्न सकिँदैन।",
-    "format.blockStyle": "ब्लक शैली",
     "format.paragraph": "अनुच्छेद",
     "format.heading1": "शीर्षक १",
     "format.heading2": "शीर्षक २",
@@ -189,7 +158,6 @@ export const messages = {
     "start.tip1": "सम्पादन गर्न Ctrl+E र स्रोत हेर्न Ctrl+/ थिच्नुहोस्।",
     "start.tip2": "कुनै पनि फाइलमा जान Ctrl+P थिच्नुहोस्।",
     "start.tip3": "थप कार्यहरूको लागि फाइलमा दायाँ क्लिक गर्नुहोस्।",
-    "outline.emptyShort": "कुनै शीर्षक छैन",
     "notify.delete.title": "फाइल रिसायकल बिनमा सारियो",
     "notify.delete.message": "\"{file}\" रिसायकल बिनमा सारियो।",
     "notify.restoreFailed.title": "फाइल रिस्टोर गर्न सकिएन",
@@ -253,8 +221,6 @@ export const messages = {
     "settings.startup": "स्टार्टअप",
     "settings.restoreTabs": "अन्तिम फोल्डर र ट्याबहरू पुन: खोल्नुहोस्",
     "settings.restoreTabsHint": "तपाईंले छोड्नुभएको ठाउँबाट सुरु गर्नुहोस्।",
-    "settings.restartInfo": "भाषा परिवर्तन गर्न समाप्त गर्न Esuyo मार्कडाउन पुन: सुरु गर्नुहोस्।",
-    "settings.restartNow": "अब पुन: सुरु गर्नुहोस्",
     "settings.shortcutsHint": "मिल्दो फलकमा फोकस हुँदा सर्टकटहरूले काम गर्छ।",
     "settings.on": "अन",
     "settings.off": "बन्द",

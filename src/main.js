@@ -28,6 +28,7 @@ import { createSettingsPage } from "./settings-page.js";
 import { createCommands } from "./commands.js";
 import { createMenuBar } from "./menus.js";
 import { createPalette } from "./palette.js";
+import { createDiskGuard } from "./disk-guard.js";
 
 // Translate the static shell right away using the OS locale, so the first
 // paint is already localized. loadSettings() re-applies with the stored
@@ -330,6 +331,17 @@ function createTab(file) {
         draftMarkdown: null,
         dirty: false,
         saving: false,
+        savePromise: null,
+        // Bumped on every edit, so a save only marks the tab clean when
+        // nothing was typed while it was writing.
+        revision: 0,
+        // The editor's own rendering of the text it was opened with.
+        editorBaseline: null,
+        // Saved somewhere the folder scan does not list.
+        unlisted: false,
+        conflict: null,
+        conflictBar: null,
+        keptVersion: undefined,
         missing: false,
         isEditMode: false,
         isSourceMode: false,
@@ -345,7 +357,18 @@ function createTab(file) {
     return tab;
 }
 
+function tabElement(id) {
+    return tabBar.querySelector(`.tab-item[data-tab-id="${id}"]`);
+}
+
 function renderTabBar() {
+    // Rebuilding the strip must not throw keyboard focus back to <body>.
+    const focusedId = document.activeElement?.closest?.("#tab-bar .tab-item")?.dataset.tabId;
+    buildTabBar();
+    if (focusedId !== undefined) tabElement(focusedId)?.focus();
+}
+
+function buildTabBar() {
     tabBar.innerHTML = "";
     if (tabs.length === 0) {
         tabBar.classList.add("hidden");
@@ -404,8 +427,9 @@ tabBar.addEventListener("keydown", (e) => {
     else if (e.key === "End") next = tabsEls[tabsEls.length - 1];
     if (next) {
         e.preventDefault();
-        activateTab(Number(next.dataset.tabId));
-        next.focus();
+        const id = Number(next.dataset.tabId);
+        activateTab(id);
+        tabElement(id)?.focus();
     } else if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
         activateTab(Number(el.dataset.tabId));
@@ -430,6 +454,7 @@ function showTabPane(tab) {
 
 function markTabDirty(tab) {
     if (!tab) return;
+    tab.revision += 1;
     refreshOutlineSoon();
     if (!tab.dirty) {
         tab.dirty = true;
@@ -453,33 +478,91 @@ function getTabMarkdown(tab) {
     return tab.rawMarkdownContent || tab.content || "";
 }
 
-async function saveTabToDisk(tab, opts = {}) {
-    if (!tab || tab.saving) return false;
+function cancelAutoSave(tab) {
     clearTimeout(autoSaveTimers.get(tab.id));
     autoSaveTimers.delete(tab.id);
-    const markdown = getTabMarkdown(tab);
+}
+
+/** Waits for any write to this tab's file that is already under way. */
+async function waitForSave(tab) {
+    while (tab?.savePromise) await tab.savePromise;
+}
+
+/** Runs one write at a time per tab; `task` resolves to true on success. */
+function runExclusiveSave(tab, task) {
     tab.saving = true;
-    lastSaveFailed = false;
     updateStatusBar();
-    try {
-        await invoke("write_file", { filePath: tab.path, content: markdown });
-        tab.dirty = false;
-        tab.content = markdown;
-        tab.draftMarkdown = null;
-        tab.rawMarkdownContent = "";
-        tab.externalChangeAcknowledged = false;
-        tab.externalChangePending = false;
-        renderTabBar();
-        return true;
-    } catch (error) {
-        lastSaveFailed = true;
-        if (opts.alertOnError) notifyError(error);
-        else console.error("Failed to save file:", error);
-        return false;
-    } finally {
+    tab.savePromise = task().finally(() => {
+        tab.savePromise = null;
         tab.saving = false;
         updateStatusBar();
+    });
+    return tab.savePromise;
+}
+
+/** Record a successful write. Text typed during the write keeps the tab dirty. */
+function markTabSaved(tab, markdown, revision) {
+    tab.content = markdown;
+    tab.missing = false;
+    diskGuard.reset(tab);
+    if (tab.revision === revision) {
+        tab.dirty = false;
+        tab.draftMarkdown = null;
+        tab.rawMarkdownContent = "";
+        tab.editorBaseline = markdown;
+    } else {
+        scheduleAutoSave(tab);
     }
+    renderTabBar();
+}
+
+/**
+ * Writes a tab to its file. Returns false, with the info bar showing, when the
+ * file changed outside the app and the user has not answered yet.
+ * `explicit` marks a save the user asked for.
+ */
+async function saveTabToDisk(tab, opts = {}) {
+    if (!tab) return false;
+    // Waited for inline, not through waitForSave(): the next write must be
+    // claimed in the same tick, or two queued callers would both start one.
+    while (tab.savePromise) await tab.savePromise;
+    if (!tabs.includes(tab)) return false;
+    cancelAutoSave(tab);
+    lastSaveFailed = false;
+    return runExclusiveSave(tab, async () => {
+        try {
+            const conflict = await diskGuard.findConflict(tab, { explicit: opts.explicit });
+            if (conflict) {
+                diskGuard.raise(tab, conflict);
+                return false;
+            }
+            const wasMissing = tab.missing;
+            const revision = tab.revision;
+            const markdown = getTabMarkdown(tab);
+            await invoke("write_file", { filePath: tab.path, content: markdown });
+            markTabSaved(tab, markdown, revision);
+            // The watcher stays quiet about our own writes, so list a
+            // recreated file again ourselves.
+            if (wasMissing) setTimeout(rescanCurrentFolder, 0);
+            return true;
+        } catch (error) {
+            lastSaveFailed = true;
+            if (opts.alertOnError) notifyError(error);
+            else console.error("Failed to save file:", error);
+            return false;
+        }
+    });
+}
+
+/** Removes a tab without asking. Callers settle unsaved changes first. */
+function discardTab(tab) {
+    cancelAutoSave(tab);
+    diskGuard.reset(tab);
+    destroyTabEditor(tab);
+    const index = tabs.indexOf(tab);
+    if (index >= 0) tabs.splice(index, 1);
+    if (activeTabId === tab.id) activeTabId = null;
+    return index;
 }
 
 async function activateTab(id, opts = {}) {
@@ -552,13 +635,10 @@ async function closeTab(id) {
         const result = await resolveDirty("close", [tab]);
         if (result.action !== "save" && result.action !== "discard") return;
     }
-    clearTimeout(autoSaveTimers.get(tab.id));
-    autoSaveTimers.delete(tab.id);
-    const closedIndex = tabs.indexOf(tab);
-    destroyTabEditor(tab);
-    tabs.splice(closedIndex, 1);
-    if (activeTabId === id) {
-        activeTabId = null;
+    if (!tabs.includes(tab)) return;
+    const wasActive = activeTabId === id;
+    const closedIndex = discardTab(tab);
+    if (wasActive) {
         if (tabs.length > 0) {
             const next = tabs[Math.min(closedIndex, tabs.length - 1)];
             await activateTab(next.id);
@@ -672,6 +752,10 @@ function rememberDialogFocus(overlay) {
         };
         overlay.addEventListener("keydown", overlay._focusTrap);
     }
+    // Nothing may stay open behind a modal dialog: its keys would still work.
+    if (menuBar?.isOpen()) menuBar.close(true);
+    closeAllMenus(true);
+    if (palette?.isOpen()) palette.close();
     overlay._previousFocus = document.activeElement;
     const button = overlay.querySelector(".confirm-actions button:not([disabled])");
     if (button) requestAnimationFrame(() => button.focus());
@@ -680,16 +764,25 @@ function restoreDialogFocus(overlay) {
     const previous = overlay._previousFocus;
     overlay._previousFocus = null;
     if (previous && typeof previous.focus === "function") requestAnimationFrame(() => previous.focus());
+    // Runs work that waited for the dialog, such as a folder rescan.
+    setTimeout(updateStatusBar, 0);
 }
 function focusDialogPrimary(overlay) { rememberDialogFocus(overlay); }
 
-function anyDialogOpen() {
+/** A dialog that owns the keyboard. The settings page is not one. */
+function modalDialogOpen() {
     return dirtyDialogOpen || closeDialogOpen || discardDialogOpen ||
         !revertOverlay.classList.contains("hidden") ||
-        !$("shortcuts-overlay").classList.contains("hidden") || settingsPage.isOpen();
+        !$("shortcuts-overlay").classList.contains("hidden");
+}
+
+function anyDialogOpen() {
+    return modalDialogOpen() || settingsPage.isOpen();
 }
 
 function showDirtyDialog(dirtyTabs) {
+    // Replacing an open dialog would leave its caller waiting for ever.
+    if (dirtyDialogOpen) return Promise.resolve({ action: "cancel", ids: [] });
     const many = dirtyTabs.length > 1;
     dirtyTitle.textContent = many
         ? tp("dialog.save.titleMany", dirtyTabs.length)
@@ -733,13 +826,21 @@ async function resolveDirty(verb, onlyTabs = null) {
     const dirty = (onlyTabs || tabs).filter((tab) => tab.dirty);
     if (dirty.length === 0) return { action: "none", ids: [] };
     const result = await showDirtyDialog(dirty);
+    if (result.action === "discard" || result.action === "save") {
+        // "Don't save" must stick: a pending auto-save would write these edits
+        // while the caller is still getting on with closing.
+        const saving = result.action === "save" ? result.ids : [];
+        dirty.filter((tab) => !saving.includes(tab.id)).forEach(cancelAutoSave);
+    }
     if (result.action === "save") {
         for (const id of result.ids) {
             const tab = getTabById(id);
             if (!tab) continue;
-            const ok = await saveTabToDisk(tab);
-            if (!ok) {
-                notifyError(t("error.saveCancelled", { file: tab.fileName }));
+            const ok = await saveTabToDisk(tab, { explicit: true });
+            if (!ok || tab.dirty) {
+                // An external change explains itself in the info bar.
+                if (tab.conflict) await activateTab(tab.id);
+                else if (!ok) notifyError(t("error.saveCancelled", { file: tab.fileName }));
                 return { action: "error", ids: [] };
             }
         }
@@ -747,9 +848,21 @@ async function resolveDirty(verb, onlyTabs = null) {
     return result;
 }
 
-function showDiscardDialog(tab) {
-    discardTitle.textContent = t("dialog.discard.title", { file: tab.fileName });
-    discardMessage.textContent = t("dialog.discard.message");
+/**
+ * The two-button destructive question. Resolves to "discard" on confirmation.
+ * By default it asks about discarding unsaved changes.
+ */
+function showDiscardDialog(tab, {
+    titleKey = "dialog.discard.title",
+    messageKey = "dialog.discard.message",
+    confirmKey = "action.discard",
+    keepKey = "dialog.discard.keepEditing",
+} = {}) {
+    if (discardDialogOpen) return Promise.resolve("keep");
+    discardTitle.textContent = t(titleKey, { file: tab.fileName });
+    discardMessage.textContent = t(messageKey);
+    discardConfirmBtn.textContent = t(confirmKey);
+    discardKeepBtn.textContent = t(keepKey);
     discardOverlay.classList.remove("hidden");
     discardDialogOpen = true;
     focusDialogPrimary(discardOverlay);
@@ -767,6 +880,7 @@ function finishDiscardDialog(action) {
 }
 
 function confirmRevert(tab) {
+    if (!revertOverlay.classList.contains("hidden")) return Promise.resolve("cancel");
     revertTitle.textContent = t("dialog.revert.title", { file: tab.fileName });
     revertMessage.textContent = t("dialog.revert.message");
     revertOverlay.classList.remove("hidden");
@@ -796,10 +910,12 @@ async function revertTab(tab) {
     if (!tab) return;
     const action = await confirmRevert(tab);
     if (action !== "revert") return;
+    await waitForSave(tab);
+    if (!tabs.includes(tab)) return;
     try {
         const saved = await invoke("read_file", { filePath: tab.path });
-        clearTimeout(autoSaveTimers.get(tab.id));
-        autoSaveTimers.delete(tab.id);
+        cancelAutoSave(tab);
+        diskGuard.reset(tab);
         destroyTabEditor(tab);
         tab.content = saved;
         tab.draftMarkdown = null;
@@ -949,6 +1065,7 @@ function initQuillForTab(tab, markdown) {
         console.warn("QuillMarkdown initialization failed:", err);
     }
 
+    tab.editorBaseline = getEditorMarkdown(tab);
     editor.on("text-change", () => markTabDirty(tab));
     applySpellcheck();
     applyFormattingBar();
@@ -957,7 +1074,9 @@ function initQuillForTab(tab, markdown) {
 
 function switchToSourceMode(tab) {
     if (!tab) return;
-    const markdown = getEditorMarkdown(tab);
+    let markdown = getEditorMarkdown(tab);
+    // An untouched file is shown as written, not as the editor re-renders it.
+    if (!tab.dirty && markdown === tab.editorBaseline && tab.content !== null) markdown = tab.content;
     destroyQuillOnly(tab);
     const pane = ensureTabPane(tab);
     pane.innerHTML = "";
@@ -980,7 +1099,9 @@ function switchToSourceMode(tab) {
         }
     });
     pane.appendChild(textarea);
-    tab.rawMarkdownContent = markdown;
+    // Read back from the textarea, which normalizes line endings.
+    tab.editorBaseline = textarea.value;
+    tab.rawMarkdownContent = textarea.value;
     tab.isSourceMode = true;
     showTabPane(tab);
     updateStatusBar();
@@ -1028,9 +1149,11 @@ async function enterEditMode(tab, markdown = null) {
 /** Leave the editor without discarding the draft (Read still renders it). */
 function leaveEditorPreservingDraft(tab) {
     if (!tab || !tab.isEditMode) return;
-    tab.draftMarkdown = getTabMarkdown(tab);
-    // Do not mark a clean tab dirty just because Turndown normalizes the
-    // markup. markTabDirty() already flagged genuine edits while typing.
+    const markdown = getTabMarkdown(tab);
+    // Compare with what the editor started from, not with the file: Turndown
+    // normalizes markup, and an untouched file must stay as it is on disk.
+    if (!tab.dirty && markdown !== tab.editorBaseline) markTabDirty(tab);
+    tab.draftMarkdown = tab.dirty ? markdown : null;
     destroyTabEditor(tab);
 }
 
@@ -1127,6 +1250,7 @@ async function loadSettings() {
     settings.show_formatting_bar = settings.show_formatting_bar !== false;
     settings.page_width = ["narrow", "medium", "wide", "full"].includes(settings.page_width) ? settings.page_width : "medium";
     settings.restore_tabs = settings.restore_tabs !== false;
+    settings.folder_closed = settings.folder_closed === true;
     settings.markdown_bullet = ["-", "*", "+"].includes(settings.markdown_bullet) ? settings.markdown_bullet : "-";
     settings.markdown_emphasis = settings.markdown_emphasis === "_" ? "_" : "*";
     settings.markdown_heading_style = settings.markdown_heading_style === "setext" ? "setext" : "atx";
@@ -1506,7 +1630,7 @@ const settingsPage = createSettingsPage({
         catch (error) { console.warn("Failed to restart file watching:", error); }
     },
     onViewChanged: () => { updateViewControls(); renderFileView(currentFiles); },
-    onAutoSaveChanged: () => { updateStatusBar(); },
+    onAutoSaveChanged: () => { tabs.forEach(scheduleAutoSave); updateStatusBar(); },
     onLocaleChanged: () => {
         hydrateIcons();
         buildShortcutsTable();
@@ -1607,11 +1731,24 @@ const commands = createCommands({
     openGitHub: () => openExternal("https://github.com/8perezm/esuyo-markdown"),
     openAbout: () => { openSettings(); location.hash = "#about"; },
     recentFolders: () => (settings.recent_folders || []).slice(0, 5).map((p) => ({ name: basename(p), path: p })),
-    openFolderByPath,
+    openFolderByPath: requestOpenFolder,
     clearRecent: () => { settings.recent_folders = []; persistSettings(); renderRecentFolders(); },
 });
 
-const menuBar = createMenuBar({ t, hydrateIcons, recentFolders: () => (settings.recent_folders || []).slice(0, 5).map((p) => ({ name: basename(p), path: p })), openFolderByPath, clearRecent: () => { settings.recent_folders = []; persistSettings(); renderRecentFolders(); menuBar.refresh(); } }, commands);
+// A command that works on the document leaves the settings page first, so its
+// effect (or its dialog) is not hidden behind it. The alternatives below match
+// as prefixes, except the file commands, which match exactly.
+const STAYS_ON_SETTINGS = /^(view\.(zoom|resetZoom|sidebar|theme|refresh)|theme\.|go\.(toFile|commands)|help\.|file\.(settings|save|saveAs|exit|openFolder|openRecent)$)/;
+const runRegisteredCommand = commands.run;
+commands.run = (id, force = false) => {
+    const cmd = commands.get(id);
+    if (cmd && settingsPage.isOpen() && !STAYS_ON_SETTINGS.test(id) && (force || commands.isEnabled(cmd))) {
+        settingsPage.close();
+    }
+    return runRegisteredCommand(id, force);
+};
+
+const menuBar = createMenuBar({ t, hydrateIcons, recentFolders: () => (settings.recent_folders || []).slice(0, 5).map((p) => ({ name: basename(p), path: p })), openFolderByPath: requestOpenFolder, clearRecent: () => { settings.recent_folders = []; persistSettings(); renderRecentFolders(); menuBar.refresh(); } }, commands);
 
 const palette = createPalette({
     t,
@@ -1765,7 +1902,13 @@ async function openFolder() {
 
 async function openFolderByPath(folderPath, silent = false) {
     try {
+        closeAllMenus();
+        showLoading(true);
+        // Scan before touching anything: a folder that cannot be read must
+        // leave the current one, and its saved tabs, exactly as they were.
+        const files = await invoke("scan_md_files", { folderPath, useGitignore: settings.use_gitignore });
         if (currentFolder) persistCurrentTabs(true);
+        for (const tab of [...tabs]) discardTab(tab);
         currentFolder = folderPath;
         treeExpanded = null;
         treeExpandedAuto = true;
@@ -1774,15 +1917,11 @@ async function openFolderByPath(folderPath, silent = false) {
         treeDirsLoading = null;
         filterQuery = "";
         sidebarFilter.value = "";
-        closeAllMenus();
-        showLoading(true);
-        const files = await invoke("scan_md_files", { folderPath, useGitignore: settings.use_gitignore });
-        for (const tab of tabs) destroyTabEditor(tab);
-        tabs = [];
-        activeTabId = null;
         currentFiles = files;
         currentFileIndex = -1;
         showLoading(false);
+        settings.folder_closed = false;
+        if (settingsPage.isOpen()) settingsPage.close();
         pushRecent(folderPath);
         renderFileView(files);
         updateFolderSwitch();
@@ -1795,6 +1934,8 @@ async function openFolderByPath(folderPath, silent = false) {
         }
     } catch (error) {
         showLoading(false);
+        if (getActiveTab()) updateDocumentChrome();
+        else showWelcomeState();
         console.error("Failed to open folder:", error);
         if (!silent) notifyError(error);
     }
@@ -1803,10 +1944,12 @@ async function openFolderByPath(folderPath, silent = false) {
 async function closeFolder() {
     const result = await resolveDirty("close");
     if (result.action === "cancel" || result.action === "error") return;
-    for (const tab of tabs) destroyTabEditor(tab);
-    tabs = [];
+    persistCurrentTabs();
+    for (const tab of [...tabs]) discardTab(tab);
     currentFiles = [];
     currentFolder = null;
+    settings.folder_closed = true;
+    persistSettings();
     filterQuery = "";
     sidebarFilter.value = "";
     updateFolderSwitch();
@@ -1832,11 +1975,13 @@ function updateOpenFolderBtnVisibility() { updateFolderSwitch(); }
 
 async function rescanCurrentFolder() {
     if (!currentFolder) return;
+    const folder = currentFolder;
     treeDirs = null;
     treeDirsFolder = null;
     try {
         showLoading(true);
-        const files = await invoke("scan_md_files", { folderPath: currentFolder, useGitignore: settings.use_gitignore });
+        const files = await invoke("scan_md_files", { folderPath: folder, useGitignore: settings.use_gitignore });
+        if (folder !== currentFolder) return;
         currentFiles = files;
         const byPath = new Map(files.map((f) => [normalizePath(f.path), f]));
         for (const tab of [...tabs]) {
@@ -1845,20 +1990,19 @@ async function rescanCurrentFolder() {
                 tab.relativePath = file.relative_path;
                 tab.fileName = basename(file.path);
                 tab.missing = false;
-                if (!tab.dirty) tab.content = null;
-            } else if (!tab.dirty && !tab.outsideRoot) {
-                destroyTabEditor(tab);
-                tabs.splice(tabs.indexOf(tab), 1);
-                if (activeTabId === tab.id) activeTabId = null;
-            } else if (!tab.outsideRoot) {
-                tab.missing = true;
+                tab.unlisted = false;
+            } else if (!tab.unlisted) {
+                if (tab.dirty || tab.savePromise) tab.missing = true;
+                else discardTab(tab);
             }
         }
         showLoading(false);
         renderFileView(filteredFiles());
         syncCurrentFileFromTab();
         renderTabBar();
+        for (const tab of [...tabs]) await syncTabWithDisk(tab);
         if (getActiveTab()) await activateTab(activeTabId, { skipPersist: true });
+        else if (tabs.length) await activateTab(tabs[0].id, { skipPersist: true });
         else showWelcomeState();
         persistCurrentTabs();
     } catch (error) {
@@ -1881,6 +2025,7 @@ function uniqueNewFileName(dirRel) {
 
 async function createNewFile(dirRel = "") {
     if (!currentFolder) return;
+    if (settingsPage.isOpen()) settingsPage.close();
     const dir = normalizeRelPath(dirRel).replace(/\/$/, "");
     const name = uniqueNewFileName(dir);
     const path = `${currentFolder}${dir ? "/" + dir : ""}/${name}`;
@@ -1931,15 +2076,19 @@ async function renameFile(file, newName) {
     // Paths from scan_md_files use backslashes below the root on Windows.
     // Normalize before stripping the file name so the parent is correct.
     const to = `${parentDir(file.path)}/${clean}`;
-    if (file.path === to) return file.path;
+    // Accepting the name unchanged is not a rename.
+    if (normalizePath(file.path) === to) return file.path;
     if (currentFiles.some((f) => normalizePath(f.path) === normalizePath(to))) {
         notify({ kind: "error", title: t("notify.renameExists.title") });
         return false;
     }
     try {
+        await waitForSave(getTabByPath(file.path));
         await invoke("rename_file", { from: file.path, to });
         const tab = getTabByPath(file.path);
         if (tab) {
+            // The rescan reports any unanswered change again, under the new name.
+            diskGuard.reset(tab);
             tab.path = to;
             tab.normalizedPath = normalizePath(to);
             tab.fileName = clean;
@@ -1982,27 +2131,35 @@ async function copyText(text, title) {
     }
 }
 
+let trashRestorePromise = null;
+function canRestoreFromTrash() {
+    trashRestorePromise ||= invoke("trash_restore_supported").catch(() => false);
+    return trashRestorePromise;
+}
+
+/** Moves a file to the Recycle Bin. Resolves to false if nothing was deleted. */
 async function deleteFile(file) {
-    if (!file) return;
+    if (!file) return false;
     const path = file.path;
     const name = basename(file.relative_path);
     const tab = getTabByPath(path);
-    // Deleting a dirty file destroys unsaved edits. Require the same explicit
-    // discard confirmation used elsewhere before moving it to the Recycle Bin.
-    if (tab?.dirty) {
-        const answer = await showDiscardDialog(tab);
-        if (answer !== "discard") return;
+    const undoable = await canRestoreFromTrash();
+    // Ask first when unsaved edits would be lost, or when there is no Undo.
+    if (tab?.dirty || !undoable) {
+        const answer = await showDiscardDialog({ fileName: name }, {
+            titleKey: "dialog.recycle.title",
+            messageKey: tab?.dirty ? "dialog.discard.message" : "dialog.recycle.message",
+            confirmKey: "dialog.recycle.confirm",
+            keepKey: "action.cancel",
+        });
+        if (answer !== "discard") return false;
     }
     try {
+        // A write still under way would bring the file back.
+        await waitForSave(tab);
         await invoke("delete_file", { filePath: path });
         currentFiles = currentFiles.filter((f) => normalizePath(f.path) !== normalizePath(path));
-        if (tab) {
-            clearTimeout(autoSaveTimers.get(tab.id));
-            autoSaveTimers.delete(tab.id);
-            destroyTabEditor(tab);
-            tabs.splice(tabs.indexOf(tab), 1);
-            if (activeTabId === tab.id) activeTabId = null;
-        }
+        if (tab) discardTab(tab);
         renderFileView(filteredFiles());
         if (getActiveTab()) await activateTab(activeTabId, { skipPersist: true });
         else if (tabs.length) await activateTab(tabs[0].id, { skipPersist: true });
@@ -2014,7 +2171,7 @@ async function deleteFile(file) {
             title: t("notify.delete.title"),
             message: t("notify.delete.message", { file: name }),
             timeout: 8000,
-            actions: [{
+            actions: !undoable ? [] : [{
                 label: t("action.undo"),
                 kind: "primary",
                 onClick: async () => {
@@ -2032,8 +2189,10 @@ async function deleteFile(file) {
                 },
             }],
         });
+        return true;
     } catch (error) {
         notifyError(error);
+        return false;
     }
 }
 
@@ -2207,7 +2366,14 @@ fileList.addEventListener("keydown", (e) => {
         e.preventDefault();
         e.stopPropagation();
         const file = currentFiles[Number(row.dataset.index)];
-        if (file) deleteFile(file);
+        if (file) {
+            deleteFile(file).then((deleted) => {
+                if (!deleted) return;
+                const left = Array.from(fileList.querySelectorAll(".file-item"));
+                const target = left[Math.min(index, left.length - 1)];
+                if (target) { updateFlatRoving(target); target.focus(); }
+            });
+        }
     } else if (e.key.length === 1 && !e.ctrlKey && !e.altKey && !e.metaKey) {
         const letter = e.key.toLowerCase();
         const start = index + 1;
@@ -2534,11 +2700,7 @@ async function closeTabList(closing, fallback = null) {
     const result = await resolveDirty("close", closing);
     if (result.action !== "save" && result.action !== "discard" && result.action !== "none") return false;
     for (const tab of closing) {
-        clearTimeout(autoSaveTimers.get(tab.id));
-        autoSaveTimers.delete(tab.id);
-        destroyTabEditor(tab);
-        const i = tabs.indexOf(tab);
-        if (i >= 0) tabs.splice(i, 1);
+        if (tabs.includes(tab)) discardTab(tab);
     }
     if (!getActiveTab() && fallback) await activateTab(fallback.id, { skipPersist: true });
     renderTabBar();
@@ -2612,7 +2774,14 @@ fileTree.addEventListener("keydown", (e) => {
         e.preventDefault();
         e.stopPropagation();
         const file = currentFiles[Number(row.dataset.index)];
-        if (row.classList.contains("tree-file") && file) deleteFile(file);
+        if (row.classList.contains("tree-file") && file) {
+            deleteFile(file).then((deleted) => {
+                if (!deleted) return;
+                const left = Array.from(fileTree.querySelectorAll(".tree-row")).filter((r) => r.getClientRects().length > 0);
+                const target = left[Math.min(index, left.length - 1)];
+                if (target) { updateTreeRoving(target); target.focus(); }
+            });
+        }
     } else if (e.key.length === 1 && !e.ctrlKey && !e.altKey && !e.metaKey) {
         const letter = e.key.toLowerCase();
         const start = index + 1;
@@ -2623,7 +2792,10 @@ fileTree.addEventListener("keydown", (e) => {
 
 // ── File selection and rendering ────────────────────────────────────────────
 
-async function selectFile(index) { await openTabForIndex(index); }
+async function selectFile(index) {
+    if (settingsPage.isOpen()) settingsPage.close();
+    await openTabForIndex(index);
+}
 
 function renderMarkdown(content) {
     const html = marked.parse(content || "");
@@ -2783,8 +2955,9 @@ function restoreRenderedScrollPosition(ratio) {
 
 async function saveCurrentFile() {
     const tab = getActiveTab();
-    if (!tab) return;
-    const ok = await saveTabToDisk(tab, { alertOnError: true });
+    // Writing an untouched file could only reformat it.
+    if (!tab || (!tab.dirty && !tab.missing)) return;
+    const ok = await saveTabToDisk(tab, { explicit: true, alertOnError: true });
     if (!ok) return;
     persistCurrentTabs();
     updateDocumentChrome();
@@ -2792,53 +2965,49 @@ async function saveCurrentFile() {
 
 async function saveFileAs() {
     const tab = getActiveTab();
-    if (!tab || tab.saving) return;
-    const markdown = getTabMarkdown(tab);
-    tab.saving = true;
+    if (!tab) return;
     try {
+        await waitForSave(tab);
         const path = await save({
             filters: [{ name: "Markdown", extensions: ["md", "markdown"] }],
             defaultPath: tab.fileName,
         });
-        if (!path) return;
-        await invoke("write_file", { filePath: path, content: markdown });
-        const oldNormalized = tab.normalizedPath;
-        tab.path = path;
-        tab.normalizedPath = normalizePath(path);
-        tab.fileName = basename(path);
-        const root = currentFolder ? normalizePath(currentFolder).replace(/\/$/, "") : null;
-        const insideRoot = Boolean(root) && tab.normalizedPath.startsWith(`${root}/`);
-        const fileEntry = currentFiles.find((f) => normalizePath(f.path) === oldNormalized);
-        if (insideRoot) {
-            const relative = tab.normalizedPath.slice(root.length + 1);
-            if (fileEntry) {
-                fileEntry.path = path;
-                fileEntry.name = tab.fileName;
-                fileEntry.relative_path = relative;
+        if (!path || !tabs.includes(tab)) return;
+        const normalized = normalizePath(path);
+        // Writing over a file that is open with unsaved edits loses them.
+        const other = tabs.find((x) => x !== tab && x.normalizedPath === normalized);
+        if (other?.dirty && (await showDiscardDialog(other)) !== "discard") return;
+        while (tab.savePromise) await tab.savePromise;
+        cancelAutoSave(tab);
+        const saved = await runExclusiveSave(tab, async () => {
+            try {
+                const revision = tab.revision;
+                const markdown = getTabMarkdown(tab);
+                await invoke("write_file", { filePath: path, content: markdown });
+                if (other && tabs.includes(other)) discardTab(other);
+                const root = currentFolder ? normalizePath(currentFolder).replace(/\/$/, "") : null;
+                const insideRoot = Boolean(root) && normalized.startsWith(`${root}/`);
+                tab.path = path;
+                tab.normalizedPath = normalized;
+                tab.fileName = basename(path);
+                tab.relativePath = insideRoot
+                    ? normalized.slice(root.length + 1)
+                    : t("viewer.outsideFolder", { file: tab.fileName });
+                // Until the rescan lists it; it may be outside the folder.
+                tab.unlisted = true;
+                markTabSaved(tab, markdown, revision);
+                return true;
+            } catch (error) {
+                notifyError(error);
+                return false;
             }
-            tab.relativePath = relative;
-            tab.outsideRoot = false;
-        } else {
-            // Keep the saved-as tab, but remove the stale entry so a rescan
-            // (which cannot see this write) does not discard the clean tab.
-            if (fileEntry) currentFiles = currentFiles.filter((f) => f !== fileEntry);
-            tab.relativePath = t("viewer.outsideFolder", { file: tab.fileName });
-            tab.outsideRoot = true;
-        }
-        tab.missing = false;
-        tab.dirty = false;
-        tab.content = markdown;
-        tab.draftMarkdown = null;
-        tab.externalChangeAcknowledged = false;
-        renderFileView(filteredFiles());
-        syncCurrentFileFromTab();
-        renderTabBar();
+        });
+        if (!saved) return;
+        // Lists the new file. The original is still on disk and stays listed.
+        await rescanCurrentFolder();
         persistCurrentTabs();
     } catch (error) {
         notifyError(error);
-    } finally {
-        tab.saving = false;
-        updateStatusBar();
     }
 }
 
@@ -2903,6 +3072,9 @@ modeSwitch.addEventListener("keydown", async (e) => {
     e.preventDefault();
     next.focus();
     await setTabMode(getActiveTab(), next.dataset.mode);
+    // Entering Edit places the caret in the editor; arrowing along the switch
+    // must keep focus on the switch.
+    next.focus();
 });
 
 function closeBlockMenus() {
@@ -2920,6 +3092,8 @@ document.addEventListener("click", (e) => {
         if (wasHidden) {
             menu.classList.remove("hidden");
             toggle.setAttribute("aria-expanded", "true");
+            // detail is 0 when the button was activated from the keyboard.
+            if (e.detail === 0) menu.querySelector("[data-block-format]")?.focus();
         }
         return;
     }
@@ -2944,6 +3118,32 @@ document.addEventListener("click", (e) => {
     if (!e.target.closest(".block-select")) closeBlockMenus();
 });
 
+// Arrow keys, Home, End and Esc in the block-style menu.
+document.addEventListener("keydown", (e) => {
+    const toggle = e.target.closest?.("[data-block-toggle]");
+    if (toggle && e.key === "ArrowDown") {
+        e.preventDefault();
+        if (toggle.getAttribute("aria-expanded") !== "true") toggle.click();
+        return;
+    }
+    const menu = e.target.closest?.("[data-block-menu]");
+    if (!menu) return;
+    const items = Array.from(menu.querySelectorAll("[data-block-format]"));
+    const index = items.indexOf(e.target);
+    let next = null;
+    if (e.key === "ArrowDown") next = items[(index + 1) % items.length];
+    else if (e.key === "ArrowUp") next = items[(index - 1 + items.length) % items.length];
+    else if (e.key === "Home") next = items[0];
+    else if (e.key === "End") next = items[items.length - 1];
+    else if (e.key === "Escape") {
+        e.preventDefault();
+        closeBlockMenus();
+        menu.parentElement.querySelector("[data-block-toggle]")?.focus();
+        return;
+    }
+    if (next) { e.preventDefault(); next.focus(); }
+});
+
 // ── Dirty dialog buttons ────────────────────────────────────────────────────
 
 dirtySaveBtn.addEventListener("click", () => finishDirtyDialog("save"));
@@ -2962,39 +3162,53 @@ const AUTO_SAVE_DELAY_MS = 1500;
 
 function scheduleAutoSave(tab) {
     if (!settings.auto_save || settings.auto_save_mode !== "after_delay" || !tab?.dirty) return;
-    clearTimeout(autoSaveTimers.get(tab.id));
+    cancelAutoSave(tab);
     autoSaveTimers.set(tab.id, setTimeout(async () => {
         autoSaveTimers.delete(tab.id);
-        if (!tab.dirty) return;
-        // Reschedule instead of giving up: a dialog or an external-change
-        // prompt must not permanently stop auto-save for this tab.
-        if (anyDialogOpen() || tab.saving || tab.externalChangePending) {
+        if (!tab.dirty || !tabs.includes(tab)) return;
+        // Reschedule instead of giving up: a dialog must not permanently stop
+        // auto-save for this tab.
+        if (modalDialogOpen() || tab.saving) {
             scheduleAutoSave(tab);
             return;
         }
+        // An unanswered external change makes this show the bar, not write.
         await saveTabToDisk(tab);
     }, AUTO_SAVE_DELAY_MS));
 }
 
 async function autoSaveDirtyTabs() {
-    if (!settings.auto_save || settings.auto_save_mode !== "interval" || anyDialogOpen()) return;
-    for (const tab of tabs) {
+    if (!settings.auto_save || settings.auto_save_mode !== "interval" || modalDialogOpen()) return;
+    for (const tab of [...tabs]) {
         if (!tab.dirty || tab.saving) continue;
         await saveTabToDisk(tab);
-        updateStatusBar();
     }
 }
 setInterval(autoSaveDirtyTabs, AUTO_SAVE_INTERVAL_MS);
 
 // ── File watching ───────────────────────────────────────────────────────────
 
-const externalBars = new Map();
 let folderRescanTimer = null;
 let pendingFolderRescan = false;
-// External events that arrive while a dialog/Settings page is up are replayed
-// once it closes; dropping them leaves an open tab silently stale.
-let pendingExternalEvents = [];
-let flushingExternalEvents = false;
+
+const diskGuard = createDiskGuard({
+    invoke,
+    notify,
+    t,
+    getMarkdown: getTabMarkdown,
+    onRaise: (tab) => {
+        cancelAutoSave(tab);
+        if (diskGuard.isMissing(tab.conflict.version)) {
+            tab.missing = true;
+            renderTabBar();
+            updateDocumentChrome();
+        }
+        updateStatusBar();
+    },
+    onReload: reloadAfterConflict,
+    // "Keep mine": the next save may replace the version that was reported.
+    onKeep: (tab) => { scheduleAutoSave(tab); updateStatusBar(); },
+});
 
 function sameRoot(folder) {
     return Boolean(currentFolder) && Boolean(folder) && normalizePath(folder) === normalizePath(currentFolder);
@@ -3009,14 +3223,35 @@ function scheduleFolderRescan() {
     }, 200);
 }
 
+async function reloadAfterConflict(tab, conflict) {
+    if (!tabs.includes(tab)) return;
+    if (tab.dirty && (await showDiscardDialog(tab)) !== "discard") {
+        // Still unanswered: keep asking.
+        if (tabs.includes(tab)) diskGuard.raise(tab, conflict);
+        return;
+    }
+    await waitForSave(tab);
+    if (!tabs.includes(tab)) return;
+    if (diskGuard.isMissing(await diskGuard.read(tab.path))) {
+        // There is nothing to load: reloading a removed file closes its tab.
+        tab.dirty = false;
+        await closeTab(tab.id);
+    } else {
+        await reloadTabFromFile(tab, true);
+    }
+}
+
 async function reloadTabFromFile(tab, force = false) {
     if (!tab || (!force && (tab.dirty || tab.saving))) return;
-    clearTimeout(autoSaveTimers.get(tab.id));
-    autoSaveTimers.delete(tab.id);
     try {
         const saved = await invoke("read_file", { filePath: tab.path });
-        if (tab.saving) return;
+        if (!tabs.includes(tab) || (!force && (tab.dirty || tab.saving))) return;
+        cancelAutoSave(tab);
+        diskGuard.reset(tab);
         const mode = tabMode(tab);
+        // Reopening the editor must not pull focus away from what has it.
+        const focused = document.activeElement;
+        const keepFocus = focused && focused !== document.body && !tab.pane?.contains(focused);
         destroyTabEditor(tab);
         tab.isEditMode = false;
         tab.isSourceMode = false;
@@ -3028,7 +3263,6 @@ async function reloadTabFromFile(tab, force = false) {
         tab.rawMarkdownContent = "";
         tab.dirty = false;
         tab.missing = false;
-        tab.externalChangeAcknowledged = false;
         if (getActiveTab() === tab) {
             renderedContent.style.display = "block";
             editorContainer.classList.add("hidden");
@@ -3036,6 +3270,7 @@ async function reloadTabFromFile(tab, force = false) {
             if (mode === "read") renderMarkdown(saved);
             else await setTabMode(tab, mode);
         }
+        if (keepFocus && focused.isConnected) focused.focus();
         renderTabBar();
         updateDocumentChrome();
         updateStatusBar();
@@ -3044,96 +3279,33 @@ async function reloadTabFromFile(tab, force = false) {
     }
 }
 
-function showExternalChangeBar(tab, removed = false) {
-    externalBars.get(tab.id)?.dismiss();
-    tab.externalChangePending = true;
-    const bar = notify({
-        kind: "info",
-        placement: "bar",
-        timeout: 0,
-        title: t("notify.externalChange.title"),
-        message: removed
-            ? t("notify.externalRemoved.message", { file: tab.fileName })
-            : t("notify.externalChange.message", { file: tab.fileName }),
-        actions: [
-            {
-                label: t("notify.externalChange.reload"),
-                kind: "primary",
-                onClick: async () => {
-                    externalBars.delete(tab.id);
-                    tab.externalChangePending = false;
-                    const answer = await showDiscardDialog(tab);
-                    if (answer === "discard") await reloadTabFromFile(tab, true);
-                },
-            },
-            {
-                label: t("notify.externalChange.keepMine"),
-                onClick: () => {
-                    // Acknowledge only this change; a later one must be reported.
-                    tab.externalChangeAcknowledged = true;
-                    tab.externalChangePending = false;
-                    externalBars.delete(tab.id);
-                    updateStatusBar();
-                },
-            },
-        ],
-    });
-    externalBars.set(tab.id, bar);
-}
-
-async function onExternalFileChanged(payload) {
-    if (!sameRoot(payload.folder)) return;
-    if (anyDialogOpen()) {
-        pendingExternalEvents.push({ kind: "change", payload });
-        return;
-    }
-    const tab = getTabByPath(payload.path);
-    if (!tab || tab.saving || tab.externalChangeAcknowledged) return;
-    if (tab.dirty) {
-        // Stop a pending auto-save from overwriting the external version while
-        // the "changed outside Esuyo" bar is asking what to do.
-        clearTimeout(autoSaveTimers.get(tab.id));
-        autoSaveTimers.delete(tab.id);
-        showExternalChangeBar(tab);
-    } else {
+/**
+ * Brings a tab up to date with its file: a clean tab follows the file, a tab
+ * with unsaved edits asks what to do. Safe to call while a dialog is open.
+ */
+async function syncTabWithDisk(tab) {
+    await waitForSave(tab);
+    if (!tabs.includes(tab) || tab.content === null) return;
+    const baseline = tab.content;
+    const wasDirty = tab.dirty;
+    const conflict = wasDirty ? await diskGuard.findConflict(tab) : null;
+    const version = wasDirty ? undefined : await diskGuard.read(tab.path);
+    if (!tabs.includes(tab)) return;
+    // Saved or edited while reading: what was read may already be out of date.
+    if (tab.savePromise || tab.content !== baseline || tab.dirty !== wasDirty) return syncTabWithDisk(tab);
+    if (wasDirty) {
+        if (conflict) diskGuard.raise(tab, conflict);
+    } else if (diskGuard.isMissing(version)) {
+        await closeTab(tab.id);
+    } else if (typeof version === "string" && version !== baseline) {
         await reloadTabFromFile(tab);
     }
 }
 
-async function onExternalFileRemoved(payload) {
+async function onExternalFileEvent(payload) {
     if (!sameRoot(payload.folder)) return;
-    if (anyDialogOpen()) {
-        pendingExternalEvents.push({ kind: "removed", payload });
-        return;
-    }
     const tab = getTabByPath(payload.path);
-    if (!tab || tab.externalChangeAcknowledged) return;
-    if (tab.dirty) {
-        clearTimeout(autoSaveTimers.get(tab.id));
-        autoSaveTimers.delete(tab.id);
-        tab.missing = true;
-        renderTabBar();
-        updateDocumentChrome();
-        updateStatusBar();
-        showExternalChangeBar(tab, true);
-    } else {
-        await closeTab(tab.id);
-    }
-}
-
-async function flushPendingExternalEvents() {
-    if (flushingExternalEvents || anyDialogOpen() || !pendingExternalEvents.length) return;
-    flushingExternalEvents = true;
-    const queued = pendingExternalEvents;
-    pendingExternalEvents = [];
-    try {
-        for (const { kind, payload } of queued) {
-            if (kind === "change") await onExternalFileChanged(payload);
-            else await onExternalFileRemoved(payload);
-        }
-    } finally {
-        flushingExternalEvents = false;
-    }
+    if (tab) await syncTabWithDisk(tab);
 }
 
 async function initFileWatching() {
@@ -3142,8 +3314,8 @@ async function initFileWatching() {
             if (!sameRoot(payload.folder)) return;
             scheduleFolderRescan();
         });
-        await listen("file-changed", ({ payload }) => onExternalFileChanged(payload));
-        await listen("file-removed", ({ payload }) => onExternalFileRemoved(payload));
+        await listen("file-changed", ({ payload }) => onExternalFileEvent(payload));
+        await listen("file-removed", ({ payload }) => onExternalFileEvent(payload));
     } catch (error) {
         console.warn("File watching unavailable (browser preview?):", error);
     }
@@ -3173,7 +3345,6 @@ function updateStatusBar() {
         cursorPos.hidden = true;
         wordCount.hidden = true;
         lineEndings.textContent = "—";
-        flushPendingExternalEvents();
         maybeFlushRescan();
         return;
     }
@@ -3192,7 +3363,6 @@ function updateStatusBar() {
             cursorPos.textContent = t("status.lineCol", { line, col });
         } else cursorPos.hidden = true;
     } else cursorPos.hidden = true;
-    flushPendingExternalEvents();
     maybeFlushRescan();
 }
 
@@ -3212,14 +3382,14 @@ autosaveBtn.addEventListener("click", () => {
     settings.auto_save = !settings.auto_save;
     if (!settings.auto_save) {
         for (const [id, timer] of autoSaveTimers) { clearTimeout(timer); autoSaveTimers.delete(id); }
-    }
+    } else tabs.forEach(scheduleAutoSave);
     updateStatusBar();
     persistSettings();
 });
 
 // Update Ln/Col as the caret moves in Source mode.
 document.addEventListener("keyup", (e) => {
-    menuBar?.handleAltKeyUp(e);
+    if (!modalDialogOpen()) menuBar?.handleAltKeyUp(e);
     if (e.target.matches?.("textarea.source-editor-pane")) updateStatusBar();
 });
 document.addEventListener("click", (e) => {
@@ -3243,18 +3413,30 @@ let lastCtrlK = 0;
 const shortcutsInFields = new Set([
     "file.save", "file.saveAs", "file.closeTab", "go.toFile", "go.commands",
     "go.nextTab", "go.prevTab", "view.zoomIn", "view.zoomOut", "view.resetZoom",
-    // Ctrl+E / Ctrl+/ are the documented way out of Edit and into Source.
+]);
+// Mode and heading keys also work while typing in the document itself.
+// Ctrl+E / Ctrl+/ are the documented way out of Edit and into Source.
+const shortcutsInEditor = new Set([
     "view.read", "view.edit", "view.source",
     "format.h1", "format.h2", "format.h3",
 ]);
 
+/** Keeps the WebView from acting on an app shortcut that is unavailable here. */
+function blockShortcut(e) {
+    const cmd = commands.match(e);
+    if (cmd && !cmd.id.startsWith("edit.")) e.preventDefault();
+}
+
 document.addEventListener("keydown", (e) => {
-    if (menuBar?.handleKey(e)) return;
-    // Modal dialogs own the keyboard; shortcuts must not replace a pending
-    // dialog promise or open a palette over an unsaved-changes prompt.
-    if (palette.isOpen() || anyDialogOpen()) return;
     const modifier = e.ctrlKey || e.metaKey;
     const key = e.key.toLowerCase();
+    // Reloading the WebView would throw away every unsaved edit.
+    if (key === "f5" || (modifier && key === "r")) e.preventDefault();
+    // Modal dialogs own the keyboard, including the menu bar's Alt keys;
+    // shortcuts must not replace a pending dialog promise or act behind it.
+    if (modalDialogOpen()) { blockShortcut(e); return; }
+    if (menuBar?.handleKey(e)) return;
+    if (palette.isOpen()) { blockShortcut(e); return; }
 
     // Ctrl+K Ctrl+S opens the shortcut list (plain S, after Ctrl+K).
     if (modifier && !e.shiftKey && key === "k") { e.preventDefault(); lastCtrlK = Date.now(); return; }
@@ -3264,28 +3446,30 @@ document.addEventListener("keydown", (e) => {
     // Re-pressing Ctrl for the second chord key must not cancel the chord.
     if (!(modifier && key === "k") && !["control", "meta", "shift", "alt"].includes(key)) lastCtrlK = 0;
     if (modifier && e.shiftKey && key === "f") {
-        e.preventDefault(); switchSidebarPane("files"); sidebarFilter.focus(); return;
+        e.preventDefault();
+        if (settingsPage.isOpen()) settingsPage.close();
+        switchSidebarPane("files"); sidebarFilter.focus(); return;
     }
 
     const cmd = commands.match(e);
     if (!cmd) return;
     if (isTextEntry(e.target)) {
         // Let the browser handle editing keys inside Quill / the source editor.
-        if (["edit.undo", "edit.redo", "edit.cut", "edit.copy", "edit.paste", "edit.selectAll"].includes(cmd.id)) return;
-        if (!cmd.always && !shortcutsInFields.has(cmd.id)) return;
+        if (cmd.id.startsWith("edit.")) return;
+        const inEditor = e.target.closest(".ql-editor, textarea.source-editor-pane");
+        if (!cmd.always && !shortcutsInFields.has(cmd.id) && !(inEditor && shortcutsInEditor.has(cmd.id))) return;
     }
+    // On the settings page these keys belong to the page, not the hidden document.
+    if (settingsPage.isOpen() && cmd.id.startsWith("edit.")) return;
 
     // Ctrl+E toggles Read ↔ Edit; Ctrl+/ toggles Source.
-    if (cmd.id === "view.read" || cmd.id === "view.edit") {
+    if (cmd.id === "view.read" || cmd.id === "view.edit" || cmd.id === "view.source") {
         e.preventDefault();
+        if (settingsPage.isOpen()) settingsPage.close();
         const tab = getActiveTab();
-        if (tab) setTabMode(tab, tabMode(tab) === "edit" ? "read" : "edit");
-        return;
-    }
-    if (cmd.id === "view.source") {
-        e.preventDefault();
-        const tab = getActiveTab();
-        if (tab) setTabMode(tab, tabMode(tab) === "source" ? "edit" : "source");
+        const target = cmd.id === "view.source" ? "source" : "edit";
+        const other = cmd.id === "view.source" ? "edit" : "read";
+        if (tab) setTabMode(tab, tabMode(tab) === target ? other : target);
         return;
     }
     e.preventDefault();
@@ -3296,6 +3480,8 @@ document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
     if (palette.isOpen()) { palette.close(); return; }
     if (!$("shortcuts-overlay").classList.contains("hidden")) { closeShortcutsDialog(); return; }
+    // This Escape answered a dialog; it must not also leave the settings page.
+    if (e.target.closest?.(".confirm-overlay")) return;
     if (settingsPage.handleEscape()) return;
 });
 
@@ -3306,6 +3492,10 @@ async function setupWindowCloseHandler() {
         const appWindow = getCurrentWindow();
         await appWindow.onCloseRequested(async (event) => {
             if (closeDialogOpen) { event.preventDefault(); return; }
+            // The shortcut list holds nothing; any other dialog is a question
+            // that has to be answered first.
+            closeShortcutsDialog();
+            if (modalDialogOpen()) { event.preventDefault(); return; }
             const dirty = tabs.filter((t) => t.dirty);
             if (dirty.length === 0) { await flushSettings(); return; }
             event.preventDefault();
@@ -3336,7 +3526,7 @@ async function init() {
     updateFolderSwitch();
     setupWindowCloseHandler();
     initFileWatching();
-    if (settings.restore_tabs !== false && (settings.recent_folders || []).length) {
+    if (settings.restore_tabs !== false && !settings.folder_closed && (settings.recent_folders || []).length) {
         // A stale recent folder is silent at startup; opening one by hand
         // still reports the error.
         await openFolderByPath(settings.recent_folders[0], true);

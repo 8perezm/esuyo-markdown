@@ -3,26 +3,20 @@ export const messages = {
     "app.title": "Esuyo Markdown",
 
     // Top bar / menu
-    "menu.tooltip": "Imenyu",
-    "theme.toggle": "Shintsha itimu",
     "file.new": "Ifayela Elisha",
     "file.newTooltip": "Ifayela elisha",
-    "folder.reload": "Layisha kabusha ifolda",
     "folder.open": "Vula Ifolda",
     "action.save": "Londoloza",
     "action.saveAs": "Londoloza Njenge",
     "settings.title": "Izilungiselelo",
     "menu.recentFolders": "Amafolda akamuva",
     "menu.noRecentFolders": "Akukho mafolda akamuva",
-    "about.title": "Mayelana",
     "context.newFileHere": "Ifayela le-markdown elisha lapha",
 
     // File view / sidebar
-    "view.group": "Ukubukwa kokuzulazula kwamafayela",
     "view.flatList": "Uhlu oluyisicaba",
     "view.treeView": "Ukubukwa kwesihlahla",
     "view.allDirs": "Wonke amafolda",
-    "view.allDirsTooltip": "Bonisa amafolda angenamafayela e-markdown",
     "sidebar.toggle": "Shintsha ibha eseceleni",
     "sidebar.show": "Bonisa ibha eseceleni",
     "sidebar.hide": "Fihla ibha eseceleni",
@@ -34,21 +28,15 @@ export const messages = {
     "empty.noFolderSelected": "Akukho fold elikhethiwe",
     "empty.noFolderHint": "Chofoza \"Vula Ifolda\" ukuze uphequlule uhla lwemibhalo olunamafayela e-markdown.",
     "empty.noFilesFound": "Akukho mafayela e-markdown atholakele",
-    "empty.noFilesHint": "Leli fold alinawo amafayela e-.md noma e-.markdown.",
     "welcome.title": "Siyakwamukela ku-Esuyo Markdown",
-    "welcome.hint": "Vula ifolda ukuze uphequlule ufunde amafayela e-markdown.",
     "loading.scanning": "Kuskenwa ifolda...",
 
     // Reader / editor
     "editor.source": "Umthombo",
-    "editor.edit": "Hlela",
     "editor.placeholder": "Qala ukubhala i-Markdown...",
     "editor.sourcePlaceholder": "Hlela umthombo we-Markdown ongahluziwe...",
     "viewer.fileMissing": "Ifayela alisekho: {file}",
-    "viewer.missingSuffix": " (ayikho)",
     "viewer.outsideFolder": "{file} (ngaphandle kwefolda)",
-    "zoom.tooltip": "Ukukhulisa: Ctrl + isondo lembawu, Ctrl + / Ctrl -, Ctrl 0. Chofoza ukuze ubuyisele ku-100%.",
-    "zoom.resetAria": "Buyisela ukukhulisa ku-100%",
     "zoom.normal": "Ukukhulisa: 100% (okujwayelekile). Ctrl + isondo lembawu noma Ctrl + / Ctrl - ukuze ushintshe.",
     "zoom.changed": "Ukukhulisa: {zoom}%. Chofoza noma cindezela u-Ctrl+0 ukuze ubuyisele ku-100%.",
 
@@ -61,22 +49,11 @@ export const messages = {
 
     // Errors surfaced in alerts
     "error.saveCancelled": "Kuhlulekile ukulondoloza {file}. Umsebenzi ukhanseliwe.",
-    "error.openFolder": "Kunephutha ekuvuleni ifolda: {error}",
-    "error.createFile": "Kunephutha ekudaleni ifayela: {error}",
-    "error.deleteFile": "Kunephutha ekususeni ifayela: {error}",
-    "error.saveFile": "Kuhlulekile ukulondoloza {file}: {error}",
-    "error.saveFileAs": "Kuhlulekile ukulondoloza ifayela: {error}",
 
     // Settings
-    "settings.close": "Vala izilungiselelo",
-    "settings.fileDiscovery": "Ukutholwa Kwamafayela",
     "settings.useGitignore": "Sebenzisa .gitignore",
     "settings.useGitignoreHint": "Yeqa amafayela namafolda afana ne-.gitignore. Susa ukumaka ukuze ufake amafayela anganakwa ohlwini.",
     "settings.fonts": "Amaphonti",
-    "settings.bodyFont": "Iphonti Yomzimba",
-    "settings.headingFont": "Iphonti Yezihloko",
-    "settings.codeFont": "Iphonti Yekhodi",
-    "settings.size": "Usayizi",
     "settings.language": "Ulimi",
     "settings.displayLanguage": "Ulimi lokubonisa",
     "settings.languageHint": "Izinguquko zisebenza ngokushesha.",
@@ -86,16 +63,12 @@ export const messages = {
     "fonts.monospace": "I-Monospace",
 
     // About (the license name itself stays untranslated)
-    "about.titleFull": "Mayelana ne-Esuyo Markdown",
     "about.close": "Vala",
     "about.version": "Inguqulo",
     "about.unknownVersion": "Akuyaziwa",
     "about.license": "Ilayisensi",
-    "about.github": "Inqolobane ye-GitHub",
-    "about.store": "Microsoft Store",
 
     // Auto-save while editing
-    "settings.editor": "Umhleli",
     "settings.autoSave": "Gcina ngokuzenzakalelayo",
     "settings.autoSaveHint": "Gcina ngokuzenzakalelayo amafayela anezinguquko ezingagciniwe kwimodi yokuhlela kanye ngomzuzu.",
 
@@ -114,9 +87,6 @@ export const messages = {
     "notify.details": "Imininingwane",
     "notify.error.title": "Kukhona into engahambanga kahle.",
     "dialog.recycle.confirm": "Hambisa ku-Recycle Bin",
-    "theme.state.dark": "Itimu emnyama",
-    "theme.state.system": "Itimu yesistimu",
-    "theme.state.light": "Itimu ekhanyayo",
     "dialog.save.dontSave": "Ungalondolozi",
     "notify.error.message": "Izinguquko zakho zisekhona. Hlola imininingwane ukuze uthole ulwazi olwengeziwe.",
     "dialog.recycle.message": "Ungayibuyisela ku-Recycle Bin kamuva.",
@@ -149,7 +119,6 @@ export const messages = {
     "context.closeToRight": "Eduze kwesokudla",
     "dialog.revert.title": "Buyisela okuthi “{file}” enguqulweni elondoloziwe?",
     "dialog.revert.message": "Izinguquko zakho ezingalondoloziwe zizolahleka. Lokhu akukwazi ukuhlehliswa.",
-    "format.blockStyle": "Isitayela sokuvimba",
     "format.paragraph": "Isigaba",
     "format.heading1": "Isihloko 1",
     "format.heading2": "Isihloko 2",
@@ -189,7 +158,6 @@ export const messages = {
     "start.tip1": "Cindezela okuthi Ctrl+E ukuze uhlele nokuthi Ctrl+/ ukuze ubone umthombo.",
     "start.tip2": "Cindezela okuthi Ctrl+P ukuze weqele kunoma yiliphi ifayela.",
     "start.tip3": "Chofoza kwesokudla ifayela ukuze uthole izenzo ezengeziwe.",
-    "outline.emptyShort": "Azikho izihloko",
     "notify.delete.title": "Ifayela lihanjiswe Ku-Recycle Bin",
     "notify.delete.message": "I-“{file}” ihanjiswe ku-Recycle Bin.",
     "notify.restoreFailed.title": "Ayikwazanga ukubuyisela ifayela",
@@ -253,8 +221,6 @@ export const messages = {
     "settings.startup": "Ukuqalisa",
     "settings.restoreTabs": "Phinda uvule ifolda namathebhu",
     "settings.restoreTabsHint": "Qala lapho ugcine khona.",
-    "settings.restartInfo": "Qala kabusha i-Esuyo Markdown ukuze uqedele ukushintsha ulimi.",
-    "settings.restartNow": "Qala kabusha manje",
     "settings.shortcutsHint": "Izinqamuleli zisebenza ngenkathi ifasitelana lokufanisa ligxile.",
     "settings.on": "Vuliwe",
     "settings.off": "Valiwe",

@@ -15,8 +15,8 @@ This note records where the shipped UI deliberately differs from them.
 
 - There is no `+` button for opening a new empty tab. New files are created
   from File → New file, the sidebar button, or the focused folder context menu.
-- Tabs scroll horizontally and can be reordered with keyboard focus
-  (Left/Right/Home/End).
+- Tabs scroll horizontally. Left/Right/Home/End move between them; they cannot
+  be reordered.
 
 ## Settings
 
@@ -28,25 +28,25 @@ This note records where the shipped UI deliberately differs from them.
 
 ## Dialogs
 
-- The dirty-changes dialog's Save button is outlined rather than filled, to
-  match the other secondary buttons in that dialog.
 - Delete to Recycle Bin is confirmed only when the document has unsaved
-  changes. A clean file is moved directly, with an undo notification.
+  changes, or on platforms without restore support (macOS). Otherwise the file
+  is moved directly, with an undo notification.
 - The separate delete-confirmation overlay in the shell was unused and has
   been removed; all confirmations use the shared question-style dialogs.
 
 ## Find and replace
 
 - The mockups show in-app "Find…" / "Replace…" entries as proposals. The app
-  does not implement them: Ctrl+F / Ctrl+H are left to the WebView's own find
-  bar, and no dead menu stubs are shown.
+  does not implement them and shows no dead menu stubs: Ctrl+F is left to the
+  WebView's own find bar, and there is no replace.
 
 ## Fonts
 
-- The three bundled font families (Inter, Merriweather, JetBrains Mono) are
-  shipped fully offline with Latin, Latin Extended, Cyrillic, Cyrillic
-  Extended, Greek, Greek Extended and Vietnamese subsets in both normal and
-  italic styles, instead of being fetched at runtime.
+- The three bundled font families are shipped offline, in normal and italic,
+  instead of being fetched at runtime. All have Latin, Latin Extended,
+  Cyrillic, Cyrillic Extended and Vietnamese subsets. Inter also has Greek and
+  Greek Extended, JetBrains Mono has Greek only, and Merriweather has no Greek;
+  missing characters use a system font.
 
 ## Images
 

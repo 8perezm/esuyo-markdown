@@ -62,12 +62,13 @@ Files open in **Read** mode by default (`open_in_mode` setting). The per-tab mod
 - **Source:** raw Markdown textarea in the tab's pane (`switchToSourceMode`).
 - On save, live editor HTML is cleaned (`stripTableTemporaryArtifacts` — removes `table-temporary` blots, unwraps `<p>` in cells) then `turndown.turndown(html)` produces GFM Markdown. Bullet/emphasis/heading style follow the corresponding settings.
 - `write_file({ filePath, content })` writes bytes. **Save As** uses `pick_save_file` then `write_file`. Save works in every mode, including Read for a tab with unsaved edits.
-- Debounced auto-save (`auto_save_mode: after_delay` ≈ 1.5 s, or `interval` ≈ 60 s) writes dirty tabs when no dialog is open and no save is in progress.
+- Debounced auto-save (`auto_save_mode: after_delay` ≈ 1.5 s, or `interval` ≈ 60 s) writes dirty tabs when no modal dialog is open; the settings page does not pause it.
+- Writes are serialized per tab, and a tab only becomes clean if nothing was typed while it was writing. Before any write, `src/disk-guard.js` re-reads the file and refuses to overwrite a version the user has not seen or accepted.
 
 ### Tabs, folder switches and quitting
 
 - The frontend keeps a `tabs[]` array keyed by absolute file path; `selectFile()` opens-or-focuses a tab. Each tab owns its draft state, read/edit/source mode, scroll ratios and (created lazily on first edit) its own Quill instance in a separate pane, so switching tabs preserves in-progress edits without a Markdown round-trip. The active tab visually joins the document panel; dirty tabs show a dot that becomes × on hover, and middle-click closes a tab. The tab menu offers Close, Close others, Close to the right, Copy path and Reveal in File Explorer.
-- Closing a tab, switching to a different root folder, and quitting the app all share one unsaved-changes dialog ("Save changes to …?" with Save / Don't save / Cancel, plus a checkbox list when several files are affected). Leaving Edit mode with unsaved changes asks "Discard changes to …?" first. Folder switches and app exit abort if a file write fails. Non-blocking errors go through `src/notify.js` (info bar or toast) rather than `alert()`.
+- Closing a tab, switching to a different root folder, and quitting the app all share one unsaved-changes dialog ("Save changes to …?" with Save / Don't save / Cancel, plus a checkbox list when several files are affected). Switching between Read, Edit and Source keeps the unsaved draft without asking. Folder switches and app exit abort if a file write fails. Non-blocking errors go through `src/notify.js` (info bar or toast) rather than `alert()`.
 - Open tabs and the active tab are persisted per root folder in `settings.folder_tabs`; they are written on every tab mutation and before a folder switch, and restored in `openFolderByPath()` by matching the stored paths against the fresh scan. Drafts themselves are not persisted — restored tabs reload from disk.
 - Quitting uses `getCurrentWindow().onCloseRequested()`; it requires `core:window:allow-destroy` in `src-tauri/capabilities/default.json` (not part of `core:default`) so the window can actually close after the handler resolves.
 
@@ -75,7 +76,7 @@ Files open in **Read** mode by default (`open_in_mode` setting). The per-tab mod
 
 - **New file:** creates `Untitled.md` (then `Untitled 2.md`, …) in the selected folder or the root, shows it in the tree with the base name selected for inline rename, and opens it in Edit mode after the rename is confirmed. The root folder never changes.
 - **Rename / duplicate / reveal:** `rename_file(from, to)` (fails if the destination exists, updates open tab paths), `duplicate_file(path)` (returns `name copy.md`, `name copy 2.md`, …), and `reveal_in_explorer(path)` (OS file manager via `Command`, no shell plugin).
-- **Delete / undo:** `delete_file` moves to the OS Recycle Bin immediately via the `trash` crate, then a toast offers **Undo** (~8 s) backed by `restore_from_trash(original_path)` (`trash::os_limited::list()` + `restore_all()` on Windows/Linux).
+- **Delete / undo:** `delete_file` moves to the OS Recycle Bin immediately via the `trash` crate, then a toast offers **Undo** (~8 s) backed by `restore_from_trash(original_path)` (`trash::os_limited::list()` + `restore_all()` on Windows/Linux). A file with unsaved edits is confirmed first; where `trash_restore_supported()` is false (macOS) every delete is confirmed and no Undo is offered.
 - **Sidebar:** folder switcher with recent folders, Files/Outline segmented view (outline from rendered headings in Read, from markdown in Edit/Source, with an `IntersectionObserver` for the current heading), client-side file filter, and a tree with roving tabindex and ↑/↓/←/→/Enter/F2/Del support. `F5` rescans manually.
 
 ### 5. Settings persistence
@@ -90,14 +91,14 @@ Files open in **Read** mode by default (`open_in_mode` setting). The per-tab mod
 - `src/commands.js` is the single registry for every app action. Each command has an id, an i18n label key, an optional shortcut, optional `when`/`checked`/`radio` state, and a `run()` action. The menu bar, quick palette, keyboard dispatcher and the shortcuts table all read this one list, so they cannot drift apart.
 - The menu bar is a 32 px row below the native title bar (`#menu-bar-row` in `index.html`). **File · Edit · View · Help** open with click, `Alt+F/E/V/H` or ↑/↓/←/→ from the focused button; submenus (Open recent, Theme, Zoom) open on hover or →. The native title bar is retained intentionally: Windows 11 Snap Layouts need third-party native plugins, which are out of scope. The fallback row dims on window blur via `body.window-inactive`.
 - `Ctrl+P` opens files-only quick open, `Ctrl+Shift+P` (or typing `>` in the palette) opens the full command palette. Matching is a case-insensitive subsequence score with recency boost and `<mark>` highlighting; ↑/↓ navigate, Enter runs/opens, Esc closes. The centre "Search files and commands" button in the menu row opens the same palette.
-- `Ctrl+K Ctrl+S` opens the keyboard-shortcuts dialog; `Ctrl+0` always resets zoom, `Ctrl+1/2/3` and heading commands come from the registry. Global shortcuts ignore text fields except Save, Save As, Close tab, Go to file/commands, tab switching, zoom and settings.
+- `Ctrl+K Ctrl+S` opens the keyboard-shortcuts dialog; `Ctrl+0` always resets zoom, `Ctrl+1/2/3` and heading commands come from the registry. Global shortcuts ignore text fields except Save, Save As, Close tab, Go to file/commands, tab switching, zoom, sidebar, refresh and settings; mode and heading keys also work inside the document editor. Modal dialogs own the keyboard. Commands that act on the document close the settings page first.
 
 ### 7. Filesystem watching
 
 - On folder open, frontend calls `start_watching({ folderPath, useGitignore })`; on close it calls `stop_watching()`. Toggling `.gitignore` in the sidebar or settings restarts the watcher.
 - `src-tauri/src/watcher.rs` debounces `notify` events (400 ms / 100 ms tick), walks recursively, and applies the same `is_ignored_dir` rules as the scanner. It emits three local events: `folder-changed` (structure changed, frontend rescans), `file-changed` (Markdown content changed) and `file-removed` (Markdown file disappeared).
 - Changes made by the app itself (write/delete/rename/duplicate/restore) are recorded by content hash and suppressed for 5 s so saving a file does not trigger a false "changed outside Esuyo" notice.
-- The frontend reloads clean tabs automatically; dirty tabs get a non-blocking info bar with **Reload** (after a discard confirmation) / **Keep mine**. Rescans are deferred while a dialog is open and flushed when it closes.
+- The frontend reloads clean tabs automatically; dirty tabs get a non-blocking info bar with **Reload** (after a discard confirmation) / **Keep mine**. File events are handled immediately, even with a dialog open. **Keep mine** accepts only the reported version, so a later change asks again. Rescans are deferred while a dialog or the settings page is open and flushed when it closes.
 
 ## Key modules
 

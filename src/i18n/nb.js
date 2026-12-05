@@ -3,26 +3,20 @@ export const messages = {
     "app.title": "Esuyo Markdown",
 
     // Toppfelt / meny
-    "menu.tooltip": "Meny",
-    "theme.toggle": "Bytt tema",
     "file.new": "Ny fil",
     "file.newTooltip": "Ny fil",
-    "folder.reload": "Last inn mappen på nytt",
     "folder.open": "Åpne mappe",
     "action.save": "Lagre",
     "action.saveAs": "Lagre som",
     "settings.title": "Innstillinger",
     "menu.recentFolders": "Nylige mapper",
     "menu.noRecentFolders": "Ingen nylige mapper",
-    "about.title": "Om",
     "context.newFileHere": "Ny Markdown-fil her",
 
     // Filvisning / sidepanel
-    "view.group": "Filnavigering",
     "view.flatList": "Flat liste",
     "view.treeView": "Trevisning",
     "view.allDirs": "Alle mapper",
-    "view.allDirsTooltip": "Vis mapper uten Markdown-filer",
     "sidebar.toggle": "Vis/skjul sidepanel",
     "sidebar.show": "Vis sidepanel",
     "sidebar.hide": "Skjul sidepanel",
@@ -34,21 +28,15 @@ export const messages = {
     "empty.noFolderSelected": "Ingen mappe valgt",
     "empty.noFolderHint": "Klikk \"Åpne mappe\" for å finne en katalog med Markdown-filer.",
     "empty.noFilesFound": "Ingen Markdown-filer funnet",
-    "empty.noFilesHint": "Denne mappen inneholder ingen .md- eller .markdown-filer.",
     "welcome.title": "Velkommen til Esuyo Markdown",
-    "welcome.hint": "Åpne en mappe for å bla gjennom og lese Markdown-filer.",
     "loading.scanning": "Skanner mappen...",
 
     // Leser / redaktør
     "editor.source": "Kilde",
-    "editor.edit": "Rediger",
     "editor.placeholder": "Begynn å skrive Markdown...",
     "editor.sourcePlaceholder": "Rediger rå Markdown-kilde...",
     "viewer.fileMissing": "Filen finnes ikke lenger: {file}",
-    "viewer.missingSuffix": " (mangler)",
     "viewer.outsideFolder": "{file} (utenfor mappen)",
-    "zoom.tooltip": "Zoom: Ctrl + musehjul, Ctrl + / Ctrl -, Ctrl 0. Klikk for å nullstille til 100 %.",
-    "zoom.resetAria": "Nullstill zoom til 100 %",
     "zoom.normal": "Zoom: 100 % (normal). Ctrl + musehjul eller Ctrl + / Ctrl - for å endre.",
     "zoom.changed": "Zoom: {zoom} %. Klikk eller trykk Ctrl+0 for å nullstille til 100 %.",
 
@@ -61,22 +49,11 @@ export const messages = {
 
     // Feil vist i varsler
     "error.saveCancelled": "Kunne ikke lagre {file}. Operasjonen ble avbrutt.",
-    "error.openFolder": "Feil ved åpning av mappen: {error}",
-    "error.createFile": "Feil ved oppretting av fil: {error}",
-    "error.deleteFile": "Feil ved sletting av fil: {error}",
-    "error.saveFile": "Kunne ikke lagre {file}: {error}",
-    "error.saveFileAs": "Kunne ikke lagre filen: {error}",
 
     // Innstillinger
-    "settings.close": "Lukk innstillinger",
-    "settings.fileDiscovery": "Filoppdagelse",
     "settings.useGitignore": "Bruk .gitignore",
     "settings.useGitignoreHint": "Hopp over filer og mapper som matcher .gitignore. Fjern avkrysningen for å ta med ignorerte filer i listen.",
     "settings.fonts": "Skrifttyper",
-    "settings.bodyFont": "Brødtekstskrift",
-    "settings.headingFont": "Overskriftsskrift",
-    "settings.codeFont": "Kodeskrift",
-    "settings.size": "Størrelse",
     "settings.language": "Språk",
     "settings.displayLanguage": "Visningsspråk",
     "settings.languageHint": "Endringer brukes umiddelbart.",
@@ -86,16 +63,12 @@ export const messages = {
     "fonts.monospace": "Monospace",
 
     // Om (lisensnavnet forblir uoversatt)
-    "about.titleFull": "Om Esuyo Markdown",
     "about.close": "Lukk",
     "about.version": "Versjon",
     "about.unknownVersion": "Ukjent",
     "about.license": "Lisens",
-    "about.github": "GitHub-depot",
-    "about.store": "Microsoft Store",
 
     // Auto-save while editing
-    "settings.editor": "Redigering",
     "settings.autoSave": "Automatisk lagring",
     "settings.autoSaveHint": "Lagre automatisk filer med ulagrede endringer i redigeringsmodus én gang i minuttet.",
 
@@ -116,9 +89,6 @@ export const messages = {
     "dialog.discard.title": "Vil du forkaste endringer i «{file}»?",
     "notify.details": "Detaljer",
     "notify.error.title": "Noe gikk galt.",
-    "theme.state.dark": "Mørkt tema",
-    "theme.state.light": "Lett tema",
-    "theme.state.system": "Systemtema",
     "dialog.recycle.confirm": "Flytt til papirkurven",
     "notify.error.message": "Endringene dine er fortsatt her. Sjekk detaljene for mer informasjon.",
 
@@ -149,7 +119,6 @@ export const messages = {
     "context.closeToRight": "Nær høyre",
     "dialog.revert.title": "Vil du tilbakestille \"{file}\" til den lagrede versjonen?",
     "dialog.revert.message": "Dine ulagrede endringer vil gå tapt. Dette kan ikke angres.",
-    "format.blockStyle": "Blokkstil",
     "format.paragraph": "Avsnitt",
     "format.heading1": "Overskrift 1",
     "format.heading2": "Overskrift 2",
@@ -189,7 +158,6 @@ export const messages = {
     "start.tip1": "Trykk Ctrl+E for å redigere og Ctrl+/ for å se kilden.",
     "start.tip2": "Trykk Ctrl+P for å hoppe til en hvilken som helst fil.",
     "start.tip3": "Høyreklikk på en fil for flere handlinger.",
-    "outline.emptyShort": "Ingen overskrifter",
     "notify.delete.title": "Fil flyttet til papirkurven",
     "notify.delete.message": "\"{file}\" ble flyttet til papirkurven.",
     "notify.restoreFailed.title": "Kunne ikke gjenopprette filen",
@@ -253,8 +221,6 @@ export const messages = {
     "settings.startup": "Oppstart",
     "settings.restoreTabs": "Åpne den siste mappen og fanene på nytt",
     "settings.restoreTabsHint": "Start der du slapp.",
-    "settings.restartInfo": "Start Esuyo Markdown på nytt for å fullføre endringen av språket.",
-    "settings.restartNow": "Start på nytt nå",
     "settings.shortcutsHint": "Snarveier fungerer mens den matchende ruten har fokus.",
     "settings.on": "På",
     "settings.off": "Av",

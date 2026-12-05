@@ -5,26 +5,20 @@ export const messages = {
     "app.title": "Esuyo Markdown",
 
     // Obere Leiste / Menü
-    "menu.tooltip": "Menü",
-    "theme.toggle": "Thema wechseln",
     "file.new": "Neue Datei",
     "file.newTooltip": "Neue Datei",
-    "folder.reload": "Ordner neu laden",
     "folder.open": "Ordner öffnen",
     "action.save": "Speichern",
     "action.saveAs": "Speichern unter",
     "settings.title": "Einstellungen",
     "menu.recentFolders": "Zuletzt geöffnete Ordner",
     "menu.noRecentFolders": "Keine zuletzt geöffneten Ordner",
-    "about.title": "Über",
     "context.newFileHere": "Neue Markdown-Datei hier erstellen",
 
     // Dateiansicht / Seitenleiste
-    "view.group": "Dateinavigation",
     "view.flatList": "Flache Liste",
     "view.treeView": "Baumansicht",
     "view.allDirs": "Alle Ordner",
-    "view.allDirsTooltip": "Ordner ohne Markdown-Dateien anzeigen",
     "sidebar.toggle": "Seitenleiste umschalten",
     "sidebar.show": "Seitenleiste anzeigen",
     "sidebar.hide": "Seitenleiste ausblenden",
@@ -36,21 +30,15 @@ export const messages = {
     "empty.noFolderSelected": "Kein Ordner ausgewählt",
     "empty.noFolderHint": 'Klicken Sie auf "Ordner öffnen", um nach einem Verzeichnis mit Markdown-Dateien zu suchen.',
     "empty.noFilesFound": "Keine Markdown-Dateien gefunden",
-    "empty.noFilesHint": "Dieser Ordner enthält keine .md- oder .markdown-Dateien.",
     "welcome.title": "Willkommen bei Esuyo Markdown",
-    "welcome.hint": "Öffnen Sie einen Ordner, um Markdown-Dateien zu durchsuchen und zu lesen.",
     "loading.scanning": "Ordner wird durchsucht...",
 
     // Leser / Editor
     "editor.source": "Quelltext",
-    "editor.edit": "Bearbeiten",
     "editor.placeholder": "Markdown schreiben...",
     "editor.sourcePlaceholder": "Markdown-Quelltext bearbeiten...",
     "viewer.fileMissing": "Datei existiert nicht mehr: {file}",
-    "viewer.missingSuffix": " (nicht verfügbar)",
     "viewer.outsideFolder": "{file} (außerhalb des Ordners)",
-    "zoom.tooltip": "Zoom: Strg + Mausrad, Strg + / Strg -, Strg 0. Zum Zurücksetzen auf 100 % klicken.",
-    "zoom.resetAria": "Zoom auf 100 % zurücksetzen",
     "zoom.normal": "Zoom: 100 % (normal). Mit Strg + Mausrad oder Strg + / Strg - ändern.",
     "zoom.changed": "Zoom: {zoom} %. Klicken oder Strg+0 drücken, um auf 100 % zurückzusetzen.",
 
@@ -63,22 +51,11 @@ export const messages = {
 
     // Fehler in Hinweisfenstern
     "error.saveCancelled": "{file} konnte nicht gespeichert werden. Der Vorgang wurde abgebrochen.",
-    "error.openFolder": "Fehler beim Öffnen des Ordners: {error}",
-    "error.createFile": "Fehler beim Erstellen der Datei: {error}",
-    "error.deleteFile": "Fehler beim Löschen der Datei: {error}",
-    "error.saveFile": "{file} konnte nicht gespeichert werden: {error}",
-    "error.saveFileAs": "Datei konnte nicht gespeichert werden: {error}",
 
     // Einstellungen
-    "settings.close": "Einstellungen schließen",
-    "settings.fileDiscovery": "Dateierkennung",
     "settings.useGitignore": ".gitignore verwenden",
     "settings.useGitignoreHint": "Dateien und Ordner überspringen, die von .gitignore erfasst werden. Deaktivieren, um ignorierte Dateien in die Liste aufzunehmen.",
     "settings.fonts": "Schriftarten",
-    "settings.bodyFont": "Fließtextschrift",
-    "settings.headingFont": "Überschriftenschrift",
-    "settings.codeFont": "Code-Schrift",
-    "settings.size": "Größe",
     "settings.language": "Sprache",
     "settings.displayLanguage": "Anzeigesprache",
     "settings.languageHint": "Änderungen werden sofort übernommen.",
@@ -88,16 +65,12 @@ export const messages = {
     "fonts.monospace": "Monospace",
 
     // Über (der Lizenzname bleibt unübersetzt)
-    "about.titleFull": "Über Esuyo Markdown",
     "about.close": "Schließen",
     "about.version": "Version",
     "about.unknownVersion": "Unbekannt",
     "about.license": "Lizenz",
-    "about.github": "GitHub-Repository",
-    "about.store": "Microsoft Store",
 
     // Auto-save while editing
-    "settings.editor": "Editor",
     "settings.autoSave": "Automatisches Speichern",
     "settings.autoSaveHint": "Dateien mit ungespeicherten Änderungen im Bearbeitungsmodus automatisch einmal pro Minute speichern.",
 
@@ -116,13 +89,10 @@ export const messages = {
     "dialog.save.message": "Wenn Sie nicht speichern, gehen Ihre Änderungen verloren.",
     "notify.error.title": "Etwas ist schief gelaufen.",
     "notify.details": "Einzelheiten",
-    "theme.state.dark": "Dunkles Design",
     "dialog.save.dontSave": "Nicht speichern",
-    "theme.state.system": "Systemdesign",
     "dialog.recycle.message": "Sie können es später aus dem Papierkorb wiederherstellen.",
     "notify.error.message": "Ihre Änderungen sind noch vorhanden. Weitere Informationen finden Sie in den Details.",
     "dialog.recycle.confirm": "In den Papierkorb verschieben",
-    "theme.state.light": "Helles Design",
 
     // New UI, settings and notification labels (Phase 2)
     "folder.close": "Ordner schließen",
@@ -151,7 +121,6 @@ export const messages = {
     "context.closeToRight": "Nach rechts schließen",
     "dialog.revert.title": "„{file}“ auf die gespeicherte Version zurücksetzen?",
     "dialog.revert.message": "Ihre nicht gespeicherten Änderungen gehen verloren. Dies kann nicht rückgängig gemacht werden.",
-    "format.blockStyle": "Blockstil",
     "format.paragraph": "Absatz",
     "format.heading1": "Überschrift 1",
     "format.heading2": "Überschrift 2",
@@ -191,7 +160,6 @@ export const messages = {
     "start.tip1": "Drücken Sie Ctrl+E zum Bearbeiten und Ctrl+/, um die Quelle anzuzeigen.",
     "start.tip2": "Drücken Sie Ctrl+P, um zu einer beliebigen Datei zu springen.",
     "start.tip3": "Klicken Sie mit der rechten Maustaste auf eine Datei, um weitere Aktionen anzuzeigen.",
-    "outline.emptyShort": "Keine Überschriften",
     "notify.delete.title": "Die Datei wurde in den Papierkorb verschoben",
     "notify.delete.message": "„{file}“ wurde in den Papierkorb verschoben.",
     "notify.restoreFailed.title": "Die Datei konnte nicht wiederhergestellt werden",
@@ -255,8 +223,6 @@ export const messages = {
     "settings.startup": "Start",
     "settings.restoreTabs": "Letzten Ordner und Registerkarten erneut öffnen",
     "settings.restoreTabsHint": "Beginnen Sie dort, wo Sie aufgehört haben.",
-    "settings.restartInfo": "Starten Sie Esuyo Markdown neu, um die Änderung der Sprache abzuschließen.",
-    "settings.restartNow": "Jetzt neu starten",
     "settings.shortcutsHint": "Tastenkürzel funktionieren, solange der entsprechende Bereich den Fokus hat.",
     "settings.on": "Ein",
     "settings.off": "Aus",

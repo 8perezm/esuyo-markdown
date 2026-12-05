@@ -3,26 +3,20 @@ export const messages = {
     "app.title": "Esuyo Markdown",
 
     // Yläpalkki / valikko
-    "menu.tooltip": "Valikko",
-    "theme.toggle": "Vaihda teemaa",
     "file.new": "Uusi tiedosto",
     "file.newTooltip": "Uusi tiedosto",
-    "folder.reload": "Lataa kansio uudelleen",
     "folder.open": "Avaa kansio",
     "action.save": "Tallenna",
     "action.saveAs": "Tallenna nimellä",
     "settings.title": "Asetukset",
     "menu.recentFolders": "Viime kansiote",
     "menu.noRecentFolders": "Ei viime kansiote",
-    "about.title": "Tietoja",
     "context.newFileHere": "Uusi Markdown-tiedosto tähän",
 
     // Tiedostonäkymä / sivupaneeli
-    "view.group": "Tiedostojen navigointi",
     "view.flatList": "Tasainen luettelo",
     "view.treeView": "Puunäkymä",
     "view.allDirs": "Kaikki kansiot",
-    "view.allDirsTooltip": "Näytä kansiot, joissa ei ole Markdown-tiedostoja",
     "sidebar.toggle": "Näytä tai piilota sivupaneeli",
     "sidebar.show": "Näytä sivupaneeli",
     "sidebar.hide": "Piilota sivupaneeli",
@@ -34,21 +28,15 @@ export const messages = {
     "empty.noFolderSelected": "Ei kansiota valittu",
     "empty.noFolderHint": "Napsauta \"Avaa kansio\" etsiäksesi hakemiston, jossa on Markdown-tiedostoja.",
     "empty.noFilesFound": "Markdown-tiedostoja ei löytynyt",
-    "empty.noFilesHint": "Tämä kansio ei sisällä .md- tai .markdown-tiedostoja.",
     "welcome.title": "Tervetuloa Esuyo Markdowniin",
-    "welcome.hint": "Avaa kansio selataksesi ja lukeaksesi Markdown-tiedostoja.",
     "loading.scanning": "Kansiota tarkistetaan...",
 
     // Lukija / editori
     "editor.source": "Lähdekoodi",
-    "editor.edit": "Muokkaa",
     "editor.placeholder": "Aloita Markdownin kirjoittaminen...",
     "editor.sourcePlaceholder": "Muokkaa raakaa Markdown-lähdekoodia...",
     "viewer.fileMissing": "Tiedostoa ei enää ole: {file}",
-    "viewer.missingSuffix": " (puuttuu)",
     "viewer.outsideFolder": "{file} (kansion ulkopuolella)",
-    "zoom.tooltip": "Zoom: Ctrl + hiiren rullalla, Ctrl + / Ctrl -, Ctrl 0. Napsauta palauttaaksesi zoomin arvoon 100 %.",
-    "zoom.resetAria": "Palauta zoom arvoon 100 %",
     "zoom.normal": "Zoom: 100 % (normaali). Muuta Ctrl + hiiren rullalla tai Ctrl + / Ctrl -.",
     "zoom.changed": "Zoom: {zoom} %. Napsauta tai paina Ctrl+0 palauttaaksesi arvoon 100 %.",
 
@@ -61,22 +49,11 @@ export const messages = {
 
     // Virheet ilmoituksissa
     "error.saveCancelled": "Tiedoston {file} tallentaminen epäonnistui. Toiminto peruutettiin.",
-    "error.openFolder": "Virhe kansion avaamisessa: {error}",
-    "error.createFile": "Virhe tiedoston luonnissa: {error}",
-    "error.deleteFile": "Virhe tiedoston poistamisessa: {error}",
-    "error.saveFile": "Tiedoston {file} tallentaminen epäonnistui: {error}",
-    "error.saveFileAs": "Tiedoston tallentaminen epäonnistui: {error}",
 
     // Asetukset
-    "settings.close": "Sulje asetukset",
-    "settings.fileDiscovery": "Tiedostojen etsintä",
     "settings.useGitignore": "Käytä .gitignore",
     "settings.useGitignoreHint": "Ohita .gitignore-tiedoston mukaiset tiedostot ja kansiot. Poista valinta sisällyttääksesi ohitetut tiedostot luetteloon.",
     "settings.fonts": "Fontit",
-    "settings.bodyFont": "Leipätekstifontti",
-    "settings.headingFont": "Otsikkofontti",
-    "settings.codeFont": "Koodifontti",
-    "settings.size": "Koko",
     "settings.language": "Kieli",
     "settings.displayLanguage": "Näyttökieli",
     "settings.languageHint": "Muutokset tulevat voimaan heti.",
@@ -86,16 +63,12 @@ export const messages = {
     "fonts.monospace": "Monospace",
 
     // Tietoja (lisenssin nimi jätetään kääntämättä)
-    "about.titleFull": "Tietoja Esuyo Markdownista",
     "about.close": "Sulje",
     "about.version": "Versio",
     "about.unknownVersion": "Tuntematon",
     "about.license": "Lisenssi",
-    "about.github": "GitHub-tietovarasto",
-    "about.store": "Microsoft Store",
 
     // Auto-save while editing
-    "settings.editor": "Editori",
     "settings.autoSave": "Automaattinen tallennus",
     "settings.autoSaveHint": "Tallenna automaattisesti muokkaustilassa olevat tallentamattomat muutokset kerran minuutissa.",
 
@@ -111,9 +84,6 @@ export const messages = {
     "notify.error.title": "Jotain meni pieleen.",
     "dialog.save.title": "Tallennetaanko muutokset tiedostoon \"{file}\"?",
     "notify.details": "Yksityiskohdat",
-    "theme.state.dark": "Tumma teema",
-    "theme.state.light": "Kevyt teema",
-    "theme.state.system": "Järjestelmän teema",
     "dialog.discard.keepEditing": "Jatka muokkaamista",
     "dialog.discard.message": "Muutokset menetetään. Tätä ei voi kumota.",
     "dialog.recycle.confirm": "Siirrä roskakoriin",
@@ -149,7 +119,6 @@ export const messages = {
     "context.closeToRight": "Lähellä oikeaa",
     "dialog.revert.title": "Palautetaanko \"{file}\" tallennettuun versioon?",
     "dialog.revert.message": "Tallentamattomat muutokset menetetään. Tätä ei voi kumota.",
-    "format.blockStyle": "Block tyyli",
     "format.paragraph": "Kohta",
     "format.heading1": "Otsikko 1",
     "format.heading2": "Otsikko 2",
@@ -189,7 +158,6 @@ export const messages = {
     "start.tip1": "Paina Ctrl+E muokataksesi ja Ctrl+/ nähdäksesi lähteen.",
     "start.tip2": "Paina Ctrl+P hypätäksesi mihin tahansa tiedostoon.",
     "start.tip3": "Napsauta tiedostoa hiiren kakkospainikkeella nähdäksesi lisää toimintoja.",
-    "outline.emptyShort": "Ei otsikoita",
     "notify.delete.title": "Tiedosto siirretty roskakoriin",
     "notify.delete.message": "\"{file}\" siirrettiin roskakoriin.",
     "notify.restoreFailed.title": "Tiedostoa ei voitu palauttaa",
@@ -253,8 +221,6 @@ export const messages = {
     "settings.startup": "Käynnistys",
     "settings.restoreTabs": "Avaa viimeinen kansio ja välilehdet uudelleen",
     "settings.restoreTabsHint": "Aloita siitä, mihin jäit.",
-    "settings.restartInfo": "Viimeistele kielen vaihtaminen käynnistämällä Esuyo Markdown uudelleen.",
-    "settings.restartNow": "Käynnistä nyt uudelleen",
     "settings.shortcutsHint": "Pikanäppäimet toimivat, kun vastaava ruutu on kohdistettu.",
     "settings.on": "Päällä",
     "settings.off": "Pois päältä",

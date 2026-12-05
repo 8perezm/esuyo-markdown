@@ -6,26 +6,20 @@ export const messages = {
     "app.title": "Esuyo Markdown",
 
     // Top bar / menu
-    "menu.tooltip": "Menu",
-    "theme.toggle": "Toggle theme",
     "file.new": "New File",
     "file.newTooltip": "New file",
-    "folder.reload": "Reload folder",
     "folder.open": "Open Folder",
     "action.save": "Save",
     "action.saveAs": "Save As",
     "settings.title": "Settings",
     "menu.recentFolders": "Recent Folders",
     "menu.noRecentFolders": "No recent folders",
-    "about.title": "About",
     "context.newFileHere": "New markdown file here",
 
     // File view / sidebar
-    "view.group": "File navigation view",
     "view.flatList": "Flat list",
     "view.treeView": "Tree view",
     "view.allDirs": "All folders",
-    "view.allDirsTooltip": "Show folders without markdown files",
     "sidebar.toggle": "Toggle sidebar",
     "sidebar.show": "Show sidebar",
     "sidebar.hide": "Hide sidebar",
@@ -37,21 +31,15 @@ export const messages = {
     "empty.noFolderSelected": "No folder selected",
     "empty.noFolderHint": 'Click "Open Folder" to browse for a directory containing markdown files.',
     "empty.noFilesFound": "No markdown files found",
-    "empty.noFilesHint": "This folder doesn't contain any .md or .markdown files.",
     "welcome.title": "Welcome to Esuyo Markdown",
-    "welcome.hint": "Open a folder to browse and read markdown files.",
     "loading.scanning": "Scanning folder...",
 
     // Reader / editor
     "editor.source": "Source",
-    "editor.edit": "Edit",
     "editor.placeholder": "Start writing Markdown...",
     "editor.sourcePlaceholder": "Edit raw Markdown source...",
     "viewer.fileMissing": "File no longer exists: {file}",
-    "viewer.missingSuffix": " (missing)",
     "viewer.outsideFolder": "{file} (outside folder)",
-    "zoom.tooltip": "Zoom: Ctrl + mouse wheel, Ctrl + / Ctrl -, Ctrl 0. Click to reset to 100%.",
-    "zoom.resetAria": "Reset zoom to 100%",
     "zoom.normal": "Zoom: 100% (normal). Ctrl + mouse wheel or Ctrl + / Ctrl - to change.",
     "zoom.changed": "Zoom: {zoom}%. Click or press Ctrl+0 to reset to 100%.",
 
@@ -64,22 +52,11 @@ export const messages = {
 
     // Errors surfaced in alerts
     "error.saveCancelled": "Failed to save {file}. The operation was cancelled.",
-    "error.openFolder": "Error opening folder: {error}",
-    "error.createFile": "Error creating file: {error}",
-    "error.deleteFile": "Error deleting file: {error}",
-    "error.saveFile": "Failed to save {file}: {error}",
-    "error.saveFileAs": "Failed to save file: {error}",
 
     // Settings
-    "settings.close": "Close settings",
-    "settings.fileDiscovery": "File Discovery",
     "settings.useGitignore": "Use .gitignore",
     "settings.useGitignoreHint": "Skip files and folders matched by .gitignore. Uncheck to include ignored files in the list.",
     "settings.fonts": "Fonts",
-    "settings.bodyFont": "Body Font",
-    "settings.headingFont": "Heading Font",
-    "settings.codeFont": "Code Font",
-    "settings.size": "Size",
     "settings.language": "Language",
     "settings.displayLanguage": "Display language",
     "settings.languageHint": "Changes apply immediately.",
@@ -89,16 +66,12 @@ export const messages = {
     "fonts.monospace": "Monospace",
 
     // About (the license name itself stays untranslated)
-    "about.titleFull": "About Esuyo Markdown",
     "about.close": "Close",
     "about.version": "Version",
     "about.unknownVersion": "Unknown",
     "about.license": "License",
-    "about.github": "GitHub repository",
-    "about.store": "Microsoft Store",
 
     // Auto-save while editing
-    "settings.editor": "Editor",
     "settings.autoSave": "Auto-save",
     "settings.autoSaveHint": "Automatically save files with unsaved changes in edit mode, once a minute.",
 
@@ -121,9 +94,6 @@ export const messages = {
     "notify.error.title": "Something went wrong.",
     "notify.error.message": "Your changes are still here. Check the details for more information.",
     "notify.details": "Details",
-    "theme.state.dark": "Dark theme",
-    "theme.state.light": "Light theme",
-    "theme.state.system": "System theme",
 
     // New UI, settings and notification labels (Phase 2)
     "folder.close": "Close folder",
@@ -152,7 +122,6 @@ export const messages = {
     "context.closeToRight": "Close to the right",
     "dialog.revert.title": "Revert “{file}” to the saved version?",
     "dialog.revert.message": "Your unsaved changes will be lost. This can’t be undone.",
-    "format.blockStyle": "Block style",
     "format.paragraph": "Paragraph",
     "format.heading1": "Heading 1",
     "format.heading2": "Heading 2",
@@ -192,7 +161,6 @@ export const messages = {
     "start.tip1": "Press Ctrl+E to edit and Ctrl+/ to see the source.",
     "start.tip2": "Press Ctrl+P to jump to any file.",
     "start.tip3": "Right-click a file for more actions.",
-    "outline.emptyShort": "No headings",
     "notify.delete.title": "File moved to the Recycle Bin",
     "notify.delete.message": "“{file}” was moved to the Recycle Bin.",
     "notify.restoreFailed.title": "Couldn’t restore the file",
@@ -256,8 +224,6 @@ export const messages = {
     "settings.startup": "Startup",
     "settings.restoreTabs": "Reopen the last folder and tabs",
     "settings.restoreTabsHint": "Start where you left off.",
-    "settings.restartInfo": "Restart Esuyo Markdown to finish changing the language.",
-    "settings.restartNow": "Restart now",
     "settings.shortcutsHint": "Shortcuts work while the matching pane has focus.",
     "settings.on": "On",
     "settings.off": "Off",

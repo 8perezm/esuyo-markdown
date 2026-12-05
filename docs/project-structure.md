@@ -11,6 +11,7 @@ esuyo-markdown/
 ├── src/
 │   ├── main.js                 # Frontend logic: scan/render/modes/edit/save/tabs/file ops/keyboard/watcher
 │   ├── commands.js             # One command registry for menus, palette, shortcuts and dialogs
+│   ├── disk-guard.js           # Stops saves from overwriting files changed outside the app
 │   ├── menus.js                # File/Edit/View/Help menu bar with submenus and keyboard nav
 │   ├── palette.js              # Quick-open + command palette (fuzzy match, recency, highlight)
 │   ├── settings-page.js        # Full-page settings controller (sections, find, immediate save)

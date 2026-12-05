@@ -3,26 +3,20 @@ export const messages = {
     "app.title": "Esuyo Markdown",
 
     // Horná lišta / ponuka
-    "menu.tooltip": "Ponuka",
-    "theme.toggle": "Prepnúť tému",
     "file.new": "Nový súbor",
     "file.newTooltip": "Nový súbor",
-    "folder.reload": "Obnoviť priečinok",
     "folder.open": "Otvoriť priečinok",
     "action.save": "Uložiť",
     "action.saveAs": "Uložiť ako",
     "settings.title": "Nastavenia",
     "menu.recentFolders": "Nedávne priečinky",
     "menu.noRecentFolders": "Žiadne nedávne priečinky",
-    "about.title": "O programe",
     "context.newFileHere": "Nový Markdown súbor tu",
 
     // Zobrazenie súborov / bočný panel
-    "view.group": "Zobrazenie navigácie súborov",
     "view.flatList": "Plochý zoznam",
     "view.treeView": "Stromové zobrazenie",
     "view.allDirs": "Všetky priečinky",
-    "view.allDirsTooltip": "Zobraziť priečinky bez Markdown súborov",
     "sidebar.toggle": "Prepnúť bočný panel",
     "sidebar.show": "Zobraziť bočný panel",
     "sidebar.hide": "Skryť bočný panel",
@@ -34,21 +28,15 @@ export const messages = {
     "empty.noFolderSelected": "Nie je vybraný žiadny priečinok",
     "empty.noFolderHint": "Kliknite na \"Otvoriť priečinok\" a vyhľadajte adresár obsahujúci Markdown súbory.",
     "empty.noFilesFound": "Nenašli sa žiadne Markdown súbory",
-    "empty.noFilesHint": "Tento priečinok neobsahuje žiadne súbory .md ani .markdown.",
     "welcome.title": "Vitajte v Esuyo Markdown",
-    "welcome.hint": "Otvorte priečinok a prehliadajte a čítajte Markdown súbory.",
     "loading.scanning": "Prehľadávanie priečinka...",
 
     // Čítačka / editor
     "editor.source": "Zdrojový kód",
-    "editor.edit": "Upraviť",
     "editor.placeholder": "Začnite písať Markdown...",
     "editor.sourcePlaceholder": "Upraviť zdrojový Markdown...",
     "viewer.fileMissing": "Súbor už neexistuje: {file}",
-    "viewer.missingSuffix": " (chýba)",
     "viewer.outsideFolder": "{file} (mimo priečinka)",
-    "zoom.tooltip": "Priblíženie: Ctrl + koliesko myši, Ctrl + / Ctrl -, Ctrl 0. Kliknutím obnovíte na 100 %.",
-    "zoom.resetAria": "Obnoviť priblíženie na 100 %",
     "zoom.normal": "Priblíženie: 100 % (normálne). Ctrl + koliesko myši alebo Ctrl + / Ctrl - na zmenu.",
     "zoom.changed": "Priblíženie: {zoom} %. Kliknite alebo stlačte Ctrl+0 na obnovenie na 100 %.",
 
@@ -61,22 +49,11 @@ export const messages = {
 
     // Chyby zobrazené v upozorneniach
     "error.saveCancelled": "Nepodarilo sa uložiť {file}. Operácia bola zrušená.",
-    "error.openFolder": "Chyba pri otváraní priečinka: {error}",
-    "error.createFile": "Chyba pri vytváraní súboru: {error}",
-    "error.deleteFile": "Chyba pri odstraňovaní súboru: {error}",
-    "error.saveFile": "Nepodarilo sa uložiť {file}: {error}",
-    "error.saveFileAs": "Nepodarilo sa uložiť súbor: {error}",
 
     // Nastavenia
-    "settings.close": "Zavrieť nastavenia",
-    "settings.fileDiscovery": "Vyhľadávanie súborov",
     "settings.useGitignore": "Použiť .gitignore",
     "settings.useGitignoreHint": "Preskočiť súbory a priečinky zodpovedajúce .gitignore. Zrušte zaškrtnutie pre zahrnutie ignorovaných súborov do zoznamu.",
     "settings.fonts": "Písma",
-    "settings.bodyFont": "Písmo textu",
-    "settings.headingFont": "Písmo nadpisov",
-    "settings.codeFont": "Písmo kódu",
-    "settings.size": "Veľkosť",
     "settings.language": "Jazyk",
     "settings.displayLanguage": "Jazyk rozhrania",
     "settings.languageHint": "Zmeny sa uplatnia okamžite.",
@@ -86,16 +63,12 @@ export const messages = {
     "fonts.monospace": "Monospace",
 
     // O programe (názov licencie zostáva nepreložený)
-    "about.titleFull": "O programe Esuyo Markdown",
     "about.close": "Zavrieť",
     "about.version": "Verzia",
     "about.unknownVersion": "Neznáma",
     "about.license": "Licencia",
-    "about.github": "Repozitár na GitHub",
-    "about.store": "Microsoft Store",
 
     // Auto-save while editing
-    "settings.editor": "Editor",
     "settings.autoSave": "Automatické ukládanie",
     "settings.autoSaveHint": "Automaticky ukládať súbory s neuloženými zmenami v režime úprav raz za minútu.",
 
@@ -117,9 +90,6 @@ export const messages = {
     "dialog.recycle.title": "Presunúť „{file}“ do koša?",
     "notify.error.message": "Vaše zmeny sú stále tu. Ďalšie informácie nájdete v podrobnostiach.",
     "dialog.recycle.message": "Neskôr ho môžete obnoviť z koša.",
-    "theme.state.dark": "Tmavá téma",
-    "theme.state.light": "Svetlá téma",
-    "theme.state.system": "Systémová téma",
     "dialog.save.dontSave": "Neukladať",
 
     // New UI, settings and notification labels (Phase 2)
@@ -149,7 +119,6 @@ export const messages = {
     "context.closeToRight": "Blízko vpravo",
     "dialog.revert.title": "Vrátiť „{file}“ na uloženú verziu?",
     "dialog.revert.message": "Vaše neuložené zmeny sa stratia. Toto sa nedá vrátiť späť.",
-    "format.blockStyle": "Blokový štýl",
     "format.paragraph": "Odsek",
     "format.heading1": "Nadpis 1",
     "format.heading2": "Nadpis 2",
@@ -189,7 +158,6 @@ export const messages = {
     "start.tip1": "Stlačením tlačidla Ctrl+E upravíte a stlačením tlačidla Ctrl+/ zobrazíte zdroj.",
     "start.tip2": "Stlačením tlačidla Ctrl+P prejdete na ľubovoľný súbor.",
     "start.tip3": "Kliknutím pravým tlačidlom myši na súbor získate ďalšie akcie.",
-    "outline.emptyShort": "Žiadne nadpisy",
     "notify.delete.title": "Súbor bol presunutý do koša",
     "notify.delete.message": "„{file}“ bolo presunuté do koša.",
     "notify.restoreFailed.title": "Súbor sa nepodarilo obnoviť",
@@ -253,8 +221,6 @@ export const messages = {
     "settings.startup": "Spustenie",
     "settings.restoreTabs": "Znova otvorte posledný priečinok a karty",
     "settings.restoreTabsHint": "Začnite tam, kde ste skončili.",
-    "settings.restartInfo": "Reštartujte Esuyo Markdown, aby ste dokončili zmenu jazyka.",
-    "settings.restartNow": "Reštartujte teraz",
     "settings.shortcutsHint": "Skratky fungujú, kým je zameraná zodpovedajúca tabla.",
     "settings.on": "Zapnuté",
     "settings.off": "Vypnuté",

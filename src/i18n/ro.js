@@ -3,26 +3,20 @@ export const messages = {
     "app.title": "Esuyo Markdown",
 
     // Bara superioară / meniu
-    "menu.tooltip": "Meniu",
-    "theme.toggle": "Comută tema",
     "file.new": "Fișier nou",
     "file.newTooltip": "Fișier nou",
-    "folder.reload": "Reîncarcă dosarul",
     "folder.open": "Deschide dosarul",
     "action.save": "Salvează",
     "action.saveAs": "Salvează ca",
     "settings.title": "Setări",
     "menu.recentFolders": "Dosare recente",
     "menu.noRecentFolders": "Niciun dosar recent",
-    "about.title": "Despre",
     "context.newFileHere": "Fișier Markdown nou aici",
 
     // Vizualizare fișiere / bară laterală
-    "view.group": "Vizualizare navigare fișiere",
     "view.flatList": "Listă plată",
     "view.treeView": "Vizualizare în arbore",
     "view.allDirs": "Toate dosarele",
-    "view.allDirsTooltip": "Afișează dosarele fără fișiere Markdown",
     "sidebar.toggle": "Comută bara laterală",
     "sidebar.show": "Afișează bara laterală",
     "sidebar.hide": "Ascunde bara laterală",
@@ -34,21 +28,15 @@ export const messages = {
     "empty.noFolderSelected": "Niciun dosar selectat",
     "empty.noFolderHint": "Faceți clic pe \"Deschide dosarul\" pentru a căuta un director care conține fișiere Markdown.",
     "empty.noFilesFound": "Nu au fost găsite fișiere Markdown",
-    "empty.noFilesHint": "Acest dosar nu conține fișiere .md sau .markdown.",
     "welcome.title": "Bine ați venit la Esuyo Markdown",
-    "welcome.hint": "Deschideți un dosar pentru a răsfoi și a citi fișiere Markdown.",
     "loading.scanning": "Se scanează dosarul...",
 
     // Cititor / editor
     "editor.source": "Sursă",
-    "editor.edit": "Editează",
     "editor.placeholder": "Începeți să scrieți Markdown...",
     "editor.sourcePlaceholder": "Editați sursa Markdown brută...",
     "viewer.fileMissing": "Fișierul nu mai există: {file}",
-    "viewer.missingSuffix": " (lipsă)",
     "viewer.outsideFolder": "{file} (în afara dosarului)",
-    "zoom.tooltip": "Zoom: Ctrl + rotița mouse-ului, Ctrl + / Ctrl -, Ctrl 0. Faceți clic pentru a reseta la 100 %.",
-    "zoom.resetAria": "Resetează zoomul la 100 %",
     "zoom.normal": "Zoom: 100 % (normal). Ctrl + rotița mouse-ului sau Ctrl + / Ctrl - pentru a modifica.",
     "zoom.changed": "Zoom: {zoom} %. Faceți clic sau apăsați Ctrl+0 pentru a reseta la 100 %.",
 
@@ -61,22 +49,11 @@ export const messages = {
 
     // Erori afișate în alerte
     "error.saveCancelled": "Nu s-a putut salva {file}. Operațiunea a fost anulată.",
-    "error.openFolder": "Eroare la deschiderea dosarului: {error}",
-    "error.createFile": "Eroare la crearea fișierului: {error}",
-    "error.deleteFile": "Eroare la ștergerea fișierului: {error}",
-    "error.saveFile": "Nu s-a putut salva {file}: {error}",
-    "error.saveFileAs": "Nu s-a putut salva fișierul: {error}",
 
     // Setări
-    "settings.close": "Închide setările",
-    "settings.fileDiscovery": "Descoperirea fișierelor",
     "settings.useGitignore": "Folosește .gitignore",
     "settings.useGitignoreHint": "Ignoră fișierele și dosarele care corespund cu .gitignore. Debifează pentru a include fișierele ignorate în listă.",
     "settings.fonts": "Fonturi",
-    "settings.bodyFont": "Fontul textului",
-    "settings.headingFont": "Fontul titlurilor",
-    "settings.codeFont": "Fontul codului",
-    "settings.size": "Dimensiune",
     "settings.language": "Limbă",
     "settings.displayLanguage": "Limba de afișare",
     "settings.languageHint": "Modificările se aplică imediat.",
@@ -86,16 +63,12 @@ export const messages = {
     "fonts.monospace": "Monospace",
 
     // Despre (numele licenței rămâne netradus)
-    "about.titleFull": "Despre Esuyo Markdown",
     "about.close": "Închide",
     "about.version": "Versiune",
     "about.unknownVersion": "Necunoscută",
     "about.license": "Licență",
-    "about.github": "Depozit GitHub",
-    "about.store": "Microsoft Store",
 
     // Auto-save while editing
-    "settings.editor": "Editor",
     "settings.autoSave": "Salvare automată",
     "settings.autoSaveHint": "Salvează automat fișierele cu modificări nesalvate în modul de editare, o dată pe minut.",
 
@@ -116,9 +89,6 @@ export const messages = {
     "dialog.recycle.title": "Mutați „{file}” în Coșul de reciclare?",
     "notify.error.title": "Ceva a mers prost.",
     "notify.details": "Detalii",
-    "theme.state.light": "Tema ușoară",
-    "theme.state.dark": "Tema întunecată",
-    "theme.state.system": "Tema sistemului",
     "dialog.recycle.confirm": "Mutați în Coșul de reciclare",
     "notify.error.message": "Modificările tale sunt încă aici. Verificați detaliile pentru mai multe informații.",
 
@@ -149,7 +119,6 @@ export const messages = {
     "context.closeToRight": "Aproape la dreapta",
     "dialog.revert.title": "Reveniți „{file}” la versiunea salvată?",
     "dialog.revert.message": "Modificările dvs. nesalvate se vor pierde. Acest lucru nu poate fi anulat.",
-    "format.blockStyle": "Stilul bloc",
     "format.paragraph": "Paragraf",
     "format.heading1": "Titlul 1",
     "format.heading2": "Titlul 2",
@@ -189,7 +158,6 @@ export const messages = {
     "start.tip1": "Apăsați Ctrl+E pentru a edita și Ctrl+/ pentru a vedea sursa.",
     "start.tip2": "Apăsați Ctrl+P pentru a sări la orice fișier.",
     "start.tip3": "Faceți clic dreapta pe un fișier pentru mai multe acțiuni.",
-    "outline.emptyShort": "Fără titluri",
     "notify.delete.title": "Fișierul a fost mutat în Coșul de reciclare",
     "notify.delete.message": "„{file}” a fost mutat în Coșul de reciclare.",
     "notify.restoreFailed.title": "Nu s-a putut restaura fișierul",
@@ -253,8 +221,6 @@ export const messages = {
     "settings.startup": "Pornire",
     "settings.restoreTabs": "Redeschideți ultimul folder și ultimele file",
     "settings.restoreTabsHint": "Începe de unde ai rămas.",
-    "settings.restartInfo": "Reporniți Esuyo Markdown pentru a termina schimbarea limbii.",
-    "settings.restartNow": "Reporniți acum",
     "settings.shortcutsHint": "Comenzile rapide funcționează în timp ce panoul de potrivire are focalizare.",
     "settings.on": "Pornit",
     "settings.off": "Oprit",

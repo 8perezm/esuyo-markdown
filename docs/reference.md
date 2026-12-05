@@ -56,7 +56,11 @@ Reveals/selects a file in the OS file manager: `explorer /select,<path>` on Wind
 
 ### `restore_from_trash(original_path: string) → void`
 
-Finds a file in the OS trash by its original path (falling back to its file name) and restores it. Implemented on Windows and Linux via `trash::os_limited::list()` / `restore_all()`; on other platforms the frontend hides Undo.
+Finds a file in the OS trash by its original path (falling back to its file name) and restores it. Implemented on Windows and Linux via `trash::os_limited::list()` / `restore_all()`.
+
+### `trash_restore_supported() → boolean`
+
+Whether `restore_from_trash` works on this platform. When `false` the frontend confirms every delete and offers no Undo.
 
 ### `get_settings() → AppSettings`
 
@@ -111,6 +115,7 @@ Writes, deletes, renames, duplicates and trash restores made by the app register
 | `page_width` | `"narrow" \| "medium" \| "wide" \| "full"` | `#[serde(default = "default_page_width")]` → `medium` (640 / 800 / 1040 / unlimited base px, scaled by zoom) |
 | `default_zoom` | `number` | `#[serde(default = "default_zoom")]` → `100`; applied to `zoom_level` at startup |
 | `restore_tabs` | `boolean` | `#[serde(default = "default_true")]` → `true` |
+| `folder_closed` | `boolean` | `#[serde(default)]` → `false`; set by Close folder so the next start shows the start page |
 | `markdown_bullet` | `string` | `#[serde(default = "default_markdown_bullet")]` → `-` |
 | `markdown_emphasis` | `string` | `#[serde(default = "default_markdown_emphasis")]` → `*` |
 | `markdown_heading_style` | `"atx" \| "setext"` | `#[serde(default = "default_markdown_heading_style")]` → `atx` |
@@ -131,8 +136,8 @@ Every field added since the original release uses a `#[serde(default)]` or `defa
 | `Ctrl/⌘ + W` | Close active tab (offers to save if dirty) | Always |
 | `Ctrl/⌘ + Tab` / `Ctrl/⌘ + PageDown` | Next tab | Always |
 | `Ctrl/⌘ + PageUp` | Previous tab | Always |
-| `Ctrl/⌘ + E` | Toggle Read ↔ Edit | Outside text fields |
-| `Ctrl/⌘ + /` | Toggle Source | Outside text fields |
+| `Ctrl/⌘ + E` | Toggle Read ↔ Edit | Outside text fields, and in the document editor |
+| `Ctrl/⌘ + /` | Toggle Source | Outside text fields, and in the document editor |
 | `Ctrl/⌘ + Shift + L` | Toggle sidebar | Always |
 | `Ctrl/⌘ + Shift + F` | Focus file filter | Always |
 | `Ctrl/⌘ + P` | Quick open (files) palette | Always, including while typing |
@@ -154,10 +159,10 @@ Every field added since the original release uses a `#[serde(default)]` or `defa
 
 Zoom is applied by scaling `--md-font-size`, `--md-heading-base-size` and `--md-code-font-size` on `:root`, so it affects both the rendered Markdown view and the WYSIWYG/source editors. It also scales the reading column, whose base width comes from the `page_width` setting (640 / 800 / 1040 px or unlimited), capped at `100%` of the available window width. The `100%` indicator in the status bar is clickable to reset.
 
-Global shortcuts ignore text fields, `<select>`s and `contenteditable` regions except `Ctrl+S`, `Ctrl+Shift+S`, `Ctrl+W`, `Ctrl+P`, `Ctrl+Shift+P`, `Ctrl+Tab`/`Ctrl+PageDown`, zoom and Settings (`Ctrl+,`). Editing keys (Undo/Redo/Cut/Copy/Paste/Select all) are left to the browser inside Quill and the source editor. Arrow keys are never intercepted globally so they scroll the document and work normally in fields. The menu bar, ⋯ menu and folder context menu are focusable `role="menuitem"` buttons with ↑/↓/Home/End/Esc navigation and focus returned to the invoker. Middle-clicking a tab also closes it. `Esc` closes the palette, shortcuts dialog, Settings or a menu before other overlays.
+Global shortcuts ignore text fields, `<select>`s and `contenteditable` regions except `Ctrl+S`, `Ctrl+Shift+S`, `Ctrl+W`, `Ctrl+P`, `Ctrl+Shift+P`, `Ctrl+Tab`/`Ctrl+PageDown`, zoom, sidebar, refresh and Settings (`Ctrl+,`); `Ctrl+E`, `Ctrl+/` and `Ctrl+1/2/3` also work inside the document editor. Modal dialogs own the keyboard. Editing keys (Undo/Redo/Cut/Copy/Paste/Select all) are left to the browser inside Quill and the source editor. Arrow keys are never intercepted globally so they scroll the document and work normally in fields. The menu bar, ⋯ menu and folder context menu are focusable `role="menuitem"` buttons with ↑/↓/Home/End/Esc navigation and focus returned to the invoker. Middle-clicking a tab also closes it. `Esc` closes the palette, shortcuts dialog, Settings or a menu before other overlays.
 
 Errors no longer use `alert()`: `src/notify.js` shows an inline info bar or a toast, with the raw error behind a "Details" disclosure. Deleting a file moves it to the Recycle Bin immediately and offers **Undo** in a toast for about 8 s; the unsaved-changes dialog uses question titles with verb buttons in Windows order, and **Revert** (with its own confirmation) is the only way to discard edits without closing a tab. Modes are per tab; going back to Read keeps unsaved drafts. The status bar shows save state, auto-save, Ln/Col (Source only), word count, detected line endings, UTF-8 and zoom. The three default fonts (Inter, Merriweather, JetBrains Mono) are bundled under `src/fonts/` with their OFL licences; no Google Fonts request happens at startup.
 
 ## Capabilities (`src-tauri/capabilities/default.json`)
 
-Window `main` is granted `core:default`, `core:window:allow-destroy` (required so the close-requested handler can quit after resolving unsaved tabs), `dialog:allow-open`, `dialog:allow-save`, `dialog:default`. No other plugins (shell, http, fs-extra) are enabled — file access goes only through the 14 commands above. `core:default` also covers listening for the local watcher events. `reveal_in_explorer` uses the OS `Command` API directly rather than a shell plugin.
+Window `main` is granted `core:default`, `core:window:allow-destroy` (required so the close-requested handler can quit after resolving unsaved tabs), `dialog:allow-open`, `dialog:allow-save`, `dialog:default`. No other plugins (shell, http, fs-extra) are enabled — file access goes only through the app's own commands above. `core:default` also covers listening for the local watcher events. `reveal_in_explorer` uses the OS `Command` API directly rather than a shell plugin.

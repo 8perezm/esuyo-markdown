@@ -100,6 +100,9 @@ pub struct AppSettings {
     /// Restore each folder's tabs and active tab when it is reopened.
     #[serde(default = "default_true")]
     pub restore_tabs: bool,
+    /// Set by "Close folder", so the next start does not reopen it.
+    #[serde(default)]
+    pub folder_closed: bool,
     /// Marker used for new markdown list items.
     #[serde(default = "default_markdown_bullet")]
     pub markdown_bullet: String,
@@ -613,46 +616,66 @@ fn reveal_in_explorer(path: &str) -> Result<(), String> {
     if path.is_empty() {
         return Err("A file path is required".into());
     }
+    show_in_file_manager(path)
+}
 
-    if cfg!(target_os = "windows") {
-        let windows_path = path.replace('/', "\\");
-        let _child = std::process::Command::new("explorer")
-            .arg(format!("/select,\"{}\"", windows_path))
-            .spawn()
-            .map_err(|e| format!("Failed to open File Explorer: {}", e))?;
+#[cfg(target_os = "windows")]
+fn show_in_file_manager(path: &str) -> Result<(), String> {
+    use std::os::windows::process::CommandExt;
+
+    // Explorer parses its own command line and expects quotes around the path
+    // only. `arg` would quote and escape the whole switch, which makes
+    // Explorer open a default folder instead.
+    let windows_path = path.replace('/', "\\");
+    std::process::Command::new("explorer")
+        .raw_arg(format!("/select,\"{}\"", windows_path))
+        .spawn()
+        .map_err(|e| format!("Failed to open File Explorer: {}", e))?;
+    Ok(())
+}
+
+#[cfg(target_os = "macos")]
+fn show_in_file_manager(path: &str) -> Result<(), String> {
+    let status = std::process::Command::new("open")
+        .arg("-R")
+        .arg(path)
+        .status()
+        .map_err(|e| format!("Failed to reveal file in Finder: {}", e))?;
+    if status.success() {
         Ok(())
-    } else if cfg!(target_os = "macos") {
-        let status = std::process::Command::new("open")
-            .arg("-R")
-            .arg(path)
-            .status()
-            .map_err(|e| format!("Failed to reveal file in Finder: {}", e))?;
-        if status.success() {
-            Ok(())
-        } else {
-            Err(format!(
-                "Failed to reveal file in Finder (exit code {:?})",
-                status.code()
-            ))
-        }
     } else {
-        let parent = Path::new(path)
-            .parent()
-            .filter(|p| !p.as_os_str().is_empty())
-            .unwrap_or_else(|| Path::new("."));
-        let status = std::process::Command::new("xdg-open")
-            .arg(parent)
-            .status()
-            .map_err(|e| format!("Failed to open the file manager: {}", e))?;
-        if status.success() {
-            Ok(())
-        } else {
-            Err(format!(
-                "Failed to open the file manager (exit code {:?})",
-                status.code()
-            ))
-        }
+        Err(format!(
+            "Failed to reveal file in Finder (exit code {:?})",
+            status.code()
+        ))
     }
+}
+
+#[cfg(not(any(target_os = "windows", target_os = "macos")))]
+fn show_in_file_manager(path: &str) -> Result<(), String> {
+    let parent = Path::new(path)
+        .parent()
+        .filter(|p| !p.as_os_str().is_empty())
+        .unwrap_or_else(|| Path::new("."));
+    let status = std::process::Command::new("xdg-open")
+        .arg(parent)
+        .status()
+        .map_err(|e| format!("Failed to open the file manager: {}", e))?;
+    if status.success() {
+        Ok(())
+    } else {
+        Err(format!(
+            "Failed to open the file manager (exit code {:?})",
+            status.code()
+        ))
+    }
+}
+
+/// Whether `restore_from_trash` works here, so the frontend knows if it can
+/// offer Undo after a delete or has to ask first.
+#[tauri::command]
+fn trash_restore_supported() -> bool {
+    cfg!(any(target_os = "windows", target_os = "linux"))
 }
 
 /// Finds a file in the OS trash by its original path (falling back to its
@@ -779,6 +802,7 @@ pub fn run() {
             duplicate_file,
             reveal_in_explorer,
             restore_from_trash,
+            trash_restore_supported,
             pick_save_file,
             get_settings,
             save_settings,

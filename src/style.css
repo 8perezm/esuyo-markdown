@@ -2948,31 +2948,45 @@ body { display: flex; flex-direction: column; }
 
 /* Formatting bar (built by buildToolbarHtml into each editor pane) */
 .editor-pane { flex-direction: column; }
-.quill-toolbar-pane { flex: 0 0 auto; }
-.quill-toolbar-pane .ql-toolbar.ql-snow {
-  display: flex; align-items: center; flex-wrap: nowrap; gap: 2px; height: 40px; padding: 0 10px;
-  border: 0; border-bottom: 1px solid var(--border-strong); background: var(--sidebar-bg);
+/* Quill puts its own .ql-toolbar.ql-snow classes on the pane itself, and its
+   button rules (28×24, floated) are (0,2,1): these selectors must beat them. */
+.quill-toolbar-pane.ql-toolbar.ql-snow {
+  display: block; flex: 0 0 auto; padding: 0; border: 0;
+  border-bottom: 1px solid var(--border-strong) !important; background: var(--sidebar-bg) !important;
   font-family: var(--font-sans);
 }
-.quill-toolbar-pane .ql-toolbar.ql-snow .ql-formats { display: inline-flex; align-items: center; gap: 2px; margin: 0; padding: 0 6px; border-right: 1px solid var(--border-strong); }
-.quill-toolbar-pane .ql-toolbar.ql-snow .ql-formats:last-child { border-right: 0; }
-.quill-toolbar-pane .ql-toolbar.ql-snow button { width: 26px; height: 26px; padding: 3px; }
-.quill-toolbar-pane .ql-toolbar.ql-snow .ql-picker { height: 26px; }
+.format-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 2px; min-height: 40px; padding: 2px 10px; }
+.quill-toolbar-pane .format-bar .ql-formats { display: inline-flex; align-items: center; gap: 2px; margin: 0; padding: 0 6px; border-right: 1px solid var(--border-strong); }
+.quill-toolbar-pane .format-bar .ql-formats:last-of-type { border-right: 0; }
+.quill-toolbar-pane .format-bar button { float: none; flex: 0 0 auto; }
+.quill-toolbar-pane .format-bar button svg { float: none; }
+.quill-toolbar-pane .format-bar .ql-formats button { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; padding: 3px; }
+.quill-toolbar-pane .format-bar .ql-formats button svg { width: 18px; height: 18px; }
+.vsep { align-self: center; width: 1px; height: 20px; margin: 0 4px; background: var(--border-strong); }
 .block-select { position: relative; }
-.block-btn {
+.quill-toolbar-pane .format-bar .block-btn {
   display: inline-flex; align-items: center; justify-content: space-between; gap: 8px;
-  width: 128px; height: 28px; padding: 0 8px; border: 1px solid var(--border-strong);
+  min-width: 128px; width: auto; height: 28px; padding: 0 8px; border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm); background: var(--bg-surface); color: var(--text);
-  cursor: pointer; font-size: 12px;
+  cursor: pointer; font-size: 12px; white-space: nowrap;
 }
+.quill-toolbar-pane .format-bar .block-btn svg { width: 14px; height: 14px; }
 .block-menu.hidden { display: none; }
 .block-menu {
   position: absolute; z-index: 130; top: 32px; left: 0; min-width: 200px;
   padding: 4px; border: 1px solid var(--border-strong); border-radius: var(--radius);
   background: var(--menu-bg); box-shadow: var(--shadow-flyout);
 }
-.format-btn { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; padding: 3px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--icon-btn-color); cursor: pointer; }
-.format-btn:hover { background: var(--bg-subtle); }
+.quill-toolbar-pane .format-bar .block-menu button {
+  display: block; width: 100%; height: 30px; padding: 0 10px; border: 0;
+  border-radius: var(--radius-sm); background: transparent; color: var(--text) !important;
+  text-align: left; font: 13px var(--font-sans); white-space: nowrap; cursor: pointer;
+}
+.quill-toolbar-pane .format-bar .block-menu button:hover,
+.quill-toolbar-pane .format-bar .block-menu button:focus-visible { background: var(--bg-subtle); }
+.quill-toolbar-pane .format-bar .format-btn { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; padding: 3px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--icon-btn-color); cursor: pointer; }
+.quill-toolbar-pane .format-bar .format-btn:hover { background: var(--bg-subtle); }
+.quill-toolbar-pane .format-bar .format-btn svg { width: 16px; height: 16px; }
 .format-spacer { flex: 1; }
 
 /* Start page */
@@ -2987,7 +3001,8 @@ body { display: flex; flex-direction: column; }
 .start-grid .recent-list { margin-bottom: 12px; }
 #start-open-folder { margin-bottom: 20px; }
 .start-link { display: block; color: var(--accent); text-decoration: none; padding: 4px 0; }
-#start-recent-list .recent-item { flex-direction: column; align-items: flex-start; gap: 2px; }
+#start-recent-list .recent-item { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 6px 0; }
+#start-recent-list .recent-item:hover { background: var(--bg-subtle); color: var(--accent); }
 #start-recent-list .recent-path { max-width: 100%; direction: ltr; text-align: left; }
 
 /* ═══════════════════ Status bar ═══════════════════ */

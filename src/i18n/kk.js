@@ -3,26 +3,20 @@ export const messages = {
     "app.title": "Esuyo Markdown",
 
     // Жоғарғы панель / мәзір
-    "menu.tooltip": "Мәзір",
-    "theme.toggle": "Тақырыпты ауыстыру",
     "file.new": "Жаңа файл",
     "file.newTooltip": "Жаңа файл",
-    "folder.reload": "Қалтаны қайта жүктеу",
     "folder.open": "Қалтаны ашу",
     "action.save": "Сақтау",
     "action.saveAs": "Басқаша сақтау",
     "settings.title": "Параметрлер",
     "menu.recentFolders": "Жуырда ашылған қалталар",
     "menu.noRecentFolders": "Жуырда ашылған қалталар жоқ",
-    "about.title": "О бағдарлама туралы",
     "context.newFileHere": "Осы жерде жаңа Markdown файлын жасау",
 
     // Файл көрінісі / бүйірлік тақта
-    "view.group": "Файлдарды шарлау",
     "view.flatList": "Жазық тізім",
     "view.treeView": "Ағаш көрінісі",
     "view.allDirs": "Барлық қалталар",
-    "view.allDirsTooltip": "Markdown файлдары жоқ қалталарды көрсету",
     "sidebar.toggle": "Бүйірлік тақтаны ашу/жабу",
     "sidebar.show": "Бүйірлік тақтаны көрсету",
     "sidebar.hide": "Бүйірлік тақтаны жасыру",
@@ -34,21 +28,15 @@ export const messages = {
     "empty.noFolderSelected": "Қалта таңдалмады",
     "empty.noFolderHint": "Markdown файлдары бар қалтаны табу үшін \"Қалтаны ашу\" түймесін басыңыз.",
     "empty.noFilesFound": "Markdown файлдары табылмады",
-    "empty.noFilesHint": "Бұл қалтада .md немесе .markdown файлдары жоқ.",
     "welcome.title": "Esuyo Markdown-ға қош келдіңіз",
-    "welcome.hint": "Markdown файлдарын шолу және оқу үшін қалтаны ашыңыз.",
     "loading.scanning": "Қалта сканерленуде...",
 
     // Оқу құралы / редактор
     "editor.source": "Код",
-    "editor.edit": "Өңдеу",
     "editor.placeholder": "Markdown жазуды бастаңыз...",
     "editor.sourcePlaceholder": "Markdown кодын өңдеңіз...",
     "viewer.fileMissing": "Файл енді жоқ: {file}",
-    "viewer.missingSuffix": " (жоқ)",
     "viewer.outsideFolder": "{file} (қалтадан тыс)",
-    "zoom.tooltip": "Масштаб: Ctrl + тінтуір дөңгелегі, Ctrl + / Ctrl -, Ctrl 0. 100 %-ге қайтару үшін басыңыз.",
-    "zoom.resetAria": "Масштабты 100 %-ге қайтару",
     "zoom.normal": "Масштаб: 100 % (қалыпты). Өзгерту үшін Ctrl + тінтуір дөңгелегі немесе Ctrl + / Ctrl - пайдаланыңыз.",
     "zoom.changed": "Масштаб: {zoom} %. 100 %-ге қайтару үшін басыңыз немесе Ctrl+0 басыңыз.",
 
@@ -61,22 +49,11 @@ export const messages = {
 
     // Ескертулерде көрсетілетін қателер
     "error.saveCancelled": "{file} сақталмады. Операция болдырылды.",
-    "error.openFolder": "Қалтаны ашу кезінде қате: {error}",
-    "error.createFile": "Файлды жасау кезінде қате: {error}",
-    "error.deleteFile": "Файлды жою кезінде қате: {error}",
-    "error.saveFile": "{file} сақтау кезінде қате: {error}",
-    "error.saveFileAs": "Файлды сақтау кезінде қате: {error}",
 
     // Параметрлер
-    "settings.close": "Параметрлерді жабу",
-    "settings.fileDiscovery": "Файлдарды табу",
     "settings.useGitignore": ".gitignore пайдалану",
     "settings.useGitignoreHint": ".gitignore сәйкес келетін файлдар мен қалталарды өткізіп жіберу. Ignore етілген файлдарды тізімге қосу үшін белгіні алып тастаңыз.",
     "settings.fonts": "Қарпілер",
-    "settings.bodyFont": "Негізгі қарпі",
-    "settings.headingFont": "Тақырып қарпі",
-    "settings.codeFont": "Код қарпі",
-    "settings.size": "Өлшемі",
     "settings.language": "Тіл",
     "settings.displayLanguage": "Көрсету тілі",
     "settings.languageHint": "Өзгерістер дереу қолданылады.",
@@ -86,16 +63,12 @@ export const messages = {
     "fonts.monospace": "Моноширин",
 
     // Туралы (лицензия аты аударылмайды)
-    "about.titleFull": "Esuyo Markdown туралы",
     "about.close": "Жабу",
     "about.version": "Нұсқасы",
     "about.unknownVersion": "Белгісіз",
     "about.license": "Лицензия",
-    "about.github": "GitHub қоймасы",
-    "about.store": "Microsoft Store",
 
     // Auto-save while editing
-    "settings.editor": "Редактор",
     "settings.autoSave": "Автоматты сақтау",
     "settings.autoSaveHint": "Өңдеу режимінде сақталмаған өзгерістері бар файлдарды минутына бір рет автоматты түрде сақтау.",
 
@@ -116,10 +89,7 @@ export const messages = {
     "dialog.save.title": "Өзгерістерді \"{file}\" файлына сақтау керек пе?",
     "notify.details": "Мәліметтер",
     "notify.error.title": "Бірдеңе дұрыс болмады.",
-    "theme.state.dark": "Қараңғы тақырып",
-    "theme.state.system": "Жүйе тақырыбы",
     "dialog.recycle.confirm": "Себетке жылжытыңыз",
-    "theme.state.light": "Жеңіл тақырып",
     "notify.error.message": "Өзгерістеріңіз әлі де осында. Қосымша ақпарат алу үшін мәліметтерді тексеріңіз.",
 
     // New UI, settings and notification labels (Phase 2)
@@ -149,7 +119,6 @@ export const messages = {
     "context.closeToRight": "Оңға жақын",
     "dialog.revert.title": "“{file}” сақталған нұсқаға қайтарылсын ба?",
     "dialog.revert.message": "Сақталмаған өзгертулеріңіз жоғалады. Мұны қайтару мүмкін емес.",
-    "format.blockStyle": "Блок стилі",
     "format.paragraph": "Параграф",
     "format.heading1": "Тақырып 1",
     "format.heading2": "Тақырып 2",
@@ -189,7 +158,6 @@ export const messages = {
     "start.tip1": "Өңдеу үшін Ctrl+E түймесін және дереккөзді көру үшін Ctrl+/ түймесін басыңыз.",
     "start.tip2": "Кез келген файлға өту үшін Ctrl+P түймесін басыңыз.",
     "start.tip3": "Қосымша әрекеттер үшін файлды тінтуірдің оң жақ түймешігімен басыңыз.",
-    "outline.emptyShort": "Тақырыптар жоқ",
     "notify.delete.title": "Файл қоқыс жәшігіне жылжытылды",
     "notify.delete.message": "“{file}” қоқыс жәшігіне жылжытылды.",
     "notify.restoreFailed.title": "Файлды қалпына келтіру мүмкін болмады",
@@ -253,8 +221,6 @@ export const messages = {
     "settings.startup": "Іске қосу",
     "settings.restoreTabs": "Соңғы қалта мен қойындыларды қайта ашыңыз",
     "settings.restoreTabsHint": "Тоқтаған жерден бастаңыз.",
-    "settings.restartInfo": "Тілді өзгертуді аяқтау үшін Esuyo Markdown бағдарламасын қайта іске қосыңыз.",
-    "settings.restartNow": "Қазір қайта іске қосыңыз",
     "settings.shortcutsHint": "Таңбашалар сәйкес тақтада фокус болған кезде жұмыс істейді.",
     "settings.on": "Қосулы",
     "settings.off": "Өшірулі",

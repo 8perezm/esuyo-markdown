@@ -3,26 +3,20 @@ export const messages = {
     "app.title": "Esuyo Markdown",
 
     // উপরের বার / মেনু
-    "menu.tooltip": "মেনু",
-    "theme.toggle": "থিম পরিবর্তন করুন",
     "file.new": "নতুন ফাইল",
     "file.newTooltip": "নতুন ফাইল",
-    "folder.reload": "ফোল্ডার পুনরায় লোড করুন",
     "folder.open": "ফোল্ডার খুলুন",
     "action.save": "সংরক্ষণ",
     "action.saveAs": "অন্য নামে সংরক্ষণ করুন",
     "settings.title": "সেটিংস",
     "menu.recentFolders": "সাম্প্রতিক ফোল্ডার",
     "menu.noRecentFolders": "কোনো সাম্প্রতিক ফোল্ডার নেই",
-    "about.title": "সম্পর্কে",
     "context.newFileHere": "এখানে নতুন markdown ফাইল",
 
     // ফাইল ভিউ / সাইডবার
-    "view.group": "ফাইল নেভিগেশন ভিউ",
     "view.flatList": "সমতল তালিকা",
     "view.treeView": "ট্রি ভিউ",
     "view.allDirs": "সমস্ত ফোল্ডার",
-    "view.allDirsTooltip": "markdown ফাইল ছাড়া ফোল্ডার দেখান",
     "sidebar.toggle": "সাইডবার টগল করুন",
     "sidebar.show": "সাইডবার দেখান",
     "sidebar.hide": "সাইডবার লুকান",
@@ -34,21 +28,15 @@ export const messages = {
     "empty.noFolderSelected": "কোনো ফোল্ডার নির্বাচন করা হয়নি",
     "empty.noFolderHint": "markdown ফাইল রয়েছে এমন একটি ডাইরেক্টরি খুঁজতে \"ফোল্ডার খুলুন\" ক্লিক করুন।",
     "empty.noFilesFound": "কোনো markdown ফাইল পাওয়া যায়নি",
-    "empty.noFilesHint": "এই ফোল্ডারে কোনো .md বা .markdown ফাইল নেই।",
     "welcome.title": "Esuyo Markdown-এ স্বাগতম",
-    "welcome.hint": "markdown ফাইল দেখতে ও পড়তে একটি ফোল্ডার খুলুন।",
     "loading.scanning": "ফোল্ডার স্ক্যান করা হচ্ছে...",
 
     // রিডার / এডিটর
     "editor.source": "উৎস",
-    "editor.edit": "সম্পাদনা",
     "editor.placeholder": "Markdown লেখা শুরু করুন...",
     "editor.sourcePlaceholder": "কাঁচা Markdown উৎস সম্পাদনা করুন...",
     "viewer.fileMissing": "ফাইল আর বিদ্যমান নেই: {file}",
-    "viewer.missingSuffix": " (অনুপলব্ধ)",
     "viewer.outsideFolder": "{file} (ফোল্ডারের বাইরে)",
-    "zoom.tooltip": "জুম: Ctrl + মাউস হুইল, Ctrl + / Ctrl -, Ctrl 0। 100%-এ ফিরে যেতে ক্লিক করুন।",
-    "zoom.resetAria": "জুম 100%-এ রিসেট করুন",
     "zoom.normal": "জুম: 100% (স্বাভাবিক)। পরিবর্তন করতে Ctrl + মাউস হুইল বা Ctrl + / Ctrl - ব্যবহার করুন।",
     "zoom.changed": "জুম: {zoom}%। 100%-এ ফিরে যেতে ক্লিক করুন বা Ctrl+0 টিপুন।",
 
@@ -61,22 +49,11 @@ export const messages = {
 
     // অ্যালার্টে দেখানো ত্রুটি
     "error.saveCancelled": "{file} সংরক্ষণ করা যায়নি। অপারেশন বাতিল করা হয়েছে।",
-    "error.openFolder": "ফোল্ডার খুলতে ত্রুটি: {error}",
-    "error.createFile": "ফাইল তৈরি করতে ত্রুটি: {error}",
-    "error.deleteFile": "ফাইল মুছতে ত্রুটি: {error}",
-    "error.saveFile": "{file} সংরক্ষণ করতে ব্যর্থ: {error}",
-    "error.saveFileAs": "ফাইল সংরক্ষণ করতে ব্যর্থ: {error}",
 
     // সেটিংস
-    "settings.close": "সেটিংস বন্ধ করুন",
-    "settings.fileDiscovery": "ফাইল আবিষ্কার",
     "settings.useGitignore": ".gitignore ব্যবহার করুন",
     "settings.useGitignoreHint": ".gitignore দ্বারা মেলা ফাইল ও ফোল্ডার এড়িয়ে যান। তালিকায় উপেক্ষিত ফাইল অন্তর্ভুক্ত করতে চেকবক্স অচেক করুন।",
     "settings.fonts": "ফন্টসমূহ",
-    "settings.bodyFont": "বডি ফন্ট",
-    "settings.headingFont": "শিরোনাম ফন্ট",
-    "settings.codeFont": "কোড ফন্ট",
-    "settings.size": "আকার",
     "settings.language": "ভাষা",
     "settings.displayLanguage": "প্রদর্শন ভাষা",
     "settings.languageHint": "পরিবর্তনগুলো অবিলম্বে প্রয়োগ হবে।",
@@ -86,16 +63,12 @@ export const messages = {
     "fonts.monospace": "মনোস্পেস",
 
     // সম্পর্কে (লাইসেন্সের নাম অনুবাদ করা হয় না)
-    "about.titleFull": "Esuyo Markdown সম্পর্কে",
     "about.close": "বন্ধ",
     "about.version": "সংস্করণ",
     "about.unknownVersion": "অজানা",
     "about.license": "লাইসেন্স",
-    "about.github": "GitHub রিপোজিটরি",
-    "about.store": "Microsoft Store",
 
     // Auto-save while editing
-    "settings.editor": "সম্পাদক",
     "settings.autoSave": "স্বয়ংক্রিয় সংরক্ষণ",
     "settings.autoSaveHint": "সম্পাদনা মোডে অসংরক্ষিত পরিবর্তন থাকা ফাইলগুলি প্রতি মিনিটে স্বয়ংক্রিয়ভাবে সংরক্ষণ করুন।",
 
@@ -113,9 +86,6 @@ export const messages = {
     "dialog.save.message": "আপনি সংরক্ষণ না করলে, আপনার পরিবর্তনগুলি হারিয়ে যাবে।",
     "notify.error.title": "কিছু ভুল হয়েছে",
     "notify.details": "বিস্তারিত",
-    "theme.state.dark": "গাঢ় থিম",
-    "theme.state.light": "হালকা থিম",
-    "theme.state.system": "সিস্টেম থিম",
     "dialog.recycle.message": "আপনি পরে রিসাইকেল বিন থেকে এটি পুনরুদ্ধার করতে পারেন।",
     "dialog.recycle.title": "রিসাইকেল বিনে “{file}” সরাতে চান?",
     "notify.error.message": "আপনার পরিবর্তন এখনও এখানে আছে. আরো তথ্যের জন্য বিস্তারিত চেক করুন.",
@@ -149,7 +119,6 @@ export const messages = {
     "context.closeToRight": "ডানদিকের কাছে",
     "dialog.revert.title": "\"{file}\" সংরক্ষিত সংস্করণে ফিরিয়ে আনবেন?",
     "dialog.revert.message": "আপনার অসংরক্ষিত পরিবর্তনগুলি হারিয়ে যাবে৷ এটি পূর্বাবস্থায় ফেরানো যাবে না।",
-    "format.blockStyle": "ব্লক শৈলী",
     "format.paragraph": "অনুচ্ছেদ",
     "format.heading1": "শিরোনাম 1",
     "format.heading2": "শিরোনাম 2",
@@ -189,7 +158,6 @@ export const messages = {
     "start.tip1": "সম্পাদনা করতে Ctrl+E এবং উৎস দেখতে Ctrl+/ টিপুন।",
     "start.tip2": "যেকোনো ফাইলে যেতে Ctrl+P টিপুন।",
     "start.tip3": "আরো কর্মের জন্য একটি ফাইল ডান ক্লিক করুন.",
-    "outline.emptyShort": "কোন শিরোনাম নেই",
     "notify.delete.title": "ফাইল রিসাইকেল বিনে সরানো হয়েছে",
     "notify.delete.message": "\"{file}\" রিসাইকেল বিনে সরানো হয়েছে।",
     "notify.restoreFailed.title": "ফাইলটি পুনরুদ্ধার করা যায়নি",
@@ -253,8 +221,6 @@ export const messages = {
     "settings.startup": "স্টার্টআপ",
     "settings.restoreTabs": "শেষ ফোল্ডার এবং ট্যাব পুনরায় খুলুন",
     "settings.restoreTabsHint": "আপনি যেখানে ছেড়েছিলেন সেখানে শুরু করুন।",
-    "settings.restartInfo": "ভাষা পরিবর্তন শেষ করতে Esuyo মার্কডাউন পুনরায় চালু করুন।",
-    "settings.restartNow": "এখন রিস্টার্ট করুন",
     "settings.shortcutsHint": "ম্যাচিং প্যানে ফোকাস থাকা অবস্থায় শর্টকাট কাজ করে।",
     "settings.on": "চালু",
     "settings.off": "বন্ধ",

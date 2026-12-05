@@ -201,7 +201,7 @@ export function createSettingsPage(ctx) {
     // ── Fonts ──
     function bindFontSelect(id, key) {
         $(id).addEventListener("change", (e) => {
-            ctx.applyFonts(`${key}_font`, e.target.value, null);
+            ctx.applyFonts(key, e.target.value, null);
             updatePreview();
             ctx.persist();
         });

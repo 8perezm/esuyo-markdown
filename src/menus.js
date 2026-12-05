@@ -84,8 +84,9 @@ export function createMenuBar(ctx, commands) {
             button.addEventListener("mouseenter", () => showSubmenu(button, cmd));
             button.addEventListener("click", (e) => {
                 e.stopPropagation();
-                if (button.parentElement.querySelector(":scope > .menu")) hideSubmenu(button);
-                else showSubmenu(button, cmd, true);
+                // Hovering has usually opened it already; a click must not shut
+                // it again. detail is 0 for keyboard activation.
+                showSubmenu(button, cmd, e.detail === 0);
             });
         } else {
             button.addEventListener("mouseenter", () => {
