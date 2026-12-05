@@ -1,4 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
+import { listen } from "@tauri-apps/api/event";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { open, save } from "@tauri-apps/plugin-dialog";
 import { open as openExternalUrl } from "@tauri-apps/plugin-shell";
@@ -24,6 +25,9 @@ import {
 import { notify, notifyError } from "./notify.js";
 import { hydrateIcons } from "./icons.js";
 import { createSettingsPage } from "./settings-page.js";
+import { createCommands } from "./commands.js";
+import { createMenuBar } from "./menus.js";
+import { createPalette } from "./palette.js";
 
 // Translate the static shell right away using the OS locale, so the first
 // paint is already localized. loadSettings() re-applies with the stored
@@ -143,8 +147,11 @@ const GOOGLE_FONTS = [
     { family: "Victor Mono", category: "monospace", weights: "wght@400;500;600" },
 ];
 const loadedFonts = new Set();
+// These three are bundled as local WOFF2 (see src/fonts), so never fetch them.
+const BUNDLED_FONTS = new Set(["Inter", "Merriweather", "JetBrains Mono"]);
 
 function loadGoogleFont(family) {
+    if (!family || BUNDLED_FONTS.has(family)) return;
     const key = family.toLowerCase().replace(/\s+/g, "-");
     if (loadedFonts.has(key)) return;
     loadedFonts.add(key);
@@ -1248,11 +1255,14 @@ document.addEventListener("wheel", (e) => {
 
 // ── Sidebar toggle ──────────────────────────────────────────────────────────
 
-sidebarToggle.addEventListener("click", () => {
+function toggleSidebar() {
     app.classList.toggle("sidebar-hidden");
     const isHidden = app.classList.contains("sidebar-hidden");
     sidebarToggle.title = isHidden ? t("sidebar.show") : t("sidebar.hide");
-});
+    sidebarToggle.setAttribute("aria-pressed", String(!isHidden));
+    menuBar?.refresh();
+}
+sidebarToggle.addEventListener("click", toggleSidebar);
 
 // ── Menus ───────────────────────────────────────────────────────────────────
 
@@ -1335,7 +1345,9 @@ document.addEventListener("click", (e) => {
     }
 });
 document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeAllMenus(true);
+    if (e.key !== "Escape") return;
+    if (menuBar?.isOpen()) { menuBar.close(); return; }
+    closeAllMenus(true);
 });
 
 // ── Settings page ───────────────────────────────────────────────────────────
@@ -1385,33 +1397,28 @@ function buildFontSelect(selectEl, currentFont, category = null) {
 }
 
 function buildShortcutsTable() {
-    const rows = [
-        [t("settings.shortcuts.goToFile"), "Ctrl+P"],
-        [t("settings.shortcuts.commandPalette"), "Ctrl+Shift+P"],
-        [t("file.new"), "Ctrl+N"],
-        [t("folder.open"), "Ctrl+O"],
-        [`${t("action.save")} · ${t("action.saveAs")}`, "Ctrl+S · Ctrl+Shift+S"],
-        [`${t("tabs.close")} · ${t("settings.shortcuts.nextTab")}`, "Ctrl+W · Ctrl+Tab"],
-        [`${t("mode.read")} ↔ ${t("mode.edit")}`, "Ctrl+E"],
-        [t("mode.source"), "Ctrl+/"],
-        [t("sidebar.toggle"), "Ctrl+Shift+L"],
-        [t("filter.placeholder"), "Ctrl+Shift+F"],
-        [`${t("context.rename")} · ${t("dialog.recycle.confirm")}`, "F2 · Del"],
-        [`${t("status.zoomIn")} · ${t("status.zoomOut")} · ${t("status.resetZoom")}`, "Ctrl++ · Ctrl+− · Ctrl+0"],
-        [t("settings.title"), "Ctrl+,"],
-    ];
     const body = $("shortcuts-body");
+    if (!body || !commands) return;
     body.innerHTML = "";
-    for (const [label, shortcut] of rows) {
-        const tr = document.createElement("tr");
-        const td1 = document.createElement("td");
-        td1.textContent = label;
-        const td2 = document.createElement("td");
-        const kbd = document.createElement("kbd");
-        kbd.textContent = shortcut;
-        td2.appendChild(kbd);
-        tr.append(td1, td2);
-        body.appendChild(tr);
+    for (const group of commands.table()) {
+        const h = document.createElement("tr");
+        const th = document.createElement("th");
+        th.colSpan = 2;
+        th.textContent = group.heading;
+        h.appendChild(th);
+        body.appendChild(h);
+        for (const row of group.rows) {
+            if (!row.shortcut) continue;
+            const tr = document.createElement("tr");
+            const td1 = document.createElement("td");
+            td1.textContent = row.label;
+            const td2 = document.createElement("td");
+            const kbd = document.createElement("kbd");
+            kbd.textContent = row.shortcut;
+            td2.appendChild(kbd);
+            tr.append(td1, td2);
+            body.appendChild(tr);
+        }
     }
 }
 
@@ -1443,11 +1450,18 @@ const settingsPage = createSettingsPage({
     applyMarkdownStyle,
     applyLocaleAndReload: () => window.location.reload(),
     rescan: () => rescanCurrentFolder(),
+    onGitignoreChanged: async () => {
+        if (!currentFolder) return;
+        try { await invoke("start_watching", { folderPath: currentFolder, useGitignore: settings.use_gitignore === true }); }
+        catch (error) { console.warn("Failed to restart file watching:", error); }
+    },
     onViewChanged: () => { updateViewControls(); renderFileView(currentFiles); },
     onAutoSaveChanged: () => { updateStatusBar(); },
     onLocaleChanged: () => {
         hydrateIcons();
         buildShortcutsTable();
+        menuBar.refresh();
+        palette.refresh();
         renderFileView(currentFiles);
         renderTabBar();
         updateDocumentChrome();
@@ -1461,6 +1475,113 @@ const settingsPage = createSettingsPage({
         updateDocumentChrome();
         updateStatusBar();
     },
+});
+
+// ── Phase 3 shell: commands, menu bar, palette ──────────────────────────────
+
+function editorCommand(kind) {
+    const tab = getActiveTab();
+    const quill = tab?.quillEditor;
+    if (quill && (kind === "undo" || kind === "redo")) { quill.history[kind](); return; }
+    if (kind === "selectAll") {
+        if (quill) quill.setSelection(0, quill.getLength());
+        else document.execCommand("selectAll");
+        return;
+    }
+    if (quill) {
+        const sel = quill.getSelection();
+        if (!sel) return;
+        const text = quill.getText(sel.index, sel.length);
+        navigator.clipboard?.writeText(text).catch(() => {});
+        if (kind === "cut") quill.deleteText(sel.index, sel.length);
+        return;
+    }
+    document.execCommand(kind);
+}
+
+const commands = createCommands({
+    t,
+    activeTab: getActiveTab,
+    newFile: () => createNewFile(),
+    openFolder,
+    save: saveCurrentFile,
+    saveAs: saveFileAs,
+    revert: () => revertTab(getActiveTab()),
+    closeTab: () => { if (activeTabId !== null) closeTab(activeTabId); },
+    closeFolder,
+    reveal: () => revealPath(getActiveTab()?.path),
+    deleteFile: () => { const file = currentFiles[currentFileIndex]; if (file) deleteFile(file); },
+    openSettings,
+    exit: () => getCurrentWindow().close(),
+    editorCommand,
+    find: () => notify({ kind: "info", title: t("menu.edit.find"), message: t("notify.findUnavailable"), timeout: 4000 }),
+    replace: () => notify({ kind: "info", title: t("menu.edit.replace"), message: t("notify.findUnavailable"), timeout: 4000 }),
+    tabMode: () => (getActiveTab() ? tabMode(getActiveTab()) : null),
+    setMode: (mode) => { const tab = getActiveTab(); if (tab) setTabMode(tab, mode); },
+    sidebarVisible: () => !app.classList.contains("sidebar-hidden"),
+    toggleSidebar,
+    sidebarPane: () => sidebarPane,
+    toggleOutline: () => switchSidebarPane(sidebarPane === "outline" ? "files" : "outline"),
+    showOutline: () => switchSidebarPane("outline"),
+    theme: () => settings.theme,
+    setTheme: (value) => { settings.theme = value; applyTheme(value); persistSettings(); menuBar?.refresh(); },
+    zoom: (delta) => { if (delta === 0) setZoom(DEFAULT_ZOOM); else changeZoom(delta); },
+    rescan: rescanCurrentFolder,
+    palette: (mode) => { menuBar.close(false); palette.open(mode); },
+    cycleTab,
+    shortcutsDialog: showShortcutsDialog,
+    openMarkdownGuide: () => openExternal("https://www.markdownguide.org/basic-syntax/"),
+    reportIssue: () => openExternal("https://github.com/Esuyo/esuyo-markdown/issues"),
+    openGitHub: () => openExternal("https://github.com/Esuyo/esuyo-markdown"),
+    openAbout: () => { openSettings(); location.hash = "#about"; },
+    recentFolders: () => (settings.recent_folders || []).slice(0, 5).map((p) => ({ name: basename(p), path: p })),
+    openFolderByPath,
+    clearRecent: () => { settings.recent_folders = []; persistSettings(); renderRecentFolders(); },
+});
+
+const menuBar = createMenuBar({ t, hydrateIcons, recentFolders: () => (settings.recent_folders || []).slice(0, 5).map((p) => ({ name: basename(p), path: p })), openFolderByPath, clearRecent: () => { settings.recent_folders = []; persistSettings(); renderRecentFolders(); menuBar.refresh(); } }, commands);
+
+const palette = createPalette({
+    t,
+    files: () => currentFiles,
+    commands: () => commands.all().filter((c) => !c.sub && !["file.exit", "edit.find", "edit.replace"].includes(c.id)),
+    runCommand: (id) => commands.run(id),
+    openFile: (index) => selectFile(index),
+    recordOpen: (path) => palette.recordOpen(path),
+    hydrateIcons,
+});
+
+function showShortcutsDialog() {
+    menuBar.close(false);
+    const body = $("shortcuts-dialog-body");
+    body.innerHTML = "";
+    for (const group of commands.table()) {
+        const h = document.createElement("h3");
+        h.textContent = group.heading;
+        body.appendChild(h);
+        const table = document.createElement("table");
+        for (const row of group.rows) {
+            if (!row.shortcut) continue;
+            const tr = document.createElement("tr");
+            const td1 = document.createElement("td");
+            td1.textContent = row.label;
+            const td2 = document.createElement("td");
+            const kbd = document.createElement("kbd");
+            kbd.textContent = row.shortcut;
+            td2.appendChild(kbd);
+            tr.append(td1, td2);
+            table.appendChild(tr);
+        }
+        body.appendChild(table);
+    }
+    $("shortcuts-overlay").classList.remove("hidden");
+    $("shortcuts-close").focus();
+}
+
+$("cmd-center").addEventListener("click", () => { menuBar.close(false); palette.open("files"); });
+$("shortcuts-close").addEventListener("click", () => $("shortcuts-overlay").classList.add("hidden"));
+$("shortcuts-overlay").addEventListener("click", (e) => {
+    if (e.target === $("shortcuts-overlay")) $("shortcuts-overlay").classList.add("hidden");
 });
 
 function openSettings() {
@@ -1583,6 +1704,11 @@ async function openFolderByPath(folderPath) {
         updateFolderSwitch();
         await restoreTabsForFolder();
         if (!getActiveTab()) showWelcomeState();
+        try {
+            await invoke("start_watching", { folderPath, useGitignore: settings.use_gitignore === true });
+        } catch (error) {
+            console.warn("File watching unavailable:", error);
+        }
     } catch (error) {
         showLoading(false);
         console.error("Failed to open folder:", error);
@@ -1602,6 +1728,7 @@ async function closeFolder() {
     updateFolderSwitch();
     renderFileView([]);
     showWelcomeState();
+    try { await invoke("stop_watching"); } catch { /* browser preview */ }
 }
 
 function updateFolderSwitch() {
@@ -2144,11 +2271,15 @@ treeAllDirsItem.addEventListener("click", () => {
     renderFileView(currentFiles);
     persistSettings();
 });
-useGitignoreItem.addEventListener("click", () => {
+useGitignoreItem.addEventListener("click", async () => {
     settings.use_gitignore = settings.use_gitignore === false;
     updateViewControls();
     rescanCurrentFolder();
     persistSettings();
+    if (currentFolder) {
+        try { await invoke("start_watching", { folderPath: currentFolder, useGitignore: settings.use_gitignore }); }
+        catch (error) { console.warn("Failed to restart file watching:", error); }
+    }
 });
 sbTabFiles.addEventListener("click", () => switchSidebarPane("files"));
 sbTabOutline.addEventListener("click", () => switchSidebarPane("outline"));
@@ -2674,6 +2805,128 @@ async function autoSaveDirtyTabs() {
 }
 setInterval(autoSaveDirtyTabs, AUTO_SAVE_INTERVAL_MS);
 
+// ── File watching ───────────────────────────────────────────────────────────
+
+const externalBars = new Map();
+let folderRescanTimer = null;
+let pendingFolderRescan = false;
+
+function sameRoot(folder) {
+    return Boolean(currentFolder) && Boolean(folder) && normalizePath(folder) === normalizePath(currentFolder);
+}
+
+function scheduleFolderRescan() {
+    clearTimeout(folderRescanTimer);
+    folderRescanTimer = setTimeout(async () => {
+        folderRescanTimer = null;
+        if (anyDialogOpen() || !currentFolder) { pendingFolderRescan = true; return; }
+        await rescanCurrentFolder();
+    }, 200);
+}
+
+async function reloadTabFromFile(tab, force = false) {
+    if (!tab || (!force && (tab.dirty || tab.saving))) return;
+    clearTimeout(autoSaveTimers.get(tab.id));
+    autoSaveTimers.delete(tab.id);
+    try {
+        const saved = await invoke("read_file", { filePath: tab.path });
+        if (tab.saving) return;
+        const mode = tabMode(tab);
+        destroyTabEditor(tab);
+        tab.isEditMode = false;
+        tab.isSourceMode = false;
+        tab.pane = null;
+        tab.quillEditor = null;
+        tab.quillMarkdown = null;
+        tab.content = saved;
+        tab.draftMarkdown = null;
+        tab.rawMarkdownContent = "";
+        tab.dirty = false;
+        tab.missing = false;
+        tab.externalChangeAcknowledged = false;
+        if (getActiveTab() === tab) {
+            renderedContent.style.display = "block";
+            editorContainer.classList.add("hidden");
+            editorContainer.style.display = "none";
+            if (mode === "read") renderMarkdown(saved);
+            else await setTabMode(tab, mode);
+        }
+        renderTabBar();
+        updateDocumentChrome();
+        updateStatusBar();
+    } catch (error) {
+        console.error("Failed to reload file:", error);
+    }
+}
+
+function showExternalChangeBar(tab, removed = false) {
+    externalBars.get(tab.id)?.dismiss();
+    const bar = notify({
+        kind: "info",
+        placement: "bar",
+        timeout: 0,
+        title: t("notify.externalChange.title"),
+        message: removed
+            ? t("notify.externalRemoved.message", { file: tab.fileName })
+            : t("notify.externalChange.message", { file: tab.fileName }),
+        actions: [
+            {
+                label: t("notify.externalChange.reload"),
+                kind: "primary",
+                onClick: async () => {
+                    externalBars.delete(tab.id);
+                    const answer = await showDiscardDialog(tab);
+                    if (answer === "discard") await reloadTabFromFile(tab, true);
+                },
+            },
+            {
+                label: t("notify.externalChange.keepMine"),
+                onClick: () => {
+                    tab.externalChangeAcknowledged = true;
+                    externalBars.delete(tab.id);
+                },
+            },
+        ],
+    });
+    externalBars.set(tab.id, bar);
+}
+
+async function onExternalFileChanged(payload) {
+    if (!sameRoot(payload.folder)) return;
+    const tab = getTabByPath(payload.path);
+    if (!tab || tab.saving || tab.externalChangeAcknowledged || anyDialogOpen()) return;
+    if (tab.dirty) showExternalChangeBar(tab);
+    else await reloadTabFromFile(tab);
+}
+
+async function onExternalFileRemoved(payload) {
+    if (!sameRoot(payload.folder)) return;
+    const tab = getTabByPath(payload.path);
+    if (!tab || tab.externalChangeAcknowledged) return;
+    if (tab.dirty) {
+        tab.missing = true;
+        renderTabBar();
+        updateDocumentChrome();
+        updateStatusBar();
+        showExternalChangeBar(tab, true);
+    } else {
+        await closeTab(tab.id);
+    }
+}
+
+async function initFileWatching() {
+    try {
+        await listen("folder-changed", ({ payload }) => {
+            if (!sameRoot(payload.folder)) return;
+            scheduleFolderRescan();
+        });
+        await listen("file-changed", ({ payload }) => onExternalFileChanged(payload));
+        await listen("file-removed", ({ payload }) => onExternalFileRemoved(payload));
+    } catch (error) {
+        console.warn("File watching unavailable (browser preview?):", error);
+    }
+}
+
 // ── Status bar ──────────────────────────────────────────────────────────────
 
 function currentSaveState() {
@@ -2698,6 +2951,7 @@ function updateStatusBar() {
         cursorPos.hidden = true;
         wordCount.hidden = true;
         lineEndings.textContent = "—";
+        maybeFlushRescan();
         return;
     }
     const md = getTabMarkdown(tab);
@@ -2715,6 +2969,13 @@ function updateStatusBar() {
             cursorPos.textContent = t("status.lineCol", { line, col });
         } else cursorPos.hidden = true;
     } else cursorPos.hidden = true;
+    maybeFlushRescan();
+}
+
+function maybeFlushRescan() {
+    if (!pendingFolderRescan || anyDialogOpen() || !currentFolder) return;
+    pendingFolderRescan = false;
+    scheduleFolderRescan();
 }
 
 saveStateEl.addEventListener("click", async () => {
@@ -2753,41 +3014,55 @@ function isTextEntry(target) {
         target.tagName === "SELECT" || target.isContentEditable;
 }
 
+let lastCtrlK = 0;
+const shortcutsInFields = new Set([
+    "file.save", "file.saveAs", "file.closeTab", "go.toFile", "go.commands",
+    "go.nextTab", "go.prevTab", "view.zoomIn", "view.zoomOut", "view.resetZoom",
+]);
+
 document.addEventListener("keydown", (e) => {
+    if (menuBar?.handleKey(e)) return;
+    if (palette.isOpen()) return;
     const modifier = e.ctrlKey || e.metaKey;
     const key = e.key.toLowerCase();
-    const inTextField = isTextEntry(e.target);
 
-    // Shortcuts that work even while typing.
-    if (modifier && key === "s") {
+    if (modifier && !e.shiftKey && key === "k") { e.preventDefault(); lastCtrlK = Date.now(); return; }
+    if (modifier && e.shiftKey && key === "s" && Date.now() - lastCtrlK < 1200) {
+        e.preventDefault(); lastCtrlK = 0; commands.run("help.shortcuts"); return;
+    }
+    if (modifier && e.shiftKey && key === "f") {
+        e.preventDefault(); switchSidebarPane("files"); sidebarFilter.focus(); return;
+    }
+
+    const cmd = commands.match(e);
+    if (!cmd) return;
+    if (isTextEntry(e.target)) {
+        // Let the browser handle editing keys inside Quill / the source editor.
+        if (["edit.undo", "edit.redo", "edit.cut", "edit.copy", "edit.paste", "edit.selectAll"].includes(cmd.id)) return;
+        if (!cmd.always && !shortcutsInFields.has(cmd.id)) return;
+    }
+
+    // Ctrl+E toggles Read ↔ Edit; Ctrl+/ toggles Source.
+    if (cmd.id === "view.read" || cmd.id === "view.edit") {
         e.preventDefault();
-        if (e.shiftKey) saveFileAs(); else saveCurrentFile();
+        const tab = getActiveTab();
+        if (tab) setTabMode(tab, tabMode(tab) === "edit" ? "read" : "edit");
         return;
     }
-    if (modifier && key === "w") { e.preventDefault(); if (activeTabId !== null) closeTab(activeTabId); return; }
-    if (modifier && (e.key === "Tab" || e.key === "PageDown")) { e.preventDefault(); cycleTab(1); return; }
-    if (modifier && e.key === "PageUp") { e.preventDefault(); cycleTab(-1); return; }
-    if (modifier && (e.key === "0" || e.code === "Numpad0")) { e.preventDefault(); setZoom(DEFAULT_ZOOM); return; }
-    if (modifier && (e.key === "+" || e.key === "=" || e.code === "Equal" || e.code === "NumpadAdd")) { e.preventDefault(); changeZoom(1); return; }
-    if (modifier && (e.key === "-" || e.key === "_" || e.code === "Minus" || e.code === "NumpadSubtract")) { e.preventDefault(); changeZoom(-1); return; }
-    if (modifier && key === "o") { e.preventDefault(); openFolder(); return; }
-    if (modifier && key === ",") { e.preventDefault(); openSettings(); return; }
-    if (modifier && key === "e") { e.preventDefault(); setTabMode(getActiveTab(), tabMode(getActiveTab()) === "edit" ? "read" : "edit"); return; }
-    if (modifier && e.key === "/") { e.preventDefault(); setTabMode(getActiveTab(), tabMode(getActiveTab()) === "source" ? "edit" : "source"); return; }
-    if (modifier && e.shiftKey && key === "f") { e.preventDefault(); switchSidebarPane("files"); sidebarFilter.focus(); return; }
-    if (e.key === "F5") { e.preventDefault(); rescanCurrentFolder(); return; }
-
-    // Everything below is blocked while typing in a field.
-    if (inTextField) return;
-    if (modifier && key === "n") { e.preventDefault(); createNewFile(); }
-    if (modifier && key === "p") {
+    if (cmd.id === "view.source") {
         e.preventDefault();
-        notify({ kind: "info", title: t("settings.shortcuts.goToFile"), message: filterQuery || t("filter.placeholder"), timeout: 3000 });
+        const tab = getActiveTab();
+        if (tab) setTabMode(tab, tabMode(tab) === "source" ? "edit" : "source");
+        return;
     }
+    e.preventDefault();
+    commands.run(cmd.id, cmd.id === "file.save");
 });
 
 document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
+    if (palette.isOpen()) { palette.close(); return; }
+    if (!$("shortcuts-overlay").classList.contains("hidden")) { $("shortcuts-overlay").classList.add("hidden"); return; }
     if (settingsPage.handleEscape()) return;
     if (!confirmOverlay.classList.contains("hidden")) { confirmOverlay.classList.add("hidden"); return; }
 });
@@ -2821,8 +3096,12 @@ async function setupWindowCloseHandler() {
 
 // ── Init ────────────────────────────────────────────────────────────────────
 
+window.addEventListener("blur", () => document.body.classList.add("window-inactive"));
+window.addEventListener("focus", () => document.body.classList.remove("window-inactive"));
+
 loadSettings();
 updateFolderSwitch();
 setupWindowCloseHandler();
+initFileWatching();
 
 import "highlight.js/styles/atom-one-dark.css";

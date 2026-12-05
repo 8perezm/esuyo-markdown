@@ -2,8 +2,14 @@ use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet};
 use std::fs;
 use std::path::{Path, PathBuf};
-use tauri::Manager;
+use tauri::{Manager, State};
 use walkdir::WalkDir;
+
+mod watcher;
+pub use watcher::{start_watching, stop_watching};
+use watcher::{
+    forget_path, remember_content, remember_file, remember_removed, SelfWrites, Watchers,
+};
 
 #[derive(Debug, Serialize, Deserialize)]
 pub struct MarkdownFile {
@@ -150,13 +156,13 @@ fn default_markdown_heading_style() -> String {
 
 /// Forward slashes are used for all paths handed to the frontend so they can
 /// be compared with markdown link targets regardless of the host OS.
-fn normalize_forward_slashes(path: &str) -> String {
+pub(crate) fn normalize_forward_slashes(path: &str) -> String {
     path.replace('\\', "/")
 }
 
 // ── Built-in ignore list ────────────────────────────────────────────────────
 
-const BUILTIN_IGNORE_DIRS: &[&str] = &[
+pub(crate) const BUILTIN_IGNORE_DIRS: &[&str] = &[
     "node_modules", ".git", ".svn", ".hg", "dist", "build", "out", "target",
     ".next", ".nuxt", ".svelte-kit", ".cache", ".parcel-cache", ".turbo",
     ".vercel", ".netlify", "coverage", ".vscode", ".idea", "__pycache__",
@@ -247,7 +253,7 @@ fn save_settings(app: tauri::AppHandle, settings: AppSettings) -> Result<(), Str
 }
 
 /// Loads .gitignore patterns from the folder root, if present.
-fn load_gitignore(root: &Path) -> Vec<String> {
+pub(crate) fn load_gitignore(root: &Path) -> Vec<String> {
     let gi = root.join(".gitignore");
     if !gi.exists() {
         return Vec::new();
@@ -301,6 +307,23 @@ fn is_ignored(rel: &str, name: &str, patterns: &[String]) -> bool {
     false
 }
 
+/// Returns true when a directory path is excluded by the built-in ignore
+/// list or the loaded `.gitignore` patterns. Shared by the scanner and the
+/// file watcher so both agree on what exists.
+pub(crate) fn is_ignored_dir(
+    path: &Path,
+    root: &Path,
+    use_gitignore: bool,
+    ignore_patterns: &[String],
+) -> bool {
+    if !use_gitignore {
+        return false;
+    }
+    let name = path.file_name().unwrap_or_default().to_string_lossy();
+    let rel = path.strip_prefix(root).unwrap_or(path).to_string_lossy();
+    is_ignored(&rel, &name, ignore_patterns)
+}
+
 /// Shared entry filter. Both the file scan and the directory scan use this
 /// so the flat list and the tree view always agree on what exists.
 fn should_visit(
@@ -315,13 +338,7 @@ fn should_visit(
     if !entry.file_type().is_dir() {
         return true;
     }
-    let name = entry.file_name().to_string_lossy();
-    let rel = entry
-        .path()
-        .strip_prefix(root)
-        .unwrap_or(entry.path())
-        .to_string_lossy();
-    !is_ignored(&rel, &name, ignore_patterns)
+    !is_ignored_dir(entry.path(), root, use_gitignore, ignore_patterns)
 }
 
 /// Recursively scans a directory for markdown (.md) files.
@@ -436,25 +453,34 @@ fn read_file(file_path: &str) -> Result<String, String> {
 
 /// Writes content to a file at the given absolute path.
 #[tauri::command]
-fn write_file(file_path: &str, content: &str) -> Result<(), String> {
+fn write_file(
+    file_path: &str,
+    content: &str,
+    writes: State<'_, SelfWrites>,
+) -> Result<(), String> {
     let path = Path::new(file_path);
-    fs::write(path, content).map_err(|e| format!("Failed to write file: {}", e))
+    fs::write(path, content).map_err(|e| format!("Failed to write file: {}", e))?;
+    // The watcher will see this write; remember the exact bytes so it stays
+    // silent instead of reporting the file as changed on disk.
+    remember_content(path, content, &writes);
+    Ok(())
 }
 
 /// Moves a file to the OS Recycle Bin / Trash.
 #[tauri::command]
-fn delete_file(file_path: &str) -> Result<(), String> {
+fn delete_file(file_path: &str, writes: State<'_, SelfWrites>) -> Result<(), String> {
     let path = Path::new(file_path);
     if !path.exists() || !path.is_file() {
         return Err(format!("File not found: {}", file_path));
     }
     trash::delete(path).map_err(|e| format!("Failed to move file to trash: {}", e))?;
+    remember_removed(path, &writes);
     Ok(())
 }
 
 /// Renames (or moves) a file from one absolute path to another.
 #[tauri::command]
-fn rename_file(from: &str, to: &str) -> Result<(), String> {
+fn rename_file(from: &str, to: &str, writes: State<'_, SelfWrites>) -> Result<(), String> {
     let from = from.trim();
     let to = to.trim();
     if from.is_empty() || to.is_empty() {
@@ -478,13 +504,18 @@ fn rename_file(from: &str, to: &str) -> Result<(), String> {
     if destination.exists() {
         return Err(format!("A file or folder already exists at: {}", to));
     }
-    fs::rename(source, destination).map_err(|e| format!("Failed to rename file: {}", e))
+    fs::rename(source, destination).map_err(|e| format!("Failed to rename file: {}", e))?;
+    // Silence both the removal of the old path and the creation of the new one.
+    forget_path(source, &writes);
+    remember_removed(source, &writes);
+    remember_file(destination, &writes);
+    Ok(())
 }
 
 /// Copies a file next to itself as "name copy.md", "name copy 2.md", etc.,
 /// keeping the original extension. Returns the new absolute path.
 #[tauri::command]
-fn duplicate_file(path: &str) -> Result<String, String> {
+fn duplicate_file(path: &str, writes: State<'_, SelfWrites>) -> Result<String, String> {
     let path = path.trim();
     if path.is_empty() {
         return Err("A file path is required".into());
@@ -533,6 +564,7 @@ fn duplicate_file(path: &str) -> Result<String, String> {
         number += 1;
     }
     fs::copy(&source, &candidate).map_err(|e| format!("Failed to duplicate file: {}", e))?;
+    remember_file(&candidate, &writes);
     Ok(normalize_forward_slashes(&candidate.to_string_lossy()))
 }
 
@@ -591,7 +623,10 @@ fn reveal_in_explorer(path: &str) -> Result<(), String> {
 /// file name) and restores it to that location.
 #[tauri::command]
 #[cfg(any(target_os = "windows", target_os = "linux"))]
-fn restore_from_trash(original_path: &str) -> Result<(), String> {
+fn restore_from_trash(
+    original_path: &str,
+    writes: State<'_, SelfWrites>,
+) -> Result<(), String> {
     let target = original_path.trim();
     if target.is_empty() {
         return Err("An original file path is required".into());
@@ -632,12 +667,17 @@ fn restore_from_trash(original_path: &str) -> Result<(), String> {
     }
 
     trash::os_limited::restore_all(matches)
-        .map_err(|e| format!("Failed to restore file from the Recycle Bin: {}", e))
+        .map_err(|e| format!("Failed to restore file from the Recycle Bin: {}", e))?;
+    remember_file(Path::new(&normalized_target), &writes);
+    Ok(())
 }
 
 #[tauri::command]
 #[cfg(not(any(target_os = "windows", target_os = "linux")))]
-fn restore_from_trash(original_path: &str) -> Result<(), String> {
+fn restore_from_trash(
+    original_path: &str,
+    _writes: State<'_, SelfWrites>,
+) -> Result<(), String> {
     let _ = original_path;
     Err("Restoring from the Recycle Bin is not supported on this platform".into())
 }
@@ -675,6 +715,8 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_shell::init())
+        .manage(Watchers::default())
+        .manage(SelfWrites::default())
         .invoke_handler(tauri::generate_handler![
             pick_folder,
             scan_md_files,
@@ -689,7 +731,9 @@ pub fn run() {
             pick_save_file,
             get_settings,
             save_settings,
-            get_app_version
+            get_app_version,
+            start_watching,
+            stop_watching
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

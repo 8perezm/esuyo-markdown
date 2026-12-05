@@ -11,6 +11,23 @@
 
 <body>
     <div id="app">
+        <header id="menu-bar-row" class="menu-bar-row">
+            <span class="app-icon" aria-hidden="true">MD</span>
+            <button id="sidebar-toggle" class="icon-btn" data-i18n-title="sidebar.toggle"
+                data-i18n-aria-label="sidebar.toggle" title="Toggle sidebar" aria-label="Toggle sidebar"
+                aria-pressed="true">
+                <span data-icon="sidebar"></span>
+            </button>
+            <nav id="menu-bar" class="menubar" role="menubar" data-i18n-aria-label="menuBar.ariaLabel"
+                aria-label="Main menu"></nav>
+            <button id="cmd-center" class="cmd-center" data-i18n-title="titlebar.searchTitle"
+                title="Go to file or run a command (Ctrl+P)">
+                <span data-icon="search"></span>
+                <span class="ph" data-i18n="titlebar.search">Search files and commands</span>
+                <kbd>Ctrl+P</kbd>
+            </button>
+        </header>
+        <div id="workspace">
         <aside id="sidebar">
             <div id="sidebar-header">
                 <div class="sb-head">
@@ -112,10 +129,6 @@
                 <div id="outline-list" class="outline-list hidden"></div>
             </div>
         </aside>
-        <button id="sidebar-toggle" class="sidebar-toggle" data-i18n-title="sidebar.toggle"
-            data-i18n-aria-label="sidebar.toggle" title="Toggle sidebar" aria-label="Toggle sidebar">
-            <span data-icon="plus"></span>
-        </button>
         <main id="content">
             <div id="tab-bar" class="hidden" role="tablist" data-i18n-aria-label="tabs.ariaLabel"
                 aria-label="Open files"></div>
@@ -741,6 +754,7 @@
                 </div>
             </div>
         </main>
+        </div>
     </div>
 
     <footer id="status-bar">
@@ -840,6 +854,27 @@
             <span data-icon="reveal"></span>
             <span data-i18n="context.reveal">Reveal in File Explorer</span>
         </button>
+    </div>
+
+    <div id="palette-overlay" class="palette-scrim hidden">
+        <div class="palette" role="dialog" aria-modal="true" data-i18n-aria-label="palette.title"
+            aria-label="Command palette">
+            <input id="palette-input" class="palette-input" type="text" autocomplete="off" spellcheck="false"
+                data-i18n-placeholder="palette.filesPlaceholder" placeholder="Type a file name, or &gt; for commands" />
+            <div id="palette-results" class="palette-results" role="listbox"></div>
+            <div id="palette-hint" class="palette-foot"></div>
+        </div>
+    </div>
+
+    <div id="shortcuts-overlay" class="confirm-overlay hidden">
+        <div class="confirm-card shortcuts-card" role="dialog" aria-modal="true"
+            data-i18n-aria-label="menu.help.shortcuts" aria-label="Keyboard shortcuts">
+            <h2 data-i18n="menu.help.shortcuts">Keyboard shortcuts</h2>
+            <div id="shortcuts-dialog-body" class="shortcuts-dialog-body"></div>
+            <div class="confirm-actions">
+                <button type="button" id="shortcuts-close" class="btn btn-primary" data-i18n="action.close">Close</button>
+            </div>
+        </div>
     </div>
 
     <script type="module" src="/src/main.js"></script>

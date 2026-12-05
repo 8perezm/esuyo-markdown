@@ -9,8 +9,8 @@ Purpose: tech stack, process model, and request/data flow for Esuyo Markdown.
 - **Markdown read path:** `marked@18` + `marked-highlight@2` + `highlight.js@11` (`package.json:14-17`, `src/main.js:3-5`, `src/main.js:22-30`).
 - **WYSIWYG edit path:** `quill@2` + `quill-table-better@1` + `quilljs-markdown@1` (`package.json:18-20`, `src/main.js:6-18`).
 - **HTML → Markdown save path:** `turndown@7` + `turndown-plugin-gfm@1` with GFM tables (`src/main.js:12-13`, `src/main.js:1081-1092`).
-- **Backend crates:** `walkdir` (recursive scan), `trash` (Recycle Bin delete/restore), `serde`/`serde_json` (settings) — `src-tauri/Cargo.toml`.
-- **Frontend helpers:** `src/notify.js` (info bar/toast), `src/icons.js` (inline SVG helper), `src/settings-page.js` (full-page settings controller).
+- **Backend crates:** `walkdir` (recursive scan), `trash` (Recycle Bin delete/restore), `serde`/`serde_json` (settings), `notify` + `notify-debouncer-full` (filesystem watching) — `src-tauri/Cargo.toml`.
+- **Frontend helpers:** `src/notify.js` (info bar/toast), `src/icons.js` (inline SVG helper), `src/settings-page.js` (full-page settings controller), `src/commands.js` (command registry), `src/menus.js` (native-style menu bar), `src/palette.js` (quick open / command palette).
 - **Native dialogs:** `tauri-plugin-dialog@2` (`src-tauri/Cargo.toml:17`, `package.json:13`).
 
 ## Process model
@@ -21,6 +21,8 @@ Purpose: tech stack, process model, and request/data flow for Esuyo Markdown.
 |  index.html +       | <-------------------------- |  src-tauri/src/  |
 |  src/main.js,       |   JSON results / errors    |  lib.rs + main.rs|
 |  settings-page.js   |                            |                  |
+|  commands.js        | <-------------------------- |  watcher.rs      |
+|  menus.js / palette |   Tauri events (fs changes)|                  |
 +---------------------+                            +------------------+
         |                                                    |
         | Local fonts (src/fonts/)                           | OS filesystem
@@ -30,7 +32,7 @@ Purpose: tech stack, process model, and request/data flow for Esuyo Markdown.
 
 - Dev: Vite serves on `http://localhost:1420` (`vite.config.js:24`, `src-tauri/tauri.conf.json:8`) and the Tauri window points at `devUrl`.
 - Prod: `npm run build` outputs `dist/`, which is compiled into the binary and served locally — no dev server.
-- Security: `app.security.csp` is `null` (`src-tauri/tauri.conf.json:23-25`); capabilities are allow-listed in `src-tauri/capabilities/default.json:8-13` (`core:default`, `dialog:allow-open`, `dialog:allow-save`, `dialog:default`).
+- Security: `app.security.csp` is `null` (`src-tauri/tauri.conf.json:23-25`); capabilities are allow-listed in `src-tauri/capabilities/default.json:8-13` (`core:default`, `dialog:allow-open`, `dialog:allow-save`, `dialog:default`). `core:default` already allows listening to local Tauri events, so filesystem-watching events need no new capability.
 
 ## Request / data flow
 
@@ -83,6 +85,20 @@ Files open in **Read** mode by default (`open_in_mode` setting). The per-tab mod
 - Frontend defaults when fields are missing: `Inter` / `Merriweather` / `JetBrains Mono`, sizes `16 / 26 / 14` (`src/settings-page.js`). Default theme for fresh installs is `"system"`, resolved with `prefers-color-scheme`; legacy `"light"`/`"dark"` values are unchanged.
 - Settings are edited in a full page (`src/settings-page.js`) reached from the `···` menu or `Ctrl+,`, with hash sections, a find box, an Esc/back return, and no Save button. Language changes apply live; fonts are bundled by default and user-picked Google Fonts fail quietly offline.
 
+### 6. Commands, menus and palette
+
+- `src/commands.js` is the single registry for every app action. Each command has an id, an i18n label key, an optional shortcut, optional `when`/`checked`/`radio` state, and a `run()` action. The menu bar, quick palette, keyboard dispatcher and the shortcuts table all read this one list, so they cannot drift apart.
+- The menu bar is a 32 px row below the native title bar (`#menu-bar-row` in `index.html`). **File · Edit · View · Help** open with click, `Alt+F/E/V/H` or ↑/↓/←/→ from the focused button; submenus (Open recent, Theme, Zoom) open on hover or →. The native title bar is retained intentionally: Windows 11 Snap Layouts need third-party native plugins, which are out of scope. The fallback row dims on window blur via `body.window-inactive`.
+- `Ctrl+P` opens files-only quick open, `Ctrl+Shift+P` (or typing `>` in the palette) opens the full command palette. Matching is a case-insensitive subsequence score with recency boost and `<mark>` highlighting; ↑/↓ navigate, Enter runs/opens, Esc closes. The centre "Search files and commands" button in the menu row opens the same palette.
+- `Ctrl+K Ctrl+S` opens the keyboard-shortcuts dialog; `Ctrl+0` always resets zoom, `Ctrl+1/2/3` and heading commands come from the registry. Global shortcuts ignore text fields except Save, Save As, Close tab, Go to file/commands, tab switching, zoom and settings.
+
+### 7. Filesystem watching
+
+- On folder open, frontend calls `start_watching({ folderPath, useGitignore })`; on close it calls `stop_watching()`. Toggling `.gitignore` in the sidebar or settings restarts the watcher.
+- `src-tauri/src/watcher.rs` debounces `notify` events (400 ms / 100 ms tick), walks recursively, and applies the same `is_ignored_dir` rules as the scanner. It emits three local events: `folder-changed` (structure changed, frontend rescans), `file-changed` (Markdown content changed) and `file-removed` (Markdown file disappeared).
+- Changes made by the app itself (write/delete/rename/duplicate/restore) are recorded by content hash and suppressed for 5 s so saving a file does not trigger a false "changed outside Esuyo" notice.
+- The frontend reloads clean tabs automatically; dirty tabs get a non-blocking info bar with **Reload** (after a discard confirmation) / **Keep mine**. Rescans are deferred while a dialog is open and flushed when it closes.
+
 ## Key modules
 
 | Area | File | Role |
@@ -90,11 +106,15 @@ Files open in **Read** mode by default (`open_in_mode` setting). The per-tab mod
 | App entry | `index.html` | Loads `/src/main.js` as module; defines sidebar, viewer, editor tabs, settings page, status bar, dialogs |
 | Frontend logic | `src/main.js` | Folder open/scan, render, mode switch, Quill setup, Turndown save, tabs, file ops, keyboard nav |
 | Settings page | `src/settings-page.js` | Full-page settings controller: sections, routing, find, immediate persistence |
+| Commands | `src/commands.js` | Single registry for menu items, palette entries, shortcuts and state checks |
+| Menu bar | `src/menus.js` | Native-style File/Edit/View/Help menus with submenus and keyboard navigation |
+| Palette | `src/palette.js` | Quick open (files) and command palette with fuzzy matching |
 | Notifications | `src/notify.js` | Inline info bar + toast (with optional Undo action), replaces `alert()` |
 | Icons | `src/icons.js` | Inline SVG icon hydration from `data-icon` attributes |
 | App chrome | `src/style.css` | Sidebar, layout, tabs, status bar, menus, settings, dialogs |
 | Markdown presentation | `src/markdown-theme.css` | User-facing rendered Markdown typography (separate from app chrome) |
-| Rust commands | `src-tauri/src/lib.rs` | `invoke_handler` registers all 12 commands |
+| Rust backend | `src-tauri/src/lib.rs` | Settings, scan/ignore logic and 12 `invoke` commands (`generate_handler!`) |
+| File watcher | `src-tauri/src/watcher.rs` | `start_watching` / `stop_watching`, debounced events, self-write suppression, 2 additional commands |
 | Rust entry | `src-tauri/src/main.rs:4-6` | Calls `esuyo_markdown_lib::run()`; hides console on Windows release |
 | Dev server | `vite.config.js` | Port `1420` strict, HMR `1421` on mobile, ignores `src-tauri/**`, pre-bundles Quill/marked/turndown |
 | Bundle config | `src-tauri/tauri.conf.json` | `productName`, `identifier com.esuyo.markdown`, window `1200×800`, `targets: all` |

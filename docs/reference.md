@@ -2,7 +2,7 @@
 
 Purpose: exact IPC contracts between `src/main.js` and `src-tauri/src/lib.rs`.
 
-All commands are registered in `src-tauri/src/lib.rs` in `generate_handler!` (12 commands). Errors are returned as `Result<_, String>` and surface as rejected `invoke()` promises in JS.
+All commands are registered in `src-tauri/src/lib.rs` in `generate_handler!` (12 commands in `lib.rs` + 2 file-watching commands in `src-tauri/src/watcher.rs` = 14 total). Errors are returned as `Result<_, String>` and surface as rejected `invoke()` promises in JS.
 
 ## Commands
 
@@ -66,6 +66,26 @@ Returns persisted settings, or `{ theme: "system", …defaults }` when `settings
 
 Normalizes (`\` → `/`), dedupes, caps `recent_folders` at 10, then pretty-writes `settings.json` (`src-tauri/src/lib.rs:101-115`).
 
+### `start_watching(folder_path: string, use_gitignore: boolean) → void`
+
+Starts (or replaces) the recursive file watcher for the open folder (`src-tauri/src/watcher.rs`). Events are debounced (400 ms / 100 ms tick) and filtered with the same ignore rules as `scan_md_files`. Called by the frontend when a folder opens and whenever `.gitignore` is toggled.
+
+### `stop_watching() → void`
+
+Stops the active watcher. Called when the folder is closed.
+
+## Events (Rust → webview)
+
+Local Tauri events need no extra capability (`core:default` includes event listen/emit). All paths are normalized to forward slashes.
+
+| Event | Payload | Frontend reaction |
+|-------|---------|-------------------|
+| `folder-changed` | `{ folder }` | Debounced folder rescan (deferred while a dialog is open) |
+| `file-changed` | `{ folder, path, relative_path }` | Reload a clean tab; dirty tabs get a Reload / Keep mine info bar |
+| `file-removed` | `{ folder, path, relative_path }` | Close a clean tab; mark a dirty tab missing and show the same info bar |
+
+Writes, deletes, renames, duplicates and trash restores made by the app register a content hash in `SelfWrites` and are suppressed for 5 s, so saving does not produce a false external-change notice.
+
 ## Settings schema (`AppSettings`, `src-tauri/src/lib.rs:16-40`)
 
 | Field | Type | Notes |
@@ -115,6 +135,15 @@ Every field added since the original release uses a `#[serde(default)]` or `defa
 | `Ctrl/⌘ + /` | Toggle Source | Outside text fields |
 | `Ctrl/⌘ + Shift + L` | Toggle sidebar | Always |
 | `Ctrl/⌘ + Shift + F` | Focus file filter | Always |
+| `Ctrl/⌘ + P` | Quick open (files) palette | Always, including while typing |
+| `Ctrl/⌘ + Shift + P` | Command palette | Always, including while typing |
+| `>` in the palette | Switch from files to commands | Palette focused |
+| `Ctrl+K Ctrl+S` | Keyboard shortcuts dialog | Always |
+| `Alt + F/E/V/H` | Open File / Edit / View / Help menu | Always |
+| `Alt` alone / arrow keys | Focus / navigate the menu bar and open menus | Menu bar focused |
+| `Ctrl/⌘ + Z` / `Ctrl/⌘ + Y` | Undo / Redo | Native in text fields, registry in Read mode |
+| `Ctrl/⌘ + X/C/V/A` | Cut / Copy / Paste / Select all | Native in text fields |
+| `Del` | Move active file to Recycle Bin | Outside text fields |
 | `F5` | Rescan the current folder | Always |
 | `Ctrl/⌘ + ,` | Open Settings | Always |
 | `Ctrl/⌘ + +` (or `=`) | Zoom in one step | Always |
@@ -125,10 +154,10 @@ Every field added since the original release uses a `#[serde(default)]` or `defa
 
 Zoom is applied by scaling `--md-font-size`, `--md-heading-base-size` and `--md-code-font-size` on `:root`, so it affects both the rendered Markdown view and the WYSIWYG/source editors. It also scales the reading column, whose base width comes from the `page_width` setting (640 / 800 / 1040 px or unlimited), capped at `100%` of the available window width. The `100%` indicator in the status bar is clickable to reset.
 
-Global shortcuts ignore text fields, `<select>`s and `contenteditable` regions except `Ctrl+S`, `Ctrl+W`, `Ctrl+P`, `Ctrl+Shift+P`, `Ctrl+Tab` and zoom. Arrow keys are never intercepted so they scroll the document and work normally in fields. The ⋯ menu and folder context menu are focusable `role="menuitem"` buttons with ↑/↓/Home/End/Esc navigation and focus returned to the invoker. Middle-clicking a tab also closes it.
+Global shortcuts ignore text fields, `<select>`s and `contenteditable` regions except `Ctrl+S`, `Ctrl+Shift+S`, `Ctrl+W`, `Ctrl+P`, `Ctrl+Shift+P`, `Ctrl+Tab`/`Ctrl+PageDown`, zoom and Settings (`Ctrl+,`). Editing keys (Undo/Redo/Cut/Copy/Paste/Select all) are left to the browser inside Quill and the source editor. Arrow keys are never intercepted globally so they scroll the document and work normally in fields. The menu bar, ⋯ menu and folder context menu are focusable `role="menuitem"` buttons with ↑/↓/Home/End/Esc navigation and focus returned to the invoker. Middle-clicking a tab also closes it. `Esc` closes the palette, shortcuts dialog, Settings or a menu before other overlays.
 
 Errors no longer use `alert()`: `src/notify.js` shows an inline info bar or a toast, with the raw error behind a "Details" disclosure. Deleting a file moves it to the Recycle Bin immediately and offers **Undo** in a toast for about 8 s; the unsaved-changes dialog uses question titles with verb buttons in Windows order, and **Revert** (with its own confirmation) is the only way to discard edits without closing a tab. Modes are per tab; going back to Read keeps unsaved drafts. The status bar shows save state, auto-save, Ln/Col (Source only), word count, detected line endings, UTF-8 and zoom. The three default fonts (Inter, Merriweather, JetBrains Mono) are bundled under `src/fonts/` with their OFL licences; no Google Fonts request happens at startup.
 
 ## Capabilities (`src-tauri/capabilities/default.json`)
 
-Window `main` is granted `core:default`, `core:window:allow-destroy` (required so the close-requested handler can quit after resolving unsaved tabs), `dialog:allow-open`, `dialog:allow-save`, `dialog:default`. No other plugins (shell, http, fs-extra) are enabled — file access goes only through the 12 commands above. `reveal_in_explorer` uses the OS `Command` API directly rather than a shell plugin.
+Window `main` is granted `core:default`, `core:window:allow-destroy` (required so the close-requested handler can quit after resolving unsaved tabs), `dialog:allow-open`, `dialog:allow-save`, `dialog:default`. No other plugins (shell, http, fs-extra) are enabled — file access goes only through the 14 commands above. `core:default` also covers listening for the local watcher events. `reveal_in_explorer` uses the OS `Command` API directly rather than a shell plugin.

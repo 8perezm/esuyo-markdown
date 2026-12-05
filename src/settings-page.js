@@ -270,6 +270,7 @@ export function createSettingsPage(ctx) {
         ctx.settings().use_gitignore = e.target.checked;
         setSwitchState("gitignore-state", e.target.checked);
         ctx.rescan();
+        ctx.onGitignoreChanged?.();
         ctx.persist();
     });
     $("tree-all-dirs-checkbox").addEventListener("change", (e) => {
