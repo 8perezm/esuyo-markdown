@@ -45,6 +45,7 @@ esuyo-markdown/
 ├── images/
 │   ├── normal-view.png / dark-mode.png / editing-mode.png
 │   ├── raw-source-editing.png / welcome.png / settings.png
+├── store-assets/               # Microsoft Store images; scripts/capture.mjs regenerates them
 ├── scripts/
 │   └── build-msix.ps1          # Stages exe + logos, expands manifest, packs unsigned .msix
 ├── test/

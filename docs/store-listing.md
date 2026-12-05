@@ -1,47 +1,77 @@
 # Microsoft Store Listing
 
-Source of truth for the Microsoft Store listing copy. Keep this in sync with the
-product name and feature set before each submission.
+Listing copy for the Microsoft Store, matching version **0.1.19**. Keep it in sync with the
+features and the images in `store-assets/upload/` before each submission, and submit it
+together with a package of that version or newer.
 
-- App name (must match Partner Center exactly): **Esuyo Markdown**
+- Store title: **Markdown Editor & Reader Esuyo** (see
+  [`microsoft-store-listing.md`](microsoft-store-listing.md))
+- App name, as installed: **Esuyo Markdown**
 - Product ID: `9NFR3W513LVR`
-- Short description limit: 256 characters
+- Short description limit: 256 characters here (the Store shows the first 270)
 - Full description limit: 4000 characters
+
+The scripted CSV upload does not read this file. It reads
+`scripts/store/listing/listings.json` and `translations.json`.
 
 ## Short description
 
 ```
-Read and edit Markdown files from any folder. Tree or flat browse, tabs, rich text and source editing, syntax highlighting, light/dark themes. Private and offline — no account or telemetry.
+Offline Markdown editor and reader for your folders. Tree and tabs, quick open, outline, rich text and source editing, find and replace, auto-save, light and dark themes. No account or telemetry.
 ```
 
 ## Full description
 
 ```
-Esuyo Markdown is a fast, private desktop reader and editor for your Markdown files. Point it at any folder and browse every .md and .markdown file inside — as a flat list or a collapsible folder tree — then read with clean, syntax-highlighted formatting or edit in rich text and raw source, saving straight back to disk.
+Esuyo Markdown is a fast, offline Markdown editor and reader for the files on your PC. Open any folder, browse every .md and .markdown file inside, read it with clean formatting, and edit it in rich text or raw source, saving straight back to disk.
 
-Everything stays on your device. No account, no cloud sync, no telemetry, no ads — the only network use is optional Google Fonts loading.
+Your files stay with you. There is no account, cloud sync, telemetry or advertising. The app goes online only for a Google Font you choose in Settings, or for web images that your documents link to.
 
-Built for docs, notes, and repos:
-• Recursive browsing with .gitignore support and a built-in skip list for node_modules, .git, and friends
-• Flat file list or collapsible folder tree
-• Clean reading view with syntax-highlighted code blocks and GFM tables
-• Tabs with independent drafts — switch freely, and your open tabs are restored per folder
-• Rich-text (WYSIWYG) editing plus a raw Markdown source mode
-• New File, Save As, and safe delete to the Recycle Bin
-• Light and dark themes, customizable body/heading/code fonts and sizes, plus quick zoom
-• Keyboard-first: ↑/↓ to move between files, Ctrl+N/S/W for new/save/close, Ctrl+Tab to switch tabs, Ctrl+ +/-/0 or Ctrl+wheel to zoom
-• Recent folders and settings that persist locally between sessions
+FIND YOUR FILES
+• Folder tree or flat file list, with a filter box
+• Quick open (Ctrl+P) and a command palette (Ctrl+Shift+P)
+• Outline of the headings in the current document
+• Respects .gitignore and skips folders such as node_modules and .git
+• Recent folders, with your open tabs restored for each one
 
-Open source and offline by design.
+READ
+• Clean reading view with tables, task lists and syntax-highlighted code
+• Light theme, dark theme, or follow Windows
+• Adjustable page width, fonts and zoom
+• Find text in the document, or print it
+
+WRITE
+• Switch between Read, Edit (rich text with a formatting bar) and Source (plain Markdown)
+• Edit mode rewrites only the parts you change, and asks before saving if it cannot keep their formatting
+• Find and replace
+• Save when you choose, or let auto-save do it
+• Create, rename, duplicate and Save As
+• Delete to the Recycle Bin, with Undo
+• Asks before unsaved changes are lost
+• Notices changes made by other apps, and lets you choose what to keep if you have unsaved edits
+
+AT HOME ON WINDOWS
+• Menus built into the title bar, with Snap Layouts on Windows 11
+• Right-click menus and keyboard shortcuts, all listed under Help
+• Interface available in more than 70 languages
+
+Made for notes, documentation, wikis and code repositories. Open source under the AGPL-3.0 licence.
 ```
 
-## Notes on accuracy (why the old copy was revised)
+## Accuracy notes
 
-- Brand is **Esuyo Markdown** (with a space), per `tauri.conf.json` `productName` and the `DisplayName` in `src-tauri/msix/AppxManifest.template.xml`. Partner Center requires an exact match.
-- It is both a reader and an editor; calling it only a "reader" undersells the main feature.
-- Browsing supports both a flat list and a collapsible tree (not just a tree), and matches `.markdown` as well as `.md` (`docs/reference.md`).
-- The app is cross-platform (Windows, macOS, Linux), though this listing is for the Windows Store build. The MSIX ships `WebView2Loader.dll` beside the exe; it relies on the system WebView2 Evergreen Runtime (built into Windows 11, common on Windows 10) rather than downloading one (`docs/build-and-deployment.md`, `src-tauri/msix/README.md`).
-- Tabs, per-tab drafts, per-folder tab restoration, and file management (New File incl. folder context menu, Save As, reload) were omitted from the old copy (`README.md`, `docs/reference.md`).
-- Keyboard shortcuts and zoom are documented in `docs/reference.md`.
-- Privacy claim verified: no accounts, telemetry, or analytics; the only network request is optional Google Fonts loading (`README.md`, `PRIVACY.md`).
-- "Open source" is accurate: AGPL-3.0 (`README.md`, `LICENSE`). Drop the word if the Store listing should not emphasize licensing.
+Check these when features change.
+
+- **Name:** the Store title leads with what the app does; the description, the images and the
+  installed app use **Esuyo Markdown**.
+- **Network:** the default fonts are bundled. Google Fonts are requested only for a font picked
+  in Settings (`PRIVACY.md`). Documents that link to images on the web load them when shown, so
+  do not claim that fonts are the only network use.
+- **Editing:** Edit mode cannot represent all Markdown. Do not promise a lossless rich-text
+  editor.
+- **Keyboard:** ↑/↓ move within the file tree or list. They no longer switch files from the
+  document.
+- **Windows features:** Snap Layouts applies to the custom title bar on Windows 11. macOS and
+  Linux keep their native title bar, and this listing is for the Windows build.
+- **Languages:** 75 dictionaries in `src/i18n/`, including regional variants.
+- **Open source:** AGPL-3.0 (`LICENSE`).

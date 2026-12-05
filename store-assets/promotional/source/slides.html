@@ -52,7 +52,7 @@
   }
   .shot img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
   .shot-label {
-    position: absolute; bottom: 18px; left: 20px;
+    position: absolute; top: calc(100% + 28px); left: 0;
     padding: 8px 15px; border-radius: 8px; font-size: 15px; font-weight: 700;
     letter-spacing: 1.6px; text-transform: uppercase;
     background: rgba(6,10,26,.78); border: 1px solid rgba(255,255,255,.18);
@@ -80,10 +80,12 @@
 
   /* Slides 2–4 — two-up comparisons */
   .head { position: absolute; left: 104px; top: 92px; width: 1712px; }
-  .head .tagline { margin-top: 18px; max-width: 1300px; font-size: 27px; }
+  .head .tagline { margin-top: 18px; max-width: 1712px; font-size: 27px; }
   .pair { position: absolute; left: 104px; top: 410px; width: 1712px; display: flex; gap: 32px; }
   /* Each card is (1712 - 32) / 2 = 840px wide, so 840 * 9/16 = 472.5px keeps the full 16:9 screenshot. */
-  .pair .shot { position: relative; flex: 1; height: 473px; }
+  /* The label sits under its card, so it never covers the app. */
+  .pair .shot { position: relative; flex: 1; height: 473px; overflow: visible; }
+  .pair .shot img { border-radius: 15px; }
 
   /* Slide 5 — closing statement */
   #slide-5 { background:
@@ -104,7 +106,7 @@
     <div class="tagline">Read, write, and browse every Markdown file in any folder on your PC.</div>
     <div class="pills">
       <div class="pill">Folder tree &amp; tabs</div>
-      <div class="pill">Rich text + source</div>
+      <div class="pill">Read · Edit · Source</div>
       <div class="pill">Light &amp; dark</div>
     </div>
   </div>
@@ -117,10 +119,10 @@
   <div class="head">
     <div class="eyebrow"><span class="dot"></span>Read</div>
     <h2>Beautiful reading, <span class="accent">day or night.</span></h2>
-    <div class="tagline">Clean typography, GitHub tables, and syntax-highlighted code — in a theme that suits you.</div>
+    <div class="tagline">Clean typography, GitHub tables, syntax-highlighted code and a clickable outline — in a theme that suits you.</div>
   </div>
   <div class="pair">
-    <div class="shot"><img src="../../screenshots/02-reading-view.png"><span class="shot-label">Light theme</span></div>
+    <div class="shot"><img src="../../screenshots/02-reading-view.png"><span class="shot-label">Light theme · outline</span></div>
     <div class="shot"><img src="../../screenshots/04-dark-theme.png"><span class="shot-label">Dark theme</span></div>
   </div>
   <div class="brand"><b>Esuyo Markdown</b> &nbsp;·&nbsp; Read comfortably</div>
@@ -131,11 +133,11 @@
   <div class="head">
     <div class="eyebrow"><span class="dot"></span>Browse</div>
     <h2>Any folder. <span class="accent">Any depth.</span></h2>
-    <div class="tagline">A collapsible folder tree or a flat list — recursive discovery with .gitignore support.</div>
+    <div class="tagline">A folder tree or a flat list with .gitignore support. Press Ctrl+P to jump straight to any file.</div>
   </div>
   <div class="pair">
     <div class="shot"><img src="../../screenshots/03-nested-folder-tree.png"><span class="shot-label">Nested folder tree</span></div>
-    <div class="shot"><img src="../../screenshots/07-flat-file-list.png"><span class="shot-label">Flat file list</span></div>
+    <div class="shot"><img src="../../screenshots/08-quick-open.png"><span class="shot-label">Quick open</span></div>
   </div>
   <div class="brand"><b>Esuyo Markdown</b> &nbsp;·&nbsp; Your files, your structure</div>
 </section>
@@ -145,13 +147,13 @@
   <div class="head">
     <div class="eyebrow"><span class="dot"></span>Write</div>
     <h2>Edit the <span class="accent">way you like.</span></h2>
-    <div class="tagline">Rich text when you want speed, raw source when you want control. Both save straight to disk.</div>
+    <div class="tagline">Rich text when you want speed, raw source when you want control — with tabs, auto-save and find &amp; replace.</div>
   </div>
   <div class="pair">
     <div class="shot"><img src="../../screenshots/06-rich-text-editing.png"><span class="shot-label">Rich text editor</span></div>
-    <div class="shot"><img src="../../screenshots/05-source-editing.png"><span class="shot-label">Markdown source</span></div>
+    <div class="shot"><img src="../../screenshots/09-find-replace.png"><span class="shot-label">Source · find &amp; replace</span></div>
   </div>
-  <div class="brand"><b>Esuyo Markdown</b> &nbsp;·&nbsp; Tabs, drafts, Save As</div>
+  <div class="brand"><b>Esuyo Markdown</b> &nbsp;·&nbsp; Your Markdown, saved to disk</div>
 </section>
 
 <!-- 5 / 5 : privacy -->
@@ -167,7 +169,7 @@
       <div class="pill">Open source</div>
     </div>
   </div>
-  <div class="shot"><img src="../../screenshots/02-reading-view.png"></div>
+  <div class="shot"><img src="../../screenshots/07-flat-file-list.png"></div>
   <div class="brand"><b>Esuyo Markdown</b> &nbsp;·&nbsp; AGPL-3.0</div>
 </section>
 

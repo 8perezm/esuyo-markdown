@@ -10,7 +10,7 @@ Esuyo Markdown is a desktop app for people who keep notes, docs, or wikis as Mar
 | :---: | :---: |
 | ![Normal view, folder tree and rendered markdown side by side](images/normal-view.png) | ![Dark mode, same layout with a dark theme](images/dark-mode.png) |
 | **Normal view** | **Dark mode** |
-| ![Editing mode, rich text editor with toolbar](images/editing-mode.png) | ![Raw source editing, markdown source with syntax highlighting](images/raw-source-editing.png) |
+| ![Editing mode, rich text editor with toolbar](images/editing-mode.png) | ![Raw source editing, the file’s Markdown as plain text](images/raw-source-editing.png) |
 | **Editing mode** | **Raw source editing** |
 | ![Welcome screen, pick a folder to start browsing](images/welcome.png) | ![Settings, theme, font, and reading preferences](images/settings.png) |
 | **Welcome** | **Settings** |
