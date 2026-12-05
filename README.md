@@ -29,6 +29,8 @@ Esuyo Markdown is a desktop app for people who keep notes, docs, or wikis as Mar
 - A full Settings page (with find-as-you-type) for theme (System / Light / Dark), page width, zoom, fonts, editor behaviour, file discovery, language, and shortcuts
 - Respects `.gitignore` (toggleable) and skips folders like `node_modules` and `.git`
 - Collapsible sidebar, recent-folders menu, and persistent settings
+- Find and replace in Read, Edit and Source, and printing of the current document
+- Custom title bar on Windows with Snap Layouts
 - Native-style menu bar (**File · Edit · View · Help**) with submenus, `Alt + F/E/V/H` access, and a single command registry shared with the shortcuts dialog
 - Quick open (`Ctrl/⌘ + P`) and a command palette (`Ctrl/⌘ + Shift + P`, or type `>`) with fuzzy matching; `Ctrl+K Ctrl+S` lists all shortcuts
 - Detects edits made outside the app and offers Reload / Keep mine for tabs with unsaved changes; the folder list refreshes automatically
@@ -55,7 +57,7 @@ Esuyo Markdown is a desktop app for people who keep notes, docs, or wikis as Mar
    - Linux AppImage: make it executable (`chmod +x *.AppImage`) and run it; `.deb`: `sudo apt install ./esuyo-markdown*.deb`.
 4. Launch **Esuyo Markdown** from your app menu.
 
-Want to try it with sample content? This repo ships a `sample/` folder with 11 Markdown files, open that folder from inside the app.
+Want to try it with sample content? This repo ships a `sample/` folder with 26 Markdown files, open that folder from inside the app.
 
 ## Configuration
 
@@ -75,7 +77,7 @@ No environment variables or config files are required. Everything is set inside 
 4. Click **Save** (or `Ctrl/⌘ + S`) to write back to disk, or **Save As** (`Ctrl/⌘ + Shift + S`) to save a copy. With auto-save on, edits are written automatically shortly after you stop typing.
 5. Click **New File** (`···` → **New File**, or `Ctrl/⌘ + N`) to create a file and rename it inline. Right-click a file to Rename, Duplicate, Copy path, Reveal in File Explorer, or Move to Recycle Bin. After a delete, use **Undo** in the toast to restore it.
 6. Use the sidebar toggle to collapse the file list. External edits are detected automatically (dirty tabs show a Reload / Keep mine notice); `F5` still forces a manual re-scan.
-7. Use the **File · Edit · View · Help** menu bar (or `Alt + F/E/V/H`). Press `Ctrl/⌘ + P` to jump to a file, `Ctrl/⌘ + Shift + P` (or `>` in the palette) to run a command, and `Ctrl+K Ctrl+S` to see every shortcut. The native title bar is kept so Windows Snap Layouts work; the menu row is a fallback below it.
+7. Use the **File · Edit · View · Help** menu bar (or `Alt + F/E/V/H`). Press `Ctrl/⌘ + P` to jump to a file, `Ctrl/⌘ + Shift + P` (or `>` in the palette) to run a command, and `Ctrl+K Ctrl+S` to see every shortcut. On Windows the menus sit in the title bar, and hovering the maximise button shows Snap Layouts; macOS and Linux keep their native title bar with the menu row below it.
 
 ## Troubleshooting / FAQ
 

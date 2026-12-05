@@ -2,7 +2,7 @@
 
 Purpose: exact IPC contracts between `src/main.js` and `src-tauri/src/lib.rs`.
 
-All commands are registered in `src-tauri/src/lib.rs` in `generate_handler!` (12 commands in `lib.rs` + 2 file-watching commands in `src-tauri/src/watcher.rs` = 14 total). Errors are returned as `Result<_, String>` and surface as rejected `invoke()` promises in JS.
+All commands are registered in `src-tauri/src/lib.rs` in `generate_handler!`: 15 from `lib.rs`, 2 from `watcher.rs` and 1 from `snap.rs`. Errors are returned as `Result<_, String>` and surface as rejected `invoke()` promises in JS.
 
 ## Commands
 
@@ -19,12 +19,17 @@ type MarkdownFile = {
   name: string;          // file stem, e.g. "welcome"
   path: string;          // absolute path
   relative_path: string; // relative to folder_path, e.g. "docs/intro.md"
+  modified: number;      // last change, ms since the Unix epoch; 0 when unknown
 };
 ```
 
 - Matches extensions case-insensitively: `.md`, `.markdown`.
 - Follows symlinks; sorts by lowercased `relative_path`.
 - When `use_gitignore` is `true`: prunes directories matching the built-in blocklist (`node_modules .git .svn .hg dist build out target .next .nuxt .svelte-kit .cache .parcel-cache .turbo .vercel .netlify coverage .vscode .idea __pycache__ .pytest_cache .mypy_cache venv .venv env vendor Pods .gradle .terraform .expo`) plus root `.gitignore` patterns. When `false`: returns every Markdown file.
+
+### `scan_dirs(folder_path: string, use_gitignore: boolean)`
+
+Lists directories for the tree's "Show all folders" option, using the same ignore rules.
 
 ### `read_file(file_path: string) → string`
 
@@ -78,6 +83,14 @@ Starts (or replaces) the recursive file watcher for the open folder (`src-tauri/
 
 Stops the active watcher. Called when the folder is closed.
 
+### `get_app_version() → string`
+
+The version compiled into the binary.
+
+### `set_maximize_button_bounds(x, y, width, height) → void`
+
+Places the native Snap Layouts hit target over the custom maximise button; values are CSS pixels (`src-tauri/src/snap.rs`). Does nothing outside Windows.
+
 ## Events (Rust → webview)
 
 Local Tauri events need no extra capability (`core:default` includes event listen/emit). All paths are normalized to forward slashes.
@@ -87,6 +100,7 @@ Local Tauri events need no extra capability (`core:default` includes event liste
 | `folder-changed` | `{ folder }` | Debounced folder rescan (deferred while a dialog is open) |
 | `file-changed` | `{ folder, path, relative_path }` | Reload a clean tab; dirty tabs get a Reload / Keep mine info bar |
 | `file-removed` | `{ folder, path, relative_path }` | Close a clean tab; mark a dirty tab missing and show the same info bar |
+| `snap-hover` / `snap-press` | `boolean` | Draw the maximise button's hover and pressed states |
 
 Writes, deletes, renames, duplicates and trash restores made by the app register a content hash in `SelfWrites` and are suppressed for 5 s, so saving does not produce a false external-change notice.
 
@@ -97,15 +111,17 @@ Writes, deletes, renames, duplicates and trash restores made by the app register
 | `recent_folders` | `string[]` | Newest first, max 10 |
 | `theme` | `"system" \| "light" \| "dark"` | Fresh installs default `system` (follows Windows via `prefers-color-scheme`); legacy `light`/`dark` values still load |
 | `default_font` | `string \| null` | Body font; JS fallback `Inter` |
-| `header_font` | `string \| null` | Heading font; JS fallback `Inter` |
+| `header_font` | `string \| null` | Heading font; JS fallback `Merriweather` |
 | `code_font` | `string \| null` | Code font; JS fallback `JetBrains Mono` |
 | `default_font_size` | `number \| null` | px; fallback `16` |
-| `header_font_size` | `number \| null` | px base for h1; fallback `32` |
+| `header_font_size` | `number \| null` | px base for h1; fallback `26` |
 | `code_font_size` | `number \| null` | px; fallback `14` |
 | `zoom_level` | `number` | Percentage multiplier on the font sizes above: `50 \| 67 \| 75 \| 80 \| 90 \| 100 \| 110 \| 125 \| 150 \| 175 \| 200 \| 250 \| 300`. `#[serde(default = "default_zoom_level")]` — old files without the key load as `100` |
 | `use_gitignore` | `boolean` | `#[serde(default = "default_true")]` — old files without the key load as `true` |
 | `file_view` | `"list" \| "tree"` | `#[serde(default = "default_file_view")]` → `list` |
 | `tree_show_all_dirs` | `boolean` | `#[serde(default)]` → `false` |
+| `file_sort` | `"name" \| "modified"` | `#[serde(default = "default_file_sort")]` → `name`; `modified` is newest first |
+| `sidebar_width` | `number` | `#[serde(default = "default_sidebar_width")]` → `264` CSS px; the splitter allows 180–480 |
 | `locale` | `string \| null` | `#[serde(default)]` → follow the OS |
 | `auto_save` | `boolean` | `#[serde(default = "default_true")]` → `true`; enabled writes dirty tabs to disk after a debounce |
 | `auto_save_mode` | `"after_delay" \| "interval"` | `#[serde(default = "default_auto_save_mode")]` → `after_delay` (about 1.5 s after the last edit); `interval` keeps the old 60 s behaviour |
@@ -143,7 +159,15 @@ Every field added since the original release uses a `#[serde(default)]` or `defa
 | `Ctrl/⌘ + P` | Quick open (files) palette | Always, including while typing |
 | `Ctrl/⌘ + Shift + P` | Command palette | Always, including while typing |
 | `>` in the palette | Switch from files to commands | Palette focused |
-| `Ctrl+K Ctrl+S` | Keyboard shortcuts dialog | Always |
+| `Ctrl+K Ctrl+S` | Keyboard shortcuts dialog | Outside the editor |
+| `Ctrl/⌘ + F` / `Ctrl/⌘ + H` | Find / Replace (Replace from Read switches to Edit) | Document open; on Settings, `Ctrl+F` focuses the settings search |
+| `F3` / `Shift + F3` | Next / previous match | Document open |
+| `Ctrl/⌘ + B/I/U`, `Ctrl + K` | Bold / italic / underline, link | Editor |
+| `Ctrl/⌘ + Shift + X`, `` Ctrl + ` `` | Strikethrough, inline code | Editor |
+| `Ctrl/⌘ + 1/2/3` | Heading 1–3 | Editor |
+| `Ctrl/⌘ + Shift + 8/7/Q` | Bulleted list, numbered list, quote | Editor |
+| `Ctrl + Space` | Clear formatting | Editor |
+| `Ctrl/⌘ + Shift + C` / `Shift + Alt + R` | Copy path / reveal in file manager | A file is open or selected |
 | `Alt + F/E/V/H` | Open File / Edit / View / Help menu | Always |
 | `Alt` alone / arrow keys | Focus / navigate the menu bar and open menus | Menu bar focused |
 | `Ctrl/⌘ + Z` / `Ctrl/⌘ + Y` | Undo / Redo | Native in text fields, registry in Read mode |
@@ -165,4 +189,4 @@ Errors no longer use `alert()`: `src/notify.js` shows an inline info bar or a to
 
 ## Capabilities (`src-tauri/capabilities/default.json`)
 
-Window `main` is granted `core:default`, `core:window:allow-destroy` (required so the close-requested handler can quit after resolving unsaved tabs), `dialog:allow-open`, `dialog:allow-save`, `dialog:default`. No other plugins (shell, http, fs-extra) are enabled — file access goes only through the app's own commands above. `core:default` also covers listening for the local watcher events. `reveal_in_explorer` uses the OS `Command` API directly rather than a shell plugin.
+Window `main` is granted `core:default`; the window permissions the custom title bar needs (`allow-close`, `allow-start-dragging`, `allow-minimize`, `allow-toggle-maximize`, `allow-internal-toggle-maximize`, `allow-is-maximized`, `allow-is-decorated`, `allow-set-title`); `allow-destroy` (so the close-requested handler can quit after resolving unsaved tabs); `dialog:allow-open`, `dialog:allow-save`, `dialog:default`; and `shell:default`, used to open external links. File access goes only through the app's own commands above. `core:default` also covers listening for the local watcher events. `reveal_in_explorer` uses the OS `Command` API directly.

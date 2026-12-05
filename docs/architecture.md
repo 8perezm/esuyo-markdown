@@ -10,7 +10,7 @@ Purpose: tech stack, process model, and request/data flow for Esuyo Markdown.
 - **WYSIWYG edit path:** `quill@2` + `quill-table-better@1` + `quilljs-markdown@1` (`package.json:18-20`, `src/main.js:6-18`).
 - **HTML → Markdown save path:** `turndown@7` + `turndown-plugin-gfm@1` with GFM tables (`src/main.js:12-13`, `src/main.js:1081-1092`).
 - **Backend crates:** `walkdir` (recursive scan), `trash` (Recycle Bin delete/restore), `serde`/`serde_json` (settings), `notify` + `notify-debouncer-full` (filesystem watching) — `src-tauri/Cargo.toml`.
-- **Frontend helpers:** `src/notify.js` (info bar/toast), `src/icons.js` (inline SVG helper), `src/settings-page.js` (full-page settings controller), `src/commands.js` (command registry), `src/menus.js` (native-style menu bar), `src/palette.js` (quick open / command palette).
+- **Frontend helpers:** `src/notify.js` (info bar/toast), `src/icons.js` (inline SVG helper), `src/settings-page.js` (full-page settings controller), `src/commands.js` (command registry), `src/menus.js` (menu bar and context menus), `src/keyboard.js` (shortcut dispatcher), `src/palette.js` (quick open / command palette), `src/find.js` (find and replace), `src/titlebar.js` (custom title bar), `src/disk-guard.js` (overwrite protection).
 - **Native dialogs:** `tauri-plugin-dialog@2` (`src-tauri/Cargo.toml:17`, `package.json:13`).
 
 ## Process model
@@ -82,16 +82,21 @@ Files open in **Read** mode by default (`open_in_mode` setting). The per-tab mod
 ### 5. Settings persistence
 
 - `get_settings` / `save_settings` (`src-tauri/src/lib.rs:87-115`) read/write `settings.json` under the OS app-data dir (`src-tauri/src/lib.rs:56-63`).
-- Shape: `AppSettings` — `recent_folders` (capped at 10, deduped, slash-normalized), `folder_tabs`, `theme` (`system`/`light`/`dark`), three font families + three sizes, `use_gitignore`, `file_view`, `tree_show_all_dirs`, `locale`, `auto_save`, `auto_save_mode`, `open_in_mode`, `spellcheck`, `show_formatting_bar`, `page_width`, `default_zoom`, `restore_tabs`, `markdown_bullet`, `markdown_emphasis`, `markdown_heading_style`. Every field uses `#[serde(default)]` or a `default = "…"` function, so old `settings.json` files still load.
+- Shape: `AppSettings` — `recent_folders` (capped at 10, deduped, slash-normalized), `folder_tabs`, `theme` (`system`/`light`/`dark`), three font families + three sizes, `use_gitignore`, `file_view`, `tree_show_all_dirs`, `locale`, `auto_save`, `auto_save_mode`, `open_in_mode`, `spellcheck`, `show_formatting_bar`, `page_width`, `default_zoom`, `restore_tabs`, `file_sort`, `sidebar_width`, `markdown_bullet`, `markdown_emphasis`, `markdown_heading_style`. Every field uses `#[serde(default)]` or a `default = "…"` function, so old `settings.json` files still load.
 - Frontend defaults when fields are missing: `Inter` / `Merriweather` / `JetBrains Mono`, sizes `16 / 26 / 14` (`src/settings-page.js`). Default theme for fresh installs is `"system"`, resolved with `prefers-color-scheme`; legacy `"light"`/`"dark"` values are unchanged.
 - Settings are edited in a full page (`src/settings-page.js`) reached from the `···` menu or `Ctrl+,`, with hash sections, a find box, an Esc/back return, and no Save button. Language changes apply live; fonts are bundled by default and user-picked Google Fonts fail quietly offline.
 
 ### 6. Commands, menus and palette
 
 - `src/commands.js` is the single registry for every app action. Each command has an id, an i18n label key, an optional shortcut, optional `when`/`checked`/`radio` state, and a `run()` action. The menu bar, quick palette, keyboard dispatcher and the shortcuts table all read this one list, so they cannot drift apart.
-- The menu bar is a 32 px row below the native title bar (`#menu-bar-row` in `index.html`). **File · Edit · View · Help** open with click, `Alt+F/E/V/H` or ↑/↓/←/→ from the focused button; submenus (Open recent, Theme, Zoom) open on hover or →. The native title bar is retained intentionally: Windows 11 Snap Layouts need third-party native plugins, which are out of scope. The fallback row dims on window blur via `body.window-inactive`.
+- The menu bar lives in `#menu-bar-row` (`index.html`). **File · Edit · View · Help** open with click, `Alt+F/E/V/H` or ↑/↓/←/→ from the focused button; submenus (Open recent, Theme, Zoom) open on hover or →. Context menus for files, folders, tabs and the document use the same popup code and commands. The row dims on window blur via `body.window-inactive`.
+- On Windows the window is undecorated (`src-tauri/tauri.windows.conf.json`) and that row is the title bar: sidebar toggle, menus, search box and caption buttons, with `data-tauri-drag-region` on the empty areas. `src/titlebar.js` reports the maximise button's position to `src-tauri/src/snap.rs`, which lays a native child window over it so Windows 11 offers Snap Layouts; hover and press come back as `snap-hover` / `snap-press` events. Other platforms keep native decorations and show the same row without caption buttons.
 - `Ctrl+P` opens files-only quick open, `Ctrl+Shift+P` (or typing `>` in the palette) opens the full command palette. Matching is a case-insensitive subsequence score with recency boost and `<mark>` highlighting; ↑/↓ navigate, Enter runs/opens, Esc closes. The centre "Search files and commands" button in the menu row opens the same palette.
-- `Ctrl+K Ctrl+S` opens the keyboard-shortcuts dialog; `Ctrl+0` always resets zoom, `Ctrl+1/2/3` and heading commands come from the registry. Global shortcuts ignore text fields except Save, Save As, Close tab, Go to file/commands, tab switching, zoom, sidebar, refresh and settings; mode and heading keys also work inside the document editor. Modal dialogs own the keyboard. Commands that act on the document close the settings page first.
+- `src/keyboard.js` is the single `keydown` dispatcher over that registry. `Ctrl+K Ctrl+S` opens the keyboard-shortcuts dialog (in the editor, `Ctrl+K` inserts a link instead); `Ctrl+0` always resets zoom, `Ctrl+1/2/3` and heading commands come from the registry. Global shortcuts ignore text fields except Save, Save As, Close tab, Go to file/commands, tab switching, zoom, sidebar, refresh and settings; mode and heading keys also work inside the document editor. Modal dialogs own the keyboard. Commands that act on the document close the settings page first.
+
+### Find, replace and print
+
+`src/find.js` finds in all three modes: the CSS Custom Highlight API marks matches in the rendered and rich-text views, and a mirror layer marks them in the source textarea. Replacing edits the Quill delta or the textarea so that one Undo reverts a Replace All. Printing renders the active document into a print-only root, using black on white regardless of theme.
 
 ### 7. Filesystem watching
 
@@ -108,14 +113,18 @@ Files open in **Read** mode by default (`open_in_mode` setting). The per-tab mod
 | Frontend logic | `src/main.js` | Folder open/scan, render, mode switch, Quill setup, Turndown save, tabs, file ops, keyboard nav |
 | Settings page | `src/settings-page.js` | Full-page settings controller: sections, routing, find, immediate persistence |
 | Commands | `src/commands.js` | Single registry for menu items, palette entries, shortcuts and state checks |
-| Menu bar | `src/menus.js` | Native-style File/Edit/View/Help menus with submenus and keyboard navigation |
+| Menus | `src/menus.js` | File/Edit/View/Help menu bar and context menus, with keyboard navigation |
+| Keyboard | `src/keyboard.js` | One shortcut dispatcher over the command registry |
+| Find / replace | `src/find.js` | Find bar for Read, Edit and Source |
+| Title bar | `src/titlebar.js` | Caption buttons and maximise-button position (Windows) |
 | Palette | `src/palette.js` | Quick open (files) and command palette with fuzzy matching |
 | Notifications | `src/notify.js` | Inline info bar + toast (with optional Undo action), replaces `alert()` |
 | Icons | `src/icons.js` | Inline SVG icon hydration from `data-icon` attributes |
 | App chrome | `src/style.css` | Sidebar, layout, tabs, status bar, menus, settings, dialogs |
 | Markdown presentation | `src/markdown-theme.css` | User-facing rendered Markdown typography (separate from app chrome) |
-| Rust backend | `src-tauri/src/lib.rs` | Settings, scan/ignore logic and 12 `invoke` commands (`generate_handler!`) |
-| File watcher | `src-tauri/src/watcher.rs` | `start_watching` / `stop_watching`, debounced events, self-write suppression, 2 additional commands |
+| Rust backend | `src-tauri/src/lib.rs` | Settings, scan/ignore logic and the file commands |
+| File watcher | `src-tauri/src/watcher.rs` | `start_watching` / `stop_watching`, debounced events, self-write suppression |
+| Snap Layouts | `src-tauri/src/snap.rs` | Native hit target over the maximise button (Windows only) |
 | Rust entry | `src-tauri/src/main.rs:4-6` | Calls `esuyo_markdown_lib::run()`; hides console on Windows release |
 | Dev server | `vite.config.js` | Port `1420` strict, HMR `1421` on mobile, ignores `src-tauri/**`, pre-bundles Quill/marked/turndown |
 | Bundle config | `src-tauri/tauri.conf.json` | `productName`, `identifier com.esuyo.markdown`, window `1200×800`, `targets: all` |
