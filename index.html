@@ -11,20 +11,20 @@
 
 <body>
     <div id="app">
-        <header id="menu-bar-row" class="menu-bar-row">
-            <span class="app-icon" aria-hidden="true">MD</span>
-            <button id="sidebar-toggle" class="icon-btn" data-i18n-title="sidebar.toggle"
-                data-i18n-aria-label="sidebar.toggle" title="Toggle sidebar" aria-label="Toggle sidebar"
+        <header id="menu-bar-row" class="menu-bar-row" data-tauri-drag-region>
+            <span class="app-icon" aria-hidden="true" data-tauri-drag-region>MD</span>
+            <button id="sidebar-toggle" class="icon-btn" data-command-title="view.sidebar"
+                data-title-key="sidebar.toggle" title="Toggle sidebar" aria-label="Toggle sidebar"
                 aria-pressed="true">
                 <span data-icon="sidebar"></span>
             </button>
             <nav id="menu-bar" class="menubar" role="menubar" data-i18n-aria-label="menuBar.ariaLabel"
-                aria-label="Main menu"></nav>
-            <button id="cmd-center" class="cmd-center" data-i18n-title="titlebar.searchTitle"
-                title="Go to file or run a command (Ctrl+P)">
+                aria-label="Main menu" data-tauri-drag-region></nav>
+            <button id="cmd-center" class="cmd-center" data-command-title="go.toFile"
+                data-title-key="titlebar.searchTitle" title="Go to file or run a command">
                 <span data-icon="search"></span>
                 <span class="ph" data-i18n="titlebar.search">Search files and commands</span>
-                <kbd>Ctrl+P</kbd>
+                <kbd data-command-key="go.toFile">Ctrl+P</kbd>
             </button>
         </header>
         <div id="workspace">
@@ -38,9 +38,8 @@
                         <span id="folder-switch-name" class="folder-switch-name"></span>
                         <span class="folder-switch-chev" data-icon="chevron-down"></span>
                     </button>
-                    <button id="new-file-btn" class="icon-btn" data-i18n-title="file.newTooltip"
-                        data-i18n-aria-label="file.newTooltip" title="New file" aria-label="New file"
-                        style="display:none">
+                    <button id="new-file-btn" class="icon-btn" data-command-title="file.new"
+                        data-title-key="menu.file.new" title="New file" aria-label="New file">
                         <span data-icon="file-plus"></span>
                     </button>
                     <button id="collapse-all-btn" class="icon-btn" data-i18n-title="sidebar.collapseAll"
@@ -52,45 +51,6 @@
                         data-i18n-aria-label="sidebar.viewOptions" title="View options" aria-label="View options"
                         aria-haspopup="menu" aria-expanded="false">
                         <span data-icon="more"></span>
-                    </button>
-                </div>
-                <div id="folder-menu" class="menu-dropdown hidden" role="menu" data-i18n-aria-label="folder.switch"
-                    aria-label="Switch folder">
-                    <button type="button" role="menuitem" id="menu-open-folder-item" class="menu-item"
-                        data-action="open-folder">
-                        <span data-icon="folder"></span>
-                        <span data-i18n="folder.open">Open Folder</span>
-                        <kbd>Ctrl+O</kbd>
-                    </button>
-                    <button type="button" role="menuitem" id="menu-close-folder-item" class="menu-item"
-                        data-action="close-folder">
-                        <span data-icon="x"></span>
-                        <span data-i18n="folder.close">Close folder</span>
-                    </button>
-                    <div class="menu-divider"></div>
-                    <div class="menu-section-title" data-i18n="menu.recentFolders">Recent Folders</div>
-                    <ul id="recent-folders-list" class="recent-list" role="group">
-                        <li class="recent-empty" data-i18n="menu.noRecentFolders">No recent folders</li>
-                    </ul>
-                </div>
-                <div id="sidebar-options-menu" class="menu-dropdown hidden" role="menu"
-                    data-i18n-aria-label="sidebar.viewOptions" aria-label="View options">
-                    <button type="button" role="menuitem" id="view-list-item" class="menu-item" data-view="list">
-                        <span data-icon="files"></span>
-                        <span data-i18n="view.flatList">Flat list</span>
-                    </button>
-                    <button type="button" role="menuitem" id="view-tree-item" class="menu-item" data-view="tree">
-                        <span data-icon="outline"></span>
-                        <span data-i18n="view.treeView">Tree view</span>
-                    </button>
-                    <div class="menu-divider"></div>
-                    <button type="button" role="menuitem" id="tree-all-dirs-item" class="menu-item checkbox-item"
-                        aria-checked="false">
-                        <span data-i18n="view.allDirs">All folders</span>
-                    </button>
-                    <button type="button" role="menuitem" id="use-gitignore-item" class="menu-item checkbox-item"
-                        aria-checked="true">
-                        <span data-i18n="settings.useGitignore">Use .gitignore</span>
                     </button>
                 </div>
                 <div id="sb-tabs" class="sb-tabs" role="tablist" data-i18n-aria-label="sidebar.files"
@@ -111,7 +71,7 @@
                     <input id="sidebar-filter" type="search" data-i18n-placeholder="filter.placeholder"
                         data-i18n-aria-label="filter.placeholder" placeholder="Filter files" aria-label="Filter files"
                         autocomplete="off" />
-                    <kbd>Ctrl+Shift+F</kbd>
+                    <kbd data-command-key="view.filter">Ctrl+Shift+F</kbd>
                 </label>
             </div>
             <div id="current-folder-bar" class="hidden" tabindex="-1">
@@ -131,29 +91,44 @@
                 <div id="outline-list" class="outline-list hidden"></div>
             </div>
         </aside>
+        <div id="sidebar-splitter" class="sidebar-splitter" role="separator" aria-orientation="vertical"
+            tabindex="0" data-i18n-aria-label="sidebar.resize" aria-label="Resize sidebar"></div>
         <main id="content">
             <div id="tab-bar" class="hidden" role="tablist" data-i18n-aria-label="tabs.ariaLabel"
                 aria-label="Open files"></div>
             <div id="welcome" class="start-page hidden">
                 <div class="start-inner">
-                    <h1 data-i18n="welcome.title">Welcome to Esuyo Markdown</h1>
-                    <p class="start-sub" data-i18n="start.subtitle">Open a folder to browse and read Markdown files.</p>
+                    <h1 data-i18n="app.title">Esuyo Markdown</h1>
+                    <p class="start-sub" data-i18n="start.subtitle">Read and edit the Markdown files on your PC.</p>
                     <div class="start-grid">
                         <section>
-                            <h2 data-i18n="start.openFolder">Open folder…</h2>
-                            <button id="start-open-folder" class="btn btn-primary">
-                                <span data-icon="folder"></span>
-                                <span data-i18n="folder.open">Open Folder</span>
+                            <h2 data-i18n="start.start">Start</h2>
+                            <button type="button" class="start-link" data-run="file.new">
+                                <span data-icon="file-plus"></span>
+                                <span data-i18n="menu.file.new">New file</span>
+                                <kbd data-command-key="file.new">Ctrl+N</kbd>
                             </button>
+                            <button type="button" id="start-open-folder" class="start-link" data-run="file.openFolder">
+                                <span data-icon="folder-open"></span>
+                                <span data-i18n="menu.file.openFolder">Open folder…</span>
+                                <kbd data-command-key="file.openFolder">Ctrl+O</kbd>
+                            </button>
+                            <button type="button" class="start-link" data-run="go.toFile">
+                                <span data-icon="search"></span>
+                                <span data-i18n="settings.shortcuts.goToFile">Go to file</span>
+                                <kbd data-command-key="go.toFile">Ctrl+P</kbd>
+                            </button>
+                        </section>
+                        <section>
                             <h2 data-i18n="start.recent">Recent folders</h2>
                             <ul id="start-recent-list" class="recent-list"></ul>
                         </section>
-                        <section>
-                            <h2 data-i18n="start.tips">Tips</h2>
-                            <p data-i18n="start.tip1">Press Ctrl+E to edit and Ctrl+/ to see the source.</p>
-                            <p data-i18n="start.tip2">Press Ctrl+P to jump to any file.</p>
-                            <p data-i18n="start.tip3">Right-click a file for more actions.</p>
-                        </section>
+                    </div>
+                    <div class="start-tips">
+                        <b data-i18n="start.tips">Tips</b>
+                        <p data-i18n="start.tip1">Press Ctrl+E to edit and Ctrl+/ to see the source.</p>
+                        <p data-i18n="start.tip3">Right-click a file for more actions.</p>
+                        <p id="start-tip-autosave" data-i18n="start.tipAutoSave">Your changes save automatically. You can turn that off from the status bar.</p>
                     </div>
                 </div>
             </div>
@@ -164,17 +139,17 @@
                     <div id="mode-switch" class="segmented" role="radiogroup" data-i18n-aria-label="mode.group"
                         aria-label="Document mode">
                         <button type="button" role="radio" data-mode="read" aria-checked="true"
-                            data-i18n-title="mode.read">
+                            data-command-title="view.read">
                             <span data-icon="eye"></span>
                             <span data-i18n="mode.read">Read</span>
                         </button>
                         <button type="button" role="radio" data-mode="edit" aria-checked="false"
-                            data-i18n-title="mode.edit">
+                            data-command-title="view.edit">
                             <span data-icon="pencil"></span>
                             <span data-i18n="mode.edit">Edit</span>
                         </button>
                         <button type="button" role="radio" data-mode="source" aria-checked="false"
-                            data-i18n-title="mode.source">
+                            data-command-title="view.source">
                             <span data-icon="code"></span>
                             <span data-i18n="mode.source">Source</span>
                         </button>
@@ -184,56 +159,41 @@
                         aria-haspopup="menu" aria-expanded="false">
                         <span data-icon="more"></span>
                     </button>
-                    <div id="doc-more-menu" class="menu-dropdown hidden" role="menu"
-                        data-i18n-aria-label="action.more" aria-label="More actions">
-                        <button type="button" role="menuitem" id="menu-save-item" class="menu-item"
-                            data-action="save">
-                            <span data-icon="save"></span>
-                            <span data-i18n="action.save">Save</span><kbd>Ctrl+S</kbd>
-                        </button>
-                        <button type="button" role="menuitem" id="menu-save-as-item" class="menu-item"
-                            data-action="save-as">
-                            <span data-icon="save"></span>
-                            <span data-i18n="action.saveAs">Save As</span><kbd>Ctrl+Shift+S</kbd>
-                        </button>
-                        <button type="button" role="menuitem" id="menu-revert-item" class="menu-item"
-                            data-action="revert">
-                            <span data-icon="undo"></span>
-                            <span data-i18n="action.revert">Revert</span>
-                        </button>
-                        <div class="menu-divider"></div>
-                        <button type="button" role="menuitem" id="menu-rename-item" class="menu-item"
-                            data-action="rename">
-                            <span data-icon="rename"></span>
-                            <span data-i18n="context.rename">Rename</span><kbd>F2</kbd>
-                        </button>
-                        <button type="button" role="menuitem" id="menu-duplicate-item" class="menu-item"
-                            data-action="duplicate">
-                            <span data-icon="copy"></span>
-                            <span data-i18n="context.duplicate">Duplicate</span>
-                        </button>
-                        <button type="button" role="menuitem" id="menu-copy-path-item" class="menu-item"
-                            data-action="copy-path">
-                            <span data-icon="copy"></span>
-                            <span data-i18n="context.copyPath">Copy path</span>
-                        </button>
-                        <button type="button" role="menuitem" id="menu-reveal-item" class="menu-item"
-                            data-action="reveal">
-                            <span data-icon="reveal"></span>
-                            <span data-i18n="context.reveal">Reveal in File Explorer</span>
-                        </button>
-                        <div class="menu-divider"></div>
-                        <button type="button" role="menuitem" id="menu-delete-item" class="menu-item"
-                            data-action="delete">
-                            <span data-icon="trash"></span>
-                            <span data-i18n="dialog.recycle.confirm">Move to Recycle Bin</span><kbd>Del</kbd>
-                        </button>
-                        <div class="menu-divider"></div>
-                        <button type="button" role="menuitem" id="menu-settings-item" class="menu-item"
-                            data-action="settings">
-                            <span data-icon="settings"></span>
-                            <span data-i18n="settings.title">Settings</span><kbd>Ctrl+,</kbd>
-                        </button>
+                </div>
+                <div id="find-bar" class="find-bar hidden" role="search" data-i18n-aria-label="find.placeholder"
+                    aria-label="Find">
+                    <button type="button" id="find-toggle-replace" class="icon-btn find-toggle" aria-expanded="false"
+                        data-i18n-title="find.replace" data-i18n-aria-label="find.replace" title="Replace"
+                        aria-label="Replace"><span data-icon="chevron-right"></span></button>
+                    <div class="find-rows">
+                        <div class="find-row">
+                            <input id="find-input" class="find-input" type="text" autocomplete="off" spellcheck="false"
+                                data-i18n-placeholder="find.placeholder" data-i18n-aria-label="find.placeholder"
+                                placeholder="Find" aria-label="Find" />
+                            <span id="find-count" class="find-count" role="status"></span>
+                            <button type="button" id="find-case" class="icon-btn find-case" aria-pressed="false"
+                                data-i18n-title="find.matchCase" data-i18n-aria-label="find.matchCase"
+                                title="Match case" aria-label="Match case">Aa</button>
+                            <button type="button" id="find-prev" class="icon-btn" data-command-title="edit.findPrev"
+                                data-title-key="find.previous" title="Previous match"
+                                aria-label="Previous match"><span data-icon="chevron-up"></span></button>
+                            <button type="button" id="find-next" class="icon-btn" data-command-title="edit.findNext"
+                                data-title-key="find.next" title="Next match" aria-label="Next match"><span
+                                    data-icon="chevron-down"></span></button>
+                            <button type="button" id="find-close" class="icon-btn" data-i18n-title="action.close"
+                                data-i18n-aria-label="action.close" title="Close" aria-label="Close"><span
+                                    data-icon="x"></span></button>
+                        </div>
+                        <div id="find-replace-row" class="find-row hidden">
+                            <input id="find-replace-input" class="find-input" type="text" autocomplete="off"
+                                spellcheck="false" data-i18n-placeholder="find.replacePlaceholder"
+                                data-i18n-aria-label="find.replacePlaceholder" placeholder="Replace with"
+                                aria-label="Replace with" />
+                            <button type="button" id="find-replace-one" class="btn"
+                                data-i18n="find.replace">Replace</button>
+                            <button type="button" id="find-replace-all" class="btn"
+                                data-i18n="find.replaceAll">Replace all</button>
+                        </div>
                     </div>
                 </div>
                 <div id="rendered-content" class="markdown-body">
@@ -245,492 +205,442 @@
                 <div class="spinner"></div>
                 <p data-i18n="loading.scanning">Scanning folder...</p>
             </div>
-            <div id="dirty-overlay" class="confirm-overlay hidden" role="dialog" aria-modal="true"
-                aria-labelledby="dirty-title">
-                <div class="confirm-panel dirty-panel">
-                    <div class="confirm-header">
-                        <h2 id="dirty-title"></h2>
-                    </div>
-                    <div class="confirm-body">
-                        <p id="dirty-message"></p>
-                        <div id="dirty-file-list" class="dirty-list"></div>
-                    </div>
-                    <div class="confirm-actions">
-                        <button id="dirty-save-btn" class="btn primary btn-save-selected" data-i18n="action.save">Save</button>
-                        <button id="dirty-discard-btn" class="btn" data-i18n="dialog.save.dontSave">Don't save</button>
-                        <button id="dirty-cancel-btn" class="btn btn-cancel-confirm"
-                            data-i18n="action.cancel">Cancel</button>
-                    </div>
-                </div>
-            </div>
-            <div id="discard-overlay" class="confirm-overlay hidden" role="dialog" aria-modal="true"
-                aria-labelledby="discard-title">
-                <div class="confirm-panel">
-                    <div class="confirm-header">
-                        <h2 id="discard-title"></h2>
-                    </div>
-                    <div class="confirm-body">
-                        <p id="discard-message"></p>
-                    </div>
-                    <div class="confirm-actions">
-                        <button id="discard-keep-btn" class="btn primary"
-                            data-i18n="dialog.discard.keepEditing">Keep editing</button>
-                        <button id="discard-confirm-btn" class="btn danger"
-                            data-i18n="action.discard">Discard</button>
-                    </div>
-                </div>
-            </div>
-            <div id="revert-overlay" class="confirm-overlay hidden" role="dialog" aria-modal="true"
-                aria-labelledby="revert-title">
-                <div class="confirm-panel">
-                    <div class="confirm-header">
-                        <h2 id="revert-title"></h2>
-                    </div>
-                    <div class="confirm-body">
-                        <p id="revert-message"></p>
-                    </div>
-                    <div class="confirm-actions">
-                        <button id="revert-cancel-btn" class="btn primary"
-                            data-i18n="action.cancel">Cancel</button>
-                        <button id="revert-confirm-btn" class="btn danger"
-                            data-i18n="action.revert">Revert</button>
-                    </div>
-                </div>
-            </div>
 
-            <!-- ══ Settings page ══ -->
-            <div id="settings-page" class="settings-page hidden">
-                <nav class="settings-nav" data-i18n-aria-label="settings.nav.ariaLabel"
-                    aria-label="Settings categories">
-                    <button id="settings-back" class="settings-back" data-i18n-title="settings.back"
-                        title="Back to documents">
-                        <span data-icon="arrow-left"></span>
-                        <b data-i18n="settings.title">Settings</b>
-                    </button>
-                    <label class="settings-find">
-                        <span data-icon="search"></span>
-                        <input id="settings-find" type="search" data-i18n-placeholder="settings.find"
-                            data-i18n-aria-label="settings.find" placeholder="Find a setting" aria-label="Find a setting"
-                            autocomplete="off" />
-                    </label>
-                    <a href="#appearance" data-sec="appearance"><span data-icon="palette"></span><span
-                            data-i18n="settings.nav.appearance">Appearance</span></a>
-                    <a href="#editor" data-sec="editor"><span data-icon="pencil"></span><span
-                            data-i18n="settings.nav.editor">Editing</span></a>
-                    <a href="#files" data-sec="files"><span data-icon="folder"></span><span
-                            data-i18n="settings.nav.files">Files &amp; folders</span></a>
-                    <a href="#language" data-sec="language"><span data-icon="globe"></span><span
-                            data-i18n="settings.nav.language">Language</span></a>
-                    <a href="#shortcuts" data-sec="shortcuts"><span data-icon="keyboard"></span><span
-                            data-i18n="settings.nav.shortcuts">Keyboard shortcuts</span></a>
-                    <a href="#about" data-sec="about"><span data-icon="info"></span><span
-                            data-i18n="settings.nav.about">About</span></a>
-                </nav>
-                <div id="settings-content" class="settings-content">
-                    <div class="settings-inner">
-                        <p id="settings-find-empty" class="setting-desc hidden" data-i18n="settings.findEmpty">No settings match your search.</p>
-                        <section id="appearance">
-                            <h1 data-i18n="settings.nav.appearance">Appearance</h1>
-                            <div class="setting-card setting-card-top">
-                                <span data-icon="sun"></span>
-                                <div class="setting-text">
-                                    <div class="setting-title" data-i18n="settings.theme.title">App theme</div>
-                                    <div class="setting-desc" data-i18n="settings.theme.description">Choose light or
-                                        dark, or follow your Windows setting.</div>
-                                </div>
-                            </div>
-                            <div class="theme-cards" role="radiogroup" data-i18n-aria-label="settings.theme.title"
-                                aria-label="App theme">
-                                <button type="button" class="theme-card" role="radio" data-theme-opt="system"
-                                    aria-checked="true">
-                                    <span class="theme-preview half"></span>
-                                    <span class="theme-label"><span class="theme-radio"></span><span
-                                            data-i18n="settings.theme.system">Use system setting</span></span>
-                                </button>
-                                <button type="button" class="theme-card" role="radio" data-theme-opt="light"
-                                    aria-checked="false">
-                                    <span class="theme-preview light"></span>
-                                    <span class="theme-label"><span class="theme-radio"></span><span
-                                            data-i18n="settings.theme.light">Light</span></span>
-                                </button>
-                                <button type="button" class="theme-card" role="radio" data-theme-opt="dark"
-                                    aria-checked="false">
-                                    <span class="theme-preview dark"></span>
-                                    <span class="theme-label"><span class="theme-radio"></span><span
-                                            data-i18n="settings.theme.dark">Dark</span></span>
-                                </button>
-                            </div>
-                            <h2 data-i18n="settings.reading">Reading</h2>
-                            <div class="setting-group">
-                                <div class="setting-card">
-                                    <span data-icon="width"></span>
-                                    <div class="setting-text">
-                                        <div class="setting-title" data-i18n="settings.pageWidth">Page width</div>
-                                        <div class="setting-desc" data-i18n="settings.pageWidthHint">How wide the text
-                                            column is when reading and editing.</div>
-                                    </div>
-                                    <div class="seg" role="radiogroup" data-i18n-aria-label="settings.pageWidth"
-                                        aria-label="Page width">
-                                        <button type="button" role="radio" data-width="narrow"
-                                            aria-checked="false"><span data-i18n="settings.width.narrow">Narrow</span></button>
-                                        <button type="button" role="radio" data-width="medium"
-                                            aria-checked="true"><span data-i18n="settings.width.medium">Medium</span></button>
-                                        <button type="button" role="radio" data-width="wide"
-                                            aria-checked="false"><span data-i18n="settings.width.wide">Wide</span></button>
-                                        <button type="button" role="radio" data-width="full"
-                                            aria-checked="false"><span data-i18n="settings.width.full">Full</span></button>
-                                    </div>
-                                </div>
-                                <div class="setting-card">
-                                    <span data-icon="zoom"></span>
-                                    <div class="setting-text">
-                                        <div class="setting-title" data-i18n="settings.defaultZoom">Default zoom</div>
-                                    </div>
-                                    <select id="default-zoom-select" class="setting-select"
-                                        data-i18n-aria-label="settings.defaultZoom" aria-label="Default zoom">
-                                        <option value="90">90%</option>
-                                        <option value="100" selected>100%</option>
-                                        <option value="110">110%</option>
-                                        <option value="125">125%</option>
-                                        <option value="150">150%</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <h2 data-i18n="settings.fonts">Fonts</h2>
-                            <div class="setting-card setting-card-top">
-                                <span data-icon="type"></span>
-                                <div class="setting-text">
-                                    <div class="setting-title" data-i18n="settings.fonts">Document fonts</div>
-                                    <div class="setting-desc" data-i18n="settings.fonts.description">Fonts for the
-                                        documents you read and edit. The app chrome uses the Windows font.</div>
-                                </div>
-                                <button type="button" id="font-reset" class="link-btn"
-                                    data-i18n="settings.resetFonts">Reset to defaults</button>
-                            </div>
-                            <div class="font-grid">
-                                <div class="font-rows">
-                                    <div class="font-row">
-                                        <label for="font-default-select" data-i18n="settings.bodyText">Body text</label>
-                                        <select id="font-default-select" class="setting-select"></select>
-                                        <span class="stepper">
-                                            <button type="button" class="icon-btn" id="font-default-minus"
-                                                data-i18n-aria-label="settings.bodyText" aria-label="Body text"><span
-                                                    data-icon="minus"></span></button>
-                                            <input id="font-default-size" class="num" type="number" min="10" max="32"
-                                                step="1" />
-                                            <button type="button" class="icon-btn" id="font-default-plus"
-                                                data-i18n-aria-label="settings.bodyText" aria-label="Body text"><span
-                                                    data-icon="plus"></span></button>
-                                        </span>
-                                    </div>
-                                    <div class="font-row">
-                                        <label for="font-header-select" data-i18n="settings.headings">Headings</label>
-                                        <select id="font-header-select" class="setting-select"></select>
-                                        <span class="stepper">
-                                            <button type="button" class="icon-btn" id="font-header-minus"
-                                                data-i18n-aria-label="settings.headings" aria-label="Headings"><span
-                                                    data-icon="minus"></span></button>
-                                            <input id="font-header-size" class="num" type="number" min="14" max="48"
-                                                step="1" />
-                                            <button type="button" class="icon-btn" id="font-header-plus"
-                                                data-i18n-aria-label="settings.headings" aria-label="Headings"><span
-                                                    data-icon="plus"></span></button>
-                                        </span>
-                                    </div>
-                                    <div class="font-row">
-                                        <label for="font-code-select" data-i18n="settings.code">Code</label>
-                                        <select id="font-code-select" class="setting-select"></select>
-                                        <span class="stepper">
-                                            <button type="button" class="icon-btn" id="font-code-minus"
-                                                data-i18n-aria-label="settings.code" aria-label="Code"><span
-                                                    data-icon="minus"></span></button>
-                                            <input id="font-code-size" class="num" type="number" min="10" max="28"
-                                                step="1" />
-                                            <button type="button" class="icon-btn" id="font-code-plus"
-                                                data-i18n-aria-label="settings.code" aria-label="Code"><span
-                                                    data-icon="plus"></span></button>
-                                        </span>
-                                    </div>
-                                </div>
-                                <div class="font-preview" data-i18n-aria-label="settings.fontPreview"
-                                    aria-label="Preview">
-                                    <div class="preview-cap" data-i18n="settings.fontPreview">Preview</div>
-                                    <div id="preview-heading" class="preview-h" data-i18n="settings.fontPreviewHeading">London, United Kingdom</div>
-                                    <div id="preview-body" class="preview-p" data-i18n="settings.fontPreviewBody">London is the capital of the United Kingdom and one of the world's most influential cities.</div>
-                                    <div id="preview-code" class="preview-c" data-i18n="settings.fontPreviewCode">const city = "London";</div>
-                                </div>
-                            </div>
-                        </section>
-
-                        <section id="editor">
-                            <h1 data-i18n="settings.nav.editor">Editing</h1>
-                            <div class="setting-group">
-                                <div class="setting-card">
-                                    <span data-icon="eye"></span>
-                                    <div class="setting-text">
-                                        <div class="setting-title" data-i18n="settings.openFilesIn">Open files in</div>
-                                        <div class="setting-desc" data-i18n="settings.openFilesInHint">The mode a file
-                                            starts in when you open it.</div>
-                                    </div>
-                                    <select id="open-mode-select" class="setting-select"
-                                        data-i18n-aria-label="settings.openFilesIn" aria-label="Open files in">
-                                        <option value="read" selected data-i18n="mode.read">Read</option>
-                                        <option value="edit" data-i18n="mode.edit">Edit</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <h2 data-i18n="settings.saving">Saving</h2>
-                            <div class="setting-group">
-                                <div class="setting-card">
-                                    <span data-icon="save"></span>
-                                    <div class="setting-text">
-                                        <div class="setting-title" data-i18n="settings.autoSave">Auto-save</div>
-                                        <div class="setting-desc" data-i18n="settings.autoSaveHint">Save changes for
-                                            you. You can still save any time with Ctrl+S.</div>
-                                    </div>
-                                    <label class="switch">
-                                        <span id="auto-save-state" class="switch-state" data-i18n="settings.on">On</span>
-                                        <input type="checkbox" id="auto-save-checkbox" checked />
-                                        <span class="track"></span>
-                                    </label>
-                                </div>
-                                <div class="setting-card setting-sub" id="autosave-when-card">
-                                    <div class="setting-text">
-                                        <div class="setting-title" data-i18n="settings.autoSaveWhen">Save</div>
-                                        <div class="setting-desc" data-i18n="settings.autoSaveWhenHint">When auto-save
-                                            writes your changes.</div>
-                                    </div>
-                                    <select id="auto-save-mode-select" class="setting-select"
-                                        data-i18n-aria-label="settings.autoSaveWhen" aria-label="When to auto-save">
-                                        <option value="after_delay" selected
-                                            data-i18n="settings.autoSave.afterDelay">A moment after I stop typing</option>
-                                        <option value="interval" data-i18n="settings.autoSave.interval">Every minute
-                                        </option>
-                                    </select>
-                                </div>
-                            </div>
-                            <h2 data-i18n="settings.writing">Writing</h2>
-                            <div class="setting-group">
-                                <div class="setting-card">
-                                    <span data-icon="spell"></span>
-                                    <div class="setting-text">
-                                        <div class="setting-title" data-i18n="settings.spellcheck">Spell check</div>
-                                        <div class="setting-desc" data-i18n="settings.spellcheckHint">Underline
-                                            misspelled words while editing.</div>
-                                    </div>
-                                    <label class="switch">
-                                        <span id="spellcheck-state" class="switch-state" data-i18n="settings.off">Off</span>
-                                        <input type="checkbox" id="spellcheck-checkbox" />
-                                        <span class="track"></span>
-                                    </label>
-                                </div>
-                                <div class="setting-card">
-                                    <span data-icon="toolbar"></span>
-                                    <div class="setting-text">
-                                        <div class="setting-title" data-i18n="settings.formattingBar">Formatting bar
-                                        </div>
-                                        <div class="setting-desc" data-i18n="settings.formattingBarHint">Show bold,
-                                            headings, lists and more above the document in Edit mode.</div>
-                                    </div>
-                                    <label class="switch">
-                                        <span id="format-bar-state" class="switch-state"
-                                            data-i18n="settings.on">On</span>
-                                        <input type="checkbox" id="format-bar-checkbox" checked />
-                                        <span class="track"></span>
-                                    </label>
-                                </div>
-                            </div>
-                            <h2 data-i18n="settings.markdownStyle">Markdown style</h2>
-                            <div class="setting-group">
-                                <div class="setting-card">
-                                    <span data-icon="list"></span>
-                                    <div class="setting-text">
-                                        <div class="setting-title" data-i18n="settings.bulletCharacter">Bullet character
-                                        </div>
-                                    </div>
-                                    <div class="seg" role="radiogroup"
-                                        data-i18n-aria-label="settings.bulletCharacter"
-                                        aria-label="Bullet character">
-                                        <button type="button" role="radio" data-bullet="-" aria-checked="true">-</button>
-                                        <button type="button" role="radio" data-bullet="*"
-                                            aria-checked="false">*</button>
-                                        <button type="button" role="radio" data-bullet="+"
-                                            aria-checked="false">+</button>
-                                    </div>
-                                </div>
-                                <div class="setting-card">
-                                    <span data-icon="italic"></span>
-                                    <div class="setting-text">
-                                        <div class="setting-title" data-i18n="settings.emphasisCharacter">Italic style
-                                        </div>
-                                    </div>
-                                    <div class="seg" role="radiogroup"
-                                        data-i18n-aria-label="settings.emphasisCharacter" aria-label="Italic style">
-                                        <button type="button" role="radio" data-emphasis="*" aria-checked="true">*italic*</button>
-                                        <button type="button" role="radio" data-emphasis="_"
-                                            aria-checked="false">_italic_</button>
-                                    </div>
-                                </div>
-                                <div class="setting-card">
-                                    <span data-icon="outline"></span>
-                                    <div class="setting-text">
-                                        <div class="setting-title" data-i18n="settings.headingStyle">Heading style</div>
-                                    </div>
-                                    <div class="seg" role="radiogroup" data-i18n-aria-label="settings.headingStyle"
-                                        aria-label="Heading style">
-                                        <button type="button" role="radio" data-heading-style="atx"
-                                            aria-checked="true">#</button>
-                                        <button type="button" role="radio" data-heading-style="setext"
-                                            aria-checked="false" data-i18n="settings.headingStyleSetext">Setext</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </section>
-
-                        <section id="files">
-                            <h1 data-i18n="settings.nav.files">Files &amp; folders</h1>
-                            <div class="setting-group">
-                                <div class="setting-card">
-                                    <span data-icon="globe"></span>
-                                    <div class="setting-text">
-                                        <div class="setting-title" data-i18n="settings.useGitignore">Hide files ignored
-                                            by .gitignore</div>
-                                        <div class="setting-desc" data-i18n="settings.useGitignoreHint">Skip files and
-                                            folders matched by .gitignore.</div>
-                                    </div>
-                                    <label class="switch">
-                                        <span id="gitignore-state" class="switch-state"
-                                            data-i18n="settings.on">On</span>
-                                        <input type="checkbox" id="use-gitignore-checkbox" checked />
-                                        <span class="track"></span>
-                                    </label>
-                                </div>
-                                <div class="setting-card">
-                                    <span data-icon="folder"></span>
-                                    <div class="setting-text">
-                                        <div class="setting-title" data-i18n="settings.showAllDirs">Show folders without
-                                            Markdown files</div>
-                                        <div class="setting-desc" data-i18n="settings.showAllDirsHint">Applies to the
-                                            tree view.</div>
-                                    </div>
-                                    <label class="switch">
-                                        <span id="all-dirs-state" class="switch-state"
-                                            data-i18n="settings.off">Off</span>
-                                        <input type="checkbox" id="tree-all-dirs-checkbox" />
-                                        <span class="track"></span>
-                                    </label>
-                                </div>
-                            </div>
-                            <h2 data-i18n="settings.startup">Startup</h2>
-                            <div class="setting-group">
-                                <div class="setting-card">
-                                    <span data-icon="files"></span>
-                                    <div class="setting-text">
-                                        <div class="setting-title" data-i18n="settings.restoreTabs">Reopen the last
-                                            folder and tabs</div>
-                                        <div class="setting-desc" data-i18n="settings.restoreTabsHint">Start where you
-                                            left off.</div>
-                                    </div>
-                                    <label class="switch">
-                                        <span id="restore-tabs-state" class="switch-state"
-                                            data-i18n="settings.on">On</span>
-                                        <input type="checkbox" id="restore-tabs-checkbox" checked />
-                                        <span class="track"></span>
-                                    </label>
-                                </div>
-                            </div>
-                        </section>
-
-                        <section id="language">
-                            <h1 data-i18n="settings.nav.language">Language</h1>
-                            <div class="setting-card">
-                                <span data-icon="globe"></span>
-                                <div class="setting-text">
-                                    <div class="setting-title" data-i18n="settings.displayLanguage">Display language</div>
-                                    <div class="setting-desc" data-i18n="settings.languageHint">Changes apply immediately.</div>
-                                </div>
-                                <select id="language-select" class="setting-select"
-                                    data-i18n-aria-label="settings.displayLanguage" aria-label="Display language"></select>
-                            </div>
-                        </section>
-
-                        <section id="shortcuts">
-                            <h1 data-i18n="settings.nav.shortcuts">Keyboard shortcuts</h1>
-                            <p class="setting-desc" data-i18n="settings.shortcutsHint">Shortcuts work while the matching
-                                pane has focus.</p>
-                            <table class="keys-table">
-                                <thead>
-                                    <tr>
-                                        <th data-i18n="settings.nav.shortcuts">Keyboard shortcuts</th>
-                                        <th data-i18n="settings.shortcuts.key">Shortcut</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="shortcuts-body"></tbody>
-                            </table>
-                        </section>
-
-                        <section id="about">
-                            <h1 data-i18n="settings.nav.about">About</h1>
-                            <div class="setting-card about-card">
-                                <div class="about-logo" aria-hidden="true">MD</div>
-                                <div class="setting-text">
-                                    <div class="about-name">Esuyo Markdown</div>
-                                    <div class="setting-desc"><span data-i18n="about.version">Version</span> <span
-                                            id="about-version">—</span></div>
-                                </div>
-                                <button type="button" id="copy-version" class="btn"
-                                    data-i18n="settings.about.copyVersion">Copy version info</button>
-                            </div>
-                            <div class="setting-group">
-                                <div class="setting-card">
-                                    <span data-icon="shield"></span>
-                                    <div class="setting-text">
-                                        <div class="setting-title" data-i18n="settings.about.privacy">Privacy</div>
-                                        <div class="setting-desc" data-i18n="settings.about.privacyHint">Esuyo Markdown
-                                            works offline and never uploads your files.</div>
-                                    </div>
-                                    <a id="about-privacy-link" class="link"
-                                        href="https://github.com/8perezm/esuyo-markdown/blob/main/PRIVACY.md"
-                                        target="_blank" rel="noopener noreferrer"
-                                        data-i18n="settings.about.privacyLink">Privacy statement</a>
-                                </div>
-                                <div class="setting-card">
-                                    <span data-icon="scale"></span>
-                                    <div class="setting-text">
-                                        <div class="setting-title" data-i18n="about.license">License</div>
-                                        <div class="setting-desc" data-i18n="settings.about.licenseHint">GNU Affero
-                                            General Public License v3.0 (AGPL-3.0)</div>
-                                    </div>
-                                    <a id="about-license-link" class="link"
-                                        href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank"
-                                        rel="noopener noreferrer" data-i18n="settings.about.licenseLink">View license</a>
-                                </div>
-                                <div class="setting-card">
-                                    <span data-icon="code"></span>
-                                    <div class="setting-text">
-                                        <div class="setting-title" data-i18n="settings.about.source">Source code</div>
-                                        <div class="setting-desc">github.com/8perezm/esuyo-markdown</div>
-                                    </div>
-                                    <a id="about-github-link" class="link"
-                                        href="https://github.com/8perezm/esuyo-markdown" target="_blank"
-                                        rel="noopener noreferrer" data-i18n="settings.about.sourceLink">Open on GitHub</a>
-                                </div>
-                                <div class="setting-card">
-                                    <span data-icon="bug"></span>
-                                    <div class="setting-text">
-                                        <div class="setting-title" data-i18n="settings.about.issues">Report a problem or
-                                            suggest a feature</div>
-                                    </div>
-                                    <a id="about-issues-link" class="link"
-                                        href="https://github.com/8perezm/esuyo-markdown/issues" target="_blank"
-                                        rel="noopener noreferrer" data-i18n="settings.about.issuesLink">Open an issue</a>
-                                </div>
-                            </div>
-                        </section>
-                    </div>
-                </div>
-            </div>
         </main>
+        <!-- ══ Settings page ══ -->
+        <div id="settings-page" class="settings-page hidden">
+            <nav class="settings-nav" data-i18n-aria-label="settings.nav.ariaLabel"
+                aria-label="Settings categories">
+                <button id="settings-back" class="settings-back" data-i18n-title="settings.back"
+                    title="Back to documents">
+                    <span data-icon="arrow-left"></span>
+                    <b data-i18n="settings.title">Settings</b>
+                </button>
+                <label class="settings-find">
+                    <span data-icon="search"></span>
+                    <input id="settings-find" type="search" data-i18n-placeholder="settings.find"
+                        data-i18n-aria-label="settings.find" placeholder="Find a setting" aria-label="Find a setting"
+                        autocomplete="off" />
+                </label>
+                <a href="#appearance" data-sec="appearance"><span data-icon="palette"></span><span
+                        data-i18n="settings.nav.appearance">Appearance</span></a>
+                <a href="#editor" data-sec="editor"><span data-icon="pencil"></span><span
+                        data-i18n="settings.nav.editor">Editing</span></a>
+                <a href="#files" data-sec="files"><span data-icon="folder"></span><span
+                        data-i18n="settings.nav.files">Files &amp; folders</span></a>
+                <a href="#language" data-sec="language"><span data-icon="globe"></span><span
+                        data-i18n="settings.nav.language">Language</span></a>
+                <a href="#shortcuts" data-sec="shortcuts"><span data-icon="keyboard"></span><span
+                        data-i18n="settings.nav.shortcuts">Keyboard shortcuts</span></a>
+                <a href="#about" data-sec="about"><span data-icon="info"></span><span
+                        data-i18n="settings.nav.about">About</span></a>
+            </nav>
+            <div id="settings-content" class="settings-content">
+                <div class="settings-inner">
+                    <p id="settings-find-empty" class="setting-desc hidden" data-i18n="settings.findEmpty">No settings match your search.</p>
+                    <section id="appearance">
+                        <h1 data-i18n="settings.nav.appearance">Appearance</h1>
+                        <div class="setting-card setting-card-top">
+                            <span data-icon="sun"></span>
+                            <div class="setting-text">
+                                <div class="setting-title" data-i18n="settings.theme.title">App theme</div>
+                                <div class="setting-desc" data-i18n="settings.theme.description">Choose light or
+                                    dark, or follow your Windows setting.</div>
+                            </div>
+                        </div>
+                        <div class="theme-cards" role="radiogroup" data-i18n-aria-label="settings.theme.title"
+                            aria-label="App theme">
+                            <button type="button" class="theme-card" role="radio" data-theme-opt="system"
+                                aria-checked="true">
+                                <span class="theme-preview half"></span>
+                                <span class="theme-label"><span class="theme-radio"></span><span
+                                        data-i18n="settings.theme.system">Use system setting</span></span>
+                            </button>
+                            <button type="button" class="theme-card" role="radio" data-theme-opt="light"
+                                aria-checked="false">
+                                <span class="theme-preview light"></span>
+                                <span class="theme-label"><span class="theme-radio"></span><span
+                                        data-i18n="settings.theme.light">Light</span></span>
+                            </button>
+                            <button type="button" class="theme-card" role="radio" data-theme-opt="dark"
+                                aria-checked="false">
+                                <span class="theme-preview dark"></span>
+                                <span class="theme-label"><span class="theme-radio"></span><span
+                                        data-i18n="settings.theme.dark">Dark</span></span>
+                            </button>
+                        </div>
+                        <h2 data-i18n="settings.reading">Reading</h2>
+                        <div class="setting-group">
+                            <div class="setting-card">
+                                <span data-icon="width"></span>
+                                <div class="setting-text">
+                                    <div class="setting-title" data-i18n="settings.pageWidth">Page width</div>
+                                    <div class="setting-desc" data-i18n="settings.pageWidthHint">How wide the text
+                                        column is when reading and editing.</div>
+                                </div>
+                                <div class="seg" role="radiogroup" data-i18n-aria-label="settings.pageWidth"
+                                    aria-label="Page width">
+                                    <button type="button" role="radio" data-width="narrow"
+                                        aria-checked="false"><span data-i18n="settings.width.narrow">Narrow</span></button>
+                                    <button type="button" role="radio" data-width="medium"
+                                        aria-checked="true"><span data-i18n="settings.width.medium">Medium</span></button>
+                                    <button type="button" role="radio" data-width="wide"
+                                        aria-checked="false"><span data-i18n="settings.width.wide">Wide</span></button>
+                                    <button type="button" role="radio" data-width="full"
+                                        aria-checked="false"><span data-i18n="settings.width.full">Full</span></button>
+                                </div>
+                            </div>
+                            <div class="setting-card">
+                                <span data-icon="zoom"></span>
+                                <div class="setting-text">
+                                    <div class="setting-title" data-i18n="settings.defaultZoom">Default zoom</div>
+                                    <div class="setting-desc" data-i18n="settings.defaultZoomHint">The zoom level
+                                        documents start at. Ctrl+0 returns to 100%.</div>
+                                </div>
+                                <select id="default-zoom-select" class="setting-select"
+                                    data-i18n-aria-label="settings.defaultZoom" aria-label="Default zoom">
+                                    <option value="90">90%</option>
+                                    <option value="100" selected>100%</option>
+                                    <option value="110">110%</option>
+                                    <option value="125">125%</option>
+                                    <option value="150">150%</option>
+                                </select>
+                            </div>
+                        </div>
+                        <h2 data-i18n="settings.fonts">Fonts</h2>
+                        <div class="setting-card setting-card-top">
+                            <span data-icon="type"></span>
+                            <div class="setting-text">
+                                <div class="setting-title" data-i18n="settings.fonts">Document fonts</div>
+                                <div class="setting-desc" data-i18n="settings.fonts.description">Fonts for the
+                                    documents you read and edit. The app chrome uses the Windows font.</div>
+                            </div>
+                            <button type="button" id="font-reset" class="link-btn"
+                                data-i18n="settings.resetFonts">Reset to defaults</button>
+                        </div>
+                        <div class="font-grid">
+                            <div class="font-rows">
+                                <div class="font-row">
+                                    <label for="font-default-select" data-i18n="settings.bodyText">Body text</label>
+                                    <select id="font-default-select" class="setting-select"></select>
+                                    <span class="stepper">
+                                        <button type="button" class="icon-btn" id="font-default-minus"
+                                            data-i18n-aria-label="settings.bodyText" aria-label="Body text"><span
+                                                data-icon="minus"></span></button>
+                                        <input id="font-default-size" class="num" type="number" min="10" max="32"
+                                            step="1" />
+                                        <button type="button" class="icon-btn" id="font-default-plus"
+                                            data-i18n-aria-label="settings.bodyText" aria-label="Body text"><span
+                                                data-icon="plus"></span></button>
+                                    </span>
+                                </div>
+                                <div class="font-row">
+                                    <label for="font-header-select" data-i18n="settings.headings">Headings</label>
+                                    <select id="font-header-select" class="setting-select"></select>
+                                    <span class="stepper">
+                                        <button type="button" class="icon-btn" id="font-header-minus"
+                                            data-i18n-aria-label="settings.headings" aria-label="Headings"><span
+                                                data-icon="minus"></span></button>
+                                        <input id="font-header-size" class="num" type="number" min="14" max="48"
+                                            step="1" />
+                                        <button type="button" class="icon-btn" id="font-header-plus"
+                                            data-i18n-aria-label="settings.headings" aria-label="Headings"><span
+                                                data-icon="plus"></span></button>
+                                    </span>
+                                </div>
+                                <div class="font-row">
+                                    <label for="font-code-select" data-i18n="settings.code">Code</label>
+                                    <select id="font-code-select" class="setting-select"></select>
+                                    <span class="stepper">
+                                        <button type="button" class="icon-btn" id="font-code-minus"
+                                            data-i18n-aria-label="settings.code" aria-label="Code"><span
+                                                data-icon="minus"></span></button>
+                                        <input id="font-code-size" class="num" type="number" min="10" max="28"
+                                            step="1" />
+                                        <button type="button" class="icon-btn" id="font-code-plus"
+                                            data-i18n-aria-label="settings.code" aria-label="Code"><span
+                                                data-icon="plus"></span></button>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="font-preview" data-i18n-aria-label="settings.fontPreview"
+                                aria-label="Preview">
+                                <div class="preview-cap" data-i18n="settings.fontPreview">Preview</div>
+                                <div id="preview-heading" class="preview-h" data-i18n="settings.fontPreviewHeading">London, United Kingdom</div>
+                                <div id="preview-body" class="preview-p" data-i18n="settings.fontPreviewBody">London is the capital of the United Kingdom and one of the world's most influential cities.</div>
+                                <div id="preview-code" class="preview-c" data-i18n="settings.fontPreviewCode">const city = "London";</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="editor">
+                        <h1 data-i18n="settings.nav.editor">Editing</h1>
+                        <div class="setting-group">
+                            <div class="setting-card">
+                                <span data-icon="eye"></span>
+                                <div class="setting-text">
+                                    <div class="setting-title" data-i18n="settings.openFilesIn">Open files in</div>
+                                    <div class="setting-desc" data-i18n="settings.openFilesInHint">The mode a file
+                                        starts in when you open it.</div>
+                                </div>
+                                <select id="open-mode-select" class="setting-select"
+                                    data-i18n-aria-label="settings.openFilesIn" aria-label="Open files in">
+                                    <option value="read" selected data-i18n="mode.read">Read</option>
+                                    <option value="edit" data-i18n="mode.edit">Edit</option>
+                                </select>
+                            </div>
+                        </div>
+                        <h2 data-i18n="settings.saving">Saving</h2>
+                        <div class="setting-group">
+                            <div class="setting-card">
+                                <span data-icon="save"></span>
+                                <div class="setting-text">
+                                    <div class="setting-title" data-i18n="settings.autoSave">Auto-save</div>
+                                    <div class="setting-desc" data-i18n="settings.autoSaveHint">Save changes for
+                                        you. You can still save any time with Ctrl+S.</div>
+                                </div>
+                                <label class="switch">
+                                    <span id="auto-save-state" class="switch-state" data-i18n="settings.on">On</span>
+                                    <input type="checkbox" id="auto-save-checkbox" checked />
+                                    <span class="track"></span>
+                                </label>
+                            </div>
+                            <div class="setting-card setting-sub" id="autosave-when-card">
+                                <div class="setting-text">
+                                    <div class="setting-title" data-i18n="settings.autoSaveWhen">Save</div>
+                                    <div class="setting-desc" data-i18n="settings.autoSaveWhenHint">When auto-save
+                                        writes your changes.</div>
+                                </div>
+                                <select id="auto-save-mode-select" class="setting-select"
+                                    data-i18n-aria-label="settings.autoSaveWhen" aria-label="When to auto-save">
+                                    <option value="after_delay" selected
+                                        data-i18n="settings.autoSave.afterDelay">A moment after I stop typing</option>
+                                    <option value="interval" data-i18n="settings.autoSave.interval">Every minute
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+                        <h2 data-i18n="settings.writing">Writing</h2>
+                        <div class="setting-group">
+                            <div class="setting-card">
+                                <span data-icon="spell"></span>
+                                <div class="setting-text">
+                                    <div class="setting-title" data-i18n="settings.spellcheck">Spell check</div>
+                                    <div class="setting-desc" data-i18n="settings.spellcheckHint">Underline
+                                        misspelled words while editing.</div>
+                                </div>
+                                <label class="switch">
+                                    <span id="spellcheck-state" class="switch-state" data-i18n="settings.off">Off</span>
+                                    <input type="checkbox" id="spellcheck-checkbox" />
+                                    <span class="track"></span>
+                                </label>
+                            </div>
+                            <div class="setting-card">
+                                <span data-icon="toolbar"></span>
+                                <div class="setting-text">
+                                    <div class="setting-title" data-i18n="settings.formattingBar">Formatting bar
+                                    </div>
+                                    <div class="setting-desc" data-i18n="settings.formattingBarHint">Show bold,
+                                        headings, lists and more above the document in Edit mode.</div>
+                                </div>
+                                <label class="switch">
+                                    <span id="format-bar-state" class="switch-state"
+                                        data-i18n="settings.on">On</span>
+                                    <input type="checkbox" id="format-bar-checkbox" checked />
+                                    <span class="track"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <h2 data-i18n="settings.markdownStyle">Markdown style</h2>
+                        <div class="setting-group">
+                            <div class="setting-card">
+                                <span data-icon="list"></span>
+                                <div class="setting-text">
+                                    <div class="setting-title" data-i18n="settings.bulletCharacter">Bullet character
+                                    </div>
+                                </div>
+                                <div class="seg" role="radiogroup"
+                                    data-i18n-aria-label="settings.bulletCharacter"
+                                    aria-label="Bullet character">
+                                    <button type="button" role="radio" data-bullet="-" aria-checked="true">-</button>
+                                    <button type="button" role="radio" data-bullet="*"
+                                        aria-checked="false">*</button>
+                                    <button type="button" role="radio" data-bullet="+"
+                                        aria-checked="false">+</button>
+                                </div>
+                            </div>
+                            <div class="setting-card">
+                                <span data-icon="italic"></span>
+                                <div class="setting-text">
+                                    <div class="setting-title" data-i18n="settings.emphasisCharacter">Italic style
+                                    </div>
+                                </div>
+                                <div class="seg" role="radiogroup"
+                                    data-i18n-aria-label="settings.emphasisCharacter" aria-label="Italic style">
+                                    <button type="button" role="radio" data-emphasis="*" aria-checked="true">*italic*</button>
+                                    <button type="button" role="radio" data-emphasis="_"
+                                        aria-checked="false">_italic_</button>
+                                </div>
+                            </div>
+                            <div class="setting-card">
+                                <span data-icon="outline"></span>
+                                <div class="setting-text">
+                                    <div class="setting-title" data-i18n="settings.headingStyle">Heading style</div>
+                                </div>
+                                <div class="seg" role="radiogroup" data-i18n-aria-label="settings.headingStyle"
+                                    aria-label="Heading style">
+                                    <button type="button" role="radio" data-heading-style="atx"
+                                        aria-checked="true">#</button>
+                                    <button type="button" role="radio" data-heading-style="setext"
+                                        aria-checked="false" data-i18n="settings.headingStyleSetext">Setext</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="files">
+                        <h1 data-i18n="settings.nav.files">Files &amp; folders</h1>
+                        <div class="setting-group">
+                            <div class="setting-card">
+                                <span data-icon="git"></span>
+                                <div class="setting-text">
+                                    <div class="setting-title" data-i18n="settings.useGitignore">Hide files ignored
+                                        by .gitignore</div>
+                                    <div class="setting-desc" data-i18n="settings.useGitignoreHint">Skip files and
+                                        folders matched by .gitignore.</div>
+                                </div>
+                                <label class="switch">
+                                    <span id="gitignore-state" class="switch-state"
+                                        data-i18n="settings.on">On</span>
+                                    <input type="checkbox" id="use-gitignore-checkbox" checked />
+                                    <span class="track"></span>
+                                </label>
+                            </div>
+                            <div class="setting-card">
+                                <span data-icon="folder"></span>
+                                <div class="setting-text">
+                                    <div class="setting-title" data-i18n="settings.showAllDirs">Show folders without
+                                        Markdown files</div>
+                                    <div class="setting-desc" data-i18n="settings.showAllDirsHint">Applies to the
+                                        tree view.</div>
+                                </div>
+                                <label class="switch">
+                                    <span id="all-dirs-state" class="switch-state"
+                                        data-i18n="settings.off">Off</span>
+                                    <input type="checkbox" id="tree-all-dirs-checkbox" />
+                                    <span class="track"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <h2 data-i18n="settings.startup">Startup</h2>
+                        <div class="setting-group">
+                            <div class="setting-card">
+                                <span data-icon="files"></span>
+                                <div class="setting-text">
+                                    <div class="setting-title" data-i18n="settings.restoreTabs">Reopen the last
+                                        folder and tabs</div>
+                                    <div class="setting-desc" data-i18n="settings.restoreTabsHint">Start where you
+                                        left off.</div>
+                                </div>
+                                <label class="switch">
+                                    <span id="restore-tabs-state" class="switch-state"
+                                        data-i18n="settings.on">On</span>
+                                    <input type="checkbox" id="restore-tabs-checkbox" checked />
+                                    <span class="track"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="language">
+                        <h1 data-i18n="settings.nav.language">Language</h1>
+                        <div class="setting-card">
+                            <span data-icon="globe"></span>
+                            <div class="setting-text">
+                                <div class="setting-title" data-i18n="settings.displayLanguage">Display language</div>
+                                <div class="setting-desc" data-i18n="settings.languageHint">Changes apply immediately.</div>
+                            </div>
+                            <select id="language-select" class="setting-select"
+                                data-i18n-aria-label="settings.displayLanguage" aria-label="Display language"></select>
+                        </div>
+                    </section>
+
+                    <section id="shortcuts">
+                        <h1 data-i18n="settings.nav.shortcuts">Keyboard shortcuts</h1>
+                        <p class="setting-desc" data-i18n="settings.shortcutsHint">Shortcuts work while the matching
+                            pane has focus.</p>
+                        <table class="keys-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="settings.nav.shortcuts">Keyboard shortcuts</th>
+                                    <th data-i18n="settings.shortcuts.key">Shortcut</th>
+                                </tr>
+                            </thead>
+                            <tbody id="shortcuts-body"></tbody>
+                        </table>
+                    </section>
+
+                    <section id="about">
+                        <h1 data-i18n="settings.nav.about">About</h1>
+                        <div class="setting-card about-card">
+                            <div class="about-logo" aria-hidden="true">MD</div>
+                            <div class="setting-text">
+                                <div class="about-name">Esuyo Markdown</div>
+                                <div class="setting-desc"><span data-i18n="about.version">Version</span> <span
+                                        id="about-version">—</span></div>
+                            </div>
+                            <button type="button" id="copy-version" class="btn"
+                                data-i18n="settings.about.copyVersion">Copy version info</button>
+                        </div>
+                        <div class="setting-group">
+                            <div class="setting-card">
+                                <span data-icon="shield"></span>
+                                <div class="setting-text">
+                                    <div class="setting-title" data-i18n="settings.about.privacy">Privacy</div>
+                                    <div class="setting-desc" data-i18n="settings.about.privacyHint">Esuyo Markdown
+                                        works offline and never uploads your files.</div>
+                                </div>
+                                <a id="about-privacy-link" class="link"
+                                    href="https://github.com/8perezm/esuyo-markdown/blob/main/PRIVACY.md"
+                                    target="_blank" rel="noopener noreferrer"
+                                    data-i18n="settings.about.privacyLink">Privacy statement</a>
+                            </div>
+                            <div class="setting-card">
+                                <span data-icon="scale"></span>
+                                <div class="setting-text">
+                                    <div class="setting-title" data-i18n="about.license">License</div>
+                                    <div class="setting-desc" data-i18n="settings.about.licenseHint">GNU Affero
+                                        General Public License v3.0 (AGPL-3.0)</div>
+                                </div>
+                                <a id="about-license-link" class="link"
+                                    href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank"
+                                    rel="noopener noreferrer" data-i18n="settings.about.licenseLink">View license</a>
+                            </div>
+                            <div class="setting-card">
+                                <span data-icon="code"></span>
+                                <div class="setting-text">
+                                    <div class="setting-title" data-i18n="settings.about.source">Source code</div>
+                                    <div class="setting-desc">github.com/8perezm/esuyo-markdown</div>
+                                </div>
+                                <a id="about-github-link" class="link"
+                                    href="https://github.com/8perezm/esuyo-markdown" target="_blank"
+                                    rel="noopener noreferrer" data-i18n="settings.about.sourceLink">Open on GitHub</a>
+                            </div>
+                            <div class="setting-card">
+                                <span data-icon="bug"></span>
+                                <div class="setting-text">
+                                    <div class="setting-title" data-i18n="settings.about.issues">Report a problem or
+                                        suggest a feature</div>
+                                </div>
+                                <a id="about-issues-link" class="link"
+                                    href="https://github.com/8perezm/esuyo-markdown/issues" target="_blank"
+                                    rel="noopener noreferrer" data-i18n="settings.about.issuesLink">Open an issue</a>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
         </div>
     </div>
 
@@ -738,99 +648,81 @@
         <button type="button" id="save-state" class="status-item save-state"
             data-i18n-title="status.saved" title="Saved"><span data-icon="check"></span><span
                 id="save-state-text" data-i18n="status.saved">Saved</span></button>
-        <button type="button" id="autosave-btn" class="status-item"
-            data-i18n-title="status.autoSaveOn" title="Auto-save: On">Auto-save: On</button>
+        <button type="button" id="autosave-btn" class="status-item">Auto-save: On</button>
         <span class="status-spacer"></span>
-        <span id="cursor-pos" class="status-item" hidden></span>
-        <span id="word-count" class="status-item" hidden></span>
-        <span class="status-div"></span>
-        <span id="line-endings" class="status-item" data-i18n-title="status.lineEndings"
-            title="Line endings">CRLF</span>
-        <span class="status-item" data-i18n-title="status.encoding" title="Encoding">UTF-8</span>
-        <span class="status-div"></span>
+        <div id="status-doc" class="status-doc" hidden>
+            <span id="cursor-pos" class="status-item" hidden></span>
+            <span id="word-count" class="status-item"></span>
+            <span id="reading-time" class="status-item"></span>
+            <span class="status-div"></span>
+            <span id="line-endings" class="status-item" data-i18n-title="status.lineEndings"
+                title="Line endings">CRLF</span>
+            <span class="status-item" data-i18n-title="status.encoding" title="Encoding">UTF-8</span>
+            <span class="status-div"></span>
+        </div>
         <div class="zoom-group" role="group" data-i18n-aria-label="status.zoom" aria-label="Zoom">
-            <button type="button" id="zoom-out" class="status-item" data-i18n-title="status.zoomOut"
-                data-i18n-aria-label="status.zoomOut" title="Zoom out" aria-label="Zoom out"><span
+            <button type="button" id="zoom-out" class="status-item" data-command-title="view.zoomOut"
+                data-title-key="status.zoomOut" title="Zoom out" aria-label="Zoom out"><span
                     data-icon="minus"></span></button>
             <button type="button" id="zoom-val" class="status-item zoom-value"
                 data-i18n-title="status.resetZoom" title="Reset zoom to 100%">100%</button>
-            <button type="button" id="zoom-in" class="status-item" data-i18n-title="status.zoomIn"
-                data-i18n-aria-label="status.zoomIn" title="Zoom in" aria-label="Zoom in"><span
+            <button type="button" id="zoom-in" class="status-item" data-command-title="view.zoomIn"
+                data-title-key="status.zoomIn" title="Zoom in" aria-label="Zoom in"><span
                     data-icon="plus"></span></button>
         </div>
     </footer>
 
-    <!-- Flyouts -->
-    <div id="folder-context-menu" class="folder-context-menu hidden" role="menu" data-i18n-aria-label="action.more"
-        aria-label="More actions">
-        <button type="button" role="menuitem" id="context-new-file" class="menu-item">
-            <span data-icon="file-plus"></span>
-            <span data-i18n="context.newFileHere">New markdown file here</span>
-        </button>
-        <button type="button" role="menuitem" id="context-reveal-dir" class="menu-item">
-            <span data-icon="reveal"></span>
-            <span data-i18n="context.reveal">Reveal in File Explorer</span>
-        </button>
-        <button type="button" role="menuitem" id="context-copy-dir-path" class="menu-item">
-            <span data-icon="copy"></span>
-            <span data-i18n="context.copyPath">Copy path</span>
-        </button>
+    <div id="dirty-overlay" class="confirm-overlay hidden" role="dialog" aria-modal="true"
+        aria-labelledby="dirty-title">
+        <div class="confirm-panel dirty-panel">
+            <div class="confirm-header">
+                <h2 id="dirty-title"></h2>
+            </div>
+            <div class="confirm-body">
+                <p id="dirty-message"></p>
+                <div id="dirty-file-list" class="dirty-list"></div>
+            </div>
+            <div class="confirm-actions">
+                <button id="dirty-save-btn" class="btn primary btn-save-selected" data-i18n="action.save">Save</button>
+                <button id="dirty-discard-btn" class="btn" data-i18n="dialog.save.dontSave">Don't save</button>
+                <button id="dirty-cancel-btn" class="btn btn-cancel-confirm"
+                    data-i18n="action.cancel">Cancel</button>
+            </div>
+        </div>
     </div>
-    <div id="file-context-menu" class="folder-context-menu hidden" role="menu" data-i18n-aria-label="action.more"
-        aria-label="More actions">
-        <button type="button" role="menuitem" id="file-context-open" class="menu-item">
-            <span data-icon="eye"></span>
-            <span data-i18n="context.open">Open</span>
-        </button>
-        <button type="button" role="menuitem" id="file-context-rename" class="menu-item">
-            <span data-icon="rename"></span>
-            <span data-i18n="context.rename">Rename</span><kbd>F2</kbd>
-        </button>
-        <button type="button" role="menuitem" id="file-context-duplicate" class="menu-item">
-            <span data-icon="copy"></span>
-            <span data-i18n="context.duplicate">Duplicate</span>
-        </button>
-        <button type="button" role="menuitem" id="file-context-copy-path" class="menu-item">
-            <span data-icon="copy"></span>
-            <span data-i18n="context.copyPath">Copy path</span>
-        </button>
-        <button type="button" role="menuitem" id="file-context-copy-relative" class="menu-item">
-            <span data-icon="copy"></span>
-            <span data-i18n="context.copyRelativePath">Copy relative path</span>
-        </button>
-        <button type="button" role="menuitem" id="file-context-reveal" class="menu-item">
-            <span data-icon="reveal"></span>
-            <span data-i18n="context.reveal">Reveal in File Explorer</span>
-        </button>
-        <div class="menu-divider"></div>
-        <button type="button" role="menuitem" id="file-context-delete" class="menu-item danger">
-            <span data-icon="trash"></span>
-            <span data-i18n="dialog.recycle.confirm">Move to Recycle Bin</span><kbd>Del</kbd>
-        </button>
+    <div id="discard-overlay" class="confirm-overlay hidden" role="dialog" aria-modal="true"
+        aria-labelledby="discard-title">
+        <div class="confirm-panel">
+            <div class="confirm-header">
+                <h2 id="discard-title"></h2>
+            </div>
+            <div class="confirm-body">
+                <p id="discard-message"></p>
+            </div>
+            <div class="confirm-actions">
+                <button id="discard-keep-btn" class="btn primary"
+                    data-i18n="dialog.discard.keepEditing">Keep editing</button>
+                <button id="discard-confirm-btn" class="btn danger"
+                    data-i18n="action.discard">Discard</button>
+            </div>
+        </div>
     </div>
-    <div id="tab-context-menu" class="folder-context-menu hidden" role="menu" data-i18n-aria-label="action.more"
-        aria-label="More actions">
-        <button type="button" role="menuitem" id="tab-context-close" class="menu-item">
-            <span data-icon="x"></span>
-            <span data-i18n="action.close">Close</span>
-        </button>
-        <button type="button" role="menuitem" id="tab-context-close-others" class="menu-item">
-            <span data-icon="files"></span>
-            <span data-i18n="context.closeOthers">Close others</span>
-        </button>
-        <button type="button" role="menuitem" id="tab-context-close-right" class="menu-item">
-            <span data-icon="files"></span>
-            <span data-i18n="context.closeToRight">Close to the right</span>
-        </button>
-        <div class="menu-divider"></div>
-        <button type="button" role="menuitem" id="tab-context-copy-path" class="menu-item">
-            <span data-icon="copy"></span>
-            <span data-i18n="context.copyPath">Copy path</span>
-        </button>
-        <button type="button" role="menuitem" id="tab-context-reveal" class="menu-item">
-            <span data-icon="reveal"></span>
-            <span data-i18n="context.reveal">Reveal in File Explorer</span>
-        </button>
+    <div id="revert-overlay" class="confirm-overlay hidden" role="dialog" aria-modal="true"
+        aria-labelledby="revert-title">
+        <div class="confirm-panel">
+            <div class="confirm-header">
+                <h2 id="revert-title"></h2>
+            </div>
+            <div class="confirm-body">
+                <p id="revert-message"></p>
+            </div>
+            <div class="confirm-actions">
+                <button id="revert-cancel-btn" class="btn primary"
+                    data-i18n="action.cancel">Cancel</button>
+                <button id="revert-confirm-btn" class="btn danger"
+                    data-i18n="action.revert">Revert</button>
+            </div>
+        </div>
     </div>
 
     <div id="palette-overlay" class="palette-scrim hidden">
@@ -844,14 +736,28 @@
     </div>
 
     <div id="shortcuts-overlay" class="confirm-overlay hidden">
-        <div class="confirm-card shortcuts-card" role="dialog" aria-modal="true"
+        <div class="confirm-panel shortcuts-card" role="dialog" aria-modal="true"
             data-i18n-aria-label="menu.help.shortcuts" aria-label="Keyboard shortcuts">
-            <h2 data-i18n="menu.help.shortcuts">Keyboard shortcuts</h2>
+            <div class="confirm-header">
+                <h2 data-i18n="menu.help.shortcuts">Keyboard shortcuts</h2>
+            </div>
             <div id="shortcuts-dialog-body" class="shortcuts-dialog-body"></div>
             <div class="confirm-actions">
-                <button type="button" id="shortcuts-close" class="btn btn-primary" data-i18n="action.close">Close</button>
+                <button type="button" id="shortcuts-close" class="btn primary" data-i18n="action.close">Close</button>
             </div>
         </div>
+    </div>
+
+    <!-- Caption buttons of the custom title bar; above every overlay. -->
+    <div id="window-captions" class="window-captions hidden">
+        <button type="button" id="caption-minimize" class="caption" data-i18n-title="window.minimize"
+            data-i18n-aria-label="window.minimize" title="Minimize" aria-label="Minimize"><span
+                data-icon="caption-minimize"></span></button>
+        <button type="button" id="caption-maximize" class="caption" title="Maximize" aria-label="Maximize"><span
+                data-icon="caption-maximize"></span></button>
+        <button type="button" id="caption-close" class="caption close" data-i18n-title="action.close"
+            data-i18n-aria-label="action.close" title="Close" aria-label="Close"><span
+                data-icon="caption-close"></span></button>
     </div>
 
     <script type="module" src="/src/main.js"></script>

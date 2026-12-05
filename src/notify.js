@@ -82,6 +82,8 @@ export function notify({
     timeout = 0,
 } = {}) {
     placement = placement || (kind === "error" ? "bar" : "toast");
+    // The document area is hidden behind the settings page, bars and all.
+    if (document.body.classList.contains("settings-open")) placement = "toast";
 
     const el = document.createElement("div");
     el.className = `notify notify-${placement} notify-${kind}`;

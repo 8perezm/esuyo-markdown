@@ -65,11 +65,7 @@ export function createPalette(ctx) {
     function setMode(next) {
         mode = next;
         input.placeholder = mode === "commands" ? t("palette.commandsPlaceholder") : t("palette.filesPlaceholder");
-        hint.textContent = mode === "commands"
-            ? t("palette.commandsHint")
-            : t("palette.filesHint");
-        input.value = "";
-        render();
+        hint.textContent = mode === "commands" ? t("palette.commandsHint") : t("palette.filesHint");
     }
 
     function recordOpen(path) {
@@ -80,19 +76,19 @@ export function createPalette(ctx) {
     }
 
     function collect() {
-        const query = input.value.trim();
+        // The ">" that selects commands is not part of what is searched for.
+        const query = input.value.replace(/^>/, "").trim();
         if (mode === "commands") {
             return ctx.commands()
-                .filter((cmd) => cmd.id !== "help.shortcuts" || query) // keep the table clean
                 .map((cmd) => {
-                    const label = t(cmd.labelKey);
-                    const result = fuzzyScore(label + " " + cmd.id, query);
+                    const result = fuzzyScore(`${cmd.label} ${cmd.id}`, query);
                     if (!result) return null;
-                    return { kind: "command", label, cmd, score: result.score, indices: result.indices.slice(0, label.length) };
+                    return { kind: "command", label: cmd.label, cmd, score: result.score, indices: result.indices };
                 })
                 .filter(Boolean)
                 .sort((a, b) => b.score - a.score);
         }
+        const openPaths = new Set(ctx.openPaths());
         return ctx.files().map((file, index) => {
             const name = file.name || (file.path || "").split(/[\\/]/).pop() || "";
             const rel = file.relative_path || file.path || "";
@@ -103,10 +99,14 @@ export function createPalette(ctx) {
             const match = nameMatch || pathMatch;
             const recency = recent.indexOf(path);
             const recentBoost = recency < 0 ? 0 : 100 - recency;
+            const slashed = rel.replace(/\\/g, "/");
+            const dir = slashed.slice(0, Math.max(0, slashed.lastIndexOf("/")));
             return {
-                kind: "file", index, name, rel, path,
+                kind: "file", index, name, dir, path,
+                open: openPaths.has(path.replace(/\\/g, "/")),
                 score: match.score + recentBoost + (nameMatch ? 5 : 0),
                 indices: nameMatch ? match.indices : [],
+                dirIndices: nameMatch ? [] : match.indices.filter((i) => i < dir.length),
             };
         }).filter(Boolean).sort((a, b) => b.score - a.score);
     }
@@ -144,8 +144,13 @@ export function createPalette(ctx) {
             } else if (item.kind === "file") {
                 const path = document.createElement("span");
                 path.className = "palette-item-path";
-                path.textContent = item.rel;
+                path.appendChild(highlight(item.dir, item.dirIndices));
                 row.appendChild(path);
+                if (item.open) {
+                    const badge = document.createElement("kbd");
+                    badge.textContent = t("palette.openBadge");
+                    row.appendChild(badge);
+                }
             }
             row.addEventListener("click", () => activate(i));
             list.appendChild(row);
@@ -159,20 +164,13 @@ export function createPalette(ctx) {
         close();
         if (item.kind === "command") ctx.runCommand(item.cmd.id);
         else {
-            ctx.recordOpen?.(item.path || item.rel || item.name);
+            recordOpen(item.path);
             ctx.openFile(item.index);
         }
     }
 
     function onInput() {
-        const value = input.value;
-        const wanted = value.startsWith(">") ? "commands" : "files";
-        if (wanted !== mode) {
-            mode = wanted;
-            input.value = value.replace(/^>\s*/, "");
-            input.placeholder = mode === "commands" ? t("palette.commandsPlaceholder") : t("palette.filesPlaceholder");
-            hint.textContent = mode === "commands" ? t("palette.commandsHint") : t("palette.filesHint");
-        }
+        setMode(input.value.startsWith(">") ? "commands" : "files");
         selected = 0;
         render();
     }
@@ -199,6 +197,9 @@ export function createPalette(ctx) {
 
     function open(initialMode) {
         setMode(initialMode);
+        input.value = mode === "commands" ? ">" : "";
+        selected = 0;
+        render();
         overlay.classList.remove("hidden");
         requestAnimationFrame(() => input.focus());
     }
@@ -216,7 +217,5 @@ export function createPalette(ctx) {
         open,
         close,
         isOpen: () => !overlay.classList.contains("hidden"),
-        recordOpen,
-        refresh: render,
     };
 }
