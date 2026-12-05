@@ -2871,7 +2871,7 @@ button.status-item:hover { background: var(--bg-hover, var(--bg-subtle)); color:
 .keys-table th { font-size: 12px; color: var(--text-2); font-weight: 600; background: var(--bg-subtle); }
 .keys-table kbd { padding: 2px 7px; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 4px; color: var(--text); font: 12px var(--font-mono); }
 .about-card { min-height: 92px; }
-.about-logo { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 12px; background: linear-gradient(135deg, #6c8cff, #4a6cf7); color: #fff; font: 700 20px var(--font-sans); }
+.about-logo { display: block; width: 56px; height: 56px; border-radius: 12px; background: none; }
 .about-name { font-size: 18px; font-weight: 600; }
 a.link { color: var(--accent); text-decoration: none; }
 a.link:hover { text-decoration: underline; }
@@ -2888,10 +2888,7 @@ a.link:hover { text-decoration: underline; }
   background: var(--bg-surface); border-bottom: 1px solid var(--border-strong);
   user-select: none; color: var(--text-2);
 }
-.menu-bar-row .app-icon {
-  display: grid; place-items: center; width: 20px; height: 20px; border-radius: 5px;
-  background: linear-gradient(135deg, #6c8cff, #4a6cf7); color: #fff; font: 700 9px var(--font-sans);
-}
+.menu-bar-row .app-icon { display: block; width: 20px; height: 20px; border-radius: 5px; }
 .menu-bar-row .icon-btn { width: 26px; height: 26px; }
 .menubar { display: flex; align-items: center; gap: 2px; }
 .mb-item { position: relative; }
@@ -2902,7 +2899,8 @@ a.link:hover { text-decoration: underline; }
 .mb-btn:hover, .mb-btn[aria-expanded="true"] { background: var(--bg-subtle); color: var(--text); }
 
 .menu {
-  position: absolute; z-index: 80; top: 30px; left: 0; min-width: 232px; padding: 4px;
+  /* Above the settings page (80), below dialog scrims (90). */
+  position: absolute; z-index: 85; top: 30px; left: 0; min-width: 232px; padding: 4px;
   border: 1px solid var(--border-strong); border-radius: var(--radius);
   background: var(--bg-surface); box-shadow: var(--shadow-flyout);
   animation: menu-in .12s var(--ease);
