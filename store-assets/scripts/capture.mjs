@@ -3,12 +3,15 @@
 //   images/*.png                  README screenshots   1500 x 1000
 //   store-assets/screenshots/*    raw app captures     2400 x 1350
 //   store-assets/upload/*         Store listing images 1920 x 1080
+//   store-assets/upload/<lang>/*  the same, translated
 //
 // Needs Node 22+, Windows, and the app running under `npx tauri dev` with the
-// WebView debugging port open. See docs/store-imagery.md.
+// WebView debugging port open. See store-assets/docs/store-imagery.md.
 //
 //   node store-assets/scripts/capture.mjs            everything
 //   node store-assets/scripts/capture.mjs slides     upload images only
+//   node store-assets/scripts/capture.mjs locales    translated upload images
+//   node store-assets/scripts/capture.mjs locales de ja     only these languages
 
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -22,7 +25,10 @@ const APP = "http://localhost:1420/";
 const DRIVE = process.env.CAPTURE_DRIVE || "X:";
 const STAGE = path.join(os.tmpdir(), "esuyo-capture");
 const FOLDER = `${DRIVE}\\sample`;
-const slidesOnly = process.argv[2] === "slides";
+const [mode, ...requested] = process.argv.slice(2);
+const slidesOnly = mode === "slides";
+const SLIDE_TEXT = JSON.parse(fs.readFileSync(path.join(REPO, "store-assets/promotional/source/slides.i18n.json"), "utf8"));
+let locale = "en";
 
 const STORE = { width: 1200, height: 675, scale: 2, dir: "store-assets/screenshots" };
 const README = { width: 1200, height: 800, scale: 1.25, dir: "images" };
@@ -106,6 +112,7 @@ async function save(file, size) {
     const [width, height] = [png.readUInt32BE(16), png.readUInt32BE(20)];
     const expected = [Math.round(size.width * size.scale), Math.round(size.height * size.scale)];
     if (width !== expected[0] || height !== expected[1]) throw new Error(`${file} is ${width}x${height}, expected ${expected.join("x")}`);
+    fs.mkdirSync(path.dirname(path.join(REPO, file)), { recursive: true });
     fs.writeFileSync(path.join(REPO, file), png);
     console.log(`${file}  ${width}x${height}`);
 }
@@ -143,7 +150,7 @@ async function start(base, extra = {}) {
     await writeSettings({
         ...base,
         recent_folders: [FOLDER, `${FOLDER}\\europe`, `${FOLDER}\\asia`],
-        folder_tabs: {}, folder_closed: false, locale: "en", theme: "light",
+        folder_tabs: {}, folder_closed: false, locale, theme: "light",
         file_view: "tree", file_sort: "name", sidebar_width: 264, tree_show_all_dirs: false,
         auto_save: true, restore_tabs: false, show_formatting_bar: true,
         zoom_level: 100, default_zoom: 100, page_width: "medium", open_in_mode: "read",
@@ -276,11 +283,59 @@ async function captureReadme(base) {
     await shot(README, "settings");
 }
 
+/** Puts one language's text and screenshots into the slides page. */
+function translateSlides(strings, lang) {
+    document.documentElement.lang = lang;
+    for (const el of document.querySelectorAll("[data-t]")) {
+        if (!(el.dataset.t in strings)) throw new Error(`Missing ${el.dataset.t} for ${lang}`);
+        el.innerHTML = strings[el.dataset.t];
+    }
+    for (const image of document.images) {
+        image.src = image.getAttribute("src").replace("screenshots/", `screenshots/localized/${lang}/`);
+    }
+}
+
+/** Shrinks translated text that would wrap or overflow. Returns what it shrank. */
+function fitSlide(current) {
+    const slide = document.querySelectorAll(".slide")[current];
+    const closing = slide.id === "slide-5";
+    const shrunk = [];
+    const textWidth = (el) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        return range.getBoundingClientRect().width;
+    };
+    const fit = (elements, width, limit, name) => {
+        elements.forEach((el) => { el.style.whiteSpace = "nowrap"; });
+        const start = parseFloat(getComputedStyle(elements[0]).fontSize);
+        let size = start;
+        while (width() > limit && size > 10) {
+            size -= 0.5;
+            elements.forEach((el) => { el.style.fontSize = `${size}px`; });
+        }
+        if (size !== start) shrunk.push(`${name} ${start}>${size}`);
+    };
+    for (const el of slide.querySelectorAll(".eyebrow, h1, h2, .tagline, .shot-label")) {
+        const limit = el.matches(".shot-label") ? 820 : closing ? 800 : 1700;
+        fit([el], () => textWidth(el), limit, el.dataset.t || el.tagName);
+    }
+    const pills = [...slide.querySelectorAll(".pill")];
+    if (pills.length) {
+        pills[0].parentElement.style.flexWrap = "nowrap";
+        const total = () => pills.reduce((sum, el) => sum + el.offsetWidth + 14, -14);
+        fit(pills, total, closing ? 800 : 1700, "pills");
+    }
+    return shrunk;
+}
+
 async function renderSlides() {
     const size = { width: 1920, height: 1080, scale: 1 };
     await viewport(size);
     await cdp.send("Page.navigate", { url: `${APP}store-assets/promotional/source/slides.html` });
     await sleep(2000);
+    const translated = locale !== "en";
+    if (translated) await run(translateSlides, SLIDE_TEXT[locale], locale);
+    const out = translated ? `store-assets/upload/${locale}` : "store-assets/upload";
     const names = ["01-hero", "02-reading", "03-browsing", "04-editing", "05-private"];
     for (const [index, name] of names.entries()) {
         await run(async (current) => {
@@ -288,8 +343,12 @@ async function renderSlides() {
             await document.fonts.ready;
             await Promise.all([...document.images].map((image) => image.decode()));
         }, index);
+        if (translated) {
+            const shrunk = await run(fitSlide, index);
+            if (shrunk.length) console.log(`  shrunk: ${shrunk.join(", ")}`);
+        }
         await sleep(600);
-        await save(`store-assets/upload/${name}.png`, size);
+        await save(`${out}/${name}.png`, size);
     }
     await cdp.send("Page.navigate", { url: APP });
     await sleep(2000);
@@ -300,13 +359,27 @@ await cdp.send("Page.enable");
 const original = await readSettings();
 let staged = false;
 try {
-    if (!slidesOnly) {
+    if (mode === "locales") {
+        const languages = requested.length ? requested : Object.keys(SLIDE_TEXT);
+        const unknown = languages.filter((lang) => !SLIDE_TEXT[lang]);
+        if (unknown.length) throw new Error(`No slide text for ${unknown.join(", ")}`);
         stageSample();
         staged = true;
-        await captureStore(original);
-        await captureReadme(original);
+        for (const lang of languages) {
+            locale = lang;
+            STORE.dir = `store-assets/screenshots/localized/${lang}`;
+            await captureStore(original);
+            await renderSlides();
+        }
+    } else {
+        if (!slidesOnly) {
+            stageSample();
+            staged = true;
+            await captureStore(original);
+            await captureReadme(original);
+        }
+        await renderSlides();
     }
-    await renderSlides();
 } finally {
     await writeSettings(original);
     await cdp.send("Emulation.clearDeviceMetricsOverride");

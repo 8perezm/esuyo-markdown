@@ -38,13 +38,10 @@
 
 ## Microsoft Store
 
-- [ ] **The upload copy is old.** `scripts/store/listing/listings.json`, `translations.json`
-  (10 languages) and `docs/microsoft-store-listing.md` still say ↑/↓ moves between files. The
-  English copy also says fonts are the only network use. Bring them in line with
-  `docs/store-listing.md`, and have the translations checked.
-- [ ] **Submit the new listing.** Upload the images in `store-assets/upload/` and the new copy to
-  Partner Center with a package of version 0.1.19 or later, ideally one that includes the
-  security fix.
+- [ ] **Have the translations checked.** The 10 translated listings and their images were written
+  by AI on 2026-12-07 and no native speaker has reviewed them.
+- [ ] **Submit the new listing.** Submission 11 holds the new images and copy as a draft with
+  package 0.1.19. It has not been submitted for certification.
 
 ## App
 

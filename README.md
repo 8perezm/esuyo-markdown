@@ -107,7 +107,7 @@ GNU Affero General Public License v3.0, see `LICENSE`.
 - [Project Structure](./docs/project-structure.md), Directory layout and file roles
 - [Development Guide](./docs/development.md), Local setup, run modes, and debugging
 - [Build and Deployment](./docs/build-and-deployment.md), Versioning, CI releases, and Store submission
-- [Microsoft Store Listing](./docs/microsoft-store-listing.md), Proposed listing copy, ranking factors, and rollout checklist; tooling in `scripts/store/`
+- [Microsoft Store Listing](./store-assets/docs/microsoft-store-listing.md), Proposed listing copy, ranking factors, and rollout checklist; tooling in `store-assets/scripts/`
 - [Reference](./docs/reference.md), Tauri commands, settings schema, and shortcuts
 - [AI Assistant Plan](./docs/ai-assistant-plan.md), Proposal: OpenAI-compatible assistant (not yet implemented)
 - [Git Sync Plan](./docs/git-sync-plan.md), Proposal: Git clone/status/push/pull via system git (not yet implemented)

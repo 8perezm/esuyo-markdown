@@ -7,6 +7,12 @@
   html, body { width: 1920px; overflow: hidden; }
   body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #fff; }
 
+  /* Translated slides (see slides.i18n.json) */
+  html:lang(ja) body { font-family: "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif; }
+  html:lang(ko) body { font-family: "Segoe UI", "Malgun Gothic", sans-serif; word-break: keep-all; }
+  html:lang(zh-CN) body { font-family: "Segoe UI", "Microsoft YaHei UI", sans-serif; }
+  html:lang(ja) :is(h1, h2), html:lang(ko) :is(h1, h2), html:lang(zh-CN) :is(h1, h2) { letter-spacing: 0; }
+
   .slide {
     position: relative; width: 1920px; height: 1080px; overflow: hidden;
     padding: 96px 104px;
@@ -100,73 +106,73 @@
 <!-- 1 / 5 : hero with a real app screenshot -->
 <section class="slide" id="slide-1">
   <div class="copy">
-    <div class="eyebrow"><span class="dot"></span>Local-first markdown editor</div>
+    <div class="eyebrow"><span class="dot"></span><span data-t="s1_eyebrow">Local-first markdown editor</span></div>
     <div class="rule"></div>
     <h1>Esuyo <span class="accent">Markdown</span></h1>
-    <div class="tagline">Read, write, and browse every Markdown file in any folder on your PC.</div>
+    <div class="tagline" data-t="s1_tagline">Read, write, and browse every Markdown file in any folder on your PC.</div>
     <div class="pills">
-      <div class="pill">Folder tree &amp; tabs</div>
-      <div class="pill">Read · Edit · Source</div>
-      <div class="pill">Light &amp; dark</div>
+      <div class="pill" data-t="s1_pill1">Folder tree &amp; tabs</div>
+      <div class="pill" data-t="s1_pill2">Read · Edit · Source</div>
+      <div class="pill" data-t="s1_pill3">Light &amp; dark</div>
     </div>
   </div>
   <div class="shot"><img src="../../screenshots/01-welcome-library.png"></div>
-  <div class="brand"><b>Esuyo Markdown</b> &nbsp;·&nbsp; Private, offline, local-only</div>
+  <div class="brand"><b>Esuyo Markdown</b> &nbsp;·&nbsp; <span data-t="s1_brand">Private, offline, local-only</span></div>
 </section>
 
 <!-- 2 / 5 : reading -->
 <section class="slide" id="slide-2">
   <div class="head">
-    <div class="eyebrow"><span class="dot"></span>Read</div>
-    <h2>Beautiful reading, <span class="accent">day or night.</span></h2>
-    <div class="tagline">Clean typography, GitHub tables, syntax-highlighted code and a clickable outline — in a theme that suits you.</div>
+    <div class="eyebrow"><span class="dot"></span><span data-t="s2_eyebrow">Read</span></div>
+    <h2 data-t="s2_h">Beautiful reading, <span class="accent">day or night.</span></h2>
+    <div class="tagline" data-t="s2_tagline">Clean typography, GitHub tables, syntax-highlighted code and a clickable outline — in a theme that suits you.</div>
   </div>
   <div class="pair">
-    <div class="shot"><img src="../../screenshots/02-reading-view.png"><span class="shot-label">Light theme · outline</span></div>
-    <div class="shot"><img src="../../screenshots/04-dark-theme.png"><span class="shot-label">Dark theme</span></div>
+    <div class="shot"><img src="../../screenshots/02-reading-view.png"><span class="shot-label" data-t="s2_label1">Light theme · outline</span></div>
+    <div class="shot"><img src="../../screenshots/04-dark-theme.png"><span class="shot-label" data-t="s2_label2">Dark theme</span></div>
   </div>
-  <div class="brand"><b>Esuyo Markdown</b> &nbsp;·&nbsp; Read comfortably</div>
+  <div class="brand"><b>Esuyo Markdown</b> &nbsp;·&nbsp; <span data-t="s2_brand">Read comfortably</span></div>
 </section>
 
 <!-- 3 / 5 : browsing -->
 <section class="slide" id="slide-3">
   <div class="head">
-    <div class="eyebrow"><span class="dot"></span>Browse</div>
-    <h2>Any folder. <span class="accent">Any depth.</span></h2>
-    <div class="tagline">A folder tree or a flat list with .gitignore support. Press Ctrl+P to jump straight to any file.</div>
+    <div class="eyebrow"><span class="dot"></span><span data-t="s3_eyebrow">Browse</span></div>
+    <h2 data-t="s3_h">Any folder. <span class="accent">Any depth.</span></h2>
+    <div class="tagline" data-t="s3_tagline">A folder tree or a flat list with .gitignore support. Press Ctrl+P to jump straight to any file.</div>
   </div>
   <div class="pair">
-    <div class="shot"><img src="../../screenshots/03-nested-folder-tree.png"><span class="shot-label">Nested folder tree</span></div>
-    <div class="shot"><img src="../../screenshots/08-quick-open.png"><span class="shot-label">Quick open</span></div>
+    <div class="shot"><img src="../../screenshots/03-nested-folder-tree.png"><span class="shot-label" data-t="s3_label1">Nested folder tree</span></div>
+    <div class="shot"><img src="../../screenshots/08-quick-open.png"><span class="shot-label" data-t="s3_label2">Quick open</span></div>
   </div>
-  <div class="brand"><b>Esuyo Markdown</b> &nbsp;·&nbsp; Your files, your structure</div>
+  <div class="brand"><b>Esuyo Markdown</b> &nbsp;·&nbsp; <span data-t="s3_brand">Your files, your structure</span></div>
 </section>
 
 <!-- 4 / 5 : editing -->
 <section class="slide" id="slide-4">
   <div class="head">
-    <div class="eyebrow"><span class="dot"></span>Write</div>
-    <h2>Edit the <span class="accent">way you like.</span></h2>
-    <div class="tagline">Rich text when you want speed, raw source when you want control — with tabs, auto-save and find &amp; replace.</div>
+    <div class="eyebrow"><span class="dot"></span><span data-t="s4_eyebrow">Write</span></div>
+    <h2 data-t="s4_h">Edit the <span class="accent">way you like.</span></h2>
+    <div class="tagline" data-t="s4_tagline">Rich text when you want speed, raw source when you want control — with tabs, auto-save and find &amp; replace.</div>
   </div>
   <div class="pair">
-    <div class="shot"><img src="../../screenshots/06-rich-text-editing.png"><span class="shot-label">Rich text editor</span></div>
-    <div class="shot"><img src="../../screenshots/09-find-replace.png"><span class="shot-label">Source · find &amp; replace</span></div>
+    <div class="shot"><img src="../../screenshots/06-rich-text-editing.png"><span class="shot-label" data-t="s4_label1">Rich text editor</span></div>
+    <div class="shot"><img src="../../screenshots/09-find-replace.png"><span class="shot-label" data-t="s4_label2">Source · find &amp; replace</span></div>
   </div>
-  <div class="brand"><b>Esuyo Markdown</b> &nbsp;·&nbsp; Your Markdown, saved to disk</div>
+  <div class="brand"><b>Esuyo Markdown</b> &nbsp;·&nbsp; <span data-t="s4_brand">Your Markdown, saved to disk</span></div>
 </section>
 
 <!-- 5 / 5 : privacy -->
 <section class="slide" id="slide-5">
   <div class="copy">
-    <div class="eyebrow"><span class="dot"></span>Private by design</div>
+    <div class="eyebrow"><span class="dot"></span><span data-t="s5_eyebrow">Private by design</span></div>
     <div class="rule"></div>
-    <h2>Your files<br><span class="accent">stay yours.</span></h2>
-    <div class="tagline">No account. No cloud sync. No telemetry.<br>Just your Markdown files, on your machine.</div>
+    <h2 data-t="s5_h">Your files<br><span class="accent">stay yours.</span></h2>
+    <div class="tagline" data-t="s5_tagline">No account. No cloud sync. No telemetry.<br>Just your Markdown files, on your machine.</div>
     <div class="pills">
-      <div class="pill">Offline</div>
-      <div class="pill">Local-only</div>
-      <div class="pill">Open source</div>
+      <div class="pill" data-t="s5_pill1">Offline</div>
+      <div class="pill" data-t="s5_pill2">Local-only</div>
+      <div class="pill" data-t="s5_pill3">Open source</div>
     </div>
   </div>
   <div class="shot"><img src="../../screenshots/07-flat-file-list.png"></div>

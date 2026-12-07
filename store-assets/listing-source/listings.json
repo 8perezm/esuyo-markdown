@@ -1,0 +1,248 @@
+{
+  "$comment": "Source of truth for Microsoft Store listing copy. Fields are written to the `default` column of a Partner Center listings CSV; localeOverrides fill a language column only when present, otherwise that language inherits `default`. Never translate by machine without review.",
+  "productId": "9nfr3w513lvr",
+  "tracking": {
+    "market": {
+      "hl": "en-GB",
+      "gl": "GB"
+    },
+    "queries": [
+      "markdown",
+      "markdown editor",
+      "markdown viewer",
+      "markdown reader",
+      "offline markdown editor",
+      "local markdown editor",
+      "markdown notes",
+      "Esuyo"
+    ]
+  },
+  "proposed": {
+    "reservedName": "Markdown Editor & Reader Esuyo",
+    "nameAlternatives": [
+      "Markdown Reader & Editor, Esuyo",
+      "Markdown Editor for Notes Esuyo",
+      "Esuyo Markdown (current, keep if renaming is too risky)"
+    ],
+    "rationale": "Brand-first names waste the highest-weighted text. 30 characters exactly; 'Markdown Editor' is contiguous, 'Reader' is present, brand stays last. Reserved name must be checked for availability in Partner Center.",
+    "fields": {
+      "Title": "Markdown Editor & Reader Esuyo",
+      "ShortDescription": "Offline Markdown editor and reader for your folders. Tree and tabs, quick open, outline, rich text and source editing, find and replace, auto-save, light and dark themes. No account or telemetry.",
+      "Description": "Esuyo Markdown is a fast, offline Markdown editor and reader for the files on your PC. Open any folder, browse every .md and .markdown file inside, read it with clean formatting, and edit it in rich text or raw source, saving straight back to disk.\n\nYour files stay with you. There is no account, cloud sync, telemetry or advertising. The app goes online only for a Google Font you choose in Settings, or for web images that your documents link to.\n\nFIND YOUR FILES\n• Folder tree or flat file list, with a filter box\n• Quick open (Ctrl+P) and a command palette (Ctrl+Shift+P)\n• Outline of the headings in the current document\n• Respects .gitignore and skips folders such as node_modules and .git\n• Recent folders, with your open tabs restored for each one\n\nREAD\n• Clean reading view with tables, task lists and syntax-highlighted code\n• Light theme, dark theme, or follow Windows\n• Adjustable page width, fonts and zoom\n• Find text in the document, or print it\n\nWRITE\n• Switch between Read, Edit (rich text with a formatting bar) and Source (plain Markdown)\n• Edit mode rewrites only the parts you change, and asks before saving if it cannot keep their formatting\n• Find and replace\n• Save when you choose, or let auto-save do it\n• Create, rename, duplicate and Save As\n• Delete to the Recycle Bin, with Undo\n• Asks before unsaved changes are lost\n• Notices changes made by other apps, and lets you choose what to keep if you have unsaved edits\n\nAT HOME ON WINDOWS\n• Menus built into the title bar, with Snap Layouts on Windows 11\n• Right-click menus and keyboard shortcuts, all listed under Help\n• Interface available in more than 70 languages\n\nMade for notes, documentation, wikis and code repositories. Open source under the AGPL-3.0 licence.",
+      "ShortTitle": "Markdown Editor; Markdown Viewer; Esuyo Markdown",
+      "Feature1": "Offline Markdown editor and reader for .md and .markdown files",
+      "Feature2": "Folder tree or flat file list, with .gitignore support",
+      "Feature3": "Quick open (Ctrl+P), command palette and document outline",
+      "Feature4": "Reading view with tables, task lists and syntax-highlighted code",
+      "Feature5": "Read, rich text Edit and plain Markdown Source modes",
+      "Feature6": "Tabs restored for each folder, with optional auto-save",
+      "Feature7": "Find and replace, and delete to the Recycle Bin with Undo",
+      "Feature8": "Light, dark or Windows theme, adjustable page width, fonts and zoom",
+      "Feature9": "Notices changes made by other apps",
+      "Feature10": "No account, cloud sync, telemetry or ads",
+      "SearchTerm1": "markdown editor",
+      "SearchTerm2": "markdown reader",
+      "SearchTerm3": "local markdown editor",
+      "SearchTerm4": "md editor",
+      "SearchTerm5": "offline markdown editor",
+      "SearchTerm6": "markdown notes app",
+      "SearchTerm7": ".md file editor",
+      "ReleaseNotes": "A redesigned interface with menus in the title bar, quick open, a command palette, a document outline, find and replace and right-click menus. Edit mode now rewrites only the parts you change, and the app notices changes made by other apps."
+    }
+  },
+  "localeOverrides": {
+    "en-gb": {
+      "Title": "Markdown Editor & Reader Esuyo"
+    }
+  },
+  "keywords": {
+    "applied": [
+      "markdown editor",
+      "markdown reader",
+      "local markdown editor",
+      "md editor",
+      "offline markdown editor",
+      "markdown notes app",
+      ".md file editor"
+    ],
+    "primary": [
+      "markdown editor",
+      "markdown viewer",
+      "markdown reader",
+      "markdown files"
+    ],
+    "secondary": [
+      "offline markdown",
+      "local markdown editor",
+      "md editor",
+      "markdown preview",
+      "markdown notes",
+      "notes",
+      "docs",
+      "wiki",
+      "local-first"
+    ],
+    "note": "Partner Center DOES have a hidden Keywords field (Store listing > Additional information): up to 7 keywords, 40 chars each, 21 words total. `applied` is exactly what is saved in the en-us draft. In the real listings CSV these map to SearchTerm1..SearchTerm7, not to a field named 'Keywords'. The field is hidden from customers but used for discoverability. Irrelevant keyword stuffing can still hurt ranking."
+  },
+  "storeLocaleOverrides": {
+    "en": "en-gb",
+    "id": "id-id",
+    "pt-BR": "pt-br",
+    "zh-CN": "zh-cn",
+    "zh-TW": "zh-tw",
+    "sr": "sr-latn",
+    "bs": "bs-latn",
+    "az": "az-latn",
+    "uz": "uz-latn",
+    "mn": "mn-cyrl",
+    "ky": "ky-cyrl"
+  },
+  "localizationExperiment": {
+    "status": "prep",
+    "approved": "2026-11-23, top-10 waves; prep now (name checks, translations, CSV, per-market rank tracking)",
+    "aiDraft": true,
+    "nativeReviewRequired": true,
+    "startCondition": "Submission 6 publishes, then a 2-4 week en-GB baseline window",
+    "design": "Wave 1 (de, fr, es, pt-BR, ru) receives localized Store listings; Wave 2 (ja, ko, zh-CN, it, nl) stays English as the control. After reading the result, localize the control.",
+    "primaryMetric": "per-market Store search rank for local-language 'markdown editor' queries",
+    "secondaryMetrics": [
+      "Store page views per market",
+      "installs per market",
+      "conversion rate"
+    ],
+    "waves": {
+      "wave1_treatment": [
+        "de",
+        "fr",
+        "es",
+        "pt-BR",
+        "ru"
+      ],
+      "wave2_control": [
+        "ja",
+        "ko",
+        "zh-CN",
+        "it",
+        "nl"
+      ]
+    },
+    "reservedNameCandidates": {
+      "de": "Markdown Editor & Leser Esuyo",
+      "fr": "Markdown Éditeur Lecteur Esuyo",
+      "es": "Markdown Editor Lector Esuyo",
+      "pt-BR": "Markdown Editor Leitor Esuyo",
+      "ru": "Markdown Редактор Esuyo",
+      "ja": "Markdown エディター Esuyo",
+      "ko": "마크다운 편집기 Esuyo",
+      "zh-CN": "Markdown 编辑器 Esuyo",
+      "it": "Markdown Editor Lettore Esuyo",
+      "nl": "Markdown Editor Lezer Esuyo"
+    },
+    "nameAvailability": "Checked and RESERVED in Partner Center on 2026-11-23 with explicit human approval; all 10 appear as 'Reserved for this app'. Reservations expire in 3 months if no submission uses them.",
+    "translationsFile": "translations.json",
+    "screenshots": "Reuse the existing en-us screenshot asset URLs in every localized listing; no localized screenshots until a wave wins.",
+    "rankMarkets": {
+      "en-GB": {
+        "hl": "en-GB",
+        "gl": "GB",
+        "queries": [
+          "markdown",
+          "markdown editor",
+          "markdown viewer",
+          "markdown reader",
+          "Esuyo"
+        ]
+      },
+      "de": {
+        "hl": "de",
+        "gl": "DE",
+        "queries": [
+          "markdown editor",
+          "markdown leser",
+          "markdown offline"
+        ]
+      },
+      "fr": {
+        "hl": "fr",
+        "gl": "FR",
+        "queries": [
+          "éditeur markdown",
+          "lecteur markdown",
+          "markdown hors ligne"
+        ]
+      },
+      "es": {
+        "hl": "es",
+        "gl": "ES",
+        "queries": [
+          "editor markdown",
+          "lector markdown",
+          "markdown sin conexión"
+        ]
+      },
+      "pt-BR": {
+        "hl": "pt-BR",
+        "gl": "BR",
+        "queries": [
+          "editor markdown",
+          "leitor markdown",
+          "markdown offline"
+        ]
+      },
+      "ru": {
+        "hl": "ru",
+        "gl": "RU",
+        "queries": [
+          "редактор markdown",
+          "markdown читатель",
+          "markdown офлайн"
+        ]
+      },
+      "ja": {
+        "hl": "ja",
+        "gl": "JP",
+        "queries": [
+          "markdown エディター",
+          "markdown ビューアー",
+          "markdown オフライン"
+        ]
+      },
+      "ko": {
+        "hl": "ko",
+        "gl": "KR",
+        "queries": [
+          "마크다운 편집기",
+          "markdown 뷰어",
+          "마크다운 오프라인"
+        ]
+      },
+      "zh-CN": {
+        "hl": "zh-CN",
+        "gl": "CN",
+        "queries": [
+          "markdown 编辑器",
+          "markdown 阅读器",
+          "markdown 离线"
+        ]
+      },
+      "it": {
+        "hl": "it",
+        "gl": "IT",
+        "queries": [
+          "editor markdown",
+          "lettore markdown",
+          "markdown offline"
+        ]
+      },
+      "nl": {
+        "hl": "nl",
+        "gl": "NL",
+        "queries": [
+          "markdown editor",
+          "markdown lezer",
+          "markdown offline"
+        ]
+      }
+    }
+  }
+}

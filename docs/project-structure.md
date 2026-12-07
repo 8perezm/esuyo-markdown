@@ -45,7 +45,12 @@ esuyo-markdown/
 ├── images/
 │   ├── normal-view.png / dark-mode.png / editing-mode.png
 │   ├── raw-source-editing.png / welcome.png / settings.png
-├── store-assets/               # Microsoft Store images; scripts/capture.mjs regenerates them
+├── store-assets/               # Microsoft Store listing: images, copy, docs and tooling
+│   ├── upload/                 # The five listing images, plus one folder per language
+│   ├── listing-source/         # Copy that the import CSV is built from
+│   ├── listings/               # Record of each language's listing text in Partner Center
+│   ├── docs/                   # Listing copy, imagery guide, Partner Center runbook, languages
+│   └── scripts/                # Image capture, CSV, rank tracking and checklist scripts
 ├── scripts/
 │   └── build-msix.ps1          # Stages exe + logos, expands manifest, packs unsigned .msix
 ├── test/

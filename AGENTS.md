@@ -17,10 +17,10 @@ Esuyo Markdown — a local-only desktop Markdown reader/editor. Tauri v2 app: Ru
 - `src-tauri/src/` — `lib.rs` (file and settings commands, scan/ignore logic), `watcher.rs` (file watching), `snap.rs` (Windows Snap Layouts); `main.rs` is a thin entry point
 - `src-tauri/tauri.conf.json` — product name/version, `devUrl` port 1420, bundle config. `tauri.windows.conf.json` (undecorated window) repeats the whole window entry, so change window settings in both
 - `sample/` — demo Markdown folder; `test/` — manual HTML fixtures
-- `docs/` — architecture, development, build, reference. `TODO.md` lists open problems; `concepts-differences.md` records where the app departs from the mockups; `*-plan.md` files are proposals, not implemented behavior; `microsoft-store-languages*.{md,js}` is the generated partner-site language checklist + auto-tick helper
+- `docs/` — architecture, development, build, reference. `TODO.md` lists open problems; `concepts-differences.md` records where the app departs from the mockups; `*-plan.md` files are proposals, not implemented behavior
 - `concepts/` — UI mockups, the redesign brief and its reviews
-- `store-assets/` — Microsoft Store images; `scripts/capture.mjs` regenerates them and the README screenshots in `images/` (see `docs/store-imagery.md`)
-- `scripts/` — `build-msix.ps1`, `i18n/` (Microsoft language list, checklist generator, auto-tick test), `store/` (Store listing tooling)
+- `store-assets/` — everything for the Microsoft Store listing: images (`upload/`), listing copy (`listing-source/` is what gets imported, `listings/` records what Partner Center holds), `docs/` and `scripts/`. `scripts/capture.mjs` regenerates the images and the README screenshots in `images/` (see `store-assets/docs/store-imagery.md`)
+- `scripts/` — `build-msix.ps1`, used by the release build. Files the release uses stay outside `store-assets/`: this script, `src-tauri/msix/` and `src-tauri/tauri.microsoftstore.conf.json`
 - `dist/`, `src-tauri/target/`, `src-tauri/gen/`, `Cargo.lock` are generated/ignored
 
 ## Commands
@@ -77,7 +77,7 @@ No automated tests. Verify manually: `cargo check`, `npm run build`, then `npx t
 ## Documentation
 
 - Update `docs/architecture.md`, `docs/project-structure.md` and `docs/reference.md` when modules, commands, settings or shortcuts change.
-- After visible UI changes, regenerate the screenshots and check `docs/store-listing.md` still matches.
+- After visible UI changes, regenerate the screenshots and check `store-assets/docs/store-listing.md` still matches.
 
 ## Releases
 
