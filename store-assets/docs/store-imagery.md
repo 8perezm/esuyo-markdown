@@ -5,7 +5,7 @@ One script, `store-assets/scripts/capture.mjs`, drives the running app and rende
 
 ## What to upload
 
-Upload the five files in `store-assets/upload/` — all **1920 × 1080 PNG**, ~0.6–0.7 MB:
+Upload the five files in `store-assets/upload/en/` — all **1920 × 1080 PNG**, ~0.6–0.7 MB:
 
 | File | Focus | App screenshots |
 |------|-------|-----------------|
@@ -22,7 +22,7 @@ PNG files under 50 MB each, with 1366 × 768 or larger recommended.
 
 | Path | Purpose |
 |------|---------|
-| `store-assets/upload/01…05-*.png` | **Final five images to upload** |
+| `store-assets/upload/en/01…05-*.png` | **Final five images to upload** |
 | `store-assets/screenshots/01…11-*.png` | Raw 2400 × 1350 app captures (inputs + spares) |
 | `store-assets/promotional/source/slides.html` | Editable source for the five upload images |
 | `store-assets/promotional/hero-bg.png` | Optional generated artwork (not used by current five) |
@@ -57,14 +57,14 @@ node store-assets/scripts/capture.mjs          # screenshots, README images and 
 node store-assets/scripts/capture.mjs slides   # only re-render the five upload images
 ```
 
-It copies the tracked files in `sample/` to a temporary folder, mounts it as `X:` so no user
+It copies the documents in `sample/<language>/` to a temporary folder, mounts it as `X:` so no user
 name appears in a path (set `CAPTURE_DRIVE` if `X:` is taken), sets the window size, theme and
 open tabs for each shot, restores the app's settings and removes the drive when done. Your
 `sample/` files are never changed.
 
-In the temporary copy only, `> [!TIP]` and `> [!NOTE]` markers become bold labels, because the
-reader shows them as literal text, and the welcome page's mention of a folder button that no
-longer exists is reworded.
+`store-assets/scripts/sample-names.json` holds, for each language, the folder name shown in the app,
+the translated file names, and the words typed into find and quick open. Update it when a sample file
+is added or renamed. The list of files comes from the tracked files in `sample/en/`.
 
 Look through every image before committing. To add or change a shot, edit `captureStore` or
 `captureReadme` in the script.
@@ -86,7 +86,7 @@ All five come from `store-assets/promotional/source/slides.html`: five
 ## Translated images
 
 Each localized Store listing has its own five images in `store-assets/upload/<lang>/`, with the
-app captured in that language and the slide text from
+app and the sample documents in that language and the slide text from
 `store-assets/promotional/source/slides.i18n.json`. With the capture copy running:
 
 ```powershell
@@ -118,7 +118,7 @@ then re-copy. The 50 × 50 Store logo is mandatory.
 ## Part 4 — Pre-upload checklist
 
 1. The images use the app name exactly: **Esuyo Markdown**.
-2. Five PNGs in `store-assets/upload/`, each 1920 × 1080 and < 50 MB.
+2. Five PNGs in `store-assets/upload/en/`, each 1920 × 1080 and < 50 MB.
 3. At most two app screenshots per image; no misleading or contradictory text.
 4. Wording agrees with `store-assets/docs/store-listing.md` (reader **and** editor, flat **and** tree,
    light **and** dark, private/offline, no account).

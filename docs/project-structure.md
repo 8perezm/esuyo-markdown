@@ -41,7 +41,8 @@ esuyo-markdown/
 │       ├── snap.rs             # Windows 11 Snap Layouts for the custom maximise button
 │       └── main.rs             # Thin entry → esuyo_markdown_lib::run()
 ├── sample/
-│   └── welcome.md + 25 city and region .md files  # Demo folder (open via Open Folder)
+│   ├── en/                     # welcome.md + 25 city and region .md files (open via Open Folder)
+│   └── de/ es/ fr/ …           # The same documents in the other Store listing languages
 ├── images/
 │   ├── normal-view.png / dark-mode.png / editing-mode.png
 │   ├── raw-source-editing.png / welcome.png / settings.png

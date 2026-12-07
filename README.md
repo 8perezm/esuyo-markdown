@@ -58,7 +58,7 @@ Esuyo Markdown is a desktop app for people who keep notes, docs, or wikis as Mar
    - Linux AppImage: make it executable (`chmod +x *.AppImage`) and run it; `.deb`: `sudo apt install ./esuyo-markdown*.deb`.
 4. Launch **Esuyo Markdown** from your app menu.
 
-Want to try it with sample content? This repo ships a `sample/` folder with 26 Markdown files, open that folder from inside the app.
+Want to try it with sample content? This repo ships 26 sample Markdown files in `sample/en/`, with translations in the other folders of `sample/`. Open one of those folders from inside the app.
 
 ## Configuration
 

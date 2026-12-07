@@ -4,13 +4,18 @@ Machine-readable source of truth: `store-assets/listing-source/listings.json`.
 
 For the step by step browser procedure used to make these changes in Partner Center, see `store-assets/docs/microsoft-store-agent-workflow.md`.
 
-## Update of 2026-12-07 (Submission 11, draft)
+## Translated screenshots (Submission 12, draft)
+
+- Submission 11 is live. Submission 12 replaces the five screenshots on each of the 10 non-English listings, so the sample documents and file names in them are in the listing's language. Text, English images and package are unchanged.
+- **Saved as a draft on 2026-12-07, not submitted.** Ask the product owner before submitting.
+
+## Update of 2026-12-07 (Submission 11)
 
 - All 11 listings (`en-us`, `de`, `fr`, `es`, `pt-br`, `ru`, `ja`, `ko`, `zh-cn`, `it`, `nl`) have new short and full descriptions, 10 features, "What's new" and five screenshots in their own language. Package `0.1.19.0`.
 - Titles, short titles and search terms are unchanged.
 - The translations were written by AI and **not** reviewed by a native speaker; the product owner chose to use them.
 - Current copy lives in `store-assets/listing-source/`. The copy quoted further down is the 2026-11-23 set.
-- **Not yet submitted for certification.**
+- **Submitted for certification on 2026-12-07** with the product owner's approval. It publishes automatically once it passes.
 
 ## Current status (2026-11-23)
 

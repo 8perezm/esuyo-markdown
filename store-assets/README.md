@@ -2,19 +2,19 @@
 
 ## Upload these five images
 
-All files in `upload/` are **1920 × 1080 PNG**, ~0.6–0.7 MB each (well under the 50 MB limit, and comfortably above the recommended 1366 × 768 minimum). Upload in this order:
+All files in `upload/en/` are **1920 × 1080 PNG**, ~0.6–0.7 MB each (well under the 50 MB limit, and comfortably above the recommended 1366 × 768 minimum). Upload in this order:
 
 | File | Focus | App screenshots |
 |------|-------|-----------------|
-| `upload/01-hero.png` | Product name + overall pitch | 1 — welcome/library view |
-| `upload/02-reading.png` | Reading experience | 2 — outline (light) + dark theme |
-| `upload/03-browsing.png` | Finding files | 2 — nested tree + quick open |
-| `upload/04-editing.png` | Editing | 2 — rich text + source with find and replace |
-| `upload/05-private.png` | Privacy / offline positioning | 1 — flat file list |
+| `upload/en/01-hero.png` | Product name + overall pitch | 1 — welcome/library view |
+| `upload/en/02-reading.png` | Reading experience | 2 — outline (light) + dark theme |
+| `upload/en/03-browsing.png` | Finding files | 2 — nested tree + quick open |
+| `upload/en/04-editing.png` | Editing | 2 — rich text + source with find and replace |
+| `upload/en/05-private.png` | Privacy / offline positioning | 1 — flat file list |
 
 Every image has a single focus and at most two app screenshots, so each stays readable at Store thumbnail size. The screenshots embedded in them are real captures of the running app from `screenshots/`.
 
-The folders `upload/<lang>/` hold the same five images translated, for the localized listings.
+The other `upload/<lang>/` folders hold the same five images translated, for the localized listings.
 
 ## Supporting folders (not for upload)
 

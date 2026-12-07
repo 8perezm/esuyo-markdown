@@ -16,7 +16,7 @@ Esuyo Markdown — a local-only desktop Markdown reader/editor. Tauri v2 app: Ru
 - `src/i18n/` — one flat key→string dictionary per supported LTR locale (`*.js`), plus locale resolution / `t()` / `tp()` (`index.js`); adding a locale means adding a dictionary and registering it in `index.js`
 - `src-tauri/src/` — `lib.rs` (file and settings commands, scan/ignore logic), `watcher.rs` (file watching), `snap.rs` (Windows Snap Layouts); `main.rs` is a thin entry point
 - `src-tauri/tauri.conf.json` — product name/version, `devUrl` port 1420, bundle config. `tauri.windows.conf.json` (undecorated window) repeats the whole window entry, so change window settings in both
-- `sample/` — demo Markdown folder; `test/` — manual HTML fixtures
+- `sample/` — demo Markdown, one folder per language (`en/` is the original; file and folder names are translated too, and `store-assets/scripts/sample-names.json` maps them for the screenshot script). Change every language when the English changes; `test/` — manual HTML fixtures
 - `docs/` — architecture, development, build, reference. `TODO.md` lists open problems; `concepts-differences.md` records where the app departs from the mockups; `*-plan.md` files are proposals, not implemented behavior
 - `concepts/` — UI mockups, the redesign brief and its reviews
 - `store-assets/` — everything for the Microsoft Store listing: images (`upload/`), listing copy (`listing-source/` is what gets imported, `listings/` records what Partner Center holds), `docs/` and `scripts/`. `scripts/capture.mjs` regenerates the images and the README screenshots in `images/` (see `store-assets/docs/store-imagery.md`)
@@ -67,7 +67,7 @@ Saving from Edit mode converts editor HTML back to Markdown, and has damaged fil
 
 ## Testing
 
-No automated tests. Verify manually: `cargo check`, `npm run build`, then `npx tauri dev` and exercise `sample/` (open folder, read/edit/source mode, save, new file, rename, delete to Recycle Bin, find and replace, settings, theme/fonts, `.gitignore` toggle). HTML fixtures: `test/test-table-better.html`, `test/test-editor-view.html`.
+No automated tests. Verify manually: `cargo check`, `npm run build`, then `npx tauri dev` and exercise `sample/en/` (open folder, read/edit/source mode, save, new file, rename, delete to Recycle Bin, find and replace, settings, theme/fonts, `.gitignore` toggle). HTML fixtures: `test/test-table-better.html`, `test/test-editor-view.html`.
 
 - For any change near editing or saving: **edit and save** files in Edit mode, then diff them. Only the edited lines should change. Opening and switching modes is not enough.
 - Work on copies of `sample/` files, not the tracked ones.

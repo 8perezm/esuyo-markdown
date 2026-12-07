@@ -38,18 +38,17 @@
 
 ## Microsoft Store
 
-- [ ] **Have the translations checked.** The 10 translated listings and their images were written
-  by AI on 2026-12-07 and no native speaker has reviewed them.
-- [ ] **Submit the new listing.** Submission 11 holds the new images and copy as a draft with
-  package 0.1.19. It has not been submitted for certification.
+- [ ] **Have the translations checked.** The 10 translated listings, their images and the sample
+  documents in `sample/` were written by AI on 2026-12-07 and no native speaker has reviewed them.
+- [ ] **Submit the new translated images.** Submission 12 holds them as a draft: screenshots with
+  sample documents in each language. It has not been submitted for certification.
 
 ## App
 
 - [ ] **Callouts show as literal text.** `> [!TIP]` and `> [!NOTE]` appear as written in Read
-  mode, including in `sample/`. The README and Store screenshots were taken from a copy with
-  these reworded, so they do not show this.
-- [ ] **The sample welcome page is out of date.** `sample/welcome.md` mentions a 📂 button that no
-  longer exists.
+  mode. The sample documents use bold labels instead, so the screenshots do not show this.
+- [ ] **The "Source" mode label reads as "origin" in some languages.** For example `zh-CN.js` has
+  来源 and `ru.js` has Источник, where the meaning is source code.
 
 ## Testing
 

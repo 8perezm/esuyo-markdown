@@ -2,7 +2,7 @@
 //
 //   images/*.png                  README screenshots   1500 x 1000
 //   store-assets/screenshots/*    raw app captures     2400 x 1350
-//   store-assets/upload/*         Store listing images 1920 x 1080
+//   store-assets/upload/en/*      Store listing images 1920 x 1080
 //   store-assets/upload/<lang>/*  the same, translated
 //
 // Needs Node 22+, Windows, and the app running under `npx tauri dev` with the
@@ -24,11 +24,17 @@ const PORT = process.env.CDP_PORT || "9333";
 const APP = "http://localhost:1420/";
 const DRIVE = process.env.CAPTURE_DRIVE || "X:";
 const STAGE = path.join(os.tmpdir(), "esuyo-capture");
-const FOLDER = `${DRIVE}\\sample`;
 const [mode, ...requested] = process.argv.slice(2);
 const slidesOnly = mode === "slides";
 const SLIDE_TEXT = JSON.parse(fs.readFileSync(path.join(REPO, "store-assets/promotional/source/slides.i18n.json"), "utf8"));
+// Folder name, file names and search words of the sample documents in each language.
+const SAMPLES = JSON.parse(fs.readFileSync(path.join(REPO, "store-assets/scripts/sample-names.json"), "utf8"));
 let locale = "en";
+
+/** The current language's name for an English sample file. */
+const localName = (file) => SAMPLES[locale].files[file] || file;
+const localDir = (dir) => path.posix.dirname(localName(`${dir}/index.md`));
+const folderPath = () => `${DRIVE}\\${SAMPLES[locale].root}`;
 
 const STORE = { width: 1200, height: 675, scale: 2, dir: "store-assets/screenshots" };
 const README = { width: 1200, height: 800, scale: 1.25, dir: "images" };
@@ -119,18 +125,22 @@ async function save(file, size) {
 
 // ── Staged sample folder ────────────────────────────────────────────────────
 
-/** Copies the tracked sample files, so captures never touch the real ones. */
-function stageSample() {
+/**
+ * Copies each language's sample documents, so captures never touch the real ones.
+ * All languages are staged at once, because the app keeps watching the folder it
+ * last had open.
+ */
+function stageSample(languages) {
     fs.rmSync(STAGE, { recursive: true, force: true });
-    const files = execFileSync("git", ["ls-files", "-z", "sample"], { cwd: REPO }).toString().split("\0").filter(Boolean);
-    for (const file of files) {
-        const target = path.join(STAGE, file);
-        fs.mkdirSync(path.dirname(target), { recursive: true });
-        const text = fs.readFileSync(path.join(REPO, file), "utf8")
-            // The reader shows alert markers as literal text.
-            .replace(/^> \[!(\w+)\][ \t]*(\r?\n)> /gm, (_, kind) => `> **${kind[0]}${kind.slice(1).toLowerCase()}:** `)
-            .replace("Open a folder with the 📂 button.", "Open another folder from the **File** menu.");
-        fs.writeFileSync(target, text);
+    const english = execFileSync("git", ["ls-files", "-z", "sample/en"], { cwd: REPO }).toString().split("\0")
+        .filter(Boolean).map((file) => file.slice("sample/en/".length));
+    for (const lang of languages) {
+        for (const file of english) {
+            const name = SAMPLES[lang].files[file] || file;
+            const target = path.join(STAGE, SAMPLES[lang].root, name);
+            fs.mkdirSync(path.dirname(target), { recursive: true });
+            fs.copyFileSync(path.join(REPO, "sample", lang, name), target);
+        }
     }
     if (fs.existsSync(`${DRIVE}\\`)) throw new Error(`${DRIVE} is in use; set CAPTURE_DRIVE to a free letter`);
     execFileSync("subst", [DRIVE, STAGE]);
@@ -149,7 +159,7 @@ const writeSettings = (settings) => run((s) => window.__TAURI_INTERNALS__.invoke
 async function start(base, extra = {}) {
     await writeSettings({
         ...base,
-        recent_folders: [FOLDER, `${FOLDER}\\europe`, `${FOLDER}\\asia`],
+        recent_folders: [folderPath(), `${folderPath()}\\${localDir("europe")}`, `${folderPath()}\\${localDir("asia")}`],
         folder_tabs: {}, folder_closed: false, locale, theme: "light",
         file_view: "tree", file_sort: "name", sidebar_width: 264, tree_show_all_dirs: false,
         auto_save: true, restore_tabs: false, show_formatting_bar: true,
@@ -168,10 +178,15 @@ async function start(base, extra = {}) {
     while (await run(() => !!document.querySelector(".tab-close"))) await click(".tab-close", 300);
 }
 
+/** Opens a sample file, given by its English path, through quick open. */
 async function open(file) {
+    const name = localName(file);
     await press("p", { ctrl: true }, 300);
-    await type(file);
+    await type(name);
     await press("Enter", {}, 700);
+    const tab = await run(() => document.querySelector(".tab-item.active .tab-name")?.textContent || "");
+    const stem = path.posix.basename(name, ".md");
+    if (!tab.startsWith(stem)) throw new Error(`Opened "${tab}" instead of ${name}`);
 }
 
 const setMode = (mode) => click(`#mode-switch [data-mode="${mode}"]`, 700);
@@ -241,7 +256,7 @@ async function captureStore(base) {
     });
     await shot(STORE, "05-source-editing");
     await press("h", { ctrl: true });
-    await type("Tokyo", 700);
+    await type(SAMPLES[locale].find, 700);
     await shot(STORE, "09-find-replace", { keepFocus: true });
 
     await start(base, { file_view: "list" });
@@ -252,7 +267,7 @@ async function captureStore(base) {
     await start(base);
     await openTabs("welcome.md", "europe/vienna.md");
     await press("p", { ctrl: true }, 300);
-    await type("an", 600);
+    await type(SAMPLES[locale].query, 600);
     await shot(STORE, "08-quick-open", { keepFocus: true });
     await press("Escape");
 
@@ -335,7 +350,7 @@ async function renderSlides() {
     await sleep(2000);
     const translated = locale !== "en";
     if (translated) await run(translateSlides, SLIDE_TEXT[locale], locale);
-    const out = translated ? `store-assets/upload/${locale}` : "store-assets/upload";
+    const out = `store-assets/upload/${locale}`;
     const names = ["01-hero", "02-reading", "03-browsing", "04-editing", "05-private"];
     for (const [index, name] of names.entries()) {
         await run(async (current) => {
@@ -361,9 +376,9 @@ let staged = false;
 try {
     if (mode === "locales") {
         const languages = requested.length ? requested : Object.keys(SLIDE_TEXT);
-        const unknown = languages.filter((lang) => !SLIDE_TEXT[lang]);
-        if (unknown.length) throw new Error(`No slide text for ${unknown.join(", ")}`);
-        stageSample();
+        const unknown = languages.filter((lang) => !SLIDE_TEXT[lang] || !SAMPLES[lang]);
+        if (unknown.length) throw new Error(`No slide text or sample documents for ${unknown.join(", ")}`);
+        stageSample(languages);
         staged = true;
         for (const lang of languages) {
             locale = lang;
@@ -373,7 +388,7 @@ try {
         }
     } else {
         if (!slidesOnly) {
-            stageSample();
+            stageSample(["en"]);
             staged = true;
             await captureStore(original);
             await captureReadme(original);
