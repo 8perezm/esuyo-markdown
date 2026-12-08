@@ -1,7 +1,7 @@
 # Right-to-left (RTL) support plan
 
 **Status:** phases 0 to 3 are implemented (2026-12-08). Not done: native review of the
-translations, a check in a built app, and phase 4 apart from the package manifest. A manual
+translations, a check by hand in a built app, and phase 4 apart from the package manifest. A manual
 direction override was not added. The text below is the plan as written beforehand.
 
 ## Goal

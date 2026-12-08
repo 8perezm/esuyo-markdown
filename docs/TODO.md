@@ -31,9 +31,9 @@
 
 ## App
 
-- [ ] **Try right-to-left in a built app.** Arabic, Hebrew, Persian and Urdu were checked in a
-  headless browser only. Check the window buttons and Snap Layouts on the left, a real Arabic and
-  Hebrew keyboard, typing with an input method, and printing.
+- [ ] **Try right-to-left by hand.** A built app in Arabic was checked for layout only. Hover the
+  maximise button for Snap Layouts, type with a real Arabic and Hebrew keyboard, and print. Ask a
+  reader whether the smallest Arabic labels are large enough.
 - [ ] **Table tools in a right-to-left table.** "Insert column left" and "right" act the opposite way,
   and dragging a column edge to resize has not been checked.
 - [ ] **Right-to-left Store listings.** No listing text, screenshots or sample documents for Arabic,
