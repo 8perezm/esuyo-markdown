@@ -2,7 +2,8 @@
 
 Il continente più grande, patria di antiche dinastie e megalopoli al neon. Questa cartella fa parte della [raccolta delle capitali](../benvenuto.md) 🌍.
 
-> **Nota:** Le capitali del Sud-est asiatico sono un livello più in basso, nella sottocartella [`sud-est-asiatico/`](sud-est-asiatico/indice.md), ideale per provare la **vista ad albero annidata**.
+> [!NOTE]
+> Le capitali del Sud-est asiatico sono un livello più in basso, nella sottocartella [`sud-est-asiatico/`](sud-est-asiatico/indice.md), ideale per provare la **vista ad albero annidata**.
 
 ---
 

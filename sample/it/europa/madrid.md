@@ -12,7 +12,8 @@ Madrid sorge sull’**altopiano della Meseta**, a 657 m sul mare: la capitale pi
 
 > «Madrid va gustata piano, senza fretta.» — *Detto popolare*
 
-> **Nota:** Si dice che il motto della città sia *«Madrid, Madrid, Madrid»*, tre volte, perché qui vissero *Cervantes, Velázquez e Goya*.
+> [!NOTE]
+> Si dice che il motto della città sia *«Madrid, Madrid, Madrid»*, tre volte, perché qui vissero *Cervantes, Velázquez e Goya*.
 
 ## 🏛️ Monumenti da non perdere
 

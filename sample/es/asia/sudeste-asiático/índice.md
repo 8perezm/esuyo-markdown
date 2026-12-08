@@ -2,7 +2,8 @@
 
 Una subcarpeta dentro de [`asia/`](../índice.md), parte de la [colección de capitales](../../bienvenida.md) 🌍.
 
-> **Consejo:** Es la carpeta más profunda del ejemplo: despliega `asia` → `sudeste-asiático` en la barra lateral para ver tres niveles.
+> [!TIP]
+> Es la carpeta más profunda del ejemplo: despliega `asia` → `sudeste-asiático` en la barra lateral para ver tres niveles.
 
 ---
 

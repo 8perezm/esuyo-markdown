@@ -29,7 +29,8 @@ Nairobi is de grootste stad van Oost-Afrika en iets zeldzaams: een **hoofdstad m
 - **Giraffen** — de bedreigde Rothschildgiraffe in het Giraffencentrum
 - **Meer dan 400 vogelsoorten** alleen al in het park
 
-> **Let op:** Het nationale park Nairobi is slechts **aan drie kanten** omheind: dieren kunnen naar het zuiden trekken, het Kitengela-gebied in.
+> [!NOTE]
+> Het nationale park Nairobi is slechts **aan drie kanten** omheind: dieren kunnen naar het zuiden trekken, het Kitengela-gebied in.
 
 ## 🍲 Zeker proeven
 

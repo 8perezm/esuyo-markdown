@@ -24,7 +24,8 @@
 
 ## 🍜 Cultura *hawker*
 
-> **Consejo:** Los **centros de comida callejera** de Singapur son Patrimonio Inmaterial de la UNESCO. Busca los puestos con Bib Gourmand de la guía MICHELIN.
+> [!TIP]
+> Los **centros de comida callejera** de Singapur son Patrimonio Inmaterial de la UNESCO. Busca los puestos con Bib Gourmand de la guía MICHELIN.
 
 | Plato | Descripción |
 |-------|-------------|

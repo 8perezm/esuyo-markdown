@@ -2,7 +2,8 @@
 
 Een rondgang langs Europese hoofdsteden, van Bauhaus-boulevards tot keizerlijke koffiehuizen. Deze map hoort bij de [verzameling hoofdsteden](../welkom.md) 🌍.
 
-> **Tip:** Elke stadspagina is hetzelfde opgebouwd: cijfers, een introductie, bezienswaardigheden, lokale smaken en weetjes.
+> [!TIP]
+> Elke stadspagina is hetzelfde opgebouwd: cijfers, een introductie, bezienswaardigheden, lokale smaken en weetjes.
 
 ---
 

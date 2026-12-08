@@ -24,7 +24,8 @@ Unlike most capitals, Washington was **purpose-built** as a compromise seat of g
 
 ## 🗂️ The Smithsonian
 
-> **Note:** The Smithsonian is the **world's largest museum, education, and research complex** — 19 museums and 9 research centres, mostly free to enter.
+> [!NOTE]
+> The Smithsonian is the **world's largest museum, education, and research complex** — 19 museums and 9 research centres, mostly free to enter.
 
 - **National Air and Space Museum** ✈️ — the Wright Flyer, Apollo 11 command module
 - **National Museum of Natural History** 🦖 — the Hope Diamond

@@ -29,7 +29,8 @@ Nairóbi é a maior cidade da África Oriental e uma raridade: uma **capital com
 - **Girafas** — a ameaçada girafa-de-rothschild no Centro das Girafas
 - **Mais de 400 espécies de aves** só no parque
 
-> **Observação:** O Parque Nacional de Nairóbi é cercado em **apenas três lados**: os animais podem migrar para o sul, rumo à reserva de Kitengela.
+> [!NOTE]
+> O Parque Nacional de Nairóbi é cercado em **apenas três lados**: os animais podem migrar para o sul, rumo à reserva de Kitengela.
 
 ## 🍲 Para provar
 

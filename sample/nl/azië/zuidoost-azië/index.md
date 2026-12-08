@@ -2,7 +2,8 @@
 
 Een submap van [`azië/`](../index.md), onderdeel van de [verzameling hoofdsteden](../../welkom.md) 🌍.
 
-> **Tip:** Dit is de diepste map in het voorbeeld: klap `azië` → `zuidoost-azië` uit in de zijbalk om drie niveaus te zien.
+> [!TIP]
+> Dit is de diepste map in het voorbeeld: klap `azië` → `zuidoost-azië` uit in de zijbalk om drie niveaus te zien.
 
 ---
 

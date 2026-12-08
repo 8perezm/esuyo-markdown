@@ -31,7 +31,8 @@ Oft das **„Paris Südamerikas“** genannt: Buenos Aires ist eine Stadt der eu
 🏛️ Caminito     — bunte Gasse in La Boca, Wiege des Tango
 ```
 
-> **Tipp:** Eine *Milonga* ist keine Show, sondern ein **Gesellschaftstanz** mit strengen Regeln (*Cabeceo*, die stumme Aufforderung zum Tanz).
+> [!TIP]
+> Eine *Milonga* ist keine Show, sondern ein **Gesellschaftstanz** mit strengen Regeln (*Cabeceo*, die stumme Aufforderung zum Tanz).
 
 ## 🥩 Das sollte man probieren
 

@@ -2,7 +2,8 @@
 
 A tour of European capitals — from Bauhaus boulevards to imperial coffee houses. This folder is part of the [Capital Cities collection](../welcome.md) 🌍.
 
-> **Tip:** Each city page follows the same layout: stats, an **About** section, landmarks, local flavour, and quick facts.
+> [!TIP]
+> Each city page follows the same layout: stats, an **About** section, landmarks, local flavour, and quick facts.
 
 ---
 

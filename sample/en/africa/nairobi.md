@@ -29,7 +29,8 @@ Nairobi is East Africa's largest city and a rare thing: a **capital with a natio
 - **Giraffes** — the endangered Rothschild's giraffe at the Giraffe Centre
 - **Over 400 bird species** in the park alone
 
-> **Note:** Nairobi National Park is fenced on **three sides only** — animals can migrate south into the Kitengela conservancy.
+> [!NOTE]
+> Nairobi National Park is fenced on **three sides only** — animals can migrate south into the Kitengela conservancy.
 
 ## 🍲 Food to Try
 

@@ -29,7 +29,8 @@ Nairobi è la città più grande dell’Africa orientale e una rarità: una **ca
 - **Giraffe** — la rara giraffa di Rothschild al Centro delle giraffe
 - **Oltre 400 specie di uccelli** solo nel parco
 
-> **Nota:** Il parco nazionale di Nairobi è recintato solo **su tre lati**: gli animali possono migrare a sud verso la riserva di Kitengela.
+> [!NOTE]
+> Il parco nazionale di Nairobi è recintato solo **su tre lati**: gli animali possono migrare a sud verso la riserva di Kitengela.
 
 ## 🍲 Da assaggiare
 

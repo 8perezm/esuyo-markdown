@@ -11,7 +11,8 @@ Een continent met een duizelingwekkende verscheidenheid en één heel groene hoo
 | [caïro.md](caïro.md) | Caïro | Egypte | 🐪 Piramides en de Nijl |
 | [nairobi.md](nairobi.md) | Nairobi | Kenia | 🦁 Safari met skyline |
 
-> **Tip:** Nairobi is een van de weinige hoofdsteden met een **nationaal park binnen de stadsgrenzen**.
+> [!TIP]
+> Nairobi is een van de weinige hoofdsteden met een **nationaal park binnen de stadsgrenzen**.
 
 ## 🌏 Elders
 

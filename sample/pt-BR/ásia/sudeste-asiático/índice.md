@@ -2,7 +2,8 @@
 
 Uma subpasta de [`ásia/`](../índice.md), parte da [coleção de capitais](../../boas-vindas.md) 🌍.
 
-> **Dica:** Esta é a pasta mais profunda do exemplo: expanda `ásia` → `sudeste-asiático` na barra lateral para ver três níveis.
+> [!TIP]
+> Esta é a pasta mais profunda do exemplo: expanda `ásia` → `sudeste-asiático` na barra lateral para ver três níveis.
 
 ---
 

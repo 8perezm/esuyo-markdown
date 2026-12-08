@@ -24,7 +24,8 @@
 
 ## 🍜 La culture des hawkers
 
-> **Astuce :** Les **hawker centres** de Singapour sont au patrimoine immatériel de l’UNESCO. Cherchez les stands distingués par le Bib Gourmand MICHELIN.
+> [!TIP]
+> Les **hawker centres** de Singapour sont au patrimoine immatériel de l’UNESCO. Cherchez les stands distingués par le Bib Gourmand MICHELIN.
 
 | Plat | Description |
 |------|-------------|

@@ -2,7 +2,8 @@
 
 Welkom in je voorbeeldverzameling van **Esuyo Markdown**! Deze bestanden laten zien hoe de lezer Markdown weergeeft: van gewone tekst tot uitgebreide tabellen, codeblokken en meer.
 
-> **Tip:** Blader via de zijbalk door de bestanden. Open een andere map via het menu **Bestand**.
+> [!TIP]
+> Blader via de zijbalk door de bestanden. Open een andere map via het menu **Bestand**.
 
 ---
 
@@ -35,7 +36,8 @@ Dezelfde hoofdsteden zijn ook in mappen ingedeeld, met een geneste submap voor Z
 | [Afrika](afrika/index.md) | `afrika/` | Caïro, Nairobi |
 | [Oceanië](oceanië/index.md) | `oceanië/` | Canberra |
 
-> **Let op:** Mappen blader je door in de boom in de zijbalk. Klap eens `azië` → `zuidoost-azië` uit.
+> [!NOTE]
+> Mappen blader je door in de boom in de zijbalk. Klap eens `azië` → `zuidoost-azië` uit.
 
 ---
 

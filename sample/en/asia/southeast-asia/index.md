@@ -2,7 +2,8 @@
 
 A subfolder inside [`asia/`](../index.md), part of the [Capital Cities collection](../../welcome.md) 🌍.
 
-> **Tip:** This is the deepest folder in the sample tree — expand `asia` → `southeast-asia` in the sidebar to see three levels of nesting.
+> [!TIP]
+> This is the deepest folder in the sample tree — expand `asia` → `southeast-asia` in the sidebar to see three levels of nesting.
 
 ---
 

@@ -11,7 +11,8 @@ Un continente de una diversidad asombrosa y una capital muy verde. Esta carpeta 
 | [el-cairo.md](el-cairo.md) | El Cairo | Egipto | 🐪 Pirámides y el Nilo |
 | [nairobi.md](nairobi.md) | Nairobi | Kenia | 🦁 Safari junto a rascacielos |
 
-> **Consejo:** Nairobi es una de las pocas capitales con un **parque nacional dentro de la ciudad**.
+> [!TIP]
+> Nairobi es una de las pocas capitales con un **parque nacional dentro de la ciudad**.
 
 ## 🌏 Otros lugares
 

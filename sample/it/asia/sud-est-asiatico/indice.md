@@ -2,7 +2,8 @@
 
 Una sottocartella di [`asia/`](../indice.md), parte della [raccolta delle capitali](../../benvenuto.md) 🌍.
 
-> **Suggerimento:** È la cartella più profonda dell’esempio: apri `asia` → `sud-est-asiatico` nella barra laterale per vedere tre livelli.
+> [!TIP]
+> È la cartella più profonda dell’esempio: apri `asia` → `sud-est-asiatico` nella barra laterale per vedere tre livelli.
 
 ---
 

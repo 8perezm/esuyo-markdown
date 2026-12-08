@@ -2,7 +2,8 @@
 
 Ein Unterordner von [`asien/`](../übersicht.md), Teil der [Sammlung der Hauptstädte](../../willkommen.md) 🌍.
 
-> **Tipp:** Dies ist der tiefste Ordner im Beispielbaum — klappe in der Seitenleiste `asien` → `südostasien` auf, um drei Ebenen zu sehen.
+> [!TIP]
+> Dies ist der tiefste Ordner im Beispielbaum — klappe in der Seitenleiste `asien` → `südostasien` auf, um drei Ebenen zu sehen.
 
 ---
 

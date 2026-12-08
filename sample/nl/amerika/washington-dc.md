@@ -24,7 +24,8 @@ Anders dan de meeste hoofdsteden is Washington **speciaal gebouwd**, als comprom
 
 ## 🗂️ Het Smithsonian
 
-> **Let op:** Het Smithsonian is het **grootste museum-, onderwijs- en onderzoekscomplex ter wereld**: 19 musea en 9 onderzoekscentra, meestal gratis.
+> [!NOTE]
+> Het Smithsonian is het **grootste museum-, onderwijs- en onderzoekscomplex ter wereld**: 19 musea en 9 onderzoekscentra, meestal gratis.
 
 - **Lucht- en ruimtevaartmuseum** ✈️ — de Wright Flyer en de commandomodule van Apollo 11
 - **Natuurhistorisch museum** 🦖 — de Hope-diamant

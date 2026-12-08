@@ -30,7 +30,8 @@ Siège de l’**empire des Habsbourg** pendant des siècles, Vienne est une vill
 🍰 Apfelstrudel — pâte fine, pommes, cannelle
 ```
 
-> **Astuce :** Les cafés viennois sont inscrits au **patrimoine immatériel de l’UNESCO**. Commandez un café et restez des heures : personne ne vous pressera.
+> [!TIP]
+> Les cafés viennois sont inscrits au **patrimoine immatériel de l’UNESCO**. Commandez un café et restez des heures : personne ne vous pressera.
 
 ## 🎭 Capitale de la musique classique
 

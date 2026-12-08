@@ -24,7 +24,8 @@
 
 ## 🍜 Cultura *hawker*
 
-> **Dica:** Os **hawker centres** de Singapura são Patrimônio Imaterial da UNESCO. Procure as barracas com o selo Bib Gourmand do guia MICHELIN.
+> [!TIP]
+> Os **hawker centres** de Singapura são Patrimônio Imaterial da UNESCO. Procure as barracas com o selo Bib Gourmand do guia MICHELIN.
 
 | Prato | Descrição |
 |-------|-----------|

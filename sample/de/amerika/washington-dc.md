@@ -24,7 +24,8 @@ Anders als die meisten Hauptstädte wurde Washington **eigens gebaut**, als Komp
 
 ## 🗂️ Das Smithsonian
 
-> **Hinweis:** Das Smithsonian ist der **größte Museums-, Bildungs- und Forschungskomplex der Welt** — 19 Museen und 9 Forschungszentren, meist bei freiem Eintritt.
+> [!NOTE]
+> Das Smithsonian ist der **größte Museums-, Bildungs- und Forschungskomplex der Welt** — 19 Museen und 9 Forschungszentren, meist bei freiem Eintritt.
 
 - **Luft- und Raumfahrtmuseum** ✈️ — Wright Flyer, Kommandokapsel von Apollo 11
 - **Naturkundemuseum** 🦖 — Der Hope-Diamant

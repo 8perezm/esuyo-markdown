@@ -12,7 +12,8 @@ Madrid est posée sur le **haut plateau de la Meseta**, à 657 m d’altitude : 
 
 > « Madrid se savoure lentement, sans se presser. » — *Dicton populaire*
 
-> **Remarque :** La devise de la ville serait *« Madrid, Madrid, Madrid »*, trois fois, parce que *Cervantès, Velázquez et Goya* y ont vécu.
+> [!NOTE]
+> La devise de la ville serait *« Madrid, Madrid, Madrid »*, trois fois, parce que *Cervantès, Velázquez et Goya* y ont vécu.
 
 ## 🏛️ Monuments incontournables
 

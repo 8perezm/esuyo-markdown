@@ -2,7 +2,8 @@
 
 Eine Reise durch Europas Hauptstädte – von Bauhaus-Boulevards bis zu kaiserlichen Kaffeehäusern. Dieser Ordner gehört zur [Sammlung der Hauptstädte](../willkommen.md) 🌍.
 
-> **Tipp:** Jede Städteseite ist gleich aufgebaut: Zahlen, ein Abschnitt **Über die Stadt**, Sehenswürdigkeiten, Lokales und Kurzinfos.
+> [!TIP]
+> Jede Städteseite ist gleich aufgebaut: Zahlen, ein Abschnitt **Über die Stadt**, Sehenswürdigkeiten, Lokales und Kurzinfos.
 
 ---
 

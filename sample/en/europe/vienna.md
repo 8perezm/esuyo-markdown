@@ -30,7 +30,8 @@ For a thousand years the seat of the **Habsburg Empire**, Vienna is a city of im
 🍰 Apfelstrudel — flaky pastry, apples, cinnamon
 ```
 
-> **Tip:** Viennese coffee houses are **UNESCO Intangible Cultural Heritage**. Order a coffee and stay for hours — nobody will rush you.
+> [!TIP]
+> Viennese coffee houses are **UNESCO Intangible Cultural Heritage**. Order a coffee and stay for hours — nobody will rush you.
 
 ## 🎭 Classical Capital
 

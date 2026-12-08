@@ -31,7 +31,8 @@ Vaak het **„Parijs van Zuid-Amerika”** genoemd: Buenos Aires is een stad van
 🏛️ Caminito     — kleurrijke straat in La Boca, bakermat van de tango
 ```
 
-> **Tip:** Een *milonga* is geen show maar een **sociale dansavond** met strenge etiquette (de *cabeceo*, de stille uitnodiging om te dansen).
+> [!TIP]
+> Een *milonga* is geen show maar een **sociale dansavond** met strenge etiquette (de *cabeceo*, de stille uitnodiging om te dansen).
 
 ## 🥩 Zeker proeven
 

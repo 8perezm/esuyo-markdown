@@ -29,7 +29,8 @@ Nairobi est la plus grande ville d’Afrique de l’Est et une rareté : une **c
 - **Girafes** — la girafe de Rothschild, menacée, au Centre des girafes
 - **Plus de 400 espèces d’oiseaux** rien que dans le parc
 
-> **Remarque :** Le parc national de Nairobi n’est clôturé que **sur trois côtés** : les animaux peuvent migrer au sud vers la réserve de Kitengela.
+> [!NOTE]
+> Le parc national de Nairobi n’est clôturé que **sur trois côtés** : les animaux peuvent migrer au sud vers la réserve de Kitengela.
 
 ## 🍲 À goûter
 

@@ -18,8 +18,9 @@
 ## Microsoft Store
 
 - [ ] **Retake the translated screenshots with the next release.** The sidebar now has a Search tab,
-  and the "Source" button is worded differently in de, es, it, nl, pt-BR, ru and zh-CN, so the images
-  in Submission 12 are out of date. The English ones have been retaken.
+  the "Source" button is worded differently in de, es, it, nl, pt-BR, ru and zh-CN, and the sample
+  documents now have callouts, so the images in Submission 12 are out of date. The English ones have
+  been retaken.
 - [ ] **Add the new features to the listing.** `store-assets/docs/store-listing.md` and the
   translated listings do not mention search in all files, opening a file by double-clicking,
   pictures, callouts, Back and Forward, math, diagrams or link updating.
@@ -30,8 +31,6 @@
 
 ## App
 
-- [ ] **The sample documents use bold labels, not callouts.** Changing them (in every language)
-  would show callouts in the screenshots.
 - [ ] **Right-to-left languages.** Support Arabic, Hebrew, Persian and Urdu documents, then a
   mirrored interface and translations. See the [RTL plan](rtl-plan.md).
 

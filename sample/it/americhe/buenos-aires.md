@@ -31,7 +31,8 @@ Spesso detta la **«Parigi del Sud America»**, Buenos Aires è una città di gr
 🏛️ Caminito     — via colorata a La Boca, culla del tango
 ```
 
-> **Suggerimento:** Una *milonga* non è uno spettacolo ma un **ballo sociale** con regole precise (il *cabeceo*, l’invito silenzioso a ballare).
+> [!TIP]
+> Una *milonga* non è uno spettacolo ma un **ballo sociale** con regole precise (il *cabeceo*, l’invito silenzioso a ballare).
 
 ## 🥩 Da assaggiare
 

@@ -24,7 +24,8 @@ Diferente da maioria das capitais, Washington foi **construída sob medida**, co
 
 ## 🗂️ O Smithsonian
 
-> **Observação:** O Smithsonian é o **maior complexo de museus, educação e pesquisa do mundo**: 19 museus e 9 centros de pesquisa, quase todos gratuitos.
+> [!NOTE]
+> O Smithsonian é o **maior complexo de museus, educação e pesquisa do mundo**: 19 museus e 9 centros de pesquisa, quase todos gratuitos.
 
 - **Museu do Ar e do Espaço** ✈️ — o avião dos Wright e o módulo da Apollo 11
 - **Museu de História Natural** 🦖 — o diamante Hope

@@ -2,7 +2,8 @@
 
 Le plus grand continent, terre de dynasties anciennes et de mégapoles aux néons. Ce dossier fait partie de la [collection des capitales](../bienvenue.md) 🌍.
 
-> **Remarque :** Les capitales d’Asie du Sud-Est sont un niveau plus bas, dans le sous-dossier [`asie-du-sud-est/`](asie-du-sud-est/sommaire.md), parfait pour la **vue arborescente imbriquée**.
+> [!NOTE]
+> Les capitales d’Asie du Sud-Est sont un niveau plus bas, dans le sous-dossier [`asie-du-sud-est/`](asie-du-sud-est/sommaire.md), parfait pour la **vue arborescente imbriquée**.
 
 ---
 

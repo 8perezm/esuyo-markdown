@@ -2,7 +2,8 @@
 
 Un tour des capitales européennes, des boulevards Bauhaus aux cafés impériaux. Ce dossier fait partie de la [collection des capitales](../bienvenue.md) 🌍.
 
-> **Astuce :** Chaque page de ville suit le même plan : chiffres, présentation, monuments, saveurs locales et repères.
+> [!TIP]
+> Chaque page de ville suit le même plan : chiffres, présentation, monuments, saveurs locales et repères.
 
 ---
 

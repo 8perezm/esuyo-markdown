@@ -29,7 +29,8 @@ Nairobi ist die größte Stadt Ostafrikas und eine Seltenheit: eine **Hauptstadt
 - **Giraffen** — die bedrohte Rothschild-Giraffe im Giraffenzentrum
 - **Über 400 Vogelarten** allein im Park
 
-> **Hinweis:** Der Nairobi-Nationalpark ist nur **an drei Seiten** eingezäunt — nach Süden können die Tiere in das Schutzgebiet Kitengela wandern.
+> [!NOTE]
+> Der Nairobi-Nationalpark ist nur **an drei Seiten** eingezäunt — nach Süden können die Tiere in das Schutzgebiet Kitengela wandern.
 
 ## 🍲 Das sollte man probieren
 

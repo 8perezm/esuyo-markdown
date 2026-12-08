@@ -24,7 +24,8 @@ A **city-state** of just 735 km², Singapore transformed from a British trading 
 
 ## 🍜 Hawker Culture
 
-> **Tip:** Singapore's **hawker centres** are on UNESCO's Intangible Cultural Heritage list. Look for the MICHELIN Bib Gourmand stalls in old food courts.
+> [!TIP]
+> Singapore's **hawker centres** are on UNESCO's Intangible Cultural Heritage list. Look for the MICHELIN Bib Gourmand stalls in old food courts.
 
 | Dish | Description |
 |------|-------------|
