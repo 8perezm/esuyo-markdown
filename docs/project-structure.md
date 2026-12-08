@@ -21,6 +21,7 @@ esuyo-markdown/
 │   ├── images.js               # Pictures stored with a document
 │   ├── callouts.js             # GitHub-style callouts in Read and print
 │   ├── direction.js            # Right-to-left text, block by block (display only)
+│   ├── table-direction.js      # Table tools in a right-to-left table
 │   ├── math.js                 # Formulas: drawn with KaTeX, kept through the editor
 │   ├── diagrams.js             # Mermaid diagrams, shown as images
 │   ├── nav-history.js          # Back and Forward

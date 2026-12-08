@@ -10,6 +10,9 @@
 
 ## Users
 
+- [ ] **Release the fix for Ctrl+Z emptying a document** (high priority). In Edit mode, loading the
+  file was an undo step, so Ctrl+Z could remove everything, and the next save would write an empty
+  file. Present in 0.1.19. Fixed in the code on 2026-12-08; say so in the release notes.
 - [ ] **Files saved before 0.1.19 may be damaged.** Version 0.1.18, and any earlier build with
   the same editor export, saved from Edit mode with non-breaking spaces in place of spaces, and
   could lose checklists, dividers, line breaks and links in table cells. The fix does not repair
@@ -31,11 +34,8 @@
 
 ## App
 
-- [ ] **Try right-to-left by hand.** A built app in Arabic was checked for layout only. Hover the
-  maximise button for Snap Layouts, type with a real Arabic and Hebrew keyboard, and print. Ask a
-  reader whether the smallest Arabic labels are large enough.
-- [ ] **Table tools in a right-to-left table.** "Insert column left" and "right" act the opposite way,
-  and dragging a column edge to resize has not been checked.
+- [ ] **Type with a real Arabic or Hebrew keyboard.** Shortcuts were checked against what the
+  Windows layouts type and with simulated key presses, not by typing.
 - [ ] **Right-to-left Store listings.** No listing text, screenshots or sample documents for Arabic,
   Hebrew, Persian or Urdu yet (see the [RTL plan](rtl-plan.md), phase 4).
 

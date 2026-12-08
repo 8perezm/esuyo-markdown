@@ -68,6 +68,7 @@ Arabic, Hebrew, Persian and Urdu are supported, and two directions are kept apar
 
 - Direction is display only. Never write `dir` attributes or invisible direction marks to a file.
 - Style with logical CSS (`margin-inline-start`, `inset-inline-end`, `text-align: start`), not left and right. Code, paths and key names stay left to right.
+- The table tools assume the first column is on the left; `table-direction.js` corrects them.
 - Handlers for Left and Right arrows go through `logicalKey()`; ask `isRtl()` before positioning anything by hand.
 - After editor changes, edit and save `test/test-rtl.md` (a copy) and diff it.
 
