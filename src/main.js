@@ -814,7 +814,15 @@ function renderBreadcrumbs(tab) {
     };
     const inFolder = currentFiles.some((f) => normalizePath(f.path) === tab.normalizedPath);
     if (!inFolder) {
-        addCrumb(tab.relativePath);
+        // A full path in two parts, so a long one shortens before the file name.
+        const path = tab.relativePath;
+        const cut = Math.max(path.lastIndexOf("/"), path.lastIndexOf("\\")) + 1;
+        if (cut) {
+            addCrumb(path.slice(0, cut));
+            breadcrumbs.lastChild.className = "crumb folder";
+            breadcrumbs.lastChild.title = path;
+        }
+        addCrumb(path.slice(cut));
         return;
     }
     const parts = normalizeRelPath(tab.relativePath).split("/").filter(Boolean);

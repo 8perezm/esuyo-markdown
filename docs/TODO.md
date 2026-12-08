@@ -30,12 +30,8 @@
 
 ## App
 
-- [ ] **The "Source" label may still read as "origin" in other languages.** Fixed for the Store
-  listing languages and Traditional Chinese; the rest have not been checked.
 - [ ] **The sample documents use bold labels, not callouts.** Changing them (in every language)
   would show callouts in the screenshots.
-- [ ] **Pasted pictures stay on disk.** Undoing a paste or removing the link leaves the file beside
-  the document.
 - [ ] **Right-to-left languages.** Support Arabic, Hebrew, Persian and Urdu documents, then a
   mirrored interface and translations. See the [RTL plan](rtl-plan.md).
 

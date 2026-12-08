@@ -75,7 +75,7 @@ The bytes of a picture a document shows, up to 50 MB. `src/images.js` resolves t
 
 ### `save_image` (raw body) `→ string`
 
-Saves a pasted or dropped picture beside a document and returns the file name used. The request body is the picture; the headers `x-document` (the document's path) and `x-name` (the wanted file name) are URL-encoded. The document must be one the app may write. Only `png jpg jpeg gif webp bmp` names are accepted, and an existing file is never replaced: the name gets `-2`, `-3` and so on (`src-tauri/src/images.rs`).
+Saves a pasted or dropped picture beside a document and returns the file name used. The request body is the picture; the headers `x-document` (the document's path) and `x-name` (the wanted file name) are URL-encoded. The document must be one the app may write. Only `png jpg jpeg gif webp bmp` names are accepted, and an existing file is never replaced: the name gets `-2`, `-3` and so on (`src-tauri/src/images.rs`). The file stays when the paste is undone or its link removed; the app never deletes a picture.
 
 ### `copy_images(from: string, to: string, pictures: string[]) → string[]`
 

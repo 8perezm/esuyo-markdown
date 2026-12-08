@@ -127,6 +127,28 @@ describe("Save As to another folder", () => {
     });
 });
 
+describe("a long path above the document", () => {
+    test("shortens before it reaches the mode buttons", async () => {
+        const file = `C:/${"a-rather-long-folder-name/".repeat(12)}Notes.md`;
+        await app.open({ "a.md": "# A\n" }, file, {}, { outside: { [file]: "# Notes\n" }, launch: [file] });
+        const box = await app.run(() => {
+            const rect = (el) => el.getBoundingClientRect();
+            const bar = document.querySelector("#breadcrumbs");
+            const name = bar.querySelector(".crumb.last");
+            return {
+                text: bar.textContent,
+                bar: rect(bar).right,
+                name: [rect(name).right, rect(name).width, name.scrollWidth],
+                buttons: rect(document.querySelector('[data-mode="read"]')).left,
+            };
+        });
+        assert.equal(box.text, file);
+        assert.ok(box.bar <= box.buttons, "the path bar reaches the buttons");
+        const [right, width, needed] = box.name;
+        assert.ok(right <= box.bar + 1 && width + 1 >= needed, `the file name is cut off: ${JSON.stringify(box)}`);
+    });
+});
+
 describe("settings shared between windows", () => {
     const saved = () => app.run(() => window.__disk.settings());
 

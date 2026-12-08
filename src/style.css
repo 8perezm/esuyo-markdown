@@ -2718,10 +2718,14 @@ input[type="search"]::-webkit-search-cancel-button:hover { background-color: col
 }
 .nav-buttons { display: flex; flex-shrink: 0; gap: 2px; margin-right: -4px; }
 .nav-buttons .icon-btn:disabled { opacity: .35; cursor: default; background: transparent; }
-.crumbs { display: flex; align-items: center; gap: 2px; min-width: 0; flex: 1; color: var(--text-2); font-size: 12px; }
+.crumbs { display: flex; align-items: center; gap: 2px; min-width: 0; overflow: hidden; flex: 1; color: var(--text-2); font-size: 12px; }
 .crumb { padding: 3px 6px; border: 0; border-radius: var(--radius-sm); background: transparent; color: inherit; cursor: pointer; white-space: nowrap; }
 .crumb:hover { background: var(--bg-hover, var(--bg-subtle)); color: var(--text); }
-.crumb.last { color: var(--text); font-weight: 600; }
+/* Folders shorten first; the file name only when it alone does not fit. */
+.crumb { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.crumb.last { color: var(--text); font-weight: 600; flex-shrink: 0; max-width: 100%; }
+.crumb.folder { padding-right: 0; }
+.crumb.folder + .crumb.last { padding-left: 0; margin-left: -2px; }
 .crumbs .sep { color: var(--text-3); }
 .segmented { display: inline-flex; padding: 2px; gap: 2px; border-radius: var(--radius); background: var(--bg-pressed, rgba(128,128,128,.14)); }
 .segmented button {
