@@ -10,6 +10,21 @@ function isTextEntry(target) {
         target.tagName === "SELECT" || target.isContentEditable;
 }
 
+/**
+ * The editor finds its own shortcuts (undo, redo, bold, italic, underline,
+ * link) by the character typed. Also finds them by the key pressed, for layouts
+ * that type other letters. Without this the WebView's undo runs instead of the
+ * editor's, and can empty the document.
+ */
+export function bindEditorKeys(quill) {
+    const { bindings } = quill.keyboard;
+    for (const letter of "biukyz") {
+        const code = letter.toUpperCase().charCodeAt(0);
+        const found = [...(bindings[letter] ?? []), ...(bindings[letter.toUpperCase()] ?? [])];
+        for (const binding of found) (bindings[code] ??= []).push({ ...binding, key: code });
+    }
+}
+
 export function createKeyboard(ctx) {
     const { commands } = ctx;
     let lastCtrlK = 0;

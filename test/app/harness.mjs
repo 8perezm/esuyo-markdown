@@ -342,6 +342,31 @@ export async function startApp() {
     /** Types into whatever has the focus. */
     const type = (text) => send("Input.insertText", { text });
 
+    /** A real click at a point, or a drag from it to another. */
+    async function mouse(from, to = from) {
+        const act = (type, point, buttons) => send("Input.dispatchMouseEvent", {
+            type, ...point, buttons, clickCount: 1,
+            button: buttons || type !== "mouseMoved" ? "left" : "none",
+        });
+        await act("mouseMoved", from, 0);
+        await sleep(150);
+        await act("mousePressed", from, 1);
+        if (to !== from) await act("mouseMoved", to, 1);
+        await act("mouseReleased", to, 0);
+        await sleep(350);
+    }
+
+    /** A key press as the WebView gets it, with the character the layout types. */
+    async function press(key, code, { shift = false } = {}) {
+        const event = {
+            key, code, modifiers: shift ? 10 : 2,
+            windowsVirtualKeyCode: code.startsWith("Key") ? code.charCodeAt(3) : 0,
+        };
+        await send("Input.dispatchKeyEvent", { type: "rawKeyDown", ...event });
+        await send("Input.dispatchKeyEvent", { type: "keyUp", ...event });
+        await sleep(200);
+    }
+
     const writes = () => run(() => window.__disk.writes);
     const change = (name, text) => run((n, t) => window.__disk.change(n, t), name, text);
     const bars = () => run(() => [...document.querySelectorAll(".notify strong")].map((el) => el.textContent));
@@ -356,5 +381,5 @@ export async function startApp() {
         } catch { /* the browser may still hold a file; the OS cleans temp */ }
     }
 
-    return { open, mode, typeAfter, save, written, answer, writes, change, bars, run, sleep, errors, stop, until, shortcut, type };
+    return { press, mouse, open, mode, typeAfter, save, written, answer, writes, change, bars, run, sleep, errors, stop, until, shortcut, type };
 }

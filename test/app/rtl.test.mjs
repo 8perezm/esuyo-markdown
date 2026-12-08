@@ -222,9 +222,95 @@ describe("shortcuts on a Hebrew or Arabic keyboard", () => {
         });
     }
 
+    // The editor's own shortcuts, as real key presses. [letter typed, key]
+    const arabicKeys = { b: ["لا", "KeyB"], k: ["ن", "KeyK"], z: ["ئ", "KeyZ"], y: ["غ", "KeyY"] };
+    const select = (word) => app.run(async (wanted) => {
+        const text = document.querySelector(".ql-editor p").firstChild;
+        const at = text.textContent.indexOf(wanted);
+        getSelection().setBaseAndExtent(text, at, text, at + wanted.length);
+        await new Promise((resolve) => setTimeout(resolve, 100));
+    }, word);
+
+    async function openToEdit() {
+        await app.open({ "doc.md": "Some text.\n" }, "doc.md");
+        await app.mode("edit");
+    }
+
+    test("Ctrl+B makes the selection bold with the Arabic layout", async () => {
+        await openToEdit();
+        await select("text");
+        await app.press(...arabicKeys.b);
+        await app.save();
+        assert.equal((await app.writes())[0].content, "Some **text**.\n");
+    });
+
+    test("Ctrl+K adds a link with the Arabic layout", async () => {
+        await openToEdit();
+        await select("text");
+        await app.press(...arabicKeys.k);
+        await app.until(() => document.querySelector(".ql-tooltip.ql-editing"), "the link box");
+    });
+
+    test("Ctrl+Z and Ctrl+Y undo and redo with the Arabic layout", async () => {
+        await openToEdit();
+        await app.typeAfter("Some text.", " More.");
+        const text = () => app.run(() => document.querySelector(".ql-editor").textContent);
+        await app.press(...arabicKeys.z);
+        assert.equal(await text(), "Some text.");
+        await app.press(...arabicKeys.y);
+        assert.equal(await text(), "Some text. More.");
+    });
+
     test("Ctrl+W closes the tab, though Hebrew has a mark on that key", async () => {
         await app.open({ "doc.md": "Text.\n" }, "doc.md");
         await press("'", "KeyW");
         await app.until(() => !document.querySelector(".tab-item"), "the tab to close");
     });
+});
+
+describe("table tools", () => {
+    const table = (...rows) => rows.map((cells, i) => `| ${cells.join(" | ")} |\n${i ? "" : `|${" --- |".repeat(cells.length)}\n`}`).join("");
+    const HEBREW_TABLE = [["א1", "א2", "א3"], ["ב1", "ב2", "ב3"]];
+    const ENGLISH_TABLE = [["a1", "a2", "a3"], ["b1", "b2", "b3"]];
+
+    /** The cell in the second row, counting columns as written. */
+    const cell = (column) => app.run((n) => {
+        const r = document.querySelectorAll(".ql-editor tr")[1].children[n].getBoundingClientRect();
+        return { left: r.left, right: r.right, x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    }, column);
+    const middle = (selector, text) => app.run((s, wanted) => {
+        const element = [...document.querySelectorAll(s)].find((el) => !wanted || el.textContent === wanted);
+        const r = element.getBoundingClientRect();
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    }, selector, text ?? null);
+
+    async function openTable(rows) {
+        await app.open({ "t.md": table(...rows) }, "t.md");
+        await app.mode("edit");
+    }
+
+    // [side asked for, column the cursor is in, where the new one must be]
+    const cases = [["left", 1, 2], ["right", 1, 1], ["left", 2, 3], ["right", 0, 0]];
+    for (const [side, column, expected] of cases) {
+        test(`"Insert column ${side}" adds it on that side of a mirrored table (column ${column + 1})`, async () => {
+            await openTable(HEBREW_TABLE);
+            const { x, y } = await cell(column);
+            await app.mouse({ x, y });
+            await app.mouse(await middle(".ql-table-menus-container [data-category=column]"));
+            await app.mouse(await middle(".ql-table-menus-container li", `Insert column ${side}`));
+            await app.save();
+            const rows = HEBREW_TABLE.map((cells) => cells.toSpliced(expected, 0, ""));
+            assert.equal((await app.writes())[0].content, table(...rows));
+        });
+    }
+
+    for (const [kind, rows] of [["a mirrored", HEBREW_TABLE], ["an ordinary", ENGLISH_TABLE]]) {
+        test(`a dragged column edge follows the pointer in ${kind} table`, async () => {
+            await openTable(rows);
+            const { right, y } = await cell(1);
+            await app.mouse({ x: right - 2, y }, { x: right + 50, y });
+            const moved = (await cell(1)).right;
+            assert.ok(Math.abs(moved - (right + 50)) < 4, `edge at ${moved}, wanted ${right + 50}`);
+        });
+    }
 });

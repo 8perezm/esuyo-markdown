@@ -264,3 +264,27 @@ describe("sample documents", () => {
         });
     }
 });
+
+// Loading a file into the editor must not be an undo step.
+describe("undo in Edit mode", () => {
+    const source = lines("# Title", "", "Some text.", "", "| a | b |", "| --- | --- |", "| 1 | 2 |");
+    const shown = () => app.run(() => document.querySelector(".ql-editor").textContent);
+    const undo = async (times) => { for (let i = 0; i < times; i++) await app.press("z", "KeyZ"); };
+
+    test("does nothing before anything is typed", async () => {
+        await app.open({ "doc.md": source }, "doc.md");
+        await app.mode("edit");
+        const loaded = await shown();
+        await undo(3);
+        assert.equal(await shown(), loaded);
+    });
+
+    test("stops at the file as it was opened, however soon after typing starts", async () => {
+        await app.open({ "doc.md": source }, "doc.md");
+        await app.mode("edit");
+        const loaded = await shown();
+        await app.typeAfter("Some text.", TYPED);
+        await undo(3);
+        assert.equal(await shown(), loaded);
+    });
+});

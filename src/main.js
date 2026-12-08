@@ -29,7 +29,7 @@ import { createCommands } from "./commands.js";
 import { createMenuBar, createPopup, CONTEXT_MENUS } from "./menus.js";
 import { createPalette } from "./palette.js";
 import { createDiskGuard } from "./disk-guard.js";
-import { createKeyboard } from "./keyboard.js";
+import { bindEditorKeys, createKeyboard } from "./keyboard.js";
 import { createFind } from "./find.js";
 import { createSearchPane } from "./search-pane.js";
 import { createTitleBar } from "./titlebar.js";
@@ -41,6 +41,7 @@ import { renderDiagrams } from "./diagrams.js";
 import { createBacklinks, retarget } from "./links.js";
 import { decorateCallouts } from "./callouts.js";
 import { applyDirections, forgetPastedDirection, removeDirections } from "./direction.js";
+import { mirrorTableTools } from "./table-direction.js";
 import { createNavHistory } from "./nav-history.js";
 import {
     configureTurndown, createSourcePreserver, finishMarkdown, joinSplitBlocks,
@@ -1202,9 +1203,13 @@ function initQuillForTab(tab, markdown) {
         placeholder: t("editor.placeholder"),
     });
     editor.clipboard.addMatcher(Node.ELEMENT_NODE, forgetPastedDirection);
+    mirrorTableTools(editor.getModule("table-better"));
+    bindEditorKeys(editor);
     const delta = editor.clipboard.convert({ html: htmlContent });
     editor.updateContents(delta, Quill.sources.USER);
     editor.setSelection(0, Quill.sources.SILENT);
+    // Loading the file is not something to undo: Ctrl+Z would empty it.
+    editor.history.clear();
     tab.quillEditor = editor;
 
     try {

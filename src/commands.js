@@ -24,14 +24,19 @@ const PUNCTUATION = { Comma: ",", Period: ".", Slash: "/", BracketLeft: "[", Bra
 /**
  * The key of a shortcut. An Arabic, Hebrew or Cyrillic layout types its own
  * letters with Ctrl held, so then it is the one printed on a US keyboard.
- * Hebrew also has punctuation on Q, W and the slash key.
+ * Hebrew also has punctuation on Q, W and the slash key, and Arabic and Persian
+ * on some letter keys with Shift.
  */
 export function latinKey(e) {
     const key = (e.key || "").toLowerCase();
     if (!(e.ctrlKey || e.metaKey)) return key;
-    const foreign = key.length === 1 && key.charCodeAt(0) > 127;
+    // Not only single characters: one Arabic key types two letters.
+    const foreign = key.charCodeAt(0) > 127;
     const letter = LETTER.exec(e.code || "")?.[1];
-    if (letter && (foreign || ("QW".includes(letter) && (key === "/" || key === "'")))) return letter.toLowerCase();
+    if (letter && !/^[a-z]$/.test(key)) {
+        const shifted = e.shiftKey && !["+", "=", "-", "_"].includes(key);
+        if (foreign || shifted || ("QW".includes(letter) && (key === "/" || key === "'"))) return letter.toLowerCase();
+    }
     if (foreign && PUNCTUATION[e.code]) return PUNCTUATION[e.code];
     if (e.code === "Slash" && key === ".") return "/";
     return key;
