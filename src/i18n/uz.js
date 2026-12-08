@@ -344,4 +344,13 @@ export const messages = {
     "command.edit.find": "Tahrirlash: Topish",
     "command.edit.replace": "Tahrirlash: Almashtirish",
     "tabs.unsavedTitle": "{path} • Saqlanmagan o'zgarishlar",
+    "nav.back": "Orqaga",
+    "nav.forward": "Oldinga",
+    "callout.note": "Eslatma",
+    "callout.tip": "Maslahat",
+    "callout.important": "Muhim",
+    "callout.warning": "Ogohlantirish",
+    "callout.caution": "Ehtiyot boʻling",
+    "notify.saveBeforePicture": "Rasm qoʻshishdan oldin hujjatni saqlang",
+    "error.addPicture.title": "Rasm qoʻshilmadi.",
 };

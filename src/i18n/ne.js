@@ -344,4 +344,13 @@ export const messages = {
     "command.edit.find": "सम्पादन गर्नुहोस्: खोज्नुहोस्",
     "command.edit.replace": "सम्पादन गर्नुहोस्: बदल्नुहोस्",
     "tabs.unsavedTitle": "{path} • सेभ नगरिएका परिवर्तनहरू",
+    "nav.back": "पछाडि",
+    "nav.forward": "अगाडि",
+    "callout.note": "टिप्पणी",
+    "callout.tip": "सुझाव",
+    "callout.important": "महत्त्वपूर्ण",
+    "callout.warning": "चेतावनी",
+    "callout.caution": "सावधानी",
+    "notify.saveBeforePicture": "तस्बिर थप्नुअघि कागजात बचत गर्नुहोस्",
+    "error.addPicture.title": "तस्बिर थप्न सकिएन।",
 };

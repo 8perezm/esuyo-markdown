@@ -335,4 +335,13 @@ export const messages = {
     "command.edit.find": "Redakto: Gjej",
     "command.edit.replace": "Redakto: Zëvendëso",
     "tabs.unsavedTitle": "{path} • Ndryshime të paruajtura",
+    "nav.back": "Prapa",
+    "nav.forward": "Përpara",
+    "callout.note": "Shënim",
+    "callout.tip": "Këshillë",
+    "callout.important": "E rëndësishme",
+    "callout.warning": "Paralajmërim",
+    "callout.caution": "Kujdes",
+    "notify.saveBeforePicture": "Ruajeni dokumentin para se të shtoni një figurë",
+    "error.addPicture.title": "Figura nuk mund të shtohej.",
 };

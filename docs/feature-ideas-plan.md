@@ -1,7 +1,8 @@
 # Plan: Feature Ideas
 
-Proposals from a discussion on 2026-12-07. Opening a single file from Explorer and searching inside
-all files have since been built; nothing else here is implemented or committed to.
+Proposals from a discussion on 2026-12-07. Already built since: opening a single file from Explorer,
+searching inside all files, callouts, pictures stored next to a file, Back and Forward, and pasting
+or dropping a picture. Nothing else here is implemented or committed to.
 
 ## Direction
 
@@ -18,18 +19,11 @@ open from Explorer, since people will open files they got from others.
 
 **Show what real documents contain:**
 
-- Callouts such as `> [!TIP]` (already in [TODO](TODO.md))
 - Mermaid diagrams
 - Math
-- Images stored next to a file. Nothing was found that loads them, so they may show as broken.
-  Test this first: if they do, it is a bug rather than a feature. A file opened on its own has no
-  access to its folder, which this would have to respect
-  ([which paths the app accepts](reference.md#which-paths-the-commands-accept)).
 
 ## Next
 
-- **Back and Forward.** Links between documents work, but there is no way to return.
-- **Paste or drag an image.** Save it beside the document and insert the link.
 - **Link upkeep.** Update links when a file is renamed, and show which files link to the current one.
 
 ## Hold back
@@ -46,7 +40,7 @@ Who is the main user?
 | Main user | Priority |
 | --- | --- |
 | Reads project docs | The order above |
-| Keeps personal notes | Search, image pasting and backlinks first |
+| Keeps personal notes | Backlinks first |
 
 ## Basis
 

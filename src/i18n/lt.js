@@ -335,4 +335,13 @@ export const messages = {
     "command.edit.find": "Redaguoti: Rasti",
     "command.edit.replace": "Redaguoti: Pakeisti",
     "tabs.unsavedTitle": "{path} • Neišsaugoti pakeitimai",
+    "nav.back": "Atgal",
+    "nav.forward": "Pirmyn",
+    "callout.note": "Pastaba",
+    "callout.tip": "Patarimas",
+    "callout.important": "Svarbu",
+    "callout.warning": "Įspėjimas",
+    "callout.caution": "Atsargiai",
+    "notify.saveBeforePicture": "Prieš pridėdami paveikslėlį išsaugokite dokumentą",
+    "error.addPicture.title": "Nepavyko pridėti paveikslėlio.",
 };

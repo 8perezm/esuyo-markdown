@@ -335,4 +335,13 @@ export const messages = {
     "command.edit.find": "แก้ไข: ค้นหา",
     "command.edit.replace": "แก้ไข: แทนที่",
     "tabs.unsavedTitle": "{path} • การเปลี่ยนแปลงที่ไม่ได้บันทึก",
+    "nav.back": "ย้อนกลับ",
+    "nav.forward": "ไปข้างหน้า",
+    "callout.note": "หมายเหตุ",
+    "callout.tip": "เคล็ดลับ",
+    "callout.important": "สำคัญ",
+    "callout.warning": "คำเตือน",
+    "callout.caution": "ข้อควรระวัง",
+    "notify.saveBeforePicture": "บันทึกเอกสารก่อนเพิ่มรูปภาพ",
+    "error.addPicture.title": "เพิ่มรูปภาพไม่ได้",
 };

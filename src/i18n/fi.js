@@ -344,4 +344,13 @@ export const messages = {
     "command.edit.find": "Muokkaa: Etsi",
     "command.edit.replace": "Muokkaa: Korvaa",
     "tabs.unsavedTitle": "{path} • Tallentamattomat muutokset",
+    "nav.back": "Takaisin",
+    "nav.forward": "Eteenpäin",
+    "callout.note": "Huomautus",
+    "callout.tip": "Vihje",
+    "callout.important": "Tärkeää",
+    "callout.warning": "Varoitus",
+    "callout.caution": "Huomio",
+    "notify.saveBeforePicture": "Tallenna asiakirja ennen kuvan lisäämistä",
+    "error.addPicture.title": "Kuvaa ei voitu lisätä.",
 };

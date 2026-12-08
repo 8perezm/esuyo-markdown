@@ -344,4 +344,13 @@ export const messages = {
     "command.edit.find": "Rediger: Find",
     "command.edit.replace": "Rediger: Erstat",
     "tabs.unsavedTitle": "{path} • Ikke-gemte ændringer",
+    "nav.back": "Tilbage",
+    "nav.forward": "Frem",
+    "callout.note": "Bemærk",
+    "callout.tip": "Tip",
+    "callout.important": "Vigtigt",
+    "callout.warning": "Advarsel",
+    "callout.caution": "Forsigtig",
+    "notify.saveBeforePicture": "Gem dokumentet, før du tilføjer et billede",
+    "error.addPicture.title": "Billedet kunne ikke tilføjes.",
 };

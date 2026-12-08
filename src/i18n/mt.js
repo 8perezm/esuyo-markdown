@@ -326,4 +326,13 @@ export const messages = {
     "command.edit.find": "Editja: Sib",
     "command.edit.replace": "Editja: Issostitwixxi",
     "tabs.unsavedTitle": "{path} • Bidliet mhux salvati",
+    "nav.back": "Lura",
+    "nav.forward": "Quddiem",
+    "callout.note": "Nota",
+    "callout.tip": "Parir",
+    "callout.important": "Importanti",
+    "callout.warning": "Twissija",
+    "callout.caution": "Attenzjoni",
+    "notify.saveBeforePicture": "Issejvja d-dokument qabel iżżid stampa",
+    "error.addPicture.title": "L-istampa ma setgħetx tiżdied.",
 };

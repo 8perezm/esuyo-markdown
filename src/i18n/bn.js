@@ -344,4 +344,13 @@ export const messages = {
     "command.edit.find": "সম্পাদনা করুন: খুঁজুন",
     "command.edit.replace": "সম্পাদনা করুন: প্রতিস্থাপন",
     "tabs.unsavedTitle": "{path} • অসংরক্ষিত পরিবর্তন",
+    "nav.back": "পিছনে",
+    "nav.forward": "সামনে",
+    "callout.note": "নোট",
+    "callout.tip": "পরামর্শ",
+    "callout.important": "গুরুত্বপূর্ণ",
+    "callout.warning": "সতর্কবার্তা",
+    "callout.caution": "সাবধান",
+    "notify.saveBeforePicture": "ছবি যোগ করার আগে নথিটি সংরক্ষণ করুন",
+    "error.addPicture.title": "ছবিটি যোগ করা যায়নি।",
 };

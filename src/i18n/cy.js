@@ -326,4 +326,13 @@ export const messages = {
     "command.edit.find": "Golygu: Canfod",
     "command.edit.replace": "Golygu: Disodli",
     "tabs.unsavedTitle": "{path} • Newidiadau heb eu cadw",
+    "nav.back": "Yn ôl",
+    "nav.forward": "Ymlaen",
+    "callout.note": "Nodyn",
+    "callout.tip": "Awgrym",
+    "callout.important": "Pwysig",
+    "callout.warning": "Rhybudd",
+    "callout.caution": "Gofal",
+    "notify.saveBeforePicture": "Cadwch y ddogfen cyn ychwanegu llun",
+    "error.addPicture.title": "Methwyd ag ychwanegu’r llun.",
 };

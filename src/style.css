@@ -2713,6 +2713,8 @@ input[type="search"]::-webkit-search-cancel-button:hover { background-color: col
   padding: 0 8px 0 14px; height: 40px; gap: 8px; background: var(--content-bg);
   border-bottom: 1px solid var(--border-strong);
 }
+.nav-buttons { display: flex; flex-shrink: 0; gap: 2px; margin-right: -4px; }
+.nav-buttons .icon-btn:disabled { opacity: .35; cursor: default; background: transparent; }
 .crumbs { display: flex; align-items: center; gap: 2px; min-width: 0; flex: 1; color: var(--text-2); font-size: 12px; }
 .crumb { padding: 3px 6px; border: 0; border-radius: var(--radius-sm); background: transparent; color: inherit; cursor: pointer; white-space: nowrap; }
 .crumb:hover { background: var(--bg-hover, var(--bg-subtle)); color: var(--text); }

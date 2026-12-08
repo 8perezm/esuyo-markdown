@@ -335,4 +335,13 @@ export const messages = {
     "command.edit.find": "አርትዕ፡ ፈልግ",
     "command.edit.replace": "አርትዕ፡ ተካ",
     "tabs.unsavedTitle": "{path} • ያልተቀመጡ ለውጦች",
+    "nav.back": "ተመለስ",
+    "nav.forward": "ወደፊት",
+    "callout.note": "ማስታወሻ",
+    "callout.tip": "ጠቃሚ ምክር",
+    "callout.important": "አስፈላጊ",
+    "callout.warning": "ማስጠንቀቂያ",
+    "callout.caution": "ጥንቃቄ",
+    "notify.saveBeforePicture": "ስዕል ከማከልዎ በፊት ሰነዱን ያስቀምጡ",
+    "error.addPicture.title": "ስዕሉን ማከል አልተቻለም።",
 };

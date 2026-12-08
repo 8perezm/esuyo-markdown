@@ -326,4 +326,13 @@ export const messages = {
     "command.edit.find": "Düzenle: Bul",
     "command.edit.replace": "Düzenle: Değiştir",
     "tabs.unsavedTitle": "{path} • Kaydedilmemiş değişiklikler",
+    "nav.back": "Geri",
+    "nav.forward": "İleri",
+    "callout.note": "Not",
+    "callout.tip": "İpucu",
+    "callout.important": "Önemli",
+    "callout.warning": "Uyarı",
+    "callout.caution": "Dikkat",
+    "notify.saveBeforePicture": "Resim eklemeden önce belgeyi kaydedin",
+    "error.addPicture.title": "Resim eklenemedi.",
 };

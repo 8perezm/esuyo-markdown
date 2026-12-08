@@ -326,4 +326,13 @@ export const messages = {
     "command.edit.find": "Editatu: Bilatu",
     "command.edit.replace": "Editatu: Ordeztu",
     "tabs.unsavedTitle": "{path} • Gorde gabeko aldaketak",
+    "nav.back": "Atzera",
+    "nav.forward": "Aurrera",
+    "callout.note": "Oharra",
+    "callout.tip": "Aholkua",
+    "callout.important": "Garrantzitsua",
+    "callout.warning": "Abisua",
+    "callout.caution": "Kontuz",
+    "notify.saveBeforePicture": "Gorde dokumentua irudi bat gehitu aurretik",
+    "error.addPicture.title": "Ezin izan da irudia gehitu.",
 };

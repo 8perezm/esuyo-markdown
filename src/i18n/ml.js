@@ -344,4 +344,13 @@ export const messages = {
     "command.edit.find": "എഡിറ്റ് ചെയ്യുക: കണ്ടെത്തുക",
     "command.edit.replace": "എഡിറ്റ് ചെയ്യുക: മാറ്റിസ്ഥാപിക്കുക",
     "tabs.unsavedTitle": "{path} • സംരക്ഷിക്കാത്ത മാറ്റങ്ങൾ",
+    "nav.back": "പിന്നോട്ട്",
+    "nav.forward": "മുന്നോട്ട്",
+    "callout.note": "കുറിപ്പ്",
+    "callout.tip": "നുറുങ്ങ്",
+    "callout.important": "പ്രധാനം",
+    "callout.warning": "മുന്നറിയിപ്പ്",
+    "callout.caution": "ജാഗ്രത",
+    "notify.saveBeforePicture": "ചിത്രം ചേർക്കുന്നതിന് മുമ്പ് പ്രമാണം സംരക്ഷിക്കുക",
+    "error.addPicture.title": "ചിത്രം ചേർക്കാനായില്ല.",
 };

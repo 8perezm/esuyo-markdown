@@ -344,4 +344,13 @@ export const messages = {
     "command.edit.find": "Засварлах: Хайх",
     "command.edit.replace": "Засварлах: Солих",
     "tabs.unsavedTitle": "{path} • Хадгалагдаагүй өөрчлөлтүүд",
+    "nav.back": "Буцах",
+    "nav.forward": "Урагшлах",
+    "callout.note": "Тэмдэглэл",
+    "callout.tip": "Зөвлөмж",
+    "callout.important": "Чухал",
+    "callout.warning": "Анхааруулга",
+    "callout.caution": "Болгоомжил",
+    "notify.saveBeforePicture": "Зураг нэмэхийн өмнө баримтыг хадгална уу",
+    "error.addPicture.title": "Зургийг нэмж чадсангүй.",
 };

@@ -344,4 +344,13 @@ export const messages = {
     "command.edit.find": "Redakti: Serĉi",
     "command.edit.replace": "Redakti: Anstataŭigi",
     "tabs.unsavedTitle": "{path} • Nekonservitaj ŝanĝoj",
+    "nav.back": "Reen",
+    "nav.forward": "Antaŭen",
+    "callout.note": "Noto",
+    "callout.tip": "Konsilo",
+    "callout.important": "Grava",
+    "callout.warning": "Averto",
+    "callout.caution": "Atentu",
+    "notify.saveBeforePicture": "Konservu la dokumenton antaŭ ol aldoni bildon",
+    "error.addPicture.title": "Ne eblis aldoni la bildon.",
 };

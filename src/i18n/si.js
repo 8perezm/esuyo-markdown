@@ -344,4 +344,13 @@ export const messages = {
     "command.edit.find": "සංස්කරණය කරන්න: සොයන්න",
     "command.edit.replace": "සංස්කරණය කරන්න: ප්‍රතිස්ථාපනය",
     "tabs.unsavedTitle": "{path} • නොසුරකින ලද වෙනස්කම්",
+    "nav.back": "ආපසු",
+    "nav.forward": "ඉදිරියට",
+    "callout.note": "සටහන",
+    "callout.tip": "ඉඟිය",
+    "callout.important": "වැදගත්",
+    "callout.warning": "අනතුරු ඇඟවීම",
+    "callout.caution": "ප්‍රවේශම්",
+    "notify.saveBeforePicture": "පින්තූරයක් එක් කිරීමට පෙර ලේඛනය සුරකින්න",
+    "error.addPicture.title": "පින්තූරය එක් කළ නොහැකි විය.",
 };

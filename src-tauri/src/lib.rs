@@ -8,6 +8,7 @@ use walkdir::WalkDir;
 
 mod access;
 mod grants;
+mod images;
 mod search;
 mod snap;
 mod watcher;
@@ -600,6 +601,54 @@ fn read_file(app: tauri::AppHandle, file_path: &str) -> Result<String, String> {
     fs::read_to_string(path).map_err(|e| format!("Failed to read file: {}", e))
 }
 
+/// Larger pictures are not loaded or saved.
+const MAX_IMAGE_BYTES: u64 = 50_000_000;
+
+/// The bytes of a picture shown in a document.
+#[tauri::command]
+async fn read_image(app: tauri::AppHandle, path: String) -> Result<tauri::ipc::Response, String> {
+    access::check_image(&app, &path)?;
+    tauri::async_runtime::spawn_blocking(move || {
+        let size = fs::metadata(&path)
+            .map_err(|e| format!("Failed to read picture: {}", e))?
+            .len();
+        if size > MAX_IMAGE_BYTES {
+            return Err(format!("Picture is too large: {}", path));
+        }
+        fs::read(&path)
+            .map(tauri::ipc::Response::new)
+            .map_err(|e| format!("Failed to read picture: {}", e))
+    })
+    .await
+    .map_err(|e| format!("Failed to read picture: {}", e))?
+}
+
+/// Saves a pasted or dropped picture beside a document and returns the name
+/// used. The body is the picture; the headers name the document and the file.
+#[tauri::command]
+fn save_image(app: tauri::AppHandle, request: tauri::ipc::Request<'_>) -> Result<String, String> {
+    let header = |name: &str| {
+        request
+            .headers()
+            .get(name)
+            .and_then(|value| value.to_str().ok())
+            .and_then(images::percent_decode)
+            .ok_or_else(|| format!("Missing header: {}", name))
+    };
+    let document = header("x-document")?;
+    access::check_file(&app, &document)?;
+    let tauri::ipc::InvokeBody::Raw(bytes) = request.body() else {
+        return Err("The picture must be sent as bytes".into());
+    };
+    if bytes.len() as u64 > MAX_IMAGE_BYTES {
+        return Err("Picture is too large".into());
+    }
+    let folder = Path::new(&document)
+        .parent()
+        .ok_or_else(|| "The document has no folder".to_string())?;
+    images::write_new(folder, &header("x-name")?, bytes)
+}
+
 /// Writes content to a file at the given absolute path.
 #[tauri::command]
 fn write_file(
@@ -1004,6 +1053,8 @@ pub fn run() {
             search_files,
             take_launch_files,
             read_file,
+            read_image,
+            save_image,
             write_file,
             delete_file,
             rename_file,

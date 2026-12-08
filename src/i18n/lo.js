@@ -335,4 +335,13 @@ export const messages = {
     "command.edit.find": "ແກ້ໄຂ: ຊອກຫາ",
     "command.edit.replace": "ແກ້ໄຂ: ແທນທີ່",
     "tabs.unsavedTitle": "{path} • ການປ່ຽນແປງທີ່ບໍ່ໄດ້ບັນທຶກໄວ້",
+    "nav.back": "ກັບຄືນ",
+    "nav.forward": "ໄປໜ້າ",
+    "callout.note": "ໝາຍເຫດ",
+    "callout.tip": "ເຄັດລັບ",
+    "callout.important": "ສຳຄັນ",
+    "callout.warning": "ຄຳເຕືອນ",
+    "callout.caution": "ຂໍ້ຄວນລະວັງ",
+    "notify.saveBeforePicture": "ບັນທຶກເອກະສານກ່ອນເພີ່ມຮູບພາບ",
+    "error.addPicture.title": "ບໍ່ສາມາດເພີ່ມຮູບພາບໄດ້.",
 };

@@ -344,4 +344,13 @@ export const messages = {
     "command.edit.find": "Breyta: Finna",
     "command.edit.replace": "Breyta: Skipta út",
     "tabs.unsavedTitle": "{path} • Óvistaðar breytingar",
+    "nav.back": "Til baka",
+    "nav.forward": "Áfram",
+    "callout.note": "Athugið",
+    "callout.tip": "Ábending",
+    "callout.important": "Mikilvægt",
+    "callout.warning": "Viðvörun",
+    "callout.caution": "Varúð",
+    "notify.saveBeforePicture": "Vistaðu skjalið áður en þú bætir við mynd",
+    "error.addPicture.title": "Ekki tókst að bæta myndinni við.",
 };

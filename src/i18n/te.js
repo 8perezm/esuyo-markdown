@@ -344,4 +344,13 @@ export const messages = {
     "command.edit.find": "సవరించు: కనుగొను",
     "command.edit.replace": "సవరించు: భర్తీ చేయి",
     "tabs.unsavedTitle": "{path} • సేవ్ చేయని మార్పులు",
+    "nav.back": "వెనుకకు",
+    "nav.forward": "ముందుకు",
+    "callout.note": "గమనిక",
+    "callout.tip": "చిట్కా",
+    "callout.important": "ముఖ్యం",
+    "callout.warning": "హెచ్చరిక",
+    "callout.caution": "జాగ్రత్త",
+    "notify.saveBeforePicture": "చిత్రాన్ని జోడించే ముందు పత్రాన్ని సేవ్ చేయండి",
+    "error.addPicture.title": "చిత్రాన్ని జోడించలేకపోయాం.",
 };

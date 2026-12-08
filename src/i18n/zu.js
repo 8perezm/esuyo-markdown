@@ -344,4 +344,13 @@ export const messages = {
     "command.edit.find": "Hlela: Thola",
     "command.edit.replace": "Hlela: Faka esikhundleni",
     "tabs.unsavedTitle": "{path} • Izinguquko ezingalondoloziwe",
+    "nav.back": "Emuva",
+    "nav.forward": "Phambili",
+    "callout.note": "Inothi",
+    "callout.tip": "Ithiphu",
+    "callout.important": "Kubalulekile",
+    "callout.warning": "Isexwayiso",
+    "callout.caution": "Qaphela",
+    "notify.saveBeforePicture": "Londoloza idokhumenti ngaphambi kokwengeza isithombe",
+    "error.addPicture.title": "Ayikwazanga ukwengeza isithombe.",
 };

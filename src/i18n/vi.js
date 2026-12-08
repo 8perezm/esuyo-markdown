@@ -335,4 +335,13 @@ export const messages = {
     "command.edit.find": "Chỉnh sửa: Tìm",
     "command.edit.replace": "Chỉnh sửa: Thay thế",
     "tabs.unsavedTitle": "{path} • Những thay đổi chưa được lưu",
+    "nav.back": "Quay lại",
+    "nav.forward": "Tiến",
+    "callout.note": "Ghi chú",
+    "callout.tip": "Mẹo",
+    "callout.important": "Quan trọng",
+    "callout.warning": "Cảnh báo",
+    "callout.caution": "Thận trọng",
+    "notify.saveBeforePicture": "Hãy lưu tài liệu trước khi thêm hình",
+    "error.addPicture.title": "Không thể thêm hình.",
 };

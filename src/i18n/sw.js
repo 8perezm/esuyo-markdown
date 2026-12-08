@@ -335,4 +335,13 @@ export const messages = {
     "command.edit.find": "Hariri: Tafuta",
     "command.edit.replace": "Hariri: Badilisha",
     "tabs.unsavedTitle": "{path} • Mabadiliko ambayo hayajahifadhiwa",
+    "nav.back": "Nyuma",
+    "nav.forward": "Mbele",
+    "callout.note": "Dokezo",
+    "callout.tip": "Kidokezo",
+    "callout.important": "Muhimu",
+    "callout.warning": "Onyo",
+    "callout.caution": "Tahadhari",
+    "notify.saveBeforePicture": "Hifadhi hati kabla ya kuongeza picha",
+    "error.addPicture.title": "Haikuwezekana kuongeza picha.",
 };

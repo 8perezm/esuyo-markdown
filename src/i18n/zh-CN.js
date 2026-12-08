@@ -335,4 +335,13 @@ export const messages = {
     "command.edit.find": "编辑：查找",
     "command.edit.replace": "编辑：替换",
     "tabs.unsavedTitle": "{path} • 未保存的更改",
+    "nav.back": "后退",
+    "nav.forward": "前进",
+    "callout.note": "备注",
+    "callout.tip": "提示",
+    "callout.important": "重要",
+    "callout.warning": "警告",
+    "callout.caution": "注意",
+    "notify.saveBeforePicture": "请先保存文档，再添加图片",
+    "error.addPicture.title": "无法添加图片。",
 };

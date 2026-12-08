@@ -6,6 +6,8 @@
 //!   * a file chosen in the save dialog, whatever its name
 //!   * a Markdown file the operating system asked the app to open
 //!
+//! Pictures can also be read from beside a Markdown file chosen on its own.
+//!
 //! The choices are kept in `access.json` in the app data folder. Only those
 //! three add to it; it is not a Markdown file, so `write_file` cannot.
 
@@ -93,6 +95,15 @@ pub(crate) fn check_file(app: &AppHandle, file: &str) -> Result<(), String> {
         Ok(())
     } else {
         Err(refuse(file))
+    }
+}
+
+/// For showing a picture in a document.
+pub(crate) fn check_image(app: &AppHandle, path: &str) -> Result<(), String> {
+    if load(app).allows_image(Path::new(path)) {
+        Ok(())
+    } else {
+        Err(refuse(path))
     }
 }
 

@@ -344,4 +344,13 @@ export const messages = {
     "command.edit.find": "Редактиране: Търсене",
     "command.edit.replace": "Редактиране: Замени",
     "tabs.unsavedTitle": "{path} • Незапазени промени",
+    "nav.back": "Назад",
+    "nav.forward": "Напред",
+    "callout.note": "Бележка",
+    "callout.tip": "Съвет",
+    "callout.important": "Важно",
+    "callout.warning": "Предупреждение",
+    "callout.caution": "Внимание",
+    "notify.saveBeforePicture": "Запазете документа, преди да добавите изображение",
+    "error.addPicture.title": "Изображението не можа да бъде добавено.",
 };

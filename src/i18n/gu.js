@@ -344,4 +344,13 @@ export const messages = {
     "command.edit.find": "સંપાદિત કરો: શોધો",
     "command.edit.replace": "સંપાદિત કરો: બદલો",
     "tabs.unsavedTitle": "{path} • વણસાચવેલા ફેરફારો",
+    "nav.back": "પાછળ",
+    "nav.forward": "આગળ",
+    "callout.note": "નોંધ",
+    "callout.tip": "ટિપ",
+    "callout.important": "મહત્વપૂર્ણ",
+    "callout.warning": "ચેતવણી",
+    "callout.caution": "સાવધાની",
+    "notify.saveBeforePicture": "ચિત્ર ઉમેરતાં પહેલાં દસ્તાવેજ સાચવો",
+    "error.addPicture.title": "ચિત્ર ઉમેરી શકાયું નહીં.",
 };

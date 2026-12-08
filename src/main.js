@@ -32,6 +32,9 @@ import { createFind } from "./find.js";
 import { createSearchPane } from "./search-pane.js";
 import { createTitleBar } from "./titlebar.js";
 import { sanitizeHtml } from "./sanitize.js";
+import { ADDABLE, createImages, registerEditorImage } from "./images.js";
+import { decorateCallouts } from "./callouts.js";
+import { createNavHistory } from "./nav-history.js";
 import {
     configureTurndown, createSourcePreserver, finishMarkdown, joinSplitBlocks,
     prepareEditorHtml, registerEditorFormats, restoreSpaces,
@@ -45,6 +48,12 @@ hydrateIcons();
 
 Quill.register({ "modules/table-better": QuillTableBetter }, true);
 registerEditorFormats(Quill);
+registerEditorImage(Quill);
+
+const images = createImages({ invoke });
+// Counts renders, so work that finishes late can tell the page has moved on.
+let renderGeneration = 0;
+let picturesReady = null;
 
 // ── Markdown setup (do not replace: table and code-block round-trips depend
 //    on these exact transformations) ──────────────────────────────────────────
@@ -422,7 +431,7 @@ function buildTabBar() {
 
 tabBar.addEventListener("keydown", (e) => {
     const el = e.target.closest(".tab-item");
-    if (!el || el !== e.target) return;
+    if (!el || el !== e.target || e.altKey) return;
     const tabsEls = Array.from(tabBar.querySelectorAll(".tab-item"));
     const index = tabsEls.indexOf(el);
     let next = null;
@@ -654,6 +663,7 @@ async function activateTab(id, opts = {}) {
     if (previous && previous.id !== id) {
         if (previous.isEditMode) previous.editorScrollRatio = captureEditorScrollRatio(previous);
         else previous.savedScrollRatio = captureRenderedScrollRatio();
+        navHistory.record(placeOf(previous));
     }
     if (previous !== tab) selectedDirRel = null;
     activeTabId = id;
@@ -689,6 +699,8 @@ async function activateTab(id, opts = {}) {
             ? `<div class="error">${t("viewer.fileMissing", { file: escapeHtml(tab.relativePath) })}</div>`
             : draft;
         renderMarkdown(content);
+        // Another document starts at the top, not where the last one was.
+        if (previous && previous !== tab) renderedContent.scrollTop = 0;
         restoreRenderedScrollPosition(tab.savedScrollRatio);
     }
     updateDocumentChrome();
@@ -1160,6 +1172,11 @@ function initQuillForTab(tab, markdown) {
                 toolbarTable: true,
             },
             keyboard: { bindings: QuillTableBetter.keyboardBindings },
+            // The editor's own way would write the whole picture into the text.
+            uploader: {
+                mimetypes: Object.keys(ADDABLE),
+                handler: (range, files) => addPicturesToEditor(tab, range, files),
+            },
         },
         theme: "snow",
         placeholder: t("editor.placeholder"),
@@ -1186,7 +1203,11 @@ function initQuillForTab(tab, markdown) {
     tab.editorRisks = [];
     tab.editorBaseline = getEditorMarkdown(tab);
     editor.on("text-change", () => markTabDirty(tab));
-    editor.on("editor-change", () => updateBlockLabel(tab));
+    editor.on("editor-change", () => {
+        images.hydrate(editor.root, documentContext(tab));
+        updateBlockLabel(tab);
+    });
+    images.hydrate(editor.root, documentContext(tab));
     applySpellcheck();
     applyFormattingBar();
     showTabPane(tab);
@@ -1216,6 +1237,26 @@ function switchToSourceMode(tab) {
             // Through the browser's editing, so Ctrl+Z can take it back.
             document.execCommand("insertText", false, "    ");
         }
+    });
+    const addPicturesHere = (files) => {
+        let added = 0;
+        addPictures(tab, files, (link) => {
+            if (!textarea.isConnected) return;
+            textarea.focus();
+            document.execCommand("insertText", false, `${added++ ? "\n\n" : ""}![](${link})`);
+        });
+    };
+    textarea.addEventListener("paste", (e) => {
+        // Text wins: some programs also offer a picture of what was copied.
+        const { files } = e.clipboardData;
+        if (!files.length || e.clipboardData.getData("text/plain")) return;
+        e.preventDefault();
+        addPicturesHere(files);
+    });
+    textarea.addEventListener("drop", (e) => {
+        if (!e.dataTransfer.files.length) return;
+        e.preventDefault();
+        addPicturesHere(e.dataTransfer.files);
     });
     pane.appendChild(textarea);
     // Read back from the textarea, which normalizes line endings.
@@ -1991,6 +2032,10 @@ const commands = createCommands({
     sidebarVisible: () => !app.classList.contains("sidebar-hidden"),
     toggleSidebar,
     focusFilter,
+    back: () => navHistory.back(),
+    forward: () => navHistory.forward(),
+    canGoBack: () => navHistory.canGoBack(),
+    canGoForward: () => navHistory.canGoForward(),
     searchFiles: () => {
         if (settingsPage.isOpen()) settingsPage.close();
         showSidebar();
@@ -2227,6 +2272,7 @@ async function openFolderByPath(folderPath, silent = false) {
         await adoptFolderHistory();
         for (const tab of [...tabs]) discardTab(tab);
         currentFolder = folderPath;
+        navHistory.clear();
         searchPane.reset();
         treeExpanded = null;
         treeExpandedAuto = true;
@@ -2273,6 +2319,7 @@ async function closeFolder() {
     filterQuery = "";
     sidebarFilter.value = "";
     searchPane.reset();
+    navHistory.clear();
     updateFolderSwitch();
     renderFileView([]);
     showWelcomeState();
@@ -2293,6 +2340,7 @@ async function rescanCurrentFolder() {
     const folder = currentFolder;
     treeDirs = null;
     treeDirsFolder = null;
+    images.refresh();
     try {
         showLoading(true);
         const files = await invoke("scan_md_files", { folderPath: folder, useGitignore: settings.use_gitignore });
@@ -2412,6 +2460,7 @@ async function renameFile(file, newName) {
     try {
         await waitForSave(getTabByPath(file.path));
         await invoke("rename_file", { from: file.path, to });
+        navHistory.rename(normalizePath(file.path), normalizePath(to));
         const tab = getTabByPath(file.path);
         if (tab) {
             // The rescan reports any unanswered change again, under the new name.
@@ -3111,6 +3160,8 @@ function copyRelativePath(target) {
 async function openSearchHit(path, hit, query) {
     const index = currentFiles.findIndex((f) => normalizePath(f.path) === normalizePath(path));
     if (index < 0) return;
+    // Moving within a document is also somewhere to come back from.
+    if (getActiveTab()?.normalizedPath === normalizePath(path)) navHistory.record(currentPlace());
     await selectFile(index);
     if (getActiveTab()?.normalizedPath === normalizePath(path)) find.show(query, hit.ordinal);
 }
@@ -3137,9 +3188,118 @@ async function openSingleFile(path) {
     if (isNew && settings.open_in_mode === "edit") await setTabMode(tab, "edit");
 }
 
+// ── Back and Forward ────────────────────────────────────────────────────────
+
+function placeOf(tab) {
+    if (!tab || tab.untitled) return null;
+    const scroll = tab.isEditMode ? tab.editorScrollRatio : tab.savedScrollRatio;
+    return { path: tab.normalizedPath, scroll, loose: tab.unlisted };
+}
+
+function currentPlace() {
+    const tab = getActiveTab();
+    if (!tab || tab.untitled) return null;
+    const scroll = tab.isEditMode ? captureEditorScrollRatio(tab) : captureRenderedScrollRatio();
+    return { path: tab.normalizedPath, scroll, loose: tab.unlisted };
+}
+
+/** Shows a remembered place. False when its document is gone. */
+async function goToPlace(place) {
+    const index = currentFiles.findIndex((f) => normalizePath(f.path) === place.path);
+    let tab = getTabByPath(place.path);
+    if (!tab && index < 0 && !place.loose) return false;
+    if (settingsPage.isOpen()) settingsPage.close();
+    if (tab?.isEditMode) tab.editorScrollRatio = place.scroll;
+    else if (tab) tab.savedScrollRatio = place.scroll;
+    if (tab) await activateTab(tab.id);
+    else if (index >= 0) await selectFile(index);
+    else await openSingleFile(place.path);
+    tab = getActiveTab();
+    if (tab?.normalizedPath !== place.path) return false;
+    if (tab.isEditMode) {
+        const box = tab.isSourceMode ? tab.pane?.querySelector("textarea.source-editor-pane") : editorScroller(tab);
+        if (box) box.scrollTop = place.scroll * (box.scrollHeight - box.clientHeight);
+    } else {
+        renderedContent.scrollTop = 0;
+        restoreRenderedScrollPosition(place.scroll);
+    }
+    return true;
+}
+
+const navHistory = createNavHistory({
+    current: currentPlace,
+    go: goToPlace,
+    changed: () => {
+        $("nav-back").disabled = !navHistory.canGoBack();
+        $("nav-forward").disabled = !navHistory.canGoForward();
+    },
+});
+$("nav-back").addEventListener("click", () => commands.run("go.back"));
+$("nav-forward").addEventListener("click", () => commands.run("go.forward"));
+// The side buttons of a mouse. Unhandled, they would move the web view itself.
+for (const name of ["mousedown", "mouseup"]) {
+    window.addEventListener(name, (e) => {
+        if (e.button !== 3 && e.button !== 4) return;
+        e.preventDefault();
+        if (name === "mouseup" && !modalDialogOpen()) commands.run(e.button === 3 ? "go.back" : "go.forward");
+    });
+}
+
+// ── Pictures ────────────────────────────────────────────────────────────────
+
+/** Where a document's relative links start from. */
+function documentContext(tab) {
+    if (!tab || tab.untitled) return null;
+    const inFolder = currentFiles.some((f) => normalizePath(f.path) === tab.normalizedPath);
+    return { path: tab.path, folder: inFolder ? currentFolder : null };
+}
+
+/** Saves pictures beside the document, calling `insert` with each link. */
+async function addPictures(tab, files, insert) {
+    const pictures = [...files].filter((file) => ADDABLE[file.type]);
+    if (!pictures.length) return;
+    if (tab.untitled) {
+        notify({ kind: "info", title: t("notify.saveBeforePicture"), timeout: 6000 });
+        return;
+    }
+    for (const file of pictures) {
+        try {
+            insert(await images.add(file, tab.path, tab.fileName));
+        } catch (error) {
+            notifyFailure("error.addPicture.title", error);
+            return;
+        }
+    }
+}
+
+function addPicturesToEditor(tab, range, files) {
+    const quill = tab.quillEditor;
+    let index = range.index;
+    let replace = range.length;
+    addPictures(tab, files, (link) => {
+        if (tab.quillEditor !== quill) return;
+        index = Math.min(index, quill.getLength() - 1);
+        if (replace) quill.deleteText(index, replace, "user");
+        replace = 0;
+        quill.insertEmbed(index, "image", link, "user");
+        index += 1;
+        quill.setSelection(index, 0, "silent");
+    });
+}
+
+// A file dropped anywhere else would replace the app with that file.
+for (const name of ["dragover", "drop"]) {
+    window.addEventListener(name, (e) => {
+        if (!e.dataTransfer?.types.includes("Files")) return;
+        if (e.target.closest?.(".ql-editor, textarea.source-editor-pane")) return;
+        e.preventDefault();
+        e.dataTransfer.dropEffect = "none";
+    });
+}
+
 // ── Print ───────────────────────────────────────────────────────────────────
 
-function printDocument() {
+async function printDocument() {
     const tab = getActiveTab();
     if (!tab) return;
     let root = $("print-root");
@@ -3149,7 +3309,9 @@ function printDocument() {
         root.className = "markdown-body";
         document.body.appendChild(root);
     }
-    root.innerHTML = sanitizeHtml(marked.parse(getTabMarkdown(tab)));
+    const { content, pictures } = renderDocumentHtml(getTabMarkdown(tab), tab);
+    root.replaceChildren(content);
+    await pictures;
     window.print();
 }
 // Paper is white whatever the app theme is.
@@ -3189,7 +3351,7 @@ function closeTabsRightOf(tab) {
 
 fileTree.addEventListener("keydown", (e) => {
     const row = e.target.closest(".tree-row");
-    if (!row || row !== e.target) return;
+    if (!row || row !== e.target || e.altKey) return;
     const rows = Array.from(fileTree.querySelectorAll(".tree-row")).filter((r) => r.getClientRects().length > 0);
     const index = rows.indexOf(row);
     const focus = (r) => {
@@ -3231,13 +3393,43 @@ async function selectFile(index) {
     await openTabForIndex(index);
 }
 
-function renderMarkdown(content) {
-    renderedContentInner.innerHTML = sanitizeHtml(marked.parse(content || ""));
+/** A document as it is shown in Read mode and on paper. */
+function renderDocumentHtml(markdown, tab) {
+    // A template's content is inert, so nothing loads before it is ready.
+    const template = document.createElement("template");
+    template.innerHTML = sanitizeHtml(marked.parse(markdown || ""));
+    decorateCallouts(template.content, t);
+    const pictures = images.fill(template.content, documentContext(tab));
+    return { content: template.content, pictures };
+}
+
+/** Follows a link to a heading in the document being read. */
+function goToAnchor(fragment) {
+    let id = fragment;
+    try { id = decodeURIComponent(fragment); } catch { /* keep as written */ }
+    const quoted = CSS.escape(id);
+    const target = id && renderedContentInner.querySelector(`[id="${quoted}"], a[name="${quoted}"]`);
+    if (id && !target) return;
+    navHistory.record(currentPlace());
+    if (target) target.scrollIntoView({ block: "start" });
+    else renderedContent.scrollTop = 0;
+}
+
+function renderMarkdown(markdown) {
+    const { content, pictures } = renderDocumentHtml(markdown, getActiveTab());
+    renderGeneration += 1;
+    picturesReady = pictures;
+    renderedContentInner.replaceChildren(content);
     markdownViewer.classList.remove("hidden");
     renderedContentInner.querySelectorAll("a[href]").forEach((link) => {
         link.addEventListener("click", (e) => {
             const href = link.getAttribute("href");
-            if (!href || href.startsWith("#")) return;
+            if (!href) return;
+            if (href.startsWith("#")) {
+                e.preventDefault();
+                goToAnchor(href.slice(1));
+                return;
+            }
             if (/^(https?|mailto|tel):/i.test(href) || href.startsWith("//")) {
                 e.preventDefault();
                 openExternalUrl(href.startsWith("//") ? `https:${href}` : href).catch((err) => console.warn("Failed to open external link:", err));
@@ -3448,8 +3640,18 @@ function captureEditorScrollRatio(tab = getActiveTab()) {
 function editorScroller(tab) { return tab?.pane?.querySelector(".ql-container") || null; }
 function restoreRenderedScrollPosition(ratio) {
     if (ratio <= 0) return;
-    const maxScroll = renderedContent.scrollHeight - renderedContent.clientHeight;
-    if (maxScroll > 0) renderedContent.scrollTop = ratio * maxScroll;
+    const apply = () => {
+        const maxScroll = renderedContent.scrollHeight - renderedContent.clientHeight;
+        if (maxScroll > 0) renderedContent.scrollTop = ratio * maxScroll;
+    };
+    apply();
+    // Pictures change the height when they arrive; unless the reader has
+    // scrolled since, find the place again.
+    const generation = renderGeneration;
+    const expected = renderedContent.scrollTop;
+    picturesReady?.then(() => {
+        if (generation === renderGeneration && Math.abs(renderedContent.scrollTop - expected) < 2) apply();
+    });
 }
 
 // ── Saving from commands ────────────────────────────────────────────────────
@@ -3900,6 +4102,8 @@ searchPane = createSearchPane({
 
 // Folders are watched; a single file is not, so look again on coming back.
 window.addEventListener("focus", async () => {
+    // A picture may have been changed in another program.
+    images.refresh();
     for (const tab of tabs.filter((x) => x.unlisted && !x.untitled)) await syncTabWithDisk(tab);
 });
 

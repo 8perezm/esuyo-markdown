@@ -61,7 +61,7 @@ export function prepareEditorHtml(doc) {
     doc.querySelectorAll("blockquote > p:first-child").forEach((p) => {
         const first = p.firstChild;
         const match = first?.nodeType === Node.TEXT_NODE
-            && first.data.match(new RegExp(`^\\[!${ALERT}\\][ \\t]*\\n`));
+            && first.data.match(new RegExp(`^\\[!${ALERT}\\][ \\t]*\\n`, "i"));
         if (!match) return;
         const rest = doc.createTextNode(first.data.slice(match[0].length));
         first.data = `[!${match[1]}]`;
@@ -137,7 +137,7 @@ export function configureTurndown(turndown) {
 }
 
 // Turndown escapes brackets, which would break alert and footnote marks.
-const ESCAPED_ALERT = new RegExp(`^(> ?)\\\\\\[!${ALERT}\\\\\\] *$`, "gm");
+const ESCAPED_ALERT = new RegExp(`^(> ?)\\\\\\[!${ALERT}\\\\\\] *$`, "gim");
 const ESCAPED_FOOTNOTE = /\\\[\^([^\]\\\s]+)\\\]/g;
 
 export function finishMarkdown(markdown) {

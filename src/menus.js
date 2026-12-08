@@ -21,6 +21,7 @@ export const MENUS = {
     ],
     View: [
         "view.read", "view.edit", "view.source", "-",
+        "go.back", "go.forward", "-",
         "view.sidebar", "view.outline", "-",
         "view.theme", "view.zoom", "-",
         "view.refresh",

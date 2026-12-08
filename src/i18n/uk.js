@@ -326,4 +326,13 @@ export const messages = {
     "command.edit.find": "Редагувати: Знайти",
     "command.edit.replace": "Редагувати: Замінити",
     "tabs.unsavedTitle": "{path} • Незбережені зміни",
+    "nav.back": "Назад",
+    "nav.forward": "Вперед",
+    "callout.note": "Примітка",
+    "callout.tip": "Порада",
+    "callout.important": "Важливо",
+    "callout.warning": "Попередження",
+    "callout.caution": "Обережно",
+    "notify.saveBeforePicture": "Збережіть документ, перш ніж додавати зображення",
+    "error.addPicture.title": "Не вдалося додати зображення.",
 };

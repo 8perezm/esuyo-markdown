@@ -344,4 +344,13 @@ export const messages = {
     "command.edit.find": "Επεξεργασία: Εύρεση",
     "command.edit.replace": "Επεξεργασία: Αντικατάσταση",
     "tabs.unsavedTitle": "{path} • Μη αποθηκευμένες αλλαγές",
+    "nav.back": "Πίσω",
+    "nav.forward": "Εμπρός",
+    "callout.note": "Σημείωση",
+    "callout.tip": "Συμβουλή",
+    "callout.important": "Σημαντικό",
+    "callout.warning": "Προειδοποίηση",
+    "callout.caution": "Προσοχή",
+    "notify.saveBeforePicture": "Αποθηκεύστε το έγγραφο πριν προσθέσετε εικόνα",
+    "error.addPicture.title": "Δεν ήταν δυνατή η προσθήκη της εικόνας.",
 };

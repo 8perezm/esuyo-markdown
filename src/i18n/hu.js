@@ -344,4 +344,13 @@ export const messages = {
     "command.edit.find": "Szerkesztés: Keresés",
     "command.edit.replace": "Szerkesztés: Csere",
     "tabs.unsavedTitle": "{path} • Nem mentett módosítások",
+    "nav.back": "Vissza",
+    "nav.forward": "Előre",
+    "callout.note": "Megjegyzés",
+    "callout.tip": "Tipp",
+    "callout.important": "Fontos",
+    "callout.warning": "Figyelmeztetés",
+    "callout.caution": "Vigyázat",
+    "notify.saveBeforePicture": "Kép hozzáadása előtt mentse a dokumentumot",
+    "error.addPicture.title": "Nem sikerült hozzáadni a képet.",
 };

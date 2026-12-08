@@ -335,4 +335,13 @@ export const messages = {
     "command.edit.find": "Rediģēt: Meklēt",
     "command.edit.replace": "Rediģēt: Aizstāt",
     "tabs.unsavedTitle": "{path} • Nesaglabātas izmaiņas",
+    "nav.back": "Atpakaļ",
+    "nav.forward": "Uz priekšu",
+    "callout.note": "Piezīme",
+    "callout.tip": "Padoms",
+    "callout.important": "Svarīgi",
+    "callout.warning": "Brīdinājums",
+    "callout.caution": "Uzmanību",
+    "notify.saveBeforePicture": "Pirms attēla pievienošanas saglabājiet dokumentu",
+    "error.addPicture.title": "Neizdevās pievienot attēlu.",
 };

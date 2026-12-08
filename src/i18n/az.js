@@ -344,4 +344,13 @@ export const messages = {
     "command.edit.find": "Redaktə et: Tap",
     "command.edit.replace": "Redaktə et: Əvəz et",
     "tabs.unsavedTitle": "{path} • Saxlanmamış dəyişikliklər",
+    "nav.back": "Geri",
+    "nav.forward": "İrəli",
+    "callout.note": "Qeyd",
+    "callout.tip": "Məsləhət",
+    "callout.important": "Vacib",
+    "callout.warning": "Xəbərdarlıq",
+    "callout.caution": "Ehtiyatlı olun",
+    "notify.saveBeforePicture": "Şəkil əlavə etməzdən əvvəl sənədi yadda saxlayın",
+    "error.addPicture.title": "Şəkil əlavə edilmədi.",
 };

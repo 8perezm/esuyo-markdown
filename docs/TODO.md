@@ -21,7 +21,8 @@
   and the "Source" button is worded differently in de, es, it, nl, pt-BR, ru and zh-CN, so the images
   in Submission 12 are out of date. The English ones have been retaken.
 - [ ] **Add the new features to the listing.** `store-assets/docs/store-listing.md` and the
-  translated listings do not mention search in all files or opening a file by double-clicking.
+  translated listings do not mention search in all files, opening a file by double-clicking,
+  pictures, callouts or Back and Forward.
 - [ ] **Have the translations checked.** The 10 translated listings, their images and the sample
   documents in `sample/` were written by AI on 2026-12-07 and no native speaker has reviewed them.
 - [ ] **Submit the new translated images.** Submission 12 holds them as a draft: screenshots with
@@ -33,8 +34,11 @@
   and **Save anyway** renumbers it from 1.
 - [ ] **The "Source" label may still read as "origin" in other languages.** Fixed for the Store
   listing languages and Traditional Chinese; the rest have not been checked.
-- [ ] **Callouts show as literal text.** `> [!TIP]` and `> [!NOTE]` appear as written in Read
-  mode. The sample documents use bold labels instead, so the screenshots do not show this.
+- [ ] **The sample documents use bold labels, not callouts.** Changing them (in every language)
+  would show callouts in the screenshots.
+- [ ] **Pasted pictures stay on disk.** Undoing a paste or removing the link leaves the file beside
+  the document.
+- [ ] **Save As to another folder breaks picture links.** The pictures are not copied.
 - [ ] **Right-to-left languages.** Support Arabic, Hebrew, Persian and Urdu documents, then a
   mirrored interface and translations. See the [RTL plan](rtl-plan.md).
 
@@ -45,6 +49,8 @@
 
 ## Testing
 
+- [ ] **Drag a picture from File Explorer into the editor.** The tests drop files inside the page;
+  a real drop through the window has not been tried.
 - [ ] **Watch the first test run on GitHub.** `.github/workflows/test.yml` has never run there.
 - [ ] **Try double-clicking with installed builds.** The file association has not been tried with the
   installer, the Store package, macOS or Linux. The files were passed on the command line instead.

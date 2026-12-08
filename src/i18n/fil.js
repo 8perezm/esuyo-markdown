@@ -335,4 +335,13 @@ export const messages = {
     "command.edit.find": "I-edit: Hanapin",
     "command.edit.replace": "I-edit: Palitan",
     "tabs.unsavedTitle": "{path} • Mga hindi na-save na pagbabago",
+    "nav.back": "Bumalik",
+    "nav.forward": "Sumulong",
+    "callout.note": "Tala",
+    "callout.tip": "Tip",
+    "callout.important": "Mahalaga",
+    "callout.warning": "Babala",
+    "callout.caution": "Pag-iingat",
+    "notify.saveBeforePicture": "I-save muna ang dokumento bago magdagdag ng larawan",
+    "error.addPicture.title": "Hindi maidagdag ang larawan.",
 };

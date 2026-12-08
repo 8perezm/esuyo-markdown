@@ -335,4 +335,13 @@ export const messages = {
     "command.edit.find": "編輯：尋找",
     "command.edit.replace": "編輯：取代",
     "tabs.unsavedTitle": "{path} • 未儲存的更改",
+    "nav.back": "上一頁",
+    "nav.forward": "下一頁",
+    "callout.note": "附註",
+    "callout.tip": "提示",
+    "callout.important": "重要",
+    "callout.warning": "警告",
+    "callout.caution": "注意",
+    "notify.saveBeforePicture": "請先儲存文件，再加入圖片",
+    "error.addPicture.title": "無法加入圖片。",
 };

@@ -326,4 +326,13 @@ export const messages = {
     "command.edit.find": "Wysig: Soek",
     "command.edit.replace": "Wysig: Vervang",
     "tabs.unsavedTitle": "{path} • Ongestoorde veranderinge",
+    "nav.back": "Terug",
+    "nav.forward": "Vorentoe",
+    "callout.note": "Nota",
+    "callout.tip": "Wenk",
+    "callout.important": "Belangrik",
+    "callout.warning": "Waarskuwing",
+    "callout.caution": "Versigtig",
+    "notify.saveBeforePicture": "Stoor die dokument voordat jy ’n prent byvoeg",
+    "error.addPicture.title": "Kon nie die prent byvoeg nie.",
 };

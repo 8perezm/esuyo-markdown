@@ -326,4 +326,13 @@ export const messages = {
     "command.edit.find": "Bewerken: Zoeken",
     "command.edit.replace": "Bewerken: Vervangen",
     "tabs.unsavedTitle": "{path} • Niet-opgeslagen wijzigingen",
+    "nav.back": "Terug",
+    "nav.forward": "Vooruit",
+    "callout.note": "Opmerking",
+    "callout.tip": "Tip",
+    "callout.important": "Belangrijk",
+    "callout.warning": "Waarschuwing",
+    "callout.caution": "Let op",
+    "notify.saveBeforePicture": "Sla het document op voordat u een afbeelding toevoegt",
+    "error.addPicture.title": "Kan de afbeelding niet toevoegen.",
 };

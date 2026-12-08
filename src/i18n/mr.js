@@ -344,4 +344,13 @@ export const messages = {
     "command.edit.find": "संपादित करा: शोधा",
     "command.edit.replace": "संपादित करा: बदला",
     "tabs.unsavedTitle": "{path} • जतन न केलेले बदल",
+    "nav.back": "मागे",
+    "nav.forward": "पुढे",
+    "callout.note": "टीप",
+    "callout.tip": "सूचना",
+    "callout.important": "महत्त्वाचे",
+    "callout.warning": "इशारा",
+    "callout.caution": "सावधगिरी",
+    "notify.saveBeforePicture": "चित्र जोडण्यापूर्वी दस्तऐवज जतन करा",
+    "error.addPicture.title": "चित्र जोडता आले नाही.",
 };

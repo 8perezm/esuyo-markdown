@@ -335,4 +335,13 @@ export const messages = {
     "command.edit.find": "Muuda: Otsi",
     "command.edit.replace": "Muuda: Asenda",
     "tabs.unsavedTitle": "{path} • Salvestamata muudatused",
+    "nav.back": "Tagasi",
+    "nav.forward": "Edasi",
+    "callout.note": "Märkus",
+    "callout.tip": "Nõuanne",
+    "callout.important": "Tähtis",
+    "callout.warning": "Hoiatus",
+    "callout.caution": "Ettevaatust",
+    "notify.saveBeforePicture": "Salvestage dokument enne pildi lisamist",
+    "error.addPicture.title": "Pilti ei saanud lisada.",
 };

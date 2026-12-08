@@ -326,4 +326,13 @@ export const messages = {
     "command.edit.find": "Рэдагаваць: Знайсці",
     "command.edit.replace": "Рэдагаваць: Замяніць",
     "tabs.unsavedTitle": "{path} • Незахаваныя змены",
+    "nav.back": "Назад",
+    "nav.forward": "Наперад",
+    "callout.note": "Заўвага",
+    "callout.tip": "Парада",
+    "callout.important": "Важна",
+    "callout.warning": "Папярэджанне",
+    "callout.caution": "Асцярожна",
+    "notify.saveBeforePicture": "Захавайце дакумент, перш чым дадаваць відарыс",
+    "error.addPicture.title": "Не ўдалося дадаць відарыс.",
 };

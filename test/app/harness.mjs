@@ -34,12 +34,17 @@ function findBrowser() {
 }
 
 /** Stands in for Tauri. Runs inside the page, before the app's own scripts. */
-function fakeBackend(folder, files, extraSettings, { outside = {}, launch = [] }) {
+function fakeBackend(folder, files, extraSettings, { outside = {}, launch = [], pictures = [] }) {
     const disk = new Map(Object.entries(files).map(([name, text]) => [`${folder}/${name}`, text]));
     for (const [file, text] of Object.entries(outside)) disk.set(file, text);
     let waiting = [...launch];
     const inFolder = () => [...disk.keys()].filter((file) => file.startsWith(`${folder}/`)).sort();
     const writes = [];
+    // One red pixel, standing for every picture on the disk.
+    const png = Uint8Array.from(atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg=="), (c) => c.charCodeAt(0));
+    const images = new Set(pictures.map((name) => `${folder}/${name}`));
+    const saved = [];
+    const asked = [];
     let settings = {
         recent_folders: [folder],
         folder_tabs: {},
@@ -98,6 +103,22 @@ function fakeBackend(folder, files, extraSettings, { outside = {}, launch = [] }
             const file = normalize(filePath);
             writes.push({ file: file.startsWith(`${folder}/`) ? file.slice(folder.length + 1) : file, content });
         },
+        read_image: ({ path }) => {
+            asked.push(path);
+            if (!images.has(path)) throw `File not found: ${path}`;
+            return png.slice().buffer;
+        },
+        save_image: (bytes, { headers }) => {
+            const document = decodeURIComponent(headers["x-document"]);
+            const wanted = decodeURIComponent(headers["x-name"]);
+            const parent = document.slice(0, document.lastIndexOf("/"));
+            const [stem, extension] = [wanted.slice(0, wanted.lastIndexOf(".")), wanted.slice(wanted.lastIndexOf(".") + 1)];
+            let name = wanted;
+            for (let n = 2; images.has(`${parent}/${name}`); n++) name = `${stem}-${n}.${extension}`;
+            images.add(`${parent}/${name}`);
+            saved.push({ file: `${parent}/${name}`, bytes: bytes.length });
+            return name;
+        },
         get_app_version: () => "0.0.0",
         trash_restore_supported: () => false,
     };
@@ -106,8 +127,8 @@ function fakeBackend(folder, files, extraSettings, { outside = {}, launch = [] }
         metadata: { currentWindow: { label: "main" }, currentWebview: { label: "main", windowLabel: "main" } },
         transformCallback: () => ++callbacks,
         unregisterCallback: () => {},
-        invoke: async (command, args) => {
-            if (commands[command]) return commands[command](args);
+        invoke: async (command, args, options) => {
+            if (commands[command]) return commands[command](args, options);
             if (command === "plugin:window|is_decorated") return true;
             if (command === "plugin:event|listen") return ++callbacks;
             return null;
@@ -116,6 +137,8 @@ function fakeBackend(folder, files, extraSettings, { outside = {}, launch = [] }
     window.__TAURI_EVENT_PLUGIN_INTERNALS__ = { unregisterListener: () => {} };
     window.__disk = {
         writes,
+        saved,
+        asked,
         read: (name) => disk.get(`${folder}/${name}`),
         settings: () => structuredClone(settings),
         /** As if another window of the app had saved them. */

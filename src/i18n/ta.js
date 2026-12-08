@@ -344,4 +344,13 @@ export const messages = {
     "command.edit.find": "திருத்தவும்: தேடு",
     "command.edit.replace": "திருத்தவும்: மாற்று",
     "tabs.unsavedTitle": "{path} • சேமிக்கப்படாத மாற்றங்கள்",
+    "nav.back": "பின்செல்",
+    "nav.forward": "முன்செல்",
+    "callout.note": "குறிப்பு",
+    "callout.tip": "உதவிக்குறிப்பு",
+    "callout.important": "முக்கியம்",
+    "callout.warning": "எச்சரிக்கை",
+    "callout.caution": "கவனம்",
+    "notify.saveBeforePicture": "படத்தைச் சேர்ப்பதற்கு முன் ஆவணத்தைச் சேமிக்கவும்",
+    "error.addPicture.title": "படத்தைச் சேர்க்க முடியவில்லை.",
 };

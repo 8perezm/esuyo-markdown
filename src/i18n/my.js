@@ -335,4 +335,13 @@ export const messages = {
     "command.edit.find": "တည်းဖြတ်- ရှာရန်",
     "command.edit.replace": "တည်းဖြတ်- အစားထိုးရန်",
     "tabs.unsavedTitle": "{path} • မသိမ်းဆည်းရသေးသော အပြောင်းအလဲများ",
+    "nav.back": "နောက်သို့",
+    "nav.forward": "ရှေ့သို့",
+    "callout.note": "မှတ်စု",
+    "callout.tip": "အကြံပြုချက်",
+    "callout.important": "အရေးကြီး",
+    "callout.warning": "သတိပေးချက်",
+    "callout.caution": "သတိထားရန်",
+    "notify.saveBeforePicture": "ပုံမထည့်မီ စာရွက်စာတမ်းကို သိမ်းပါ",
+    "error.addPicture.title": "ပုံကို ထည့်၍မရပါ။",
 };

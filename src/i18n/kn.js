@@ -344,4 +344,13 @@ export const messages = {
     "command.edit.find": "ಸಂಪಾದಿಸು: ಹುಡುಕಿ",
     "command.edit.replace": "ಸಂಪಾದಿಸು: ಬದಲಿಸಿ",
     "tabs.unsavedTitle": "{path} • ಉಳಿಸದ ಬದಲಾವಣೆಗಳು",
+    "nav.back": "ಹಿಂದೆ",
+    "nav.forward": "ಮುಂದೆ",
+    "callout.note": "ಟಿಪ್ಪಣಿ",
+    "callout.tip": "ಸಲಹೆ",
+    "callout.important": "ಮುಖ್ಯ",
+    "callout.warning": "ಎಚ್ಚರಿಕೆ",
+    "callout.caution": "ಜಾಗರೂಕತೆ",
+    "notify.saveBeforePicture": "ಚಿತ್ರವನ್ನು ಸೇರಿಸುವ ಮೊದಲು ದಾಖಲೆಯನ್ನು ಉಳಿಸಿ",
+    "error.addPicture.title": "ಚಿತ್ರವನ್ನು ಸೇರಿಸಲಾಗಲಿಲ್ಲ.",
 };

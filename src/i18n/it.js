@@ -326,4 +326,13 @@ export const messages = {
     "command.edit.find": "Modifica: Trova",
     "command.edit.replace": "Modifica: Sostituisci",
     "tabs.unsavedTitle": "{path} • Modifiche non salvate",
+    "nav.back": "Indietro",
+    "nav.forward": "Avanti",
+    "callout.note": "Nota",
+    "callout.tip": "Suggerimento",
+    "callout.important": "Importante",
+    "callout.warning": "Avviso",
+    "callout.caution": "Attenzione",
+    "notify.saveBeforePicture": "Salva il documento prima di aggiungere un’immagine",
+    "error.addPicture.title": "Impossibile aggiungere l’immagine.",
 };

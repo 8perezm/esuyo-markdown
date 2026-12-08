@@ -335,4 +335,13 @@ export const messages = {
     "command.edit.find": "Խմբագրել՝ Գտնել",
     "command.edit.replace": "Խմբագրել՝ Փոխարինել",
     "tabs.unsavedTitle": "{path} • Չպահված փոփոխություններ",
+    "nav.back": "Հետ",
+    "nav.forward": "Առաջ",
+    "callout.note": "Նշում",
+    "callout.tip": "Խորհուրդ",
+    "callout.important": "Կարևոր",
+    "callout.warning": "Նախազգուշացում",
+    "callout.caution": "Զգուշություն",
+    "notify.saveBeforePicture": "Նախքան նկար ավելացնելը պահեք փաստաթուղթը",
+    "error.addPicture.title": "Չհաջողվեց ավելացնել նկարը։",
 };

@@ -344,4 +344,13 @@ export const messages = {
     "command.edit.find": "Rediger: Søk",
     "command.edit.replace": "Rediger: Erstatt",
     "tabs.unsavedTitle": "{path} • Ulagrede endringer",
+    "nav.back": "Tilbake",
+    "nav.forward": "Fremover",
+    "callout.note": "Merk",
+    "callout.tip": "Tips",
+    "callout.important": "Viktig",
+    "callout.warning": "Advarsel",
+    "callout.caution": "Forsiktig",
+    "notify.saveBeforePicture": "Lagre dokumentet før du legger til et bilde",
+    "error.addPicture.title": "Kunne ikke legge til bildet.",
 };

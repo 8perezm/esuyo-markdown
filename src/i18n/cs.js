@@ -326,4 +326,13 @@ export const messages = {
     "command.edit.find": "Upravit: Najít",
     "command.edit.replace": "Upravit: Nahradit",
     "tabs.unsavedTitle": "{path} • Neuložené změny",
+    "nav.back": "Zpět",
+    "nav.forward": "Vpřed",
+    "callout.note": "Poznámka",
+    "callout.tip": "Tip",
+    "callout.important": "Důležité",
+    "callout.warning": "Upozornění",
+    "callout.caution": "Pozor",
+    "notify.saveBeforePicture": "Před přidáním obrázku dokument uložte",
+    "error.addPicture.title": "Obrázek se nepodařilo přidat.",
 };

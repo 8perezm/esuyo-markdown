@@ -11,10 +11,11 @@ Esuyo Markdown — a local-only desktop Markdown reader/editor. Tauri v2 app: Ru
 - `src/` modules:
   - `commands.js` (command registry), `keyboard.js` (shortcut dispatcher), `menus.js` (menu bar, context menus), `palette.js` (quick open, command palette)
   - `markdown-roundtrip.js` (keeps Markdown intact through the editor), `disk-guard.js` (stops saves overwriting outside changes), `find.js` (find and replace), `search-pane.js` (search in all files)
+  - `images.js` (pictures stored with a document), `callouts.js`, `nav-history.js` (Back and Forward)
   - `settings-page.js`, `notify.js` (info bar and toast), `titlebar.js` (Windows caption buttons), `icons.js`, `sanitize.js` (cleans HTML from documents)
 - `src/style.css` — app chrome; `src/markdown-theme.css` — rendered Markdown typography; `src/fonts/` — bundled fonts and licences
 - `src/i18n/` — one flat key→string dictionary per supported LTR locale (`*.js`), plus locale resolution / `t()` / `tp()` (`index.js`); adding a locale means adding a dictionary and registering it in `index.js`
-- `src-tauri/src/` — `lib.rs` (file and settings commands, scan/ignore logic), `access.rs` and `grants.rs` (which paths those commands accept), `search.rs` (text matching), `watcher.rs` (file watching), `snap.rs` (Windows Snap Layouts); `main.rs` is a thin entry point
+- `src-tauri/src/` — `lib.rs` (file and settings commands, scan/ignore logic), `access.rs` and `grants.rs` (which paths those commands accept), `search.rs` (text matching), `images.rs` (saving pictures), `watcher.rs` (file watching), `snap.rs` (Windows Snap Layouts); `main.rs` is a thin entry point
 - `src-tauri/tauri.conf.json` — product name/version, `devUrl` port 1420, bundle config. `tauri.windows.conf.json` (undecorated window) repeats the whole window entry, so change window settings in both
 - `sample/` — demo Markdown, one folder per language (`en/` is the original; file and folder names are translated too, and `store-assets/scripts/sample-names.json` maps them for the screenshot script). Change every language when the English changes; `test/` — manual HTML fixtures
 - `docs/` — architecture, development, build, reference. `TODO.md` lists open problems; `concepts-differences.md` records where the app departs from the mockups; `*-plan.md` files are proposals, not implemented behavior
@@ -31,7 +32,7 @@ npm run dev            # Vite only (port 1420); native invoke() calls fail in br
 npx tauri dev          # full app with hot reload
 npm run build          # frontend -> dist/
 npm test               # saving and feature tests (headless Edge/Chrome)
-cargo test --manifest-path src-tauri/Cargo.toml   # path rules, text matching
+cargo test --manifest-path src-tauri/Cargo.toml   # path rules, text matching, saving pictures
 npx tauri build        # bundled desktop app
 cd src-tauri; cargo check
 ```
@@ -48,7 +49,7 @@ Full docs: `docs/development.md`, `docs/build-and-deployment.md`.
 ## Conventions & gotchas
 
 - Frontend↔backend boundary is `invoke()` ↔ `#[tauri::command]` fns. Register new commands in `generate_handler!`. Rust errors surface as rejected promises in DevTools. New window, dialog or plugin APIs need a permission in `src-tauri/capabilities/default.json`.
-- A command that takes a path must check it first with `access::check_file`, `check_folder` or `check_visible`. Only the Rust dialog commands and `take_launch_files` (files the operating system passed in) grant access; don't add another way, and don't open dialogs from the page.
+- A command that takes a path must check it first with `access::check_file`, `check_folder`, `check_image` or `check_visible`. Only the Rust dialog commands and `take_launch_files` (files the operating system passed in) grant access; don't add another way, and don't open dialogs from the page.
 - Several windows can run at once and share `settings.json`. A window started from a double-clicked file must not overwrite the folder history (`keepFolderHistory` in `main.js`).
 - The file types are listed twice: `bundle.fileAssociations` in `tauri.conf.json` and the MSIX manifest template.
 - App actions go in the registry in `commands.js`; menus, palette, shortcuts and the shortcuts dialog all read it. Don't add separate global `keydown` handlers.
@@ -68,11 +69,12 @@ Saving from Edit mode converts editor HTML back to Markdown, and has damaged fil
 - Only edited blocks are converted. Untouched blocks are copied from the original text, including front matter, comments, link definitions and line endings.
 - If an edited block holds something the editor can't represent, the save is held until the user chooses **Save anyway** or reverts. Never bypass this, including from auto-save.
 - Anything the editor should keep needs both an editor format and a Turndown rule.
+- A picture's path is kept in `data-document-src` while a `blob:` URL is shown. Never let the blob URL reach the saved text.
 - Tables are especially fragile.
 
 ## Testing
 
-Run `npm test` after any change near editing, saving, search or opening files, and `cargo test` after changing the path rules or the matching. GitHub runs both (`.github/workflows/test.yml`), and a release waits for them. Then verify manually: `cargo check`, `npm run build`, then `npx tauri dev` and exercise `sample/en/` (open folder, read/edit/source mode, save, new file, rename, delete to Recycle Bin, find and replace, settings, theme/fonts, `.gitignore` toggle). HTML fixtures: `test/test-table-better.html`, `test/test-editor-view.html`. `test/test-untrusted-html.md` checks that HTML in documents never runs.
+Run `npm test` after any change near editing, saving, search or opening files, and `cargo test` after changing the path rules, the matching or picture saving. GitHub runs both (`.github/workflows/test.yml`), and a release waits for them. Then verify manually: `cargo check`, `npm run build`, then `npx tauri dev` and exercise `sample/en/` (open folder, read/edit/source mode, save, new file, rename, delete to Recycle Bin, find and replace, settings, theme/fonts, `.gitignore` toggle). HTML fixtures: `test/test-table-better.html`, `test/test-editor-view.html`. `test/test-untrusted-html.md` checks that HTML in documents never runs.
 
 - For any change near editing or saving: **edit and save** files in Edit mode, then diff them. Only the edited lines should change. Opening and switching modes is not enough.
 - Work on copies of `sample/` files, not the tracked ones.

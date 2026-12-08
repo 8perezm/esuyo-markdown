@@ -156,6 +156,35 @@
   margin-bottom: 0;
 }
 
+/* ---- Callouts ---- */
+.markdown-body blockquote.callout {
+  border-left-color: var(--callout);
+  background: color-mix(in srgb, var(--callout) 8%, transparent);
+  color: var(--md-text-color);
+}
+
+.markdown-body blockquote .callout-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 0.35em;
+  font-weight: 600;
+  color: var(--callout);
+}
+
+.markdown-body .callout-title svg { flex-shrink: 0; width: 1.1em; height: 1.1em; }
+.markdown-body .callout-note { --callout: #4493f8; }
+.markdown-body .callout-tip { --callout: #3fb950; }
+.markdown-body .callout-important { --callout: #ab7df8; }
+.markdown-body .callout-warning { --callout: #d29922; }
+.markdown-body .callout-caution { --callout: #f85149; }
+/* Darker on a light page, so the titles stay readable. */
+[data-theme="light"] .markdown-body .callout-note { --callout: #0969da; }
+[data-theme="light"] .markdown-body .callout-tip { --callout: #1a7f37; }
+[data-theme="light"] .markdown-body .callout-important { --callout: #8250df; }
+[data-theme="light"] .markdown-body .callout-warning { --callout: #9a6700; }
+[data-theme="light"] .markdown-body .callout-caution { --callout: #cf222e; }
+
 /* ---- Lists ---- */
 .markdown-body ul,
 .markdown-body ol {

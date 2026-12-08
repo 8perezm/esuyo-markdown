@@ -335,4 +335,13 @@ export const messages = {
     "command.edit.find": "編集: 検索",
     "command.edit.replace": "編集: 置換",
     "tabs.unsavedTitle": "{path} • 未保存の変更",
+    "nav.back": "戻る",
+    "nav.forward": "進む",
+    "callout.note": "メモ",
+    "callout.tip": "ヒント",
+    "callout.important": "重要",
+    "callout.warning": "警告",
+    "callout.caution": "注意",
+    "notify.saveBeforePicture": "画像を追加する前に文書を保存してください",
+    "error.addPicture.title": "画像を追加できませんでした。",
 };

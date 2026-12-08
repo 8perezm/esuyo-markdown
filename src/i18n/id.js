@@ -335,4 +335,13 @@ export const messages = {
     "command.edit.find": "Sunting: Cari",
     "command.edit.replace": "Sunting: Ganti",
     "tabs.unsavedTitle": "{path} • Perubahan yang belum disimpan",
+    "nav.back": "Kembali",
+    "nav.forward": "Maju",
+    "callout.note": "Catatan",
+    "callout.tip": "Tips",
+    "callout.important": "Penting",
+    "callout.warning": "Peringatan",
+    "callout.caution": "Perhatian",
+    "notify.saveBeforePicture": "Simpan dokumen sebelum menambahkan gambar",
+    "error.addPicture.title": "Tidak dapat menambahkan gambar.",
 };

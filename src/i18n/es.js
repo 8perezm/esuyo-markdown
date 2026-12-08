@@ -347,4 +347,13 @@ export const messages = {
     "command.edit.find": "Editar: Buscar",
     "command.edit.replace": "Editar: Reemplazar",
     "tabs.unsavedTitle": "{path} • Cambios no guardados",
+    "nav.back": "Atrás",
+    "nav.forward": "Adelante",
+    "callout.note": "Nota",
+    "callout.tip": "Consejo",
+    "callout.important": "Importante",
+    "callout.warning": "Advertencia",
+    "callout.caution": "Precaución",
+    "notify.saveBeforePicture": "Guarda el documento antes de añadir una imagen",
+    "error.addPicture.title": "No se pudo añadir la imagen.",
 };

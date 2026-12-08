@@ -61,11 +61,11 @@ $env:Path += ";C:\tools\w64devkit\w64devkit\bin"; $env:Path += ";$env:USERPROFIL
 ## Automated tests
 
 ```powershell
-npm test                                        # saving, search and opening files, in the real interface
-cargo test --manifest-path src-tauri/Cargo.toml # path rules and text matching
+npm test                                        # saving and features, in the real interface
+cargo test --manifest-path src-tauri/Cargo.toml # path rules, text matching, saving pictures
 ```
 
-`npm test` (`test/app/`) uses Node's test runner and needs Node 22+ and an installed Edge or Chrome (`BROWSER` overrides the path). It serves the app with Vite, loads it headless, and stands in for the Rust backend with an in-memory disk, so no real files are touched. It takes two or three minutes. `save.test.mjs` opens a document, types, saves and compares the text written; add a case when you fix a saving bug. `features.test.mjs` covers search and files opened from the system. It does not cover the Rust side, the native window, the file association or WebKit (macOS/Linux).
+`npm test` (`test/app/`) uses Node's test runner and needs Node 22+ and an installed Edge or Chrome (`BROWSER` overrides the path). It serves the app with Vite, loads it headless, and stands in for the Rust backend with an in-memory disk, so no real files are touched. It takes two or three minutes. `save.test.mjs` opens a document, types, saves and compares the text written; add a case when you fix a saving bug. `features.test.mjs` covers search and files opened from the system, and `reading.test.mjs` pictures, callouts and Back and Forward. It does not cover the Rust side, the native window, the file association or WebKit (macOS/Linux).
 
 On GitHub, `.github/workflows/test.yml` runs both commands for branches and pull requests, and the release workflow runs them before it builds.
 

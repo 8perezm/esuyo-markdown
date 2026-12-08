@@ -335,4 +335,13 @@ export const messages = {
     "command.edit.find": "რედაქტირება: ძებნა",
     "command.edit.replace": "რედაქტირება: ჩანაცვლება",
     "tabs.unsavedTitle": "{path} • შენახული ცვლილებები",
+    "nav.back": "უკან",
+    "nav.forward": "წინ",
+    "callout.note": "შენიშვნა",
+    "callout.tip": "რჩევა",
+    "callout.important": "მნიშვნელოვანი",
+    "callout.warning": "გაფრთხილება",
+    "callout.caution": "სიფრთხილე",
+    "notify.saveBeforePicture": "სურათის დამატებამდე შეინახეთ დოკუმენტი",
+    "error.addPicture.title": "სურათის დამატება ვერ მოხერხდა.",
 };

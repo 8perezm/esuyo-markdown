@@ -326,4 +326,13 @@ export const messages = {
     "command.edit.find": "Cuir in eagar: Aimsigh",
     "command.edit.replace": "Cuir in eagar: Ionadaigh",
     "tabs.unsavedTitle": "{path} • Athruithe gan sábháil",
+    "nav.back": "Siar",
+    "nav.forward": "Ar aghaidh",
+    "callout.note": "Nóta",
+    "callout.tip": "Leid",
+    "callout.important": "Tábhachtach",
+    "callout.warning": "Rabhadh",
+    "callout.caution": "Aire",
+    "notify.saveBeforePicture": "Sábháil an doiciméad sula gcuireann tú pictiúr leis",
+    "error.addPicture.title": "Níorbh fhéidir an pictiúr a chur leis.",
 };

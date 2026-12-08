@@ -335,4 +335,13 @@ export const messages = {
     "command.edit.find": "편집: 찾기",
     "command.edit.replace": "편집: 바꾸기",
     "tabs.unsavedTitle": "{path} • 저장되지 않은 변경사항",
+    "nav.back": "뒤로",
+    "nav.forward": "앞으로",
+    "callout.note": "참고",
+    "callout.tip": "팁",
+    "callout.important": "중요",
+    "callout.warning": "경고",
+    "callout.caution": "주의",
+    "notify.saveBeforePicture": "그림을 추가하기 전에 문서를 저장하세요",
+    "error.addPicture.title": "그림을 추가할 수 없습니다.",
 };

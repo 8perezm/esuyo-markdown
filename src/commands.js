@@ -44,6 +44,8 @@ export function combo(e) {
 
 export function createCommands(ctx) {
     const t = ctx.t;
+    // Option + arrow moves by word in macOS text fields.
+    const mac = /Mac/.test(navigator.platform);
     const hasTab = () => Boolean(ctx.activeTab());
     const editing = () => ctx.tabMode() === "edit";
     const file = (target) => Boolean(ctx.fileFor(target));
@@ -141,6 +143,8 @@ export function createCommands(ctx) {
         format("format.clearFormatting", "format.clearFormatting", "Ctrl+Space", ["mod+space"]),
 
         // ── Go ────────────────────────────────────────────────────────────────
+        { id: "go.back", labelKey: "nav.back", shortcut: mac ? "⌘[" : "Alt+←", keys: [mac ? "mod+[" : "alt+arrowleft"], icon: "arrow-left", always: true, when: () => ctx.canGoBack(), run: () => ctx.back() },
+        { id: "go.forward", labelKey: "nav.forward", shortcut: mac ? "⌘]" : "Alt+→", keys: [mac ? "mod+]" : "alt+arrowright"], icon: "arrow-right", always: true, when: () => ctx.canGoForward(), run: () => ctx.forward() },
         { id: "go.toFile", labelKey: "settings.shortcuts.goToFile", shortcut: "Ctrl+P", keys: ["mod+p"], icon: "search", always: true, staysOnSettings: true, palette: false, run: () => ctx.palette("files") },
         { id: "go.commands", labelKey: "settings.shortcuts.commandPalette", shortcut: "Ctrl+Shift+P", keys: ["mod+shift+p"], icon: "command", always: true, staysOnSettings: true, palette: false, run: () => ctx.palette("commands") },
         { id: "go.nextTab", labelKey: "settings.shortcuts.nextTab", shortcut: "Ctrl+Tab", keys: ["mod+tab", "mod+pagedown"], always: true, run: () => ctx.cycleTab(1) },
@@ -195,7 +199,7 @@ export function createCommands(ctx) {
     function table() {
         const groups = [
             ["menuBar.file", "file.new", "file.openFolder", "file.save", "file.saveAs", "file.closeTab", "go.toFile", "go.commands", "go.nextTab", "go.prevTab", "file.rename", "file.delete", "file.copyPath", "file.reveal", "file.settings"],
-            ["menuBar.view", "view.toggleEdit", "view.toggleSource", "view.sidebar", "view.zoomIn", "view.zoomOut", "view.resetZoom", "view.refresh", "help.shortcuts"],
+            ["menuBar.view", "go.back", "go.forward", "view.toggleEdit", "view.toggleSource", "view.sidebar", "view.zoomIn", "view.zoomOut", "view.resetZoom", "view.refresh", "help.shortcuts"],
             ["menuBar.edit", "edit.undo", "edit.redo", "edit.cut", "edit.copy", "edit.paste", "edit.selectAll", "edit.find", "edit.replace", "edit.searchFiles", "edit.findNext", "edit.findPrev"],
             ["shortcuts.formatting", "format.bold", "format.italic", "format.underline", "format.strike", "format.inlineCode", "format.link", "format.h1", "format.h2", "format.h3", "format.bulletList", "format.numberedList", "format.quote", "format.clearFormatting"],
         ];

@@ -10,7 +10,7 @@ Purpose: tech stack, process model, and request/data flow for Esuyo Markdown.
 - **WYSIWYG edit path:** `quill@2` + `quill-table-better@1` + `quilljs-markdown@1` (`package.json:18-20`, `src/main.js:6-18`).
 - **HTML → Markdown save path:** `turndown@7` + `turndown-plugin-gfm@1` with GFM tables (`src/main.js:12-13`, `src/main.js:1081-1092`).
 - **Backend crates:** `walkdir` (recursive scan), `trash` (Recycle Bin delete/restore), `serde`/`serde_json` (settings), `notify` + `notify-debouncer-full` (filesystem watching) — `src-tauri/Cargo.toml`.
-- **Frontend helpers:** `src/notify.js` (info bar/toast), `src/icons.js` (inline SVG helper), `src/settings-page.js` (full-page settings controller), `src/commands.js` (command registry), `src/menus.js` (menu bar and context menus), `src/keyboard.js` (shortcut dispatcher), `src/palette.js` (quick open / command palette), `src/find.js` (find and replace), `src/search-pane.js` (search in all files), `src/titlebar.js` (custom title bar), `src/disk-guard.js` (overwrite protection), `src/sanitize.js` (cleans HTML from documents, using `dompurify`).
+- **Frontend helpers:** `src/notify.js` (info bar/toast), `src/icons.js` (inline SVG helper), `src/settings-page.js` (full-page settings controller), `src/commands.js` (command registry), `src/menus.js` (menu bar and context menus), `src/keyboard.js` (shortcut dispatcher), `src/palette.js` (quick open / command palette), `src/find.js` (find and replace), `src/search-pane.js` (search in all files), `src/images.js` (pictures stored with a document), `src/callouts.js` (GitHub-style callouts), `src/nav-history.js` (Back and Forward), `src/titlebar.js` (custom title bar), `src/disk-guard.js` (overwrite protection), `src/sanitize.js` (cleans HTML from documents, using `dompurify`).
 - **Native dialogs:** `tauri-plugin-dialog@2`, used only from Rust (`src-tauri/Cargo.toml:17`).
 
 ## Process model
@@ -32,7 +32,7 @@ Purpose: tech stack, process model, and request/data flow for Esuyo Markdown.
 
 - Dev: Vite serves on `http://localhost:1420` (`vite.config.js:24`, `src-tauri/tauri.conf.json:8`) and the Tauri window points at `devUrl`.
 - Prod: `npm run build` outputs `dist/`, which is compiled into the binary and served locally — no dev server.
-- Security: documents are untrusted, and code running in the page could read and write files. `src/sanitize.js` (DOMPurify) cleans the rendered HTML for Read mode and print, and the content security policy in `app.security.csp` (`src-tauri/tauri.conf.json`) blocks inline and remote script, frames, form posts and outside connections. Remote images, media and Google Fonts still load. `dangerousDisableAssetCspModification` only stops Tauri adding a style nonce, which would disable inline `style` attributes. The policy applies to built apps, not to `tauri dev`. File commands only act on folders and files the user chose in a native dialog, and on Markdown files the operating system asked the app to open (`src-tauri/src/access.rs`; see [reference](reference.md#which-paths-the-commands-accept)). Capabilities are allow-listed in `src-tauri/capabilities/default.json`. `core:default` already allows listening to local Tauri events, so filesystem-watching events need no new capability.
+- Security: documents are untrusted, and code running in the page could read and write files. `src/sanitize.js` (DOMPurify) cleans the rendered HTML for Read mode and print, and the content security policy in `app.security.csp` (`src-tauri/tauri.conf.json`) blocks inline and remote script, frames, form posts and outside connections. Remote images, media and Google Fonts still load. `dangerousDisableAssetCspModification` only stops Tauri adding a style nonce, which would disable inline `style` attributes. The policy applies to built apps, not to `tauri dev`. File commands only act on folders and files the user chose in a native dialog, and on Markdown files the operating system asked the app to open; pictures can also be read from beside such a file (`src-tauri/src/access.rs`; see [reference](reference.md#which-paths-the-commands-accept)). Capabilities are allow-listed in `src-tauri/capabilities/default.json`. `core:default` already allows listening to local Tauri events, so filesystem-watching events need no new capability.
 
 ## Request / data flow
 
@@ -97,6 +97,8 @@ Files open in **Read** mode by default (`open_in_mode` setting). The per-tab mod
 
 ### Find, replace and print
 
+Pictures with a relative path cannot be loaded by the page itself. Rendered HTML is built in an inert `<template>`, where the path moves to `data-document-src`, and the picture arrives through `read_image` as a `blob:` URL. The editor uses its own image format for the same reason, and writes the original path back when saving. The window sets `dragDropEnabled: false` so that dropped files reach the page; the page refuses drops outside the editors, which would otherwise replace the app.
+
 `src/find.js` finds in all three modes: the CSS Custom Highlight API marks matches in the rendered and rich-text views, and a mirror layer marks them in the source textarea. Replacing edits the Quill delta or the textarea so that one Undo reverts a Replace All. Printing renders the active document into a print-only root, using black on white regardless of theme.
 
 ### 7. Filesystem watching
@@ -119,6 +121,9 @@ Files open in **Read** mode by default (`open_in_mode` setting). The per-tab mod
 | Editor round trip | `src/markdown-roundtrip.js` | Editor formats, Turndown rules, keeping untouched text, detecting loss |
 | Find / replace | `src/find.js` | Find bar for Read, Edit and Source |
 | Search in all files | `src/search-pane.js`, `src-tauri/src/search.rs` | Sidebar pane over the `search_files` command |
+| Pictures | `src/images.js`, `src-tauri/src/images.rs` | Show local pictures; save pasted and dropped ones beside the document |
+| Callouts | `src/callouts.js` | `> [!NOTE]` and the others in Read mode and print |
+| Back / Forward | `src/nav-history.js` | Places visited, across documents and within one |
 | Title bar | `src/titlebar.js` | Caption buttons and maximise-button position (Windows) |
 | Palette | `src/palette.js` | Quick open (files) and command palette with fuzzy matching |
 | Notifications | `src/notify.js` | Inline info bar + toast (with optional Undo action), replaces `alert()` |

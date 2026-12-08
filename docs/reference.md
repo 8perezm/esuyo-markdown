@@ -2,7 +2,7 @@
 
 Purpose: exact IPC contracts between `src/main.js` and `src-tauri/src/lib.rs`.
 
-All commands are registered in `src-tauri/src/lib.rs` in `generate_handler!`: 17 from `lib.rs`, 2 from `watcher.rs` and 1 from `snap.rs`. Errors are returned as `Result<_, String>` and surface as rejected `invoke()` promises in JS.
+All commands are registered in `src-tauri/src/lib.rs` in `generate_handler!`: 19 from `lib.rs`, 2 from `watcher.rs` and 1 from `snap.rs`. Errors are returned as `Result<_, String>` and surface as rejected `invoke()` promises in JS.
 
 ## Which paths the commands accept
 
@@ -11,6 +11,7 @@ Every command that takes a path checks it against what the user chose outside th
 - Inside a folder chosen with `pick_folder`: `.md` and `.markdown` files only. Scanning and watching work for that folder and its subfolders, and `reveal_in_explorer` for anything in it.
 - A file chosen with `pick_save_file`: that file, whatever its extension.
 - A Markdown file the operating system asked the app to open (see `take_launch_files`): that file, not its folder.
+- Pictures (`png jpg jpeg gif webp bmp svg avif ico`) can be read from a chosen folder, and from the folder of any Markdown file chosen on its own, or below it (not when that file is at the top of a drive).
 - Anything else fails with `Not in a folder you have opened`. Relative paths and `..` are refused. Symlinks inside a chosen folder are followed, as the scanner does.
 
 The list is `access.json` in the app data folder (at most 50 folders and 200 files, newest first). On the first start without it, it is filled from the recent folders and open tabs in `settings.json`. Recent folders alone grant nothing after that.
@@ -67,6 +68,14 @@ The Markdown files the operating system asked the app to open, each one allowed 
 ### `read_file(file_path: string) → string`
 
 Reads a file as UTF-8 (`src-tauri/src/lib.rs:247-254`). Errors when missing/not-a-file or unreadable.
+
+### `read_image(path: string) → ArrayBuffer`
+
+The bytes of a picture a document shows, up to 50 MB. `src/images.js` resolves the link against the document (a leading `/` means the top of the open folder) and shows the bytes through a `blob:` URL.
+
+### `save_image` (raw body) `→ string`
+
+Saves a pasted or dropped picture beside a document and returns the file name used. The request body is the picture; the headers `x-document` (the document's path) and `x-name` (the wanted file name) are URL-encoded. The document must be one the app may write. Only `png jpg jpeg gif webp bmp` names are accepted, and an existing file is never replaced: the name gets `-2`, `-3` and so on (`src-tauri/src/images.rs`).
 
 ### `write_file(file_path: string, content: string) → void`
 
@@ -192,6 +201,7 @@ Several windows can run at once and share this file. A window started from a dou
 | `Ctrl/⌘ + /` | Toggle Source | Outside text fields, and in the document editor |
 | `Ctrl/⌘ + Shift + L` | Toggle sidebar | Always |
 | `Ctrl/⌘ + Shift + F` | Search in all files | Always |
+| `Alt + ←` / `Alt + →` (`⌘[` / `⌘]` on macOS), or the side buttons of a mouse | Back / Forward | Always |
 | `Ctrl/⌘ + P` | Quick open (files) palette | Always, including while typing |
 | `Ctrl/⌘ + Shift + P` | Command palette | Always, including while typing |
 | `>` in the palette | Switch from files to commands | Palette focused |
@@ -219,7 +229,7 @@ Several windows can run at once and share this file. A window started from a dou
 
 Zoom is applied by scaling `--md-font-size`, `--md-heading-base-size` and `--md-code-font-size` on `:root`, so it affects both the rendered Markdown view and the WYSIWYG/source editors. It also scales the reading column, whose base width comes from the `page_width` setting (640 / 800 / 1040 px or unlimited), capped at `100%` of the available window width. The `100%` indicator in the status bar is clickable to reset.
 
-Global shortcuts ignore text fields, `<select>`s and `contenteditable` regions except `Ctrl+S`, `Ctrl+Shift+S`, `Ctrl+W`, `Ctrl+P`, `Ctrl+Shift+P`, `Ctrl+Tab`/`Ctrl+PageDown`, zoom, sidebar, search in all files, refresh and Settings (`Ctrl+,`); `Ctrl+E`, `Ctrl+/` and `Ctrl+1/2/3` also work inside the document editor. Modal dialogs own the keyboard. Editing keys (Undo/Redo/Cut/Copy/Paste/Select all) are left to the browser inside Quill and the source editor. Arrow keys are never intercepted globally so they scroll the document and work normally in fields. The menu bar, ⋯ menu and folder context menu are focusable `role="menuitem"` buttons with ↑/↓/Home/End/Esc navigation and focus returned to the invoker. Middle-clicking a tab also closes it. `Esc` closes the palette, shortcuts dialog, Settings or a menu before other overlays.
+Global shortcuts ignore text fields, `<select>`s and `contenteditable` regions except `Ctrl+S`, `Ctrl+Shift+S`, `Ctrl+W`, `Ctrl+P`, `Ctrl+Shift+P`, `Ctrl+Tab`/`Ctrl+PageDown`, zoom, sidebar, search in all files, Back, Forward, refresh and Settings (`Ctrl+,`); `Ctrl+E`, `Ctrl+/` and `Ctrl+1/2/3` also work inside the document editor. Modal dialogs own the keyboard. Editing keys (Undo/Redo/Cut/Copy/Paste/Select all) are left to the browser inside Quill and the source editor. Arrow keys are never intercepted globally so they scroll the document and work normally in fields. The menu bar, ⋯ menu and folder context menu are focusable `role="menuitem"` buttons with ↑/↓/Home/End/Esc navigation and focus returned to the invoker. Middle-clicking a tab also closes it. `Esc` closes the palette, shortcuts dialog, Settings or a menu before other overlays.
 
 Errors no longer use `alert()`: `src/notify.js` shows an inline info bar or a toast, with the raw error behind a "Details" disclosure. Deleting a file moves it to the Recycle Bin immediately and offers **Undo** in a toast for about 8 s; the unsaved-changes dialog uses question titles with verb buttons in Windows order, and **Revert** (with its own confirmation) is the only way to discard edits without closing a tab. Modes are per tab; going back to Read keeps unsaved drafts. The status bar shows save state, auto-save, Ln/Col (Source only), word count, detected line endings, UTF-8 and zoom. The three default fonts (Inter, Merriweather, JetBrains Mono) are bundled under `src/fonts/` with their OFL licences; no Google Fonts request happens at startup.
 

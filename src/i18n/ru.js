@@ -326,4 +326,13 @@ export const messages = {
     "command.edit.find": "Редактировать: Найти",
     "command.edit.replace": "Редактировать: Заменить",
     "tabs.unsavedTitle": "{path} • Несохраненные изменения",
+    "nav.back": "Назад",
+    "nav.forward": "Вперёд",
+    "callout.note": "Примечание",
+    "callout.tip": "Совет",
+    "callout.important": "Важно",
+    "callout.warning": "Предупреждение",
+    "callout.caution": "Осторожно",
+    "notify.saveBeforePicture": "Сохраните документ, прежде чем добавлять изображение",
+    "error.addPicture.title": "Не удалось добавить изображение.",
 };

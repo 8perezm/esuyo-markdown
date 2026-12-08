@@ -335,4 +335,13 @@ export const messages = {
     "command.edit.find": "Uredi: Najdi",
     "command.edit.replace": "Uredi: Zamenjaj",
     "tabs.unsavedTitle": "{path} • Neshranjene spremembe",
+    "nav.back": "Nazaj",
+    "nav.forward": "Naprej",
+    "callout.note": "Opomba",
+    "callout.tip": "Nasvet",
+    "callout.important": "Pomembno",
+    "callout.warning": "Opozorilo",
+    "callout.caution": "Previdno",
+    "notify.saveBeforePicture": "Pred dodajanjem slike shranite dokument",
+    "error.addPicture.title": "Slike ni bilo mogoče dodati.",
 };

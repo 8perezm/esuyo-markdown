@@ -344,4 +344,13 @@ export const messages = {
     "command.edit.find": "ਸੰਪਾਦਿਤ ਕਰੋ: ਲੱਭੋ",
     "command.edit.replace": "ਸੰਪਾਦਿਤ ਕਰੋ: ਬਦਲੋ",
     "tabs.unsavedTitle": "{path} • ਅਣਰੱਖਿਅਤ ਤਬਦੀਲੀਆਂ",
+    "nav.back": "ਪਿੱਛੇ",
+    "nav.forward": "ਅੱਗੇ",
+    "callout.note": "ਨੋਟ",
+    "callout.tip": "ਸੁਝਾਅ",
+    "callout.important": "ਮਹੱਤਵਪੂਰਨ",
+    "callout.warning": "ਚੇਤਾਵਨੀ",
+    "callout.caution": "ਸਾਵਧਾਨੀ",
+    "notify.saveBeforePicture": "ਤਸਵੀਰ ਜੋੜਨ ਤੋਂ ਪਹਿਲਾਂ ਦਸਤਾਵੇਜ਼ ਸੰਭਾਲੋ",
+    "error.addPicture.title": "ਤਸਵੀਰ ਜੋੜੀ ਨਹੀਂ ਜਾ ਸਕੀ।",
 };

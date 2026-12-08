@@ -48,6 +48,14 @@ pub fn is_markdown_name(path: &Path) -> bool {
         .is_some_and(|e| e.eq_ignore_ascii_case("md") || e.eq_ignore_ascii_case("markdown"))
 }
 
+pub fn is_image_name(path: &Path) -> bool {
+    path.extension().is_some_and(|e| {
+        ["png", "jpg", "jpeg", "gif", "webp", "bmp", "svg", "avif", "ico"]
+            .iter()
+            .any(|kind| e.eq_ignore_ascii_case(kind))
+    })
+}
+
 /// The full path of an existing Markdown file, or `None`.
 pub fn markdown_file(path: &Path) -> Option<String> {
     // The rules above refuse "..". Windows resolves it from the text, as it
@@ -91,6 +99,26 @@ impl Grants {
 
     pub fn allows_file(&self, path: &Path) -> bool {
         (is_markdown_name(path) && self.covers(path)) || self.chosen_file(path)
+    }
+
+    /// Pictures a document may show: any in a chosen folder, and for a file
+    /// chosen on its own, those in its folder or below.
+    pub fn allows_image(&self, path: &Path) -> bool {
+        is_image_name(path) && (self.covers(path) || self.beside_a_chosen_file(path))
+    }
+
+    fn beside_a_chosen_file(&self, path: &Path) -> bool {
+        let Some(target) = pieces(path) else {
+            return false;
+        };
+        self.files
+            .iter()
+            .map(Path::new)
+            .filter(|file| is_markdown_name(file))
+            // Not for a file at the top of a drive: that would be all of it.
+            .filter_map(|file| file.parent().filter(|folder| folder.parent().is_some()))
+            .filter_map(pieces)
+            .any(|folder| target.starts_with(&folder))
     }
 }
 
@@ -152,6 +180,28 @@ mod tests {
         assert!(g.allows_file(&abs("elsewhere/draft.txt")));
         assert!(!g.allows_file(&abs("elsewhere/other.md")));
         assert!(!g.covers(&abs("elsewhere")));
+    }
+
+    #[test]
+    fn pictures_in_a_chosen_folder_or_beside_a_chosen_document() {
+        let mut g = grants();
+        assert!(g.allows_image(&abs("work/notes/img/a.PNG")));
+        assert!(!g.allows_image(&abs("work/other/a.png")));
+        assert!(!g.allows_image(&abs("work/notes/a.txt")));
+        assert!(!g.allows_image(&abs("work/notes/../other/a.png")));
+        // The chosen file above is not Markdown, so nothing beside it.
+        assert!(!g.allows_image(&abs("elsewhere/a.png")));
+
+        g.files.push(abs("loose/doc.md").to_string_lossy().into_owned());
+        assert!(g.allows_image(&abs("loose/a.png")));
+        assert!(g.allows_image(&abs("loose/img/a.jpg")));
+        assert!(!g.allows_image(&abs("a.png")));
+        assert!(!g.allows_image(&abs("loose-other/a.png")));
+        // Beside a document, still only pictures.
+        assert!(!g.allows_file(&abs("loose/other.md")));
+
+        g.files = vec![abs("top.md").to_string_lossy().into_owned()];
+        assert!(!g.allows_image(&abs("anywhere/a.png")));
     }
 
     #[cfg(target_os = "windows")]

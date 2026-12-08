@@ -344,4 +344,13 @@ export const messages = {
     "command.edit.find": "Түзөтүү: Табуу",
     "command.edit.replace": "Түзөтүү: Алмаштыруу",
     "tabs.unsavedTitle": "{path} • Сакталбаган өзгөртүүлөр",
+    "nav.back": "Артка",
+    "nav.forward": "Алга",
+    "callout.note": "Эскертме",
+    "callout.tip": "Кеңеш",
+    "callout.important": "Маанилүү",
+    "callout.warning": "Эскертүү",
+    "callout.caution": "Этият болуңуз",
+    "notify.saveBeforePicture": "Сүрөт кошуудан мурун документти сактаңыз",
+    "error.addPicture.title": "Сүрөттү кошуу мүмкүн болгон жок.",
 };

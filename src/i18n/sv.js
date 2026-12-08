@@ -344,4 +344,13 @@ export const messages = {
     "command.edit.find": "Redigera: Sök",
     "command.edit.replace": "Redigera: Ersätt",
     "tabs.unsavedTitle": "{path} • Osparade ändringar",
+    "nav.back": "Bakåt",
+    "nav.forward": "Framåt",
+    "callout.note": "Obs",
+    "callout.tip": "Tips",
+    "callout.important": "Viktigt",
+    "callout.warning": "Varning",
+    "callout.caution": "Försiktighet",
+    "notify.saveBeforePicture": "Spara dokumentet innan du lägger till en bild",
+    "error.addPicture.title": "Det gick inte att lägga till bilden.",
 };

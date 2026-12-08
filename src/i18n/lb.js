@@ -326,4 +326,13 @@ export const messages = {
     "command.edit.find": "Edit: Sichen",
     "command.edit.replace": "Edit: Ersetzen",
     "tabs.unsavedTitle": "{path} • Net gespäichert Ännerungen",
+    "nav.back": "Zeréck",
+    "nav.forward": "Vir",
+    "callout.note": "Notiz",
+    "callout.tip": "Tipp",
+    "callout.important": "Wichteg",
+    "callout.warning": "Warnung",
+    "callout.caution": "Virsiicht",
+    "notify.saveBeforePicture": "Späichert d’Dokument ier Dir e Bild derbäisetzt",
+    "error.addPicture.title": "D’Bild konnt net derbäigesat ginn.",
 };

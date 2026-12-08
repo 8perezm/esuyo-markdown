@@ -326,4 +326,13 @@ export const messages = {
     "command.edit.find": "Edita: Cerca",
     "command.edit.replace": "Edita: Substitueix",
     "tabs.unsavedTitle": "{path} • Canvis no desats",
+    "nav.back": "Enrere",
+    "nav.forward": "Endavant",
+    "callout.note": "Nota",
+    "callout.tip": "Consell",
+    "callout.important": "Important",
+    "callout.warning": "Advertiment",
+    "callout.caution": "Precaució",
+    "notify.saveBeforePicture": "Deseu el document abans d’afegir una imatge",
+    "error.addPicture.title": "No s’ha pogut afegir la imatge.",
 };

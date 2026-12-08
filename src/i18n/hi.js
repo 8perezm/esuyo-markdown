@@ -335,4 +335,13 @@ export const messages = {
     "command.edit.find": "संपादित करें: खोजें",
     "command.edit.replace": "संपादित करें: बदलें",
     "tabs.unsavedTitle": "{path} • सहेजे न गए परिवर्तन",
+    "nav.back": "पीछे",
+    "nav.forward": "आगे",
+    "callout.note": "नोट",
+    "callout.tip": "सुझाव",
+    "callout.important": "महत्वपूर्ण",
+    "callout.warning": "चेतावनी",
+    "callout.caution": "सावधानी",
+    "notify.saveBeforePicture": "चित्र जोड़ने से पहले दस्तावेज़ सहेजें",
+    "error.addPicture.title": "चित्र नहीं जोड़ा जा सका।",
 };

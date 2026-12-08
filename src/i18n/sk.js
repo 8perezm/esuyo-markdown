@@ -344,4 +344,13 @@ export const messages = {
     "command.edit.find": "Upraviť: Hľadať",
     "command.edit.replace": "Upraviť: Nahradiť",
     "tabs.unsavedTitle": "{path} • Neuložené zmeny",
+    "nav.back": "Späť",
+    "nav.forward": "Dopredu",
+    "callout.note": "Poznámka",
+    "callout.tip": "Tip",
+    "callout.important": "Dôležité",
+    "callout.warning": "Upozornenie",
+    "callout.caution": "Pozor",
+    "notify.saveBeforePicture": "Pred pridaním obrázka dokument uložte",
+    "error.addPicture.title": "Obrázok sa nepodarilo pridať.",
 };

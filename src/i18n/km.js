@@ -335,4 +335,13 @@ export const messages = {
     "command.edit.find": "កែសម្រួល៖ ស្វែងរក",
     "command.edit.replace": "កែសម្រួល៖ ជំនួស",
     "tabs.unsavedTitle": "{path} • ការផ្លាស់ប្តូរដែលមិនបានរក្សាទុក",
+    "nav.back": "ថយក្រោយ",
+    "nav.forward": "ទៅមុខ",
+    "callout.note": "ចំណាំ",
+    "callout.tip": "គន្លឹះ",
+    "callout.important": "សំខាន់",
+    "callout.warning": "ការព្រមាន",
+    "callout.caution": "ប្រយ័ត្ន",
+    "notify.saveBeforePicture": "សូមរក្សាទុកឯកសារ មុនពេលបន្ថែមរូបភាព",
+    "error.addPicture.title": "មិនអាចបន្ថែមរូបភាពបានទេ។",
 };

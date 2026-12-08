@@ -344,4 +344,13 @@ export const messages = {
     "command.edit.find": "Editați: Găsire",
     "command.edit.replace": "Editați: Înlocuiește",
     "tabs.unsavedTitle": "{path} • Modificări nesalvate",
+    "nav.back": "Înapoi",
+    "nav.forward": "Înainte",
+    "callout.note": "Notă",
+    "callout.tip": "Sfat",
+    "callout.important": "Important",
+    "callout.warning": "Avertisment",
+    "callout.caution": "Atenție",
+    "notify.saveBeforePicture": "Salvați documentul înainte de a adăuga o imagine",
+    "error.addPicture.title": "Imaginea nu a putut fi adăugată.",
 };
