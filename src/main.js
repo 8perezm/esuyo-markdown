@@ -1596,7 +1596,8 @@ function applyFonts(key = null, value = null, size = null) {
     if (settings.header_font !== settings.default_font) loadGoogleFont(settings.header_font);
     if (settings.code_font !== settings.default_font && settings.code_font !== settings.header_font) loadGoogleFont(settings.code_font);
 
-    document.documentElement.style.setProperty("--font-sans", `'${settings.default_font}', ${LOCAL_FONT_FALLBACKS[settings.default_font] || "sans-serif"}`);
+    // The interface font. Segoe UI draws the scripts the chosen font lacks.
+    document.documentElement.style.setProperty("--font-sans", `'${settings.default_font}', 'Segoe UI', ${LOCAL_FONT_FALLBACKS[settings.default_font] || "sans-serif"}`);
     document.documentElement.style.setProperty("--user-font-sans", `'${settings.default_font}', ${LOCAL_FONT_FALLBACKS[settings.default_font] || "sans-serif"}`);
     document.documentElement.style.setProperty("--user-font-heading", `'${settings.header_font}', ${LOCAL_FONT_FALLBACKS[settings.header_font] || "sans-serif"}`);
     document.documentElement.style.setProperty("--font-mono", `'${settings.code_font}', 'Consolas', 'Courier New', monospace`);

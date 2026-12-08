@@ -3177,3 +3177,6 @@ body.window-inactive .window-captions { opacity: .6; }
   #print-root pre, #print-root pre code { white-space: pre-wrap; background: #f4f4f4 !important; }
   #print-root pre, #print-root table, #print-root img { break-inside: avoid; max-width: 100%; }
 }
+
+/* Buttons do not inherit the font, and their own draws Arabic very small. */
+:where(:root[dir="rtl"]) :is(button, input, select) { font-family: var(--font-sans); }
