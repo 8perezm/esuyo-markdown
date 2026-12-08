@@ -353,4 +353,6 @@ export const messages = {
     "callout.caution": "ಜಾಗರೂಕತೆ",
     "notify.saveBeforePicture": "ಚಿತ್ರವನ್ನು ಸೇರಿಸುವ ಮೊದಲು ದಾಖಲೆಯನ್ನು ಉಳಿಸಿ",
     "error.addPicture.title": "ಚಿತ್ರವನ್ನು ಸೇರಿಸಲಾಗಲಿಲ್ಲ.",
+    "error.openFile.title": "{file} ತೆರೆಯಲಾಗಲಿಲ್ಲ.",
+    "notify.picturesNotCopied": "ಕೆಲವು ಚಿತ್ರಗಳನ್ನು ನಕಲಿಸಲಾಗಿಲ್ಲ, ಆದ್ದರಿಂದ ಅವುಗಳ ಲಿಂಕ್‌ಗಳು ಕೆಲಸ ಮಾಡದಿರಬಹುದು",
 };

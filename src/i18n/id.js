@@ -344,4 +344,6 @@ export const messages = {
     "callout.caution": "Perhatian",
     "notify.saveBeforePicture": "Simpan dokumen sebelum menambahkan gambar",
     "error.addPicture.title": "Tidak dapat menambahkan gambar.",
+    "error.openFile.title": "Tidak dapat membuka {file}.",
+    "notify.picturesNotCopied": "Beberapa gambar tidak disalin, jadi tautannya mungkin tidak berfungsi",
 };

@@ -353,4 +353,6 @@ export const messages = {
     "callout.caution": "Varúð",
     "notify.saveBeforePicture": "Vistaðu skjalið áður en þú bætir við mynd",
     "error.addPicture.title": "Ekki tókst að bæta myndinni við.",
+    "error.openFile.title": "Ekki tókst að opna {file}.",
+    "notify.picturesNotCopied": "Sumar myndir voru ekki afritaðar og því virka tenglar þeirra hugsanlega ekki",
 };

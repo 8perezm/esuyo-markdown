@@ -353,4 +353,6 @@ export const messages = {
     "callout.caution": "सावधगिरी",
     "notify.saveBeforePicture": "चित्र जोडण्यापूर्वी दस्तऐवज जतन करा",
     "error.addPicture.title": "चित्र जोडता आले नाही.",
+    "error.openFile.title": "{file} उघडता आले नाही.",
+    "notify.picturesNotCopied": "काही चित्रे कॉपी झाली नाहीत, त्यामुळे त्यांचे दुवे कदाचित चालणार नाहीत",
 };

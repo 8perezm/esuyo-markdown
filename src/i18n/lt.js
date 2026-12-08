@@ -344,4 +344,6 @@ export const messages = {
     "callout.caution": "Atsargiai",
     "notify.saveBeforePicture": "Prieš pridėdami paveikslėlį išsaugokite dokumentą",
     "error.addPicture.title": "Nepavyko pridėti paveikslėlio.",
+    "error.openFile.title": "Nepavyko atverti {file}.",
+    "notify.picturesNotCopied": "Kai kurie paveikslėliai nenukopijuoti, todėl jų nuorodos gali neveikti",
 };

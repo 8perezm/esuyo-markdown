@@ -353,4 +353,6 @@ export const messages = {
     "callout.caution": "జాగ్రత్త",
     "notify.saveBeforePicture": "చిత్రాన్ని జోడించే ముందు పత్రాన్ని సేవ్ చేయండి",
     "error.addPicture.title": "చిత్రాన్ని జోడించలేకపోయాం.",
+    "error.openFile.title": "{file} తెరవలేకపోయాం.",
+    "notify.picturesNotCopied": "కొన్ని చిత్రాలు కాపీ కాలేదు, కాబట్టి వాటి లింక్‌లు పని చేయకపోవచ్చు",
 };

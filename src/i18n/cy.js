@@ -335,4 +335,6 @@ export const messages = {
     "callout.caution": "Gofal",
     "notify.saveBeforePicture": "Cadwch y ddogfen cyn ychwanegu llun",
     "error.addPicture.title": "Methwyd ag ychwanegu’r llun.",
+    "error.openFile.title": "Methwyd ag agor {file}.",
+    "notify.picturesNotCopied": "Ni chopïwyd rhai lluniau, felly efallai na fydd eu dolenni’n gweithio",
 };

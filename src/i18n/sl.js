@@ -344,4 +344,6 @@ export const messages = {
     "callout.caution": "Previdno",
     "notify.saveBeforePicture": "Pred dodajanjem slike shranite dokument",
     "error.addPicture.title": "Slike ni bilo mogoče dodati.",
+    "error.openFile.title": "Datoteke {file} ni bilo mogoče odpreti.",
+    "notify.picturesNotCopied": "Nekatere slike niso bile kopirane, zato njihove povezave morda ne bodo delovale",
 };

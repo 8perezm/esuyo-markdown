@@ -335,4 +335,6 @@ export const messages = {
     "callout.caution": "Асцярожна",
     "notify.saveBeforePicture": "Захавайце дакумент, перш чым дадаваць відарыс",
     "error.addPicture.title": "Не ўдалося дадаць відарыс.",
+    "error.openFile.title": "Не ўдалося адкрыць {file}.",
+    "notify.picturesNotCopied": "Некаторыя відарысы не скапіяваны, таму спасылкі на іх могуць не працаваць",
 };

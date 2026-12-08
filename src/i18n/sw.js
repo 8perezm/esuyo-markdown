@@ -344,4 +344,6 @@ export const messages = {
     "callout.caution": "Tahadhari",
     "notify.saveBeforePicture": "Hifadhi hati kabla ya kuongeza picha",
     "error.addPicture.title": "Haikuwezekana kuongeza picha.",
+    "error.openFile.title": "Haikuwezekana kufungua {file}.",
+    "notify.picturesNotCopied": "Baadhi ya picha hazikunakiliwa, kwa hivyo viungo vyake huenda visifanye kazi",
 };

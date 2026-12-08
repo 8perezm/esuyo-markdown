@@ -353,4 +353,6 @@ export const messages = {
     "callout.caution": "Этият болуңуз",
     "notify.saveBeforePicture": "Сүрөт кошуудан мурун документти сактаңыз",
     "error.addPicture.title": "Сүрөттү кошуу мүмкүн болгон жок.",
+    "error.openFile.title": "{file} ачылган жок.",
+    "notify.picturesNotCopied": "Айрым сүрөттөр көчүрүлгөн жок, ошондуктан алардын шилтемелери иштебей калышы мүмкүн",
 };

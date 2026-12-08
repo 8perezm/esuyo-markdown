@@ -4,7 +4,8 @@
 //! the user chose outside the page:
 //!   * inside a folder chosen in a native dialog, Markdown files only
 //!   * a file chosen in the save dialog, whatever its name
-//!   * a Markdown file the operating system asked the app to open
+//!   * a Markdown file the operating system asked the app to open, and the
+//!     Markdown files in its folder or below, to read and write
 //!
 //! Pictures can also be read from beside a Markdown file chosen on its own.
 //!
@@ -19,6 +20,8 @@ use tauri::{AppHandle, Manager};
 const FILE_NAME: &str = "access.json";
 const MAX_FOLDERS: usize = 50;
 const MAX_FILES: usize = 200;
+/// Each of these brings its folder's Markdown files, so keep fewer.
+const MAX_OPENED: usize = 50;
 
 fn grants_path(app: &AppHandle) -> Result<PathBuf, String> {
     let dir = app
@@ -76,6 +79,14 @@ pub(crate) fn grant_file(app: &AppHandle, file: &str) -> Result<(), String> {
     store(app, &grants)
 }
 
+/// For a file the operating system asked to open, and only that.
+pub(crate) fn grant_opened(app: &AppHandle, file: &str) -> Result<(), String> {
+    let mut grants = load(app);
+    remember(&mut grants.files, file, MAX_FILES);
+    remember(&mut grants.opened, file, MAX_OPENED);
+    store(app, &grants)
+}
+
 fn refuse(path: &str) -> String {
     format!("Not in a folder you have opened: {}", path)
 }
@@ -89,9 +100,18 @@ pub(crate) fn check_folder(app: &AppHandle, folder: &str) -> Result<(), String> 
     }
 }
 
-/// For reading, writing, renaming and deleting.
+/// For reading and writing.
 pub(crate) fn check_file(app: &AppHandle, file: &str) -> Result<(), String> {
     if load(app).allows_file(Path::new(file)) {
+        Ok(())
+    } else {
+        Err(refuse(file))
+    }
+}
+
+/// For renaming, duplicating, deleting and restoring.
+pub(crate) fn check_change(app: &AppHandle, file: &str) -> Result<(), String> {
+    if load(app).allows_changing(Path::new(file)) {
         Ok(())
     } else {
         Err(refuse(file))
@@ -110,7 +130,7 @@ pub(crate) fn check_image(app: &AppHandle, path: &str) -> Result<(), String> {
 /// For showing something in the file manager: a folder or a file.
 pub(crate) fn check_visible(app: &AppHandle, path: &str) -> Result<(), String> {
     let grants = load(app);
-    if grants.covers(Path::new(path)) || grants.chosen_file(Path::new(path)) {
+    if grants.covers(Path::new(path)) || grants.allows_file(Path::new(path)) {
         Ok(())
     } else {
         Err(refuse(path))

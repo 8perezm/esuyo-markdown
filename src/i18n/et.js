@@ -344,4 +344,6 @@ export const messages = {
     "callout.caution": "Ettevaatust",
     "notify.saveBeforePicture": "Salvestage dokument enne pildi lisamist",
     "error.addPicture.title": "Pilti ei saanud lisada.",
+    "error.openFile.title": "Faili {file} ei saanud avada.",
+    "notify.picturesNotCopied": "Mõnda pilti ei kopeeritud, seega nende lingid ei pruugi töötada",
 };

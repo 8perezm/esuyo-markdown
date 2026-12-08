@@ -12,6 +12,7 @@ Esuyo Markdown — a local-only desktop Markdown reader/editor. Tauri v2 app: Ru
   - `commands.js` (command registry), `keyboard.js` (shortcut dispatcher), `menus.js` (menu bar, context menus), `palette.js` (quick open, command palette)
   - `markdown-roundtrip.js` (keeps Markdown intact through the editor), `disk-guard.js` (stops saves overwriting outside changes), `find.js` (find and replace), `search-pane.js` (search in all files)
   - `images.js` (pictures stored with a document), `callouts.js`, `nav-history.js` (Back and Forward)
+  - `settings-merge.js` (settings shared between windows)
   - `settings-page.js`, `notify.js` (info bar and toast), `titlebar.js` (Windows caption buttons), `icons.js`, `sanitize.js` (cleans HTML from documents)
 - `src/style.css` — app chrome; `src/markdown-theme.css` — rendered Markdown typography; `src/fonts/` — bundled fonts and licences
 - `src/i18n/` — one flat key→string dictionary per supported LTR locale (`*.js`), plus locale resolution / `t()` / `tp()` (`index.js`); adding a locale means adding a dictionary and registering it in `index.js`
@@ -49,8 +50,8 @@ Full docs: `docs/development.md`, `docs/build-and-deployment.md`.
 ## Conventions & gotchas
 
 - Frontend↔backend boundary is `invoke()` ↔ `#[tauri::command]` fns. Register new commands in `generate_handler!`. Rust errors surface as rejected promises in DevTools. New window, dialog or plugin APIs need a permission in `src-tauri/capabilities/default.json`.
-- A command that takes a path must check it first with `access::check_file`, `check_folder`, `check_image` or `check_visible`. Only the Rust dialog commands and `take_launch_files` (files the operating system passed in) grant access; don't add another way, and don't open dialogs from the page.
-- Several windows can run at once and share `settings.json`. A window started from a double-clicked file must not overwrite the folder history (`keepFolderHistory` in `main.js`).
+- A command that takes a path must check it first with `access::check_file` (read and write), `check_change` (rename and delete), `check_folder`, `check_image` or `check_visible`. Only the Rust dialog commands and `take_launch_files` (files the operating system passed in) grant access; don't add another way, and don't open dialogs from the page.
+- Several windows can run at once and share `settings.json`. Save through `persistSettings`, which writes only what this window changed (`settings-merge.js`), and call `adoptFolderHistory` before adding to or clearing the folder history.
 - The file types are listed twice: `bundle.fileAssociations` in `tauri.conf.json` and the MSIX manifest template.
 - App actions go in the registry in `commands.js`; menus, palette, shortcuts and the shortcuts dialog all read it. Don't add separate global `keydown` handlers.
 - Report problems with `notify()`, not `alert()`.

@@ -43,12 +43,68 @@ export function registerEditorFormats(Quill) {
 
     Quill.register(Divider, true);
     Quill.register(HardBreak, true);
+    // Where a numbered list starts, kept on its items as "depth-number".
+    const { Attributor, Scope } = Quill.import("parchment");
+    Quill.register(new Attributor("list-start", "data-start", { scope: Scope.BLOCK }), true);
+}
+
+// ── Numbered lists that do not start at 1 ───────────────────────────────────
+
+/** The number a list starts at, if `mark` was made for this depth. */
+function startAt(mark, depth) {
+    const [level, number] = String(mark ?? "").split("-");
+    return number !== undefined && Number(level) === depth ? Number(number) : null;
+}
+
+const depthOf = (item) => Number(item.className.match(/ql-indent-(\d)/)?.[1] ?? 0);
+
+/** Quill's HTML drops what is on the list items, so take it from the editor. */
+export function restoreListStarts(doc, editor) {
+    const lines = editor.getLines().filter((line) => line.statics.blotName === "list");
+    let items = [...doc.querySelectorAll("li")];
+    // Quill adds an empty item to hold a list indented two levels at once.
+    if (items.length !== lines.length) items = items.filter((item) => !/^(OL|UL)$/.test(item.firstChild?.nodeName));
+    // If they cannot be matched, the save warns that numbering would change.
+    if (items.length !== lines.length) return;
+    for (const list of doc.querySelectorAll("ol")) {
+        const line = lines[items.indexOf(list.firstElementChild)];
+        if (!line) continue;
+        const formats = line.formats();
+        const start = startAt(formats["list-start"], formats.indent || 0);
+        if (start !== null) list.setAttribute("start", String(start));
+    }
+}
+
+/** Makes the editor's numbering begin where the list does. */
+export function showListStarts(root) {
+    // A line that has stopped being a list item must not start the next list.
+    root.querySelectorAll("[data-start]:not(li)").forEach((line) => line.removeAttribute("data-start"));
+    for (const item of root.querySelectorAll("li[data-start], li[style*='counter-set']")) {
+        const depth = depthOf(item);
+        const start = item.dataset.list === "ordered" ? startAt(item.dataset.start, depth) : null;
+        let first = start !== null;
+        for (let above = item.previousElementSibling; first && above; above = above.previousElementSibling) {
+            if (depthOf(above) > depth) continue;
+            first = depthOf(above) < depth || above.dataset.list !== "ordered";
+            break;
+        }
+        // Deeper levels begin again, as the editor's own style has it.
+        const value = first
+            ? [`list-${depth} ${start}`, ...Array.from({ length: 9 - depth }, (_, i) => `list-${depth + i + 1} 0`)].join(" ")
+            : "";
+        if (item.style.counterSet !== value) item.style.counterSet = value;
+    }
 }
 
 // ── Markdown → editor ───────────────────────────────────────────────────────
 
 /** Rewrites marked's HTML into shapes the editor can load without loss. */
 export function prepareEditorHtml(doc) {
+    doc.querySelectorAll("ol[start]").forEach((list) => {
+        let depth = 0;
+        for (let el = list.parentElement; el; el = el.parentElement) if (/^(OL|UL)$/.test(el.tagName)) depth += 1;
+        for (const item of list.children) item.setAttribute("data-start", `${depth}-${list.getAttribute("start")}`);
+    });
     // Task lists: Quill has checklist lines, but ignores checkbox inputs.
     doc.querySelectorAll('li input[type="checkbox"]').forEach((box) => {
         const item = box.closest("li");

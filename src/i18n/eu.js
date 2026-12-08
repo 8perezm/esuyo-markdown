@@ -335,4 +335,6 @@ export const messages = {
     "callout.caution": "Kontuz",
     "notify.saveBeforePicture": "Gorde dokumentua irudi bat gehitu aurretik",
     "error.addPicture.title": "Ezin izan da irudia gehitu.",
+    "error.openFile.title": "Ezin izan da {file} ireki.",
+    "notify.picturesNotCopied": "Irudi batzuk ez dira kopiatu; baliteke haien estekak ez ibiltzea",
 };

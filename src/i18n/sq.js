@@ -344,4 +344,6 @@ export const messages = {
     "callout.caution": "Kujdes",
     "notify.saveBeforePicture": "Ruajeni dokumentin para se të shtoni një figurë",
     "error.addPicture.title": "Figura nuk mund të shtohej.",
+    "error.openFile.title": "{file} nuk mund të hapej.",
+    "notify.picturesNotCopied": "Disa figura nuk u kopjuan, ndaj lidhjet e tyre mund të mos funksionojnë",
 };

@@ -344,4 +344,6 @@ export const messages = {
     "callout.caution": "သတိထားရန်",
     "notify.saveBeforePicture": "ပုံမထည့်မီ စာရွက်စာတမ်းကို သိမ်းပါ",
     "error.addPicture.title": "ပုံကို ထည့်၍မရပါ။",
+    "error.openFile.title": "{file} ကို ဖွင့်၍မရပါ။",
+    "notify.picturesNotCopied": "ပုံအချို့ကို ကူးယူမထားသဖြင့် ၎င်းတို့၏ လင့်ခ်များ အလုပ်မလုပ်နိုင်ပါ",
 };

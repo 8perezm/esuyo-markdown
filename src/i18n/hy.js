@@ -344,4 +344,6 @@ export const messages = {
     "callout.caution": "Զգուշություն",
     "notify.saveBeforePicture": "Նախքան նկար ավելացնելը պահեք փաստաթուղթը",
     "error.addPicture.title": "Չհաջողվեց ավելացնել նկարը։",
+    "error.openFile.title": "Չհաջողվեց բացել {file}-ը։",
+    "notify.picturesNotCopied": "Որոշ նկարներ չեն պատճենվել, ուստի դրանց հղումները կարող են չաշխատել",
 };

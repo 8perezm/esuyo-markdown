@@ -34,7 +34,7 @@ function findBrowser() {
 }
 
 /** Stands in for Tauri. Runs inside the page, before the app's own scripts. */
-function fakeBackend(folder, files, extraSettings, { outside = {}, launch = [], pictures = [] }) {
+function fakeBackend(folder, files, extraSettings, { outside = {}, launch = [], pictures = [], saveAs = null }) {
     const disk = new Map(Object.entries(files).map(([name, text]) => [`${folder}/${name}`, text]));
     for (const [file, text] of Object.entries(outside)) disk.set(file, text);
     let waiting = [...launch];
@@ -45,6 +45,7 @@ function fakeBackend(folder, files, extraSettings, { outside = {}, launch = [], 
     const images = new Set(pictures.map((name) => `${folder}/${name}`));
     const saved = [];
     const asked = [];
+    const copied = [];
     let settings = {
         recent_folders: [folder],
         folder_tabs: {},
@@ -119,6 +120,10 @@ function fakeBackend(folder, files, extraSettings, { outside = {}, launch = [], 
             saved.push({ file: `${parent}/${name}`, bytes: bytes.length });
             return name;
         },
+        // What the user picks in the save dialog.
+        pick_save_file: () => saveAs,
+        // The real copying is tested in Rust; this only records what was asked.
+        copy_images: (args) => { copied.push(args); return []; },
         get_app_version: () => "0.0.0",
         trash_restore_supported: () => false,
     };
@@ -128,6 +133,7 @@ function fakeBackend(folder, files, extraSettings, { outside = {}, launch = [], 
         transformCallback: () => ++callbacks,
         unregisterCallback: () => {},
         invoke: async (command, args, options) => {
+            window.__started = true;
             if (commands[command]) return commands[command](args, options);
             if (command === "plugin:window|is_decorated") return true;
             if (command === "plugin:event|listen") return ++callbacks;
@@ -139,6 +145,7 @@ function fakeBackend(folder, files, extraSettings, { outside = {}, launch = [], 
         writes,
         saved,
         asked,
+        copied,
         read: (name) => disk.get(`${folder}/${name}`),
         settings: () => structuredClone(settings),
         /** As if another window of the app had saved them. */
@@ -225,6 +232,19 @@ export async function startApp() {
 
     let injected = null;
 
+    /** Loads the page. False when it finished loading but the app never ran. */
+    async function load() {
+        errors.length = 0;
+        await send("Page.navigate", { url: "about:blank" });
+        await send("Page.navigate", { url });
+        await until(() => location.protocol === "http:" && document.readyState === "complete", "the page to load");
+        for (let i = 0; i < 100; i++) {
+            if (await run(() => !!window.__started)) return true;
+            await sleep(100);
+        }
+        return false;
+    }
+
     /**
      * Loads the app afresh with these files on its disk, and opens one.
      * `outside` adds files elsewhere, by full path; `launch` names files the
@@ -235,9 +255,12 @@ export async function startApp() {
         const tabs = { [FOLDER]: { tabs: [`${FOLDER}/${file}`], active: `${FOLDER}/${file}` } };
         const source = `if (location.protocol === "http:") (${fakeBackend})(${JSON.stringify(FOLDER)}, ${JSON.stringify(files)}, ${JSON.stringify({ folder_tabs: tabs, ...settings })}, ${JSON.stringify(system)});`;
         injected = (await send("Page.addScriptToEvaluateOnNewDocument", { source })).identifier;
-        errors.length = 0;
-        await send("Page.navigate", { url: "about:blank" });
-        await send("Page.navigate", { url });
+        // Now and then the browser fails to fetch some scripts from the test
+        // server and the app never runs. The cause is not known.
+        for (let attempt = 1; !(await load()); attempt++) {
+            if (attempt === 3) throw new Error(`The app did not start. Page errors: ${errors.join("; ") || "none"}`);
+            console.warn("The app did not start; loading it again");
+        }
         await until(
             (name) => document.querySelector(".tab-item.active .tab-name")?.textContent === name,
             `${file} to open`, file.split("/").pop(),

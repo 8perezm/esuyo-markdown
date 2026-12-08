@@ -30,22 +30,14 @@
 
 ## App
 
-- [ ] **Edit mode cannot keep a numbered list that starts above 1.** Saving is held with a warning,
-  and **Save anyway** renumbers it from 1.
 - [ ] **The "Source" label may still read as "origin" in other languages.** Fixed for the Store
   listing languages and Traditional Chinese; the rest have not been checked.
 - [ ] **The sample documents use bold labels, not callouts.** Changing them (in every language)
   would show callouts in the screenshots.
 - [ ] **Pasted pictures stay on disk.** Undoing a paste or removing the link leaves the file beside
   the document.
-- [ ] **Save As to another folder breaks picture links.** The pictures are not copied.
 - [ ] **Right-to-left languages.** Support Arabic, Hebrew, Persian and Urdu documents, then a
   mirrored interface and translations. See the [RTL plan](rtl-plan.md).
-
-- [ ] **A double-clicked file stands alone.** Its links to neighbouring files do nothing, because the
-  app has no access to its folder.
-- [ ] **Two windows can undo each other's settings.** Preferences are written whole, so a window
-  that was already open can put an old one back.
 
 ## Testing
 

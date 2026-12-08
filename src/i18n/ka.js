@@ -344,4 +344,6 @@ export const messages = {
     "callout.caution": "სიფრთხილე",
     "notify.saveBeforePicture": "სურათის დამატებამდე შეინახეთ დოკუმენტი",
     "error.addPicture.title": "სურათის დამატება ვერ მოხერხდა.",
+    "error.openFile.title": "{file} ვერ გაიხსნა.",
+    "notify.picturesNotCopied": "ზოგიერთი სურათი არ დაკოპირდა, ამიტომ მათი ბმულები შესაძლოა არ მუშაობდეს",
 };

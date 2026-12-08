@@ -353,4 +353,6 @@ export const messages = {
     "callout.caution": "Atentu",
     "notify.saveBeforePicture": "Konservu la dokumenton antaŭ ol aldoni bildon",
     "error.addPicture.title": "Ne eblis aldoni la bildon.",
+    "error.openFile.title": "Ne eblis malfermi {file}.",
+    "notify.picturesNotCopied": "Kelkaj bildoj ne estis kopiitaj, do iliaj ligiloj eble ne funkcios",
 };

@@ -1,9 +1,9 @@
-//! Saving a picture beside a document. Nothing here depends on Tauri, so
-//! `tests/images.rs` can run it on its own.
+//! Saving and copying pictures beside a document. Nothing here depends on
+//! Tauri, so `tests/images.rs` can run it on its own.
 
 use std::fs::{self, OpenOptions};
 use std::io::{ErrorKind, Write};
-use std::path::Path;
+use std::path::{Component, Path};
 
 /// Kinds that can be added to a document. SVG is left out: it can carry code.
 const SAVABLE: &[&str] = &["png", "jpg", "jpeg", "gif", "webp", "bmp"];
@@ -58,6 +58,42 @@ pub fn write_new(folder: &Path, name: &str, bytes: &[u8]) -> Result<String, Stri
     Err(format!("Too many files named like {name}"))
 }
 
+/// True for a path that stays inside the folder it is added to.
+pub fn is_inner_path(path: &str) -> bool {
+    !path.is_empty()
+        && !path.contains([':', '\\'])
+        && Path::new(path)
+            .components()
+            .all(|part| matches!(part, Component::Normal(_)))
+}
+
+/// Copies one file, never over another. True when `to` now holds the same
+/// bytes as `from`.
+pub fn copy_new(from: &Path, to: &Path) -> bool {
+    let Ok(bytes) = fs::read(from) else {
+        return false;
+    };
+    if let Some(folder) = to.parent() {
+        if fs::create_dir_all(folder).is_err() {
+            return false;
+        }
+    }
+    match OpenOptions::new().write(true).create_new(true).open(to) {
+        Ok(mut file) => {
+            let written = file.write_all(&bytes).is_ok();
+            if !written {
+                drop(file);
+                let _ = fs::remove_file(to);
+            }
+            written
+        }
+        Err(error) if error.kind() == ErrorKind::AlreadyExists => {
+            fs::read(to).is_ok_and(|there| there == bytes)
+        }
+        Err(_) => false,
+    }
+}
+
 /// Undoes `encodeURIComponent`, which carries text in a request header.
 pub fn percent_decode(text: &str) -> Option<String> {
     let mut out = Vec::with_capacity(text.len());
@@ -103,6 +139,32 @@ mod tests {
         assert_eq!(fs::read(dir.join("shot.png")).unwrap(), b"original");
         assert_eq!(fs::read(dir.join("shot-3.png")).unwrap(), b"three");
         assert!(write_new(&dir, "../shot.png", b"x").is_err());
+        fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn only_paths_that_stay_inside() {
+        for good in ["a.png", "img/a b.png", "a/b/c.png"] {
+            assert!(is_inner_path(good), "{good}");
+        }
+        for bad in ["", "..", "../a.png", "img/../../a.png", "/a.png", "C:/a.png", "a.png:x", "a\\b.png"] {
+            assert!(!is_inner_path(bad), "{bad:?}");
+        }
+    }
+
+    #[test]
+    fn copying_never_replaces() {
+        let dir = std::env::temp_dir().join(format!("esuyo-copy-{}", std::process::id()));
+        fs::create_dir_all(&dir).unwrap();
+        fs::write(dir.join("a.png"), "one").unwrap();
+        assert!(copy_new(&dir.join("a.png"), &dir.join("new/img/a.png")));
+        assert_eq!(fs::read(dir.join("new/img/a.png")).unwrap(), b"one");
+        // The same picture already there is fine; a different one is left alone.
+        assert!(copy_new(&dir.join("a.png"), &dir.join("new/img/a.png")));
+        fs::write(dir.join("b.png"), "two").unwrap();
+        assert!(!copy_new(&dir.join("b.png"), &dir.join("new/img/a.png")));
+        assert_eq!(fs::read(dir.join("new/img/a.png")).unwrap(), b"one");
+        assert!(!copy_new(&dir.join("missing.png"), &dir.join("new/c.png")));
         fs::remove_dir_all(&dir).unwrap();
     }
 

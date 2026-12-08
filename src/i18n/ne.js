@@ -353,4 +353,6 @@ export const messages = {
     "callout.caution": "सावधानी",
     "notify.saveBeforePicture": "तस्बिर थप्नुअघि कागजात बचत गर्नुहोस्",
     "error.addPicture.title": "तस्बिर थप्न सकिएन।",
+    "error.openFile.title": "{file} खोल्न सकिएन।",
+    "notify.picturesNotCopied": "केही तस्बिर प्रतिलिपि भएनन्, त्यसैले तिनका लिङ्क काम नगर्न सक्छन्",
 };

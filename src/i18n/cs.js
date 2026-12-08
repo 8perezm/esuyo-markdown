@@ -335,4 +335,6 @@ export const messages = {
     "callout.caution": "Pozor",
     "notify.saveBeforePicture": "Před přidáním obrázku dokument uložte",
     "error.addPicture.title": "Obrázek se nepodařilo přidat.",
+    "error.openFile.title": "Soubor {file} se nepodařilo otevřít.",
+    "notify.picturesNotCopied": "Některé obrázky se nezkopírovaly, takže odkazy na ně nemusí fungovat",
 };

@@ -335,4 +335,6 @@ export const messages = {
     "callout.caution": "Versigtig",
     "notify.saveBeforePicture": "Stoor die dokument voordat jy ’n prent byvoeg",
     "error.addPicture.title": "Kon nie die prent byvoeg nie.",
+    "error.openFile.title": "Kon nie {file} oopmaak nie.",
+    "notify.picturesNotCopied": "Sommige prente is nie gekopieer nie, dus werk hul skakels dalk nie",
 };

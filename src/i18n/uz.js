@@ -353,4 +353,6 @@ export const messages = {
     "callout.caution": "Ehtiyot boʻling",
     "notify.saveBeforePicture": "Rasm qoʻshishdan oldin hujjatni saqlang",
     "error.addPicture.title": "Rasm qoʻshilmadi.",
+    "error.openFile.title": "{file} ochilmadi.",
+    "notify.picturesNotCopied": "Baʼzi rasmlar nusxalanmadi, shuning uchun ularning havolalari ishlamasligi mumkin",
 };

@@ -353,4 +353,6 @@ export const messages = {
     "callout.caution": "Προσοχή",
     "notify.saveBeforePicture": "Αποθηκεύστε το έγγραφο πριν προσθέσετε εικόνα",
     "error.addPicture.title": "Δεν ήταν δυνατή η προσθήκη της εικόνας.",
+    "error.openFile.title": "Δεν ήταν δυνατό το άνοιγμα του {file}.",
+    "notify.picturesNotCopied": "Ορισμένες εικόνες δεν αντιγράφηκαν, οπότε οι σύνδεσμοί τους ίσως δεν λειτουργούν",
 };

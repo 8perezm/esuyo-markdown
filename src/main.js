@@ -32,12 +32,13 @@ import { createFind } from "./find.js";
 import { createSearchPane } from "./search-pane.js";
 import { createTitleBar } from "./titlebar.js";
 import { sanitizeHtml } from "./sanitize.js";
-import { ADDABLE, createImages, registerEditorImage } from "./images.js";
+import { ADDABLE, createImages, picturesToCopy, registerEditorImage, resolveRelativePath } from "./images.js";
+import { mergeSettings } from "./settings-merge.js";
 import { decorateCallouts } from "./callouts.js";
 import { createNavHistory } from "./nav-history.js";
 import {
     configureTurndown, createSourcePreserver, finishMarkdown, joinSplitBlocks,
-    prepareEditorHtml, registerEditorFormats, restoreSpaces,
+    prepareEditorHtml, registerEditorFormats, restoreListStarts, restoreSpaces, showListStarts,
 } from "./markdown-roundtrip.js";
 
 // Translate the static shell right away using the OS locale, so the first
@@ -70,7 +71,7 @@ const marked = new Marked(
 
 function parseMarkdownForEditor(md) {
     const html = marked.parse(md);
-    if (!/<th|<pre>|<br|type="checkbox"|\[!/.test(html)) return html;
+    if (!/<th|<pre>|<br|type="checkbox"|<ol start|\[!/.test(html)) return html;
     const doc = new DOMParser().parseFromString(html, "text/html");
     doc.querySelectorAll("thead").forEach((thead) => {
         thead.querySelectorAll("th").forEach((th) => {
@@ -1205,9 +1206,11 @@ function initQuillForTab(tab, markdown) {
     editor.on("text-change", () => markTabDirty(tab));
     editor.on("editor-change", () => {
         images.hydrate(editor.root, documentContext(tab));
+        showListStarts(editor.root);
         updateBlockLabel(tab);
     });
     images.hydrate(editor.root, documentContext(tab));
+    showListStarts(editor.root);
     applySpellcheck();
     applyFormattingBar();
     showTabPane(tab);
@@ -1350,7 +1353,7 @@ async function setTabMode(tab, mode) {
 
 /** The whole of a Quill editor, converted to Markdown. */
 function convertEditor(editor) {
-    const cleanedHtml = stripTableTemporaryArtifacts(restoreSpaces(editor.getSemanticHTML()));
+    const cleanedHtml = stripTableTemporaryArtifacts(restoreSpaces(editor.getSemanticHTML()), editor);
     return finishMarkdown(turndown.turndown(cleanedHtml));
 }
 
@@ -1383,9 +1386,10 @@ function hoistCodeFormatting(doc) {
     });
 }
 
-function stripTableTemporaryArtifacts(html) {
+function stripTableTemporaryArtifacts(html, editor) {
     if (!html) return html;
     const doc = new DOMParser().parseFromString(html, "text/html");
+    restoreListStarts(doc, editor);
     doc.querySelectorAll("temporary.ql-table-temporary").forEach((el) => el.remove());
     doc.querySelectorAll("td > p, th > p").forEach((p) => {
         if (p.previousSibling) p.before(" ");
@@ -1458,6 +1462,7 @@ async function loadSettings() {
     settings.file_sort = settings.file_sort === "modified" ? "modified" : "name";
     settings.tree_show_all_dirs = settings.tree_show_all_dirs === true;
     if (!settings.folder_tabs || typeof settings.folder_tabs !== "object") settings.folder_tabs = {};
+    savedSettings = structuredClone(settings);
     applyLocale(settings.locale ?? SYSTEM_LOCALE);
     hydrateIcons();
     applyCommandTitles();
@@ -1472,38 +1477,41 @@ async function loadSettings() {
     updateStatusBar();
 }
 
-// A window started by double-clicking a file may not be the only one running,
-// so until it opens a folder it leaves the folder history to the others.
-let keepFolderHistory = false;
+// What this window last read or wrote: see settings-merge.js.
+let savedSettings = {};
+// One write at a time, each starting from what the last one left.
+let settingsWrite = Promise.resolve();
 
-async function readFolderHistory() {
-    const { recent_folders, folder_tabs, folder_closed } = await invoke("get_settings");
-    Object.assign(settings, { recent_folders, folder_tabs, folder_closed });
-}
-
-/** Called before this window changes the folder history itself. */
+/** Called before this window adds to or clears the folder history. */
 async function adoptFolderHistory() {
-    if (!keepFolderHistory) return;
-    try { await readFolderHistory(); } catch (err) { console.warn("Failed to read settings:", err); }
-    keepFolderHistory = false;
+    await flushSettings();
+    try {
+        const { recent_folders, folder_tabs, folder_closed } = await invoke("get_settings");
+        const history = { recent_folders, folder_tabs: folder_tabs || {}, folder_closed };
+        Object.assign(settings, history);
+        Object.assign(savedSettings, structuredClone(history));
+    } catch (err) { console.warn("Failed to read settings:", err); }
 }
 
-async function persistSettings() {
-    try {
-        if (keepFolderHistory) await readFolderHistory();
-        await invoke("save_settings", { settings });
-    } catch (err) { console.warn("Failed to save settings:", err); }
+function persistSettings() {
+    settingsWrite = settingsWrite.then(async () => {
+        const mine = structuredClone(settings);
+        const onDisk = await invoke("get_settings").catch(() => mine);
+        await invoke("save_settings", { settings: mergeSettings(onDisk, savedSettings, mine) });
+        savedSettings = mine;
+    }).catch((err) => console.warn("Failed to save settings:", err));
+    return settingsWrite;
 }
 function persistSettingsDebounced() {
     if (settingsFlushTimer) clearTimeout(settingsFlushTimer);
     settingsFlushTimer = setTimeout(() => { settingsFlushTimer = null; persistSettings(); }, 200);
 }
-/** Writes what is still waiting. Writing more could undo another window's changes. */
-async function flushSettings() {
-    if (!settingsFlushTimer) return;
+/** Writes what is still waiting, and waits for writes under way. */
+function flushSettings() {
+    if (!settingsFlushTimer) return settingsWrite;
     clearTimeout(settingsFlushTimer);
     settingsFlushTimer = null;
-    await persistSettings();
+    return persistSettings();
 }
 function normalizePath(p) { return (p || "").replace(/\\/g, "/"); }
 
@@ -3287,6 +3295,21 @@ function addPicturesToEditor(tab, range, files) {
     });
 }
 
+/** After Save As: brings the pictures along, so the new file shows them. */
+async function copyPictures(from, to, markdown) {
+    const doc = new DOMParser().parseFromString(marked.parse(markdown), "text/html");
+    const sources = [...doc.querySelectorAll("img[src]")].map((img) => img.getAttribute("src"));
+    const { copy, lost } = picturesToCopy(sources, from, to, currentFolder);
+    let failed = lost;
+    try {
+        if (copy.length) failed += (await invoke("copy_images", { from, to, pictures: copy })).length;
+    } catch (error) {
+        console.warn("Could not copy pictures:", error);
+        failed += copy.length;
+    }
+    if (failed) notify({ kind: "info", title: t("notify.picturesNotCopied"), timeout: 8000 });
+}
+
 // A file dropped anywhere else would replace the app with that file.
 for (const name of ["dragover", "drop"]) {
     window.addEventListener(name, (e) => {
@@ -3438,7 +3461,10 @@ function renderMarkdown(markdown) {
             if (/^[a-z][a-z0-9+.-]*:/i.test(href)) return;
             e.preventDefault();
             const currentFile = currentFiles[currentFileIndex];
-            if (!currentFile) return;
+            if (!currentFile) {
+                openBeside(href);
+                return;
+            }
             const targetPath = resolveRelativeMarkdownLink(href, currentFile.relative_path);
             const targetIndex = currentFiles.findIndex((f) => normalizeRelPath(f.relative_path) === targetPath);
             if (targetIndex >= 0) selectFile(targetIndex);
@@ -3446,6 +3472,21 @@ function renderMarkdown(markdown) {
         });
     });
     buildOutline();
+}
+
+/** A link in a file opened without its folder, to a file beside it. */
+async function openBeside(href) {
+    const tab = getActiveTab();
+    if (!tab || tab.untitled) return;
+    const path = resolveRelativePath(href, tab.path, null);
+    if (!path || !/\.(md|markdown)$/i.test(path)) return;
+    try {
+        // A link to nothing, or out of reach, should say so and open no tab.
+        if (!getTabByPath(path)) await invoke("read_file", { filePath: path });
+        await openSingleFile(path);
+    } catch (error) {
+        notifyFailure("error.openFile.title", error, { file: basename(path) });
+    }
 }
 
 function resolveRelativeMarkdownLink(href, fromRelativePath) {
@@ -3687,10 +3728,13 @@ async function saveTabAs(tab) {
         if (other?.dirty && (await showDiscardDialog(other)) !== "discard") return null;
         while (tab.savePromise) await tab.savePromise;
         cancelAutoSave(tab);
+        const from = tab.untitled ? null : tab.path;
+        let written = "";
         const saved = await runExclusiveSave(tab, async () => {
             try {
                 const revision = tab.revision;
                 const markdown = getTabMarkdown(tab);
+                written = markdown;
                 await invoke("write_file", { filePath: path, content: markdown });
                 if (other && tabs.includes(other)) discardTab(other);
                 const root = currentFolder ? normalizePath(currentFolder).replace(/\/$/, "") : null;
@@ -3712,6 +3756,7 @@ async function saveTabAs(tab) {
             }
         });
         if (!saved) return false;
+        if (from) await copyPictures(from, path, written);
         // Lists the new file. The original is still on disk and stays listed.
         await rescanCurrentFolder();
         updateDocumentChrome();
@@ -4187,7 +4232,6 @@ async function init() {
     const launched = await takeLaunchFiles();
     if (launched.length) {
         // Show what was asked for, not the last folder.
-        keepFolderHistory = true;
         for (const path of launched) await openSingleFile(path);
     } else if (settings.restore_tabs !== false && !settings.folder_closed && (settings.recent_folders || []).length) {
         // A stale recent folder is silent at startup; opening one by hand

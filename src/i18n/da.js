@@ -353,4 +353,6 @@ export const messages = {
     "callout.caution": "Forsigtig",
     "notify.saveBeforePicture": "Gem dokumentet, før du tilføjer et billede",
     "error.addPicture.title": "Billedet kunne ikke tilføjes.",
+    "error.openFile.title": "{file} kunne ikke åbnes.",
+    "notify.picturesNotCopied": "Nogle billeder blev ikke kopieret, så deres links virker muligvis ikke",
 };

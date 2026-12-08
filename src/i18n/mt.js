@@ -335,4 +335,6 @@ export const messages = {
     "callout.caution": "Attenzjoni",
     "notify.saveBeforePicture": "Issejvja d-dokument qabel iżżid stampa",
     "error.addPicture.title": "L-istampa ma setgħetx tiżdied.",
+    "error.openFile.title": "{file} ma setax jinfetaħ.",
+    "notify.picturesNotCopied": "Xi stampi ma ġewx ikkupjati, għalhekk il-links tagħhom jistgħu ma jaħdmux",
 };

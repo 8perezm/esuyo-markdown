@@ -21,6 +21,7 @@ esuyo-markdown/
 │   ├── images.js               # Pictures stored with a document
 │   ├── callouts.js             # GitHub-style callouts in Read and print
 │   ├── nav-history.js          # Back and Forward
+│   ├── settings-merge.js       # Settings shared between windows
 │   ├── titlebar.js             # Custom title bar behaviour (Windows)
 │   ├── palette.js              # Quick-open + command palette (fuzzy match, recency, highlight)
 │   ├── settings-page.js        # Full-page settings controller (sections, find, immediate save)

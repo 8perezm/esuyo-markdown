@@ -353,4 +353,6 @@ export const messages = {
     "callout.caution": "ප්‍රවේශම්",
     "notify.saveBeforePicture": "පින්තූරයක් එක් කිරීමට පෙර ලේඛනය සුරකින්න",
     "error.addPicture.title": "පින්තූරය එක් කළ නොහැකි විය.",
+    "error.openFile.title": "{file} විවෘත කළ නොහැකි විය.",
+    "notify.picturesNotCopied": "සමහර පින්තූර පිටපත් නොවූ බැවින් ඒවායේ සබැඳි ක්‍රියා නොකරනු ඇත",
 };

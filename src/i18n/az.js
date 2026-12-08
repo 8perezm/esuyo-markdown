@@ -353,4 +353,6 @@ export const messages = {
     "callout.caution": "Ehtiyatlı olun",
     "notify.saveBeforePicture": "Şəkil əlavə etməzdən əvvəl sənədi yadda saxlayın",
     "error.addPicture.title": "Şəkil əlavə edilmədi.",
+    "error.openFile.title": "{file} açılmadı.",
+    "notify.picturesNotCopied": "Bəzi şəkillər köçürülmədi, ona görə onların keçidləri işləməyə bilər",
 };

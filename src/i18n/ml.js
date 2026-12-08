@@ -353,4 +353,6 @@ export const messages = {
     "callout.caution": "ജാഗ്രത",
     "notify.saveBeforePicture": "ചിത്രം ചേർക്കുന്നതിന് മുമ്പ് പ്രമാണം സംരക്ഷിക്കുക",
     "error.addPicture.title": "ചിത്രം ചേർക്കാനായില്ല.",
+    "error.openFile.title": "{file} തുറക്കാനായില്ല.",
+    "notify.picturesNotCopied": "ചില ചിത്രങ്ങൾ പകർത്തിയില്ല, അതിനാൽ അവയുടെ ലിങ്കുകൾ പ്രവർത്തിച്ചേക്കില്ല",
 };

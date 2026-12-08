@@ -335,4 +335,6 @@ export const messages = {
     "callout.caution": "Virsiicht",
     "notify.saveBeforePicture": "Späichert d’Dokument ier Dir e Bild derbäisetzt",
     "error.addPicture.title": "D’Bild konnt net derbäigesat ginn.",
+    "error.openFile.title": "{file} konnt net opgemaach ginn.",
+    "notify.picturesNotCopied": "E puer Biller goufen net kopéiert, dofir fonctionéieren hir Linken eventuell net",
 };

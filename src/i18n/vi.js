@@ -344,4 +344,6 @@ export const messages = {
     "callout.caution": "Thận trọng",
     "notify.saveBeforePicture": "Hãy lưu tài liệu trước khi thêm hình",
     "error.addPicture.title": "Không thể thêm hình.",
+    "error.openFile.title": "Không thể mở {file}.",
+    "notify.picturesNotCopied": "Một số hình chưa được sao chép nên liên kết tới chúng có thể không hoạt động",
 };

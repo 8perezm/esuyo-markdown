@@ -353,4 +353,6 @@ export const messages = {
     "callout.caution": "Qaphela",
     "notify.saveBeforePicture": "Londoloza idokhumenti ngaphambi kokwengeza isithombe",
     "error.addPicture.title": "Ayikwazanga ukwengeza isithombe.",
+    "error.openFile.title": "Ayikwazanga ukuvula {file}.",
+    "notify.picturesNotCopied": "Ezinye izithombe azikopishwanga, ngakho izixhumanisi zazo zingase zingasebenzi",
 };

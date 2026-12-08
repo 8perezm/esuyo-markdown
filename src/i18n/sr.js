@@ -344,4 +344,6 @@ export const messages = {
     "callout.caution": "Опрез",
     "notify.saveBeforePicture": "Сачувајте документ пре додавања слике",
     "error.addPicture.title": "Није могуће додати слику.",
+    "error.openFile.title": "Није могуће отворити {file}.",
+    "notify.picturesNotCopied": "Неке слике нису копиране, па њихове везе можда неће радити",
 };

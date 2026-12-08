@@ -344,4 +344,6 @@ export const messages = {
     "callout.caution": "Pag-iingat",
     "notify.saveBeforePicture": "I-save muna ang dokumento bago magdagdag ng larawan",
     "error.addPicture.title": "Hindi maidagdag ang larawan.",
+    "error.openFile.title": "Hindi mabuksan ang {file}.",
+    "notify.picturesNotCopied": "May mga larawang hindi nakopya, kaya maaaring hindi gumana ang mga link ng mga ito",
 };

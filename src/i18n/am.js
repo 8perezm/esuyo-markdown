@@ -344,4 +344,6 @@ export const messages = {
     "callout.caution": "ጥንቃቄ",
     "notify.saveBeforePicture": "ስዕል ከማከልዎ በፊት ሰነዱን ያስቀምጡ",
     "error.addPicture.title": "ስዕሉን ማከል አልተቻለም።",
+    "error.openFile.title": "{file}ን መክፈት አልተቻለም።",
+    "notify.picturesNotCopied": "አንዳንድ ስዕሎች አልተቀዱም፣ ስለዚህ አገናኞቻቸው ላይሰሩ ይችላሉ",
 };

@@ -344,4 +344,6 @@ export const messages = {
     "callout.caution": "ຂໍ້ຄວນລະວັງ",
     "notify.saveBeforePicture": "ບັນທຶກເອກະສານກ່ອນເພີ່ມຮູບພາບ",
     "error.addPicture.title": "ບໍ່ສາມາດເພີ່ມຮູບພາບໄດ້.",
+    "error.openFile.title": "ບໍ່ສາມາດເປີດ {file} ໄດ້.",
+    "notify.picturesNotCopied": "ບາງຮູບພາບບໍ່ໄດ້ຖືກສຳເນົາ, ລິ້ງຂອງຮູບເຫຼົ່ານັ້ນອາດໃຊ້ບໍ່ໄດ້",
 };

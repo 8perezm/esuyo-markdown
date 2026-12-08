@@ -353,4 +353,6 @@ export const messages = {
     "callout.caution": "সাবধান",
     "notify.saveBeforePicture": "ছবি যোগ করার আগে নথিটি সংরক্ষণ করুন",
     "error.addPicture.title": "ছবিটি যোগ করা যায়নি।",
+    "error.openFile.title": "{file} খোলা যায়নি।",
+    "notify.picturesNotCopied": "কিছু ছবি কপি করা হয়নি, তাই সেগুলোর লিঙ্ক কাজ নাও করতে পারে",
 };

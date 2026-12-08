@@ -1,6 +1,6 @@
 # Privacy Policy for Esuyo Markdown
 
-**Last updated:** June 19, 2026
+**Last updated:** December 8, 2026
 
 Esuyo Markdown is a desktop application that lets you browse and read markdown files on your computer. This privacy policy explains how the application handles your data.
 
@@ -10,7 +10,8 @@ Esuyo Markdown **does not collect, store, or transmit any personal data**. The a
 
 ### What the app accesses:
 
-- **Markdown files (.md, .markdown)** — only in folders you explicitly select via the built-in folder picker dialog. The app reads these files to display them as rendered content.
+- **Markdown files (.md, .markdown)** — in folders you select with the folder picker, files you name in the save dialog, and files you open from your file manager. Opening a file from your file manager also lets the app read and save the other Markdown files in its folder and the folders below it, so that links between them work. The app reads these files to show them, and writes them when you save.
+- **Pictures** — those stored with your documents, to show them. Pictures you paste or drop are saved beside the document, and Save As to another folder copies the document's pictures there.
 - **App settings** — your preferences (theme, fonts, recent folders) are stored locally in a `settings.json` file in your system's app data directory. This data never leaves your device.
 
 ### What the app does NOT do:

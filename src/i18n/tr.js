@@ -335,4 +335,6 @@ export const messages = {
     "callout.caution": "Dikkat",
     "notify.saveBeforePicture": "Resim eklemeden önce belgeyi kaydedin",
     "error.addPicture.title": "Resim eklenemedi.",
+    "error.openFile.title": "{file} açılamadı.",
+    "notify.picturesNotCopied": "Bazı resimler kopyalanmadı, bu nedenle bağlantıları çalışmayabilir",
 };

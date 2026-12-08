@@ -344,4 +344,6 @@ export const messages = {
     "callout.caution": "注意",
     "notify.saveBeforePicture": "請先儲存文件，再加入圖片",
     "error.addPicture.title": "無法加入圖片。",
+    "error.openFile.title": "無法開啟 {file}。",
+    "notify.picturesNotCopied": "部分圖片未複製，其連結可能無法使用",
 };

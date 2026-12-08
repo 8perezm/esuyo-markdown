@@ -116,6 +116,34 @@ describe("only the edited text changes", () => {
         "3. Third",
     ), "Second"));
 
+    test("in a numbered list that starts at 3", () => onlyTheEdit(lines(
+        "3. Third",
+        "4. Fourth",
+        "5. Fifth",
+    ), "Fourth"));
+
+    test("on the first line of a list that starts at 0", () => onlyTheEdit(lines(
+        "0. Zeroth",
+        "1. First",
+    ), "Zeroth"));
+
+    test("in a list that continues after a paragraph", () => onlyTheEdit(lines(
+        "1. One",
+        "2. Two",
+        "",
+        "In between.",
+        "",
+        "3. Three",
+        "4. Four",
+    ), "Four"));
+
+    test("in a nested list that starts at 5", () => onlyTheEdit(lines(
+        "7. Outer",
+        "   5. Inner five",
+        "   6. Inner six",
+        "8. Last",
+    ), "Inner six"));
+
     test("after a hard line break", () => onlyTheEdit(lines(
         "**Population:** 9 million  ",
         "**Language:** English  ",
@@ -172,16 +200,6 @@ describe("saving holds back when it should", () => {
         assert.ok((await app.bars()).length > 0, "no warning shown");
         await app.answer("Save anyway");
         assert.equal((await app.writes()).length, 1);
-    });
-
-    // The editor always numbers from 1. See docs/TODO.md.
-    test("a list that would be renumbered waits for an answer", async () => {
-        await app.open({ "doc.md": lines("3. Third", "4. Fourth") }, "doc.md");
-        await app.mode("edit");
-        await app.typeAfter("Fourth", TYPED);
-        await app.save();
-        assert.deepEqual(await app.writes(), []);
-        assert.ok((await app.bars()).length > 0, "no warning shown");
     });
 
     test("auto-save writes an ordinary edit", async () => {
