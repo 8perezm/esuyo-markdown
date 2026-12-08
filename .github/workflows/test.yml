@@ -54,18 +54,9 @@ jobs:
           node-version: 22
           cache: npm
 
-      # Windows builds with the GNU toolchain, as the release does and as
-      # .cargo/config.toml expects: its MSVC linker is not on the runner.
-      - name: Install w64devkit (MinGW on Windows)
-        if: matrix.os == 'windows-latest'
-        shell: pwsh
-        run: |
-          $url = "https://github.com/skeeto/w64devkit/releases/download/v2.8.0/w64devkit-x64-2.8.0.7z.exe"
-          $exe = "$env:TEMP\w64devkit.exe"
-          Invoke-WebRequest -Uri $url -OutFile $exe
-          & $exe -o"C:\tools\w64devkit" -y | Out-Null
-          "C:\tools\w64devkit\w64devkit\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
-
+      # Windows builds with the GNU toolchain, as the release does: the MSVC
+      # linker named in .cargo/config.toml is not on the runner. The compiler and
+      # linker are the runner's own MinGW, so nothing else goes on the PATH.
       - name: Install Rust (GNU target on Windows)
         if: matrix.os == 'windows-latest'
         shell: pwsh
