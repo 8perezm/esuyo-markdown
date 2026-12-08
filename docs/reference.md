@@ -2,14 +2,15 @@
 
 Purpose: exact IPC contracts between `src/main.js` and `src-tauri/src/lib.rs`.
 
-All commands are registered in `src-tauri/src/lib.rs` in `generate_handler!`: 15 from `lib.rs`, 2 from `watcher.rs` and 1 from `snap.rs`. Errors are returned as `Result<_, String>` and surface as rejected `invoke()` promises in JS.
+All commands are registered in `src-tauri/src/lib.rs` in `generate_handler!`: 17 from `lib.rs`, 2 from `watcher.rs` and 1 from `snap.rs`. Errors are returned as `Result<_, String>` and surface as rejected `invoke()` promises in JS.
 
 ## Which paths the commands accept
 
-Every command that takes a path checks it against what the user chose in a native dialog (`src-tauri/src/access.rs`, rules in `grants.rs`):
+Every command that takes a path checks it against what the user chose outside the page (`src-tauri/src/access.rs`, rules in `grants.rs`):
 
 - Inside a folder chosen with `pick_folder`: `.md` and `.markdown` files only. Scanning and watching work for that folder and its subfolders, and `reveal_in_explorer` for anything in it.
 - A file chosen with `pick_save_file`: that file, whatever its extension.
+- A Markdown file the operating system asked the app to open (see `take_launch_files`): that file, not its folder.
 - Anything else fails with `Not in a folder you have opened`. Relative paths and `..` are refused. Symlinks inside a chosen folder are followed, as the scanner does.
 
 The list is `access.json` in the app data folder (at most 50 folders and 200 files, newest first). On the first start without it, it is filled from the recent folders and open tabs in `settings.json`. Recent folders alone grant nothing after that.
@@ -40,6 +41,28 @@ type MarkdownFile = {
 ### `scan_dirs(folder_path: string, use_gitignore: boolean)`
 
 Lists directories for the tree's "Show all folders" option, using the same ignore rules.
+
+### `search_files(folder_path: string, query: string, use_gitignore: boolean) → SearchResults`
+
+Searches the text of every file `scan_md_files` would list, ignoring case (`src-tauri/src/search.rs`).
+
+```ts
+type SearchResults = {
+  files: { path: string; relative_path: string; hits: Hit[] }[];
+  truncated: boolean;    // some matches were left out
+};
+type Hit = {
+  line: number;          // 1-based
+  text: string;          // the line, shortened around its first match
+  ordinal: number;       // matches before this line, used to jump to this one
+};
+```
+
+At most 20 lines per file and 500 in all. Files over 5 MB, and files that are not UTF-8, are skipped. Unsaved edits are not searched.
+
+### `take_launch_files() → string[]`
+
+The Markdown files the operating system asked the app to open, each one allowed from now on. Returns each request once. Windows and Linux pass them on the command line, so every double-click starts a new window; macOS sends them to the running app (see the `open-files` event).
 
 ### `read_file(file_path: string) → string`
 
@@ -110,6 +133,7 @@ Local Tauri events need no extra capability (`core:default` includes event liste
 | `folder-changed` | `{ folder }` | Debounced folder rescan (deferred while a dialog is open) |
 | `file-changed` | `{ folder, path, relative_path }` | Reload a clean tab; dirty tabs get a Reload / Keep mine info bar |
 | `file-removed` | `{ folder, path, relative_path }` | Close a clean tab; mark a dirty tab missing and show the same info bar |
+| `open-files` | none | Call `take_launch_files` and open each file (macOS) |
 | `snap-hover` / `snap-press` | `boolean` | Draw the maximise button's hover and pressed states |
 
 Writes, deletes, renames, duplicates and trash restores made by the app register a content hash in `SelfWrites` and are suppressed for 5 s, so saving does not produce a false external-change notice.
@@ -149,6 +173,8 @@ Writes, deletes, renames, duplicates and trash restores made by the app register
 
 Every field added since the original release uses a `#[serde(default)]` or `default = "…"` function, so an older `settings.json` still loads. JS-side defaults are applied in `src/main.js` and `src/settings-page.js`. Storage path is `<app_data_dir>/settings.json`.
 
+Several windows can run at once and share this file. A window started from a double-clicked file leaves `recent_folders`, `folder_tabs` and `folder_closed` as it finds them until it opens a folder. Other settings are written whole, so the last window to save them wins.
+
 ## Frontend keyboard shortcuts
 
 | Keys | Action | Condition |
@@ -165,7 +191,7 @@ Every field added since the original release uses a `#[serde(default)]` or `defa
 | `Ctrl/⌘ + E` | Toggle Read ↔ Edit | Outside text fields, and in the document editor |
 | `Ctrl/⌘ + /` | Toggle Source | Outside text fields, and in the document editor |
 | `Ctrl/⌘ + Shift + L` | Toggle sidebar | Always |
-| `Ctrl/⌘ + Shift + F` | Focus file filter | Always |
+| `Ctrl/⌘ + Shift + F` | Search in all files | Always |
 | `Ctrl/⌘ + P` | Quick open (files) palette | Always, including while typing |
 | `Ctrl/⌘ + Shift + P` | Command palette | Always, including while typing |
 | `>` in the palette | Switch from files to commands | Palette focused |
@@ -189,11 +215,11 @@ Every field added since the original release uses a `#[serde(default)]` or `defa
 | `Ctrl/⌘ + -` | Zoom out one step | Always |
 | `Ctrl/⌘ + 0` | Reset zoom to `100%` | Always |
 | `Ctrl/⌘ + mouse wheel` | Zoom in / out (up / down), throttled; works anywhere in the app | Always |
-| `Esc` | Close a menu/dialog/Settings, or clear the filter | Context-dependent |
+| `Esc` | Close a menu/dialog/Settings, or clear the filter or search | Context-dependent |
 
 Zoom is applied by scaling `--md-font-size`, `--md-heading-base-size` and `--md-code-font-size` on `:root`, so it affects both the rendered Markdown view and the WYSIWYG/source editors. It also scales the reading column, whose base width comes from the `page_width` setting (640 / 800 / 1040 px or unlimited), capped at `100%` of the available window width. The `100%` indicator in the status bar is clickable to reset.
 
-Global shortcuts ignore text fields, `<select>`s and `contenteditable` regions except `Ctrl+S`, `Ctrl+Shift+S`, `Ctrl+W`, `Ctrl+P`, `Ctrl+Shift+P`, `Ctrl+Tab`/`Ctrl+PageDown`, zoom, sidebar, refresh and Settings (`Ctrl+,`); `Ctrl+E`, `Ctrl+/` and `Ctrl+1/2/3` also work inside the document editor. Modal dialogs own the keyboard. Editing keys (Undo/Redo/Cut/Copy/Paste/Select all) are left to the browser inside Quill and the source editor. Arrow keys are never intercepted globally so they scroll the document and work normally in fields. The menu bar, ⋯ menu and folder context menu are focusable `role="menuitem"` buttons with ↑/↓/Home/End/Esc navigation and focus returned to the invoker. Middle-clicking a tab also closes it. `Esc` closes the palette, shortcuts dialog, Settings or a menu before other overlays.
+Global shortcuts ignore text fields, `<select>`s and `contenteditable` regions except `Ctrl+S`, `Ctrl+Shift+S`, `Ctrl+W`, `Ctrl+P`, `Ctrl+Shift+P`, `Ctrl+Tab`/`Ctrl+PageDown`, zoom, sidebar, search in all files, refresh and Settings (`Ctrl+,`); `Ctrl+E`, `Ctrl+/` and `Ctrl+1/2/3` also work inside the document editor. Modal dialogs own the keyboard. Editing keys (Undo/Redo/Cut/Copy/Paste/Select all) are left to the browser inside Quill and the source editor. Arrow keys are never intercepted globally so they scroll the document and work normally in fields. The menu bar, ⋯ menu and folder context menu are focusable `role="menuitem"` buttons with ↑/↓/Home/End/Esc navigation and focus returned to the invoker. Middle-clicking a tab also closes it. `Esc` closes the palette, shortcuts dialog, Settings or a menu before other overlays.
 
 Errors no longer use `alert()`: `src/notify.js` shows an inline info bar or a toast, with the raw error behind a "Details" disclosure. Deleting a file moves it to the Recycle Bin immediately and offers **Undo** in a toast for about 8 s; the unsaved-changes dialog uses question titles with verb buttons in Windows order, and **Revert** (with its own confirmation) is the only way to discard edits without closing a tab. Modes are per tab; going back to Read keeps unsaved drafts. The status bar shows save state, auto-save, Ln/Col (Source only), word count, detected line endings, UTF-8 and zoom. The three default fonts (Inter, Merriweather, JetBrains Mono) are bundled under `src/fonts/` with their OFL licences; no Google Fonts request happens at startup.
 

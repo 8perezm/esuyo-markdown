@@ -26,6 +26,10 @@ What happens:
 
 ## CI pipeline (`.github/workflows/publish.yml`)
 
+The build jobs wait for `.github/workflows/test.yml` (`npm test` on Windows, `cargo test` on all three systems), so a failing test stops the release.
+
+The installers register the app for `.md` and `.markdown` files from `bundle.fileAssociations` in `tauri.conf.json`. The MSIX package does not use that setting: it declares the same types in `src-tauri/msix/AppxManifest.template.xml`.
+
 Triggered on `push` to `main`, with `contents: write` for tags/releases.
 
 | Job | Runs on | Does |

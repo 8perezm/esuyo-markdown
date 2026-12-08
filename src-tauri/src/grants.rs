@@ -2,7 +2,9 @@
 //! here depends on Tauri, so `tests/grants.rs` can run it on its own.
 
 use serde::{Deserialize, Serialize};
-use std::path::{Component, Path};
+use std::ffi::OsString;
+use std::fs;
+use std::path::{Component, Path, PathBuf};
 
 #[derive(Debug, Default, Serialize, Deserialize)]
 pub struct Grants {
@@ -46,6 +48,26 @@ pub fn is_markdown_name(path: &Path) -> bool {
         .is_some_and(|e| e.eq_ignore_ascii_case("md") || e.eq_ignore_ascii_case("markdown"))
 }
 
+/// The full path of an existing Markdown file, or `None`.
+pub fn markdown_file(path: &Path) -> Option<String> {
+    // The rules above refuse "..". Windows resolves it from the text, as it
+    // would when opening the file; elsewhere it takes the file system.
+    let full: PathBuf = if cfg!(target_os = "windows") {
+        std::path::absolute(path).ok()?
+    } else {
+        fs::canonicalize(path).ok()?
+    };
+    (is_markdown_name(&full) && full.is_file()).then(|| full.to_string_lossy().into_owned())
+}
+
+/// The Markdown files named on the command line, which is how the operating
+/// system says what was double-clicked.
+pub fn markdown_arguments(args: impl IntoIterator<Item = OsString>, cwd: &Path) -> Vec<String> {
+    args.into_iter()
+        .filter_map(|arg| markdown_file(&cwd.join(arg)))
+        .collect()
+}
+
 impl Grants {
     /// True for a chosen folder and anything under it.
     pub fn covers(&self, path: &Path) -> bool {
@@ -83,7 +105,6 @@ pub fn remember(list: &mut Vec<String>, path: &str, limit: usize) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::path::PathBuf;
 
     /// An absolute path in the host's form.
     fn abs(tail: &str) -> PathBuf {
@@ -141,6 +162,26 @@ mod tests {
         assert!(!g.allows_file(Path::new("C:\\work\\notes\\run.bat:x.md")));
         assert!(!g.allows_file(Path::new("C:\\work\\notes\\.. \\a.md")));
         assert!(!g.allows_file(Path::new("C:work\\notes\\a.md")));
+    }
+
+    #[test]
+    fn only_existing_markdown_files_are_taken_from_the_command_line() {
+        let dir = std::env::temp_dir().join(format!("esuyo-args-{}", std::process::id()));
+        fs::create_dir_all(dir.join("sub")).unwrap();
+        fs::create_dir_all(dir.join("folder.md")).unwrap();
+        for name in ["a.md", "b.txt"] {
+            fs::write(dir.join(name), "x").unwrap();
+        }
+        let args = ["a.md", "b.txt", "missing.md", "folder.md", "--flag", "sub/../a.md"];
+        let found = markdown_arguments(args.map(OsString::from), &dir);
+        assert_eq!(found.len(), 2, "{found:?}");
+        for file in &found {
+            assert!(file.ends_with("a.md") && !file.contains(".."), "{file}");
+            // What is handed out must be usable once granted.
+            let grants = Grants { folders: vec![], files: vec![file.clone()] };
+            assert!(grants.allows_file(Path::new(file)));
+        }
+        fs::remove_dir_all(&dir).unwrap();
     }
 
     #[test]

@@ -91,6 +91,7 @@ export function createCommands(ctx) {
         { id: "edit.selectAll", labelKey: "menu.edit.selectAll", shortcut: "Ctrl+A", keys: ["mod+a"], native: true, palette: false, run: () => ctx.editorCommand("selectAll") },
         { id: "edit.find", labelKey: "menu.edit.find", paletteKey: "command.edit.find", shortcut: "Ctrl+F", keys: ["mod+f"], inFields: true, icon: "search", staysOnSettings: true, when: () => ctx.onSettings() || hasTab(), run: () => ctx.find(false) },
         { id: "edit.replace", labelKey: "menu.edit.replace", paletteKey: "command.edit.replace", shortcut: "Ctrl+H", keys: ["mod+h"], inFields: true, when: hasTab, run: () => ctx.find(true) },
+        { id: "edit.searchFiles", labelKey: "search.placeholder", shortcut: "Ctrl+Shift+F", keys: ["mod+shift+f"], icon: "search", always: true, run: () => ctx.searchFiles() },
         { id: "edit.findNext", labelKey: "find.next", shortcut: "F3", keys: ["f3", "mod+g"], inFields: true, palette: false, when: hasTab, run: () => ctx.findStep(1) },
         { id: "edit.findPrev", labelKey: "find.previous", shortcut: "Shift+F3", keys: ["shift+f3", "mod+shift+g"], inFields: true, palette: false, when: hasTab, run: () => ctx.findStep(-1) },
 
@@ -101,7 +102,7 @@ export function createCommands(ctx) {
         { id: "view.toggleEdit", labelKey: "shortcuts.readEdit", shortcut: "Ctrl+E", keys: ["mod+e"], inEditor: true, palette: false, when: hasTab, run: () => ctx.toggleMode("edit", "read") },
         { id: "view.toggleSource", labelKey: "menu.view.source", shortcut: "Ctrl+/", keys: ["mod+/"], inEditor: true, palette: false, when: hasTab, run: () => ctx.toggleMode("source", "edit") },
         { id: "view.sidebar", labelKey: "menu.view.sidebar", paletteKey: "command.view.toggleSidebar", shortcut: "Ctrl+Shift+L", keys: ["mod+shift+l"], checked: () => ctx.sidebarVisible(), always: true, staysOnSettings: true, run: () => ctx.toggleSidebar() },
-        { id: "view.filter", labelKey: "filter.placeholder", shortcut: "Ctrl+Shift+F", keys: ["mod+shift+f"], always: true, palette: false, run: () => ctx.focusFilter() },
+        { id: "view.filter", labelKey: "filter.placeholder", icon: "files", run: () => ctx.focusFilter() },
         { id: "view.outline", labelKey: "sidebar.outline", palette: false, checked: () => ctx.sidebarPane() === "outline", always: true, run: () => ctx.toggleOutline() },
         { id: "view.showOutline", labelKey: "command.view.showOutline", run: () => ctx.showOutline() },
         { id: "view.theme", labelKey: "menu.view.theme", icon: "sun", sub: "theme", staysOnSettings: true },
@@ -194,8 +195,8 @@ export function createCommands(ctx) {
     function table() {
         const groups = [
             ["menuBar.file", "file.new", "file.openFolder", "file.save", "file.saveAs", "file.closeTab", "go.toFile", "go.commands", "go.nextTab", "go.prevTab", "file.rename", "file.delete", "file.copyPath", "file.reveal", "file.settings"],
-            ["menuBar.view", "view.toggleEdit", "view.toggleSource", "view.sidebar", "view.filter", "view.zoomIn", "view.zoomOut", "view.resetZoom", "view.refresh", "help.shortcuts"],
-            ["menuBar.edit", "edit.undo", "edit.redo", "edit.cut", "edit.copy", "edit.paste", "edit.selectAll", "edit.find", "edit.replace", "edit.findNext", "edit.findPrev"],
+            ["menuBar.view", "view.toggleEdit", "view.toggleSource", "view.sidebar", "view.zoomIn", "view.zoomOut", "view.resetZoom", "view.refresh", "help.shortcuts"],
+            ["menuBar.edit", "edit.undo", "edit.redo", "edit.cut", "edit.copy", "edit.paste", "edit.selectAll", "edit.find", "edit.replace", "edit.searchFiles", "edit.findNext", "edit.findPrev"],
             ["shortcuts.formatting", "format.bold", "format.italic", "format.underline", "format.strike", "format.inlineCode", "format.link", "format.h1", "format.h2", "format.h3", "format.bulletList", "format.numberedList", "format.quote", "format.clearFormatting"],
         ];
         return groups.map(([headingKey, ...ids]) => ({

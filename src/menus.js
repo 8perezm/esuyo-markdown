@@ -17,7 +17,7 @@ export const MENUS = {
     Edit: [
         "edit.undo", "edit.redo", "-",
         "edit.cut", "edit.copy", "edit.paste", "edit.selectAll", "-",
-        "edit.find", "edit.replace",
+        "edit.find", "edit.replace", "edit.searchFiles",
     ],
     View: [
         "view.read", "view.edit", "view.source", "-",

@@ -34,8 +34,11 @@ function findBrowser() {
 }
 
 /** Stands in for Tauri. Runs inside the page, before the app's own scripts. */
-function fakeBackend(folder, files, extraSettings) {
+function fakeBackend(folder, files, extraSettings, { outside = {}, launch = [] }) {
     const disk = new Map(Object.entries(files).map(([name, text]) => [`${folder}/${name}`, text]));
+    for (const [file, text] of Object.entries(outside)) disk.set(file, text);
+    let waiting = [...launch];
+    const inFolder = () => [...disk.keys()].filter((file) => file.startsWith(`${folder}/`)).sort();
     const writes = [];
     let settings = {
         recent_folders: [folder],
@@ -60,8 +63,25 @@ function fakeBackend(folder, files, extraSettings) {
     const normalize = (file) => file.replaceAll("\\", "/");
     const commands = {
         get_settings: () => structuredClone(settings),
-        save_settings: (args) => { settings = args.settings; },
-        scan_md_files: () => [...disk.keys()].sort().map((file) => ({
+        save_settings: (args) => { settings = structuredClone(args.settings); },
+        take_launch_files: () => waiting.splice(0),
+        // The real search is tested in Rust; this only has its shape.
+        search_files: ({ query }) => {
+            const needle = query.toLowerCase();
+            const found = inFolder().map((file) => {
+                let before = 0;
+                const hits = [];
+                disk.get(file).split(/\r?\n/).forEach((text, i) => {
+                    const count = text.toLowerCase().split(needle).length - 1;
+                    if (!count) return;
+                    hits.push({ line: i + 1, text, ordinal: before });
+                    before += count;
+                });
+                return { path: file, relative_path: file.slice(folder.length + 1), hits };
+            });
+            return { files: found.filter((file) => file.hits.length), truncated: false };
+        },
+        scan_md_files: () => inFolder().map((file) => ({
             name: file.split("/").pop().replace(/\.(md|markdown)$/i, ""),
             path: file,
             relative_path: file.slice(folder.length + 1),
@@ -75,7 +95,8 @@ function fakeBackend(folder, files, extraSettings) {
         },
         write_file: ({ filePath, content }) => {
             disk.set(normalize(filePath), content);
-            writes.push({ file: normalize(filePath).slice(folder.length + 1), content });
+            const file = normalize(filePath);
+            writes.push({ file: file.startsWith(`${folder}/`) ? file.slice(folder.length + 1) : file, content });
         },
         get_app_version: () => "0.0.0",
         trash_restore_supported: () => false,
@@ -96,6 +117,9 @@ function fakeBackend(folder, files, extraSettings) {
     window.__disk = {
         writes,
         read: (name) => disk.get(`${folder}/${name}`),
+        settings: () => structuredClone(settings),
+        /** As if another window of the app had saved them. */
+        setSettings: (changes) => Object.assign(settings, changes),
         /** A change made by another program. */
         change: (name, text) => disk.set(`${folder}/${name}`, text),
     };
@@ -168,7 +192,7 @@ export async function startApp() {
 
     // Generous, because a busy machine can be several times slower.
     async function until(fn, what, ...args) {
-        const end = Date.now() + 30000;
+        const end = Date.now() + 90000;
         while (Date.now() < end) {
             if (await run(fn, ...args)) return;
             await sleep(50);
@@ -178,11 +202,15 @@ export async function startApp() {
 
     let injected = null;
 
-    /** Loads the app afresh with these files on its disk, and opens one. */
-    async function open(files, file, settings = {}) {
+    /**
+     * Loads the app afresh with these files on its disk, and opens one.
+     * `outside` adds files elsewhere, by full path; `launch` names files the
+     * operating system asked the app to open.
+     */
+    async function open(files, file, settings = {}, system = {}) {
         if (injected) await send("Page.removeScriptToEvaluateOnNewDocument", { identifier: injected });
         const tabs = { [FOLDER]: { tabs: [`${FOLDER}/${file}`], active: `${FOLDER}/${file}` } };
-        const source = `if (location.protocol === "http:") (${fakeBackend})(${JSON.stringify(FOLDER)}, ${JSON.stringify(files)}, ${JSON.stringify({ folder_tabs: tabs, ...settings })});`;
+        const source = `if (location.protocol === "http:") (${fakeBackend})(${JSON.stringify(FOLDER)}, ${JSON.stringify(files)}, ${JSON.stringify({ folder_tabs: tabs, ...settings })}, ${JSON.stringify(system)});`;
         injected = (await send("Page.addScriptToEvaluateOnNewDocument", { source })).identifier;
         errors.length = 0;
         await send("Page.navigate", { url: "about:blank" });
@@ -254,6 +282,14 @@ export async function startApp() {
         await sleep(500);
     }
 
+    /** A Ctrl shortcut, from wherever the focus is. */
+    const shortcut = (key, code, shift = false) => run((k, c, s) => document.activeElement.dispatchEvent(
+        new KeyboardEvent("keydown", { key: k, code: c, ctrlKey: true, shiftKey: s, bubbles: true, cancelable: true }),
+    ), key, code, shift);
+
+    /** Types into whatever has the focus. */
+    const type = (text) => send("Input.insertText", { text });
+
     const writes = () => run(() => window.__disk.writes);
     const change = (name, text) => run((n, t) => window.__disk.change(n, t), name, text);
     const bars = () => run(() => [...document.querySelectorAll(".notify strong")].map((el) => el.textContent));
@@ -268,5 +304,5 @@ export async function startApp() {
         } catch { /* the browser may still hold a file; the OS cleans temp */ }
     }
 
-    return { open, mode, typeAfter, save, written, answer, writes, change, bars, run, sleep, errors, stop };
+    return { open, mode, typeAfter, save, written, answer, writes, change, bars, run, sleep, errors, stop, until, shortcut, type };
 }

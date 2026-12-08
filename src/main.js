@@ -29,6 +29,7 @@ import { createPalette } from "./palette.js";
 import { createDiskGuard } from "./disk-guard.js";
 import { createKeyboard } from "./keyboard.js";
 import { createFind } from "./find.js";
+import { createSearchPane } from "./search-pane.js";
 import { createTitleBar } from "./titlebar.js";
 import { sanitizeHtml } from "./sanitize.js";
 import {
@@ -187,6 +188,7 @@ let treeDirsLoading = null;
 // Created once the commands exist; chrome updates may run before that.
 let popup = null;
 let find = null;
+let searchPane = null;
 let titleBar = null;
 // The folder of the row last focused in the sidebar; "New file" goes there.
 let selectedDirRel = null;
@@ -242,6 +244,8 @@ const sidebarSplitter = $("sidebar-splitter");
 const sidebarFilter = $("sidebar-filter");
 const sbTabFiles = $("sb-tab-files");
 const sbTabOutline = $("sb-tab-outline");
+const sbTabSearch = $("sb-tab-search");
+const searchPaneEl = $("search-pane");
 const welcome = $("welcome");
 const markdownViewer = $("markdown-viewer");
 const renderedContent = $("rendered-content");
@@ -1427,16 +1431,37 @@ async function loadSettings() {
     updateStatusBar();
 }
 
+// A window started by double-clicking a file may not be the only one running,
+// so until it opens a folder it leaves the folder history to the others.
+let keepFolderHistory = false;
+
+async function readFolderHistory() {
+    const { recent_folders, folder_tabs, folder_closed } = await invoke("get_settings");
+    Object.assign(settings, { recent_folders, folder_tabs, folder_closed });
+}
+
+/** Called before this window changes the folder history itself. */
+async function adoptFolderHistory() {
+    if (!keepFolderHistory) return;
+    try { await readFolderHistory(); } catch (err) { console.warn("Failed to read settings:", err); }
+    keepFolderHistory = false;
+}
+
 async function persistSettings() {
-    try { await invoke("save_settings", { settings }); }
-    catch (err) { console.warn("Failed to save settings:", err); }
+    try {
+        if (keepFolderHistory) await readFolderHistory();
+        await invoke("save_settings", { settings });
+    } catch (err) { console.warn("Failed to save settings:", err); }
 }
 function persistSettingsDebounced() {
     if (settingsFlushTimer) clearTimeout(settingsFlushTimer);
     settingsFlushTimer = setTimeout(() => { settingsFlushTimer = null; persistSettings(); }, 200);
 }
+/** Writes what is still waiting. Writing more could undo another window's changes. */
 async function flushSettings() {
-    if (settingsFlushTimer) { clearTimeout(settingsFlushTimer); settingsFlushTimer = null; }
+    if (!settingsFlushTimer) return;
+    clearTimeout(settingsFlushTimer);
+    settingsFlushTimer = null;
     await persistSettings();
 }
 function normalizePath(p) { return (p || "").replace(/\\/g, "/"); }
@@ -1449,8 +1474,8 @@ function persistCurrentTabs(immediate = false) {
         tabs: tabs.filter((t) => !t.untitled).map((t) => normalizePath(t.path)),
         active: active && !active.untitled ? normalizePath(active.path) : null,
     };
+    persistSettingsDebounced();
     if (immediate) flushSettings();
-    else persistSettingsDebounced();
 }
 
 // ── Theme ───────────────────────────────────────────────────────────────────
@@ -1908,7 +1933,8 @@ function recentFolderList() {
         current: Boolean(currentFolder) && normalizePath(path) === normalizePath(currentFolder),
     }));
 }
-function clearRecent() {
+async function clearRecent() {
+    await adoptFolderHistory();
     settings.recent_folders = [];
     persistSettings();
     renderRecentFolders();
@@ -1965,6 +1991,12 @@ const commands = createCommands({
     sidebarVisible: () => !app.classList.contains("sidebar-hidden"),
     toggleSidebar,
     focusFilter,
+    searchFiles: () => {
+        if (settingsPage.isOpen()) settingsPage.close();
+        showSidebar();
+        switchSidebarPane("search");
+        searchPane.focus();
+    },
     sidebarPane: () => sidebarPane,
     toggleOutline: () => { showSidebar(); switchSidebarPane(sidebarPane === "outline" ? "files" : "outline"); },
     showOutline: () => { showSidebar(); switchSidebarPane("outline"); },
@@ -2192,8 +2224,10 @@ async function openFolderByPath(folderPath, silent = false) {
         // leave the current one, and its saved tabs, exactly as they were.
         const files = await invoke("scan_md_files", { folderPath, useGitignore: settings.use_gitignore });
         if (currentFolder) persistCurrentTabs(true);
+        await adoptFolderHistory();
         for (const tab of [...tabs]) discardTab(tab);
         currentFolder = folderPath;
+        searchPane.reset();
         treeExpanded = null;
         treeExpandedAuto = true;
         treeDirs = null;
@@ -2238,6 +2272,7 @@ async function closeFolder() {
     persistSettings();
     filterQuery = "";
     sidebarFilter.value = "";
+    searchPane.reset();
     updateFolderSwitch();
     renderFileView([]);
     showWelcomeState();
@@ -2278,6 +2313,7 @@ async function rescanCurrentFolder() {
         }
         showLoading(false);
         renderFileView(currentFiles);
+        if (sidebarPane === "search") searchPane.refresh();
         syncCurrentFileFromTab();
         renderTabBar();
         for (const tab of [...tabs]) await syncTabWithDisk(tab);
@@ -2588,7 +2624,13 @@ function filteredFiles() {
     return currentFiles.filter((f) => normalizeRelPath(f.relative_path).toLowerCase().includes(q));
 }
 
+function renderSearch() {
+    for (const el of [fileList, fileTree, emptyState, outlineList]) el.classList.add("hidden");
+    searchPaneEl.classList.remove("hidden");
+}
+
 function renderOutline() {
+    searchPaneEl.classList.add("hidden");
     fileList.classList.add("hidden");
     fileTree.classList.add("hidden");
     emptyState.classList.add("hidden");
@@ -2603,6 +2645,8 @@ function refreshOutlineSoon() {
 
 function renderFileView(files) {
     if (sidebarPane === "outline") return renderOutline();
+    if (sidebarPane === "search") return renderSearch();
+    searchPaneEl.classList.add("hidden");
     // Always render the filtered set. Callers pass currentFiles; filtering here
     // keeps every render path (search, rescan, view switch) consistent while
     // row data-index values still refer to positions in the unfiltered list.
@@ -2906,12 +2950,16 @@ function collapseAll() {
 }
 sbTabFiles.addEventListener("click", () => switchSidebarPane("files"));
 sbTabOutline.addEventListener("click", () => switchSidebarPane("outline"));
+sbTabSearch.addEventListener("click", () => { switchSidebarPane("search"); searchPane.focus(); });
 function switchSidebarPane(pane) {
     sidebarPane = pane;
     sbTabFiles.setAttribute("aria-selected", String(pane === "files"));
     sbTabOutline.setAttribute("aria-selected", String(pane === "outline"));
+    sbTabSearch.setAttribute("aria-selected", String(pane === "search"));
     $("filter-wrap").style.display = pane === "files" ? "" : "none";
     renderFileView(currentFiles);
+    // Files may have changed since the results were listed.
+    if (pane === "search") searchPane.refresh();
 }
 function showSidebar() {
     if (app.classList.contains("sidebar-hidden")) toggleSidebar();
@@ -3056,6 +3104,37 @@ function copyPath(target) {
 function copyRelativePath(target) {
     const file = fileFor(target);
     if (file) copyText(normalizeRelPath(file.relative_path), t("notify.copied.title"));
+}
+
+// ── Search results and files opened from the file manager ───────────────────
+
+async function openSearchHit(path, hit, query) {
+    const index = currentFiles.findIndex((f) => normalizePath(f.path) === normalizePath(path));
+    if (index < 0) return;
+    await selectFile(index);
+    if (getActiveTab()?.normalizedPath === normalizePath(path)) find.show(query, hit.ordinal);
+}
+
+/** Files the operating system asked for. The backend allows each one by itself. */
+async function takeLaunchFiles() {
+    try { return (await invoke("take_launch_files")) || []; }
+    catch (error) { console.warn("Could not read the files to open:", error); return []; }
+}
+
+/** Opens a file that need not belong to the open folder. */
+async function openSingleFile(path) {
+    if (settingsPage.isOpen()) settingsPage.close();
+    const normalized = normalizePath(path);
+    const index = currentFiles.findIndex((f) => normalizePath(f.path) === normalized);
+    if (index >= 0) return selectFile(index);
+    let tab = getTabByPath(path);
+    const isNew = !tab;
+    if (isNew) {
+        tab = createTab({ path, relative_path: normalized });
+        tab.unlisted = true;
+    }
+    await activateTab(tab.id);
+    if (isNew && settings.open_in_mode === "edit") await setTabMode(tab, "edit");
 }
 
 // ── Print ───────────────────────────────────────────────────────────────────
@@ -3810,6 +3889,20 @@ find = createFind({
     startEditing: () => setTabMode(getActiveTab(), "edit"),
 });
 
+searchPane = createSearchPane({
+    invoke,
+    t,
+    folder: () => currentFolder,
+    useGitignore: () => settings.use_gitignore !== false,
+    highlight: highlightHtml,
+    open: openSearchHit,
+});
+
+// Folders are watched; a single file is not, so look again on coming back.
+window.addEventListener("focus", async () => {
+    for (const tab of tabs.filter((x) => x.unlisted && !x.untitled)) await syncTabWithDisk(tab);
+});
+
 function cycleTab(delta) {
     if (tabs.length < 2) return;
     const index = tabs.findIndex((t) => t.id === activeTabId);
@@ -3879,7 +3972,20 @@ async function init() {
     await titleBar.init();
     setupWindowCloseHandler();
     initFileWatching();
-    if (settings.restore_tabs !== false && !settings.folder_closed && (settings.recent_folders || []).length) {
+    try {
+        // macOS sends further files to the running app.
+        await listen("open-files", async () => {
+            for (const path of await takeLaunchFiles()) await openSingleFile(path);
+        });
+    } catch (error) {
+        console.warn("Opening files from the system is unavailable:", error);
+    }
+    const launched = await takeLaunchFiles();
+    if (launched.length) {
+        // Show what was asked for, not the last folder.
+        keepFolderHistory = true;
+        for (const path of launched) await openSingleFile(path);
+    } else if (settings.restore_tabs !== false && !settings.folder_closed && (settings.recent_folders || []).length) {
         // A stale recent folder is silent at startup; opening one by hand
         // still reports the error.
         await openFolderByPath(settings.recent_folders[0], true);

@@ -1,12 +1,13 @@
 //! Which folders and files the web page may touch.
 //!
 //! Anything running in the page can call the commands, so they only act on what
-//! the user chose in a native dialog:
-//!   * inside a chosen folder, Markdown files only
+//! the user chose outside the page:
+//!   * inside a folder chosen in a native dialog, Markdown files only
 //!   * a file chosen in the save dialog, whatever its name
+//!   * a Markdown file the operating system asked the app to open
 //!
-//! The choices are kept in `access.json` in the app data folder. Only the dialog
-//! commands add to it; it is not a Markdown file, so `write_file` cannot.
+//! The choices are kept in `access.json` in the app data folder. Only those
+//! three add to it; it is not a Markdown file, so `write_file` cannot.
 
 use crate::grants::{is_markdown_name, remember, Grants};
 use std::fs;

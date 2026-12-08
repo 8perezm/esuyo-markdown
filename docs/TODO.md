@@ -17,9 +17,11 @@
 
 ## Microsoft Store
 
-- [ ] **Retake the translated screenshots with the next release.** The "Source" button is worded
-  differently now in de, es, it, nl, pt-BR, ru and zh-CN, so their images in Submission 12 show the
-  old wording.
+- [ ] **Retake the translated screenshots with the next release.** The sidebar now has a Search tab,
+  and the "Source" button is worded differently in de, es, it, nl, pt-BR, ru and zh-CN, so the images
+  in Submission 12 are out of date. The English ones have been retaken.
+- [ ] **Add the new features to the listing.** `store-assets/docs/store-listing.md` and the
+  translated listings do not mention search in all files or opening a file by double-clicking.
 - [ ] **Have the translations checked.** The 10 translated listings, their images and the sample
   documents in `sample/` were written by AI on 2026-12-07 and no native speaker has reviewed them.
 - [ ] **Submit the new translated images.** Submission 12 holds them as a draft: screenshots with
@@ -36,9 +38,16 @@
 - [ ] **Right-to-left languages.** Support Arabic, Hebrew, Persian and Urdu documents, then a
   mirrored interface and translations. See the [RTL plan](rtl-plan.md).
 
+- [ ] **A double-clicked file stands alone.** Its links to neighbouring files do nothing, because the
+  app has no access to its folder.
+- [ ] **Two windows can undo each other's settings.** Preferences are written whole, so a window
+  that was already open can put an old one back.
+
 ## Testing
 
-- [ ] **Run the tests in CI.** `npm test` and `cargo test` only run when someone runs them.
+- [ ] **Watch the first test run on GitHub.** `.github/workflows/test.yml` has never run there.
+- [ ] **Try double-clicking with installed builds.** The file association has not been tried with the
+  installer, the Store package, macOS or Linux. The files were passed on the command line instead.
 - [ ] **macOS and Linux have not been run.** CI builds them, but nobody has tried the new
   interface or saving on either.
 - [ ] **The installed builds have not been tried.** Testing used `npx tauri dev`; the released

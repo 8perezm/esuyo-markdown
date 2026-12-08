@@ -2,11 +2,13 @@ use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet};
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::sync::Mutex;
 use tauri::{Manager, State};
 use walkdir::WalkDir;
 
 mod access;
 mod grants;
+mod search;
 mod snap;
 mod watcher;
 pub use watcher::{start_watching, stop_watching};
@@ -385,6 +387,11 @@ fn scan_md_files(
     use_gitignore: bool,
 ) -> Result<Vec<MarkdownFile>, String> {
     access::check_folder(&app, folder_path)?;
+    list_markdown(folder_path, use_gitignore)
+}
+
+/// The files of a folder, as both the sidebar and the search see them.
+fn list_markdown(folder_path: &str, use_gitignore: bool) -> Result<Vec<MarkdownFile>, String> {
     let root = Path::new(folder_path);
     if !root.exists() || !root.is_dir() {
         return Err(format!("Directory not found: {}", folder_path));
@@ -445,6 +452,96 @@ fn scan_md_files(
     files.sort_by(|a, b| a.relative_path.to_lowercase().cmp(&b.relative_path.to_lowercase()));
 
     Ok(files)
+}
+
+#[derive(Debug, Serialize)]
+pub struct FileHits {
+    pub path: String,
+    pub relative_path: String,
+    pub hits: Vec<search::Hit>,
+}
+
+#[derive(Debug, Serialize)]
+pub struct SearchResults {
+    pub files: Vec<FileHits>,
+    /// Some matches were left out.
+    pub truncated: bool,
+}
+
+const SEARCH_HITS_PER_FILE: usize = 20;
+const SEARCH_HITS_TOTAL: usize = 500;
+const SEARCH_MAX_BYTES: u64 = 5_000_000;
+
+/// Searches the text of every file the sidebar would list, ignoring case.
+#[tauri::command]
+async fn search_files(
+    app: tauri::AppHandle,
+    folder_path: String,
+    query: String,
+    use_gitignore: bool,
+) -> Result<SearchResults, String> {
+    access::check_folder(&app, &folder_path)?;
+    // Reading a large folder must not hold up the window.
+    tauri::async_runtime::spawn_blocking(move || {
+        search_folder(&folder_path, &query.to_lowercase(), use_gitignore)
+    })
+    .await
+    .map_err(|e| format!("Search failed: {}", e))?
+}
+
+fn search_folder(folder: &str, needle: &str, use_gitignore: bool) -> Result<SearchResults, String> {
+    let mut results = SearchResults { files: Vec::new(), truncated: false };
+    let mut total = 0;
+    for file in list_markdown(folder, use_gitignore)? {
+        if total == SEARCH_HITS_TOTAL {
+            results.truncated = true;
+            break;
+        }
+        let small = fs::metadata(&file.path).is_ok_and(|m| m.len() <= SEARCH_MAX_BYTES);
+        // Unreadable and non-UTF-8 files cannot be opened here either.
+        let Some(text) = small.then(|| fs::read_to_string(&file.path).ok()).flatten() else {
+            continue;
+        };
+        let limit = SEARCH_HITS_PER_FILE.min(SEARCH_HITS_TOTAL - total);
+        let (hits, more) = search::find_lines(&text, needle, limit);
+        results.truncated |= more;
+        if !hits.is_empty() {
+            total += hits.len();
+            results.files.push(FileHits {
+                path: file.path,
+                relative_path: file.relative_path,
+                hits,
+            });
+        }
+    }
+    Ok(results)
+}
+
+/// Files the operating system asked the app to open, until the page takes them.
+#[derive(Default)]
+struct LaunchFiles(Mutex<Vec<String>>);
+
+impl LaunchFiles {
+    fn add(&self, files: Vec<String>) {
+        if let Ok(mut waiting) = self.0.lock() {
+            waiting.extend(files);
+        }
+    }
+}
+
+/// Hands over those files and lets the file commands work on each of them, but
+/// not on the folder around it. Only the operating system can fill this list.
+#[tauri::command]
+fn take_launch_files(app: tauri::AppHandle, waiting: State<'_, LaunchFiles>) -> Vec<String> {
+    let files = waiting
+        .0
+        .lock()
+        .map(|mut files| std::mem::take(&mut *files))
+        .unwrap_or_default();
+    files
+        .into_iter()
+        .filter(|file| access::grant_file(&app, file).is_ok())
+        .collect()
 }
 
 /// Lists every directory under a folder as a relative path, using the same
@@ -882,6 +979,7 @@ pub fn run() {
         .plugin(tauri_plugin_shell::init())
         .manage(Watchers::default())
         .manage(SelfWrites::default())
+        .manage(LaunchFiles::default())
         .setup(|app| {
             // Earlier versions kept no access list: start from what was open.
             let previous = get_settings(app.handle().clone()).unwrap_or_else(|_| {
@@ -893,12 +991,18 @@ pub fn run() {
                 .flat_map(|entry| entry.tabs.iter().cloned())
                 .collect();
             access::init(app.handle(), previous.recent_folders, open_files);
+            // Windows and Linux name a double-clicked file on the command line.
+            let cwd = std::env::current_dir().unwrap_or_default();
+            app.state::<LaunchFiles>()
+                .add(grants::markdown_arguments(std::env::args_os().skip(1), &cwd));
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
             pick_folder,
             scan_md_files,
             scan_dirs,
+            search_files,
+            take_launch_files,
             read_file,
             write_file,
             delete_file,
@@ -915,6 +1019,22 @@ pub fn run() {
             stop_watching,
             snap::set_maximize_button_bounds
         ])
-        .run(tauri::generate_context!())
-        .expect("error while running tauri application");
+        .build(tauri::generate_context!())
+        .expect("error while building tauri application")
+        .run(|app, event| {
+            // macOS sends an event instead, also while the app is running.
+            #[cfg(target_os = "macos")]
+            if let tauri::RunEvent::Opened { urls } = event {
+                use tauri::Emitter;
+                let files = urls
+                    .iter()
+                    .filter_map(|url| url.to_file_path().ok())
+                    .filter_map(|path| grants::markdown_file(&path))
+                    .collect();
+                app.state::<LaunchFiles>().add(files);
+                let _ = app.emit("open-files", ());
+            }
+            #[cfg(not(target_os = "macos"))]
+            let _ = (app, event);
+        });
 }

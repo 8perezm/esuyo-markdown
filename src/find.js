@@ -263,6 +263,21 @@ export function createFind(ctx) {
         input.select();
     }
 
+    /** Opens the bar on a given match, leaving the keyboard where it is. */
+    function show(query, index) {
+        if (!ctx.activeTab()) return;
+        if (!isOpen()) showReplace(false);
+        bar.classList.remove("hidden");
+        input.value = query;
+        matchCase = false;
+        caseBtn.setAttribute("aria-pressed", "false");
+        search(0, false);
+        if (!matches.length) return;
+        current = Math.min(index, matches.length - 1);
+        paint();
+        scrollToCurrent();
+    }
+
     function close() {
         if (!isOpen()) return;
         const hadFocus = bar.contains(document.activeElement);
@@ -384,5 +399,5 @@ export function createFind(ctx) {
     $("find-replace-all").addEventListener("click", replaceAll);
     window.addEventListener("resize", documentChanged);
 
-    return { open, close, isOpen, step, documentChanged, refresh: () => { if (isOpen()) paint(); } };
+    return { open, show, close, isOpen, step, documentChanged, refresh: () => { if (isOpen()) paint(); } };
 }

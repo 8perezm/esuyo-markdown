@@ -47,6 +47,10 @@ jobs:
           $newVersion = "$major.$minor.$([int]$patch + 1)"
           "new_version=$newVersion" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
 
+  # Nothing is built or released unless the tests pass.
+  test:
+    uses: ./.github/workflows/test.yml
+
   # ────────────────────────────────────────────────────────────────
   # Job 2  –  Build  (matrix across Windows, macOS, Linux)
   # ────────────────────────────────────────────────────────────────
@@ -60,7 +64,7 @@ jobs:
   #   5. Uploads platform-specific installer artifacts.
   # ────────────────────────────────────────────────────────────────
   build:
-    needs: version
+    needs: [version, test]
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:

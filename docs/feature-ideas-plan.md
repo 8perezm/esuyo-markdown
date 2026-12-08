@@ -1,31 +1,30 @@
 # Plan: Feature Ideas
 
-Proposals from a discussion on 2026-12-07. Nothing here is implemented or committed to.
+Proposals from a discussion on 2026-12-07. Opening a single file from Explorer and searching inside
+all files have since been built; nothing else here is implemented or committed to.
 
 ## Direction
 
 Make Esuyo Markdown the best way to **read a folder of Markdown**, rather than adding more editing
 power.
 
-## Before any feature
+## Before the next release
 
-Fix the open security item in [TODO](TODO.md): HTML inside a Markdown file isn't cleaned before
-display. Opening single files from Explorer would make it more urgent, since people will open files
-they got from others.
+Release the security fix listed in [TODO](TODO.md). HTML inside a Markdown file is now cleaned
+before display, but released versions don't have the fix yet. It matters more now that single files
+open from Explorer, since people will open files they got from others.
 
 ## Do first
 
-1. **Open a single file from Explorer.** Double-clicking a `.md` file should show it rendered, which
-   is probably a main reason to install a Markdown reader. No file association or "open file" action
-   was found; the app opens folders.
-2. **Search inside all files.** The sidebar filter matches names and paths only, and Find covers only
-   the open document. In a large folder there is no way to answer "where did I write that?"
-3. **Show what real documents contain:**
-   - Callouts such as `> [!TIP]` (already in [TODO](TODO.md))
-   - Mermaid diagrams
-   - Math
-   - Images stored next to a file. Nothing was found that loads them, so they may show as broken.
-     Test this first: if they do, it is a bug rather than a feature.
+**Show what real documents contain:**
+
+- Callouts such as `> [!TIP]` (already in [TODO](TODO.md))
+- Mermaid diagrams
+- Math
+- Images stored next to a file. Nothing was found that loads them, so they may show as broken.
+  Test this first: if they do, it is a bug rather than a feature. A file opened on its own has no
+  access to its folder, which this would have to respect
+  ([which paths the app accepts](reference.md#which-paths-the-commands-accept)).
 
 ## Next
 

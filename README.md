@@ -24,7 +24,9 @@ Esuyo Markdown is a desktop app for people who keep notes, docs, or wikis as Mar
 - Status bar with save state, auto-save, word count, line endings, and zoom controls
 - Auto-save roughly 1.5 s after the last edit (or on a fixed interval), in Edit and Source modes
 - Tabs: clicking a file opens it in a tab (dirty tabs show a dot that turns into × on hover); middle-click closes a tab, and the tab menu offers Close others / Close to the right / Copy path / Reveal in File Explorer. Tabs are restored per folder
-- Sidebar folder switcher, Files / Outline switch, file filter (matches names and paths), and keyboard-navigable tree
+- Sidebar folder switcher, Files / Outline / Search switch, file filter (matches names and paths), and keyboard-navigable tree
+- Search the text of every file in the folder (`Ctrl/⌘ + Shift + F`) and jump to a match
+- Open a single `.md` file by double-clicking it, without opening its folder
 - New file, rename (inline), duplicate, Save, Save As, and Delete to the Recycle Bin / Trash with an **Undo** toast
 - Switching projects (or quitting) offers to save any unsaved tabs first
 - A full Settings page (with find-as-you-type) for theme (System / Light / Dark), page width, zoom, fonts, editor behaviour, file discovery, language, and shortcuts
@@ -73,7 +75,7 @@ No environment variables or config files are required. Everything is set inside 
 ## Quick Start / Usage
 
 1. Click **Open Folder** from the folder switcher in the sidebar (or `···` → **Open Folder**) and pick a directory containing Markdown files.
-2. Browse files in the left sidebar; click one to open it in a tab. In the tree, `↑` / `↓` move between rows, `←` / `→` collapse / expand folders, `Enter` opens a file, `F2` renames it and `Del` deletes it. Switch the sidebar between **Files** and **Outline**, and filter the file list with the search box (`Ctrl/⌘ + Shift + F`); `Esc` clears the filter. Use the `···` view-options menu to switch between flat list and tree, show all folders, or toggle `.gitignore`.
+2. Browse files in the left sidebar; click one to open it in a tab. In the tree, `↑` / `↓` move between rows, `←` / `→` collapse / expand folders, `Enter` opens a file, `F2` renames it and `Del` deletes it. Switch the sidebar between **Files**, **Outline** and **Search**. The box under **Files** filters by name; **Search** (`Ctrl/⌘ + Shift + F`) looks inside every file. `Esc` clears either. Use the `···` view-options menu to switch between flat list and tree, show all folders, or toggle `.gitignore`.
 3. Files open in **Read** mode. Switch to **Edit** (`Ctrl/⌘ + E`) for rich text with a formatting bar, or **Source** (`Ctrl/⌘ + /`) for raw Markdown. Going back to Read keeps your edits; use **Revert** from the `···` menu to discard them.
 4. Click **Save** (or `Ctrl/⌘ + S`) to write back to disk, or **Save As** (`Ctrl/⌘ + Shift + S`) to save a copy. With auto-save on, edits are written automatically shortly after you stop typing.
 5. Click **New File** (`···` → **New File**, or `Ctrl/⌘ + N`) to create a file and rename it inline. Right-click a file to Rename, Duplicate, Copy path, Reveal in File Explorer, or Move to Recycle Bin. After a delete, use **Undo** in the toast to restore it.

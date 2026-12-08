@@ -56,14 +56,19 @@
                 <div id="sb-tabs" class="sb-tabs" role="tablist" data-i18n-aria-label="sidebar.files"
                     aria-label="Sidebar view">
                     <button type="button" class="sb-tab" role="tab" id="sb-tab-files" aria-selected="true"
-                        data-pane="files">
+                        data-pane="files" data-i18n-title="sidebar.files" title="Files">
                         <span data-icon="files"></span>
                         <span data-i18n="sidebar.files">Files</span>
                     </button>
                     <button type="button" class="sb-tab" role="tab" id="sb-tab-outline" aria-selected="false"
-                        data-pane="outline">
+                        data-pane="outline" data-i18n-title="sidebar.outline" title="Outline">
                         <span data-icon="outline"></span>
                         <span data-i18n="sidebar.outline">Outline</span>
+                    </button>
+                    <button type="button" class="sb-tab" role="tab" id="sb-tab-search" aria-selected="false"
+                        data-pane="search" data-i18n-title="sidebar.search" title="Search">
+                        <span data-icon="search"></span>
+                        <span data-i18n="sidebar.search">Search</span>
                     </button>
                 </div>
                 <label id="filter-wrap" class="filter">
@@ -88,6 +93,16 @@
                 <ul id="file-tree" class="hidden" role="tree" data-i18n-aria-label="sidebar.files"
                     aria-label="Files"></ul>
                 <div id="outline-list" class="outline-list hidden"></div>
+                <div id="search-pane" class="search-pane hidden">
+                    <label class="filter">
+                        <span data-icon="search"></span>
+                        <input id="search-input" type="search" data-i18n-placeholder="search.placeholder"
+                            data-i18n-aria-label="search.placeholder" placeholder="Search in all files"
+                            aria-label="Search in all files" autocomplete="off" spellcheck="false" />
+                    </label>
+                    <p id="search-summary" class="search-summary" role="status" hidden></p>
+                    <div id="search-results" class="search-results"></div>
+                </div>
             </div>
         </aside>
         <div id="sidebar-splitter" class="sidebar-splitter" role="separator" aria-orientation="vertical"
