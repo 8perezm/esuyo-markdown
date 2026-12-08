@@ -38,6 +38,7 @@ import { keepMath, keepMathBlocks, mathExtensions, renderMath } from "./math.js"
 import { renderDiagrams } from "./diagrams.js";
 import { createBacklinks, retarget } from "./links.js";
 import { decorateCallouts } from "./callouts.js";
+import { applyDirections, forgetPastedDirection, removeDirections } from "./direction.js";
 import { createNavHistory } from "./nav-history.js";
 import {
     configureTurndown, createSourcePreserver, finishMarkdown, joinSplitBlocks,
@@ -1197,6 +1198,7 @@ function initQuillForTab(tab, markdown) {
         theme: "snow",
         placeholder: t("editor.placeholder"),
     });
+    editor.clipboard.addMatcher(Node.ELEMENT_NODE, forgetPastedDirection);
     const delta = editor.clipboard.convert({ html: htmlContent });
     editor.updateContents(delta, Quill.sources.USER);
     editor.setSelection(0, Quill.sources.SILENT);
@@ -1218,7 +1220,10 @@ function initQuillForTab(tab, markdown) {
     tab.preserver = preserver;
     tab.editorRisks = [];
     tab.editorBaseline = getEditorMarkdown(tab);
-    editor.on("text-change", () => markTabDirty(tab));
+    editor.on("text-change", () => {
+        markTabDirty(tab);
+        applyDirections(editor.root);
+    });
     editor.on("editor-change", () => {
         images.hydrate(editor.root, documentContext(tab));
         showListStarts(editor.root);
@@ -1226,6 +1231,7 @@ function initQuillForTab(tab, markdown) {
     });
     images.hydrate(editor.root, documentContext(tab));
     showListStarts(editor.root);
+    applyDirections(editor.root);
     applySpellcheck();
     applyFormattingBar();
     showTabPane(tab);
@@ -1404,6 +1410,7 @@ function hoistCodeFormatting(doc) {
 function stripTableTemporaryArtifacts(html, editor) {
     if (!html) return html;
     const doc = new DOMParser().parseFromString(html, "text/html");
+    removeDirections(doc);
     restoreListStarts(doc, editor);
     keepMathBlocks(doc);
     doc.querySelectorAll("temporary.ql-table-temporary").forEach((el) => el.remove());
@@ -3442,6 +3449,7 @@ async function printDocument() {
     // Paper is white whatever the app theme is.
     const { content, ready } = renderDocumentHtml(getTabMarkdown(tab), tab, "light");
     root.replaceChildren(content);
+    applyDirections(root);
     await ready;
     window.print();
 }
@@ -3555,6 +3563,7 @@ function renderMarkdown(markdown) {
     renderGeneration += 1;
     contentReady = ready;
     renderedContentInner.replaceChildren(content);
+    applyDirections(renderedContentInner);
     markdownViewer.classList.remove("hidden");
     renderedContentInner.querySelectorAll("a[href]").forEach((link) => {
         link.addEventListener("click", (e) => {

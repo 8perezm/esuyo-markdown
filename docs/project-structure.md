@@ -20,6 +20,7 @@ esuyo-markdown/
 │   ├── search-pane.js          # Search in all files (sidebar pane)
 │   ├── images.js               # Pictures stored with a document
 │   ├── callouts.js             # GitHub-style callouts in Read and print
+│   ├── direction.js            # Right-to-left text, block by block (display only)
 │   ├── math.js                 # Formulas: drawn with KaTeX, kept through the editor
 │   ├── diagrams.js             # Mermaid diagrams, shown as images
 │   ├── nav-history.js          # Back and Forward
@@ -71,6 +72,7 @@ esuyo-markdown/
 │   ├── test-table-better.html  # Manual table-editing fixture (open in browser, no runner)
 │   ├── test-editor-view.html   # Manual editor-view fixture (open in browser, no runner)
 │   ├── test-untrusted-html.md  # Harmless attack HTML that must never run (open in the app)
+│   ├── test-rtl.md             # Arabic and Hebrew with English mixed in (open in the app)
 │   └── app/                    # `npm test`: the real app in a headless browser
 ├── .github/workflows/publish.yml  # Version-bump → tests → matrix build → Release → Store submit
 ├── .github/workflows/test.yml     # npm test and cargo test; publish.yml calls it

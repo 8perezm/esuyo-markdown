@@ -78,6 +78,7 @@ The tests do not cover everything. Verify the rest by hand:
 3. `npx tauri dev` — open `sample/en/` via **Open Folder**, check read view, toggle **Edit**, toggle **Source**, save, create new file, delete (goes to Recycle Bin), toggle theme, change fonts, toggle `Use .gitignore`.
 4. Manual fixtures: open `test/test-table-better.html` or `test/test-editor-view.html` in a browser for table/editor edge cases.
 5. After changing rendering, HTML handling or the content security policy: open `test/test-untrusted-html.md` in the app and follow its instructions. The policy is only applied to built apps, so also run `npx tauri build --debug --no-bundle` and try that copy.
+6. After changing the editor or document styles: open a copy of `test/test-rtl.md` in all three modes, then edit, save and diff it. Use logical CSS properties (`margin-inline-start`, not `margin-left`).
 
 ## Clearing stale caches
 

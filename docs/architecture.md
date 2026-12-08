@@ -10,7 +10,7 @@ Purpose: tech stack, process model, and request/data flow for Esuyo Markdown.
 - **WYSIWYG edit path:** `quill@2` + `quill-table-better@1` + `quilljs-markdown@1` (`package.json:18-20`, `src/main.js:6-18`).
 - **HTML → Markdown save path:** `turndown@7` + `turndown-plugin-gfm@1` with GFM tables (`src/main.js:12-13`, `src/main.js:1081-1092`).
 - **Backend crates:** `walkdir` (recursive scan), `trash` (Recycle Bin delete/restore), `serde`/`serde_json` (settings), `notify` + `notify-debouncer-full` (filesystem watching) — `src-tauri/Cargo.toml`.
-- **Frontend helpers:** `src/notify.js` (info bar/toast), `src/icons.js` (inline SVG helper), `src/settings-page.js` (full-page settings controller), `src/commands.js` (command registry), `src/menus.js` (menu bar and context menus), `src/keyboard.js` (shortcut dispatcher), `src/palette.js` (quick open / command palette), `src/find.js` (find and replace), `src/search-pane.js` (search in all files), `src/images.js` (pictures stored with a document), `src/callouts.js` (GitHub-style callouts), `src/math.js` (formulas, using `katex`), `src/diagrams.js` (diagrams, using `mermaid`), `src/nav-history.js` (Back and Forward), `src/links.js` (links between files), `src/settings-merge.js` (settings shared between windows), `src/titlebar.js` (custom title bar), `src/disk-guard.js` (overwrite protection), `src/sanitize.js` (cleans HTML from documents, using `dompurify`).
+- **Frontend helpers:** `src/notify.js` (info bar/toast), `src/icons.js` (inline SVG helper), `src/settings-page.js` (full-page settings controller), `src/commands.js` (command registry), `src/menus.js` (menu bar and context menus), `src/keyboard.js` (shortcut dispatcher), `src/palette.js` (quick open / command palette), `src/find.js` (find and replace), `src/search-pane.js` (search in all files), `src/images.js` (pictures stored with a document), `src/callouts.js` (GitHub-style callouts), `src/direction.js` (right-to-left text), `src/math.js` (formulas, using `katex`), `src/diagrams.js` (diagrams, using `mermaid`), `src/nav-history.js` (Back and Forward), `src/links.js` (links between files), `src/settings-merge.js` (settings shared between windows), `src/titlebar.js` (custom title bar), `src/disk-guard.js` (overwrite protection), `src/sanitize.js` (cleans HTML from documents, using `dompurify`).
 - **Native dialogs:** `tauri-plugin-dialog@2`, used only from Rust (`src-tauri/Cargo.toml:17`).
 
 ## Process model
@@ -127,6 +127,7 @@ Pictures with a relative path cannot be loaded by the page itself. Rendered HTML
 | Pictures | `src/images.js`, `src-tauri/src/images.rs` | Show local pictures; save pasted and dropped ones beside the document |
 | Callouts | `src/callouts.js` | `> [!NOTE]` and the others in Read mode and print |
 | Diagrams | `src/diagrams.js` | ```mermaid in Read mode and print |
+| Right-to-left text | `src/direction.js` | Give each block its own direction on screen; never written to the file |
 | Math | `src/math.js` | `$x$`, `$$ x $$` and ```math in Read mode and print |
 | Links | `src/links.js` | Update links on rename; list the files linking to the current one |
 | Back / Forward | `src/nav-history.js` | Places visited, across documents and within one |

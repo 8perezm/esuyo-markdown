@@ -149,11 +149,12 @@
 
 /* ---- Blockquotes ---- */
 .markdown-body blockquote {
-  border-left: 4px solid var(--md-blockquote-border);
+  border-inline-start: 4px solid var(--md-blockquote-border);
   background: var(--md-blockquote-bg);
   padding: 12px 20px;
   margin: 1em 0;
-  border-radius: 0 8px 8px 0;
+  border-start-end-radius: 8px;
+  border-end-end-radius: 8px;
   color: var(--md-blockquote-text);
 }
 
@@ -163,7 +164,7 @@
 
 /* ---- Callouts ---- */
 .markdown-body blockquote.callout {
-  border-left-color: var(--callout);
+  border-inline-start-color: var(--callout);
   background: color-mix(in srgb, var(--callout) 8%, transparent);
   color: var(--md-text-color);
 }
@@ -194,11 +195,20 @@
 .markdown-body ul,
 .markdown-body ol {
   margin-bottom: 1em;
-  padding-left: 2em;
+  padding-inline-start: 2em;
 }
 
 .markdown-body li {
   margin-bottom: 0.25em;
+}
+
+/* An item running against its list needs room for the marker on its own side. */
+.markdown-body :is(ul, ol):dir(rtl) > li:dir(ltr) {
+  margin-left: 2em;
+}
+
+.markdown-body :is(ul, ol):dir(ltr) > li:dir(rtl) {
+  margin-right: 2em;
 }
 
 .markdown-body li > ul,
@@ -219,7 +229,12 @@
 .markdown-body td {
   border: 1px solid var(--md-table-border);
   padding: 8px 12px;
-  text-align: left;
+}
+
+/* A column aligned in the Markdown keeps the side it names. */
+.markdown-body th:not([align]),
+.markdown-body td:not([align]) {
+  text-align: start;
 }
 
 .markdown-body th {
@@ -248,6 +263,19 @@
   margin: 1em 0;
 }
 
+/* ---- Left to right in any document ---- */
+.markdown-body code,
+.markdown-body pre,
+.markdown-body .md-math,
+.markdown-body .katex {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.markdown-body pre {
+  text-align: left;
+}
+
 /* ---- Math ---- */
 .markdown-body .md-math-display {
   text-align: center;
@@ -274,7 +302,7 @@
 
 /* ---- Task Lists ---- */
 .markdown-body input[type="checkbox"] {
-  margin-right: 6px;
+  margin-inline-end: 6px;
   accent-color: var(--md-link-color);
 }
 
