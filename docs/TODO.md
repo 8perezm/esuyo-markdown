@@ -33,6 +33,8 @@
   listing languages and Traditional Chinese; the rest have not been checked.
 - [ ] **Callouts show as literal text.** `> [!TIP]` and `> [!NOTE]` appear as written in Read
   mode. The sample documents use bold labels instead, so the screenshots do not show this.
+- [ ] **Right-to-left languages.** Support Arabic, Hebrew, Persian and Urdu documents, then a
+  mirrored interface and translations. See the [RTL plan](rtl-plan.md).
 
 ## Testing
 
