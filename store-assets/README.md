@@ -36,6 +36,7 @@ In Partner Center choose **Import listings** > **Import folder** and pick `store
 - `screenshots/` — twelve clean, unbranded 2400 × 1350 app captures. Useful as spare uploads or as inputs when rebuilding the six images.
 - `promotional/source/slides.html` — editable HTML source for all six upload images. Change copy/colors here, then re-render (see [`docs/store-imagery.md`](docs/store-imagery.md)).
 - `promotional/hero-bg.png` — optional AI-generated background artwork kept as a source asset; the current images use CSS backgrounds instead.
+- `runfulltrust-justification.txt` — the answer to the `runFullTrust` question on the Submission options page (500 characters at most).
 - `logos/` — `StoreLogo-50x50.png` (required) plus 44/150/310 px tiles, copied from `src-tauri/icons/`.
 - `scripts/` — `capture.mjs` recaptures the app and renders the upload images and README screenshots; [the others](scripts/README.md) handle listing copy and rank tracking.
 

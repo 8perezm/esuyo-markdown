@@ -171,9 +171,7 @@ node store-assets/scripts/gen-listing-csv.mjs --template store-assets/out/listin
 
 A validation warning about `runFullTrust` requiring approval is expected for this full trust desktop app. The previously certified package had the same warning.
 
-**Submission options** stays Incomplete until the `runFullTrust` question is answered (500 characters at most). Submission 13 used:
-
-> Esuyo Markdown is a Win32 desktop app (Rust/Tauri with a WebView2 interface) packaged as MSIX, so it needs runFullTrust to start. It is a Markdown reader and editor that works with files the user chooses: opening files and folders, saving edits, watching an open folder for changes, saving pasted pictures with a document, moving deleted files to the Recycle Bin, and opening Markdown files from File Explorer. It runs as the signed-in user and needs no administrator rights.
+**Submission options** stays Incomplete until the `runFullTrust` question is answered. Paste the text in [`../runfulltrust-justification.txt`](../runfulltrust-justification.txt), and keep it under 500 characters if you change it.
 
 The package version must be higher than the currently published one. Submission 8 used `0.1.17.0` after Submission 7 shipped `0.1.16.0`.
 
