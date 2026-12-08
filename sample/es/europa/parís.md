@@ -38,6 +38,19 @@ París, la *Ciudad de la Luz*, es la capital de Francia. Famosa por su arte, su 
 4. París fue fundada hacia el **250 a. C.** por los parisios
 5. La ciudad tiene **unos 470 parques y jardines**
 
+## 🗺️ Un día en París
+
+```mermaid
+flowchart LR
+    A["Louvre"] --> B["Tullerías"] --> C["Campos Elíseos"] --> D["Torre Eiffel"]
+```
+
+## 📐 ¿Cuánta densidad hay?
+
+$$
+\text{densidad} = \frac{2.100.000\ \text{habitantes}}{105\ \text{km}^2} = 20.000\ \text{habitantes por km}^2
+$$
+
 ---
 
 [⬅ Volver a Europa](índice.md) · [⬅ Volver al inicio](../bienvenida.md)

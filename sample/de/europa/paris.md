@@ -38,6 +38,19 @@ Paris, die *Stadt der Lichter*, ist die Hauptstadt Frankreichs. Berühmt für Ku
 4. Paris wurde um **250 v. Chr.** vom Stamm der Parisii gegründet
 5. In der Stadt gibt es **rund 470 Parks und Gärten**
 
+## 🗺️ Ein Tag in Paris
+
+```mermaid
+flowchart LR
+    A["Louvre"] --> B["Tuilerien"] --> C["Champs-Élysées"] --> D["Eiffelturm"]
+```
+
+## 📐 Wie dicht ist es?
+
+$$
+\text{Dichte} = \frac{2.100.000\ \text{Einwohner}}{105\ \text{km}^2} = 20.000\ \text{Einwohner pro km}^2
+$$
+
 ---
 
 [⬅ Zurück zu Europa](übersicht.md) · [⬅ Zurück zum Start](../willkommen.md)

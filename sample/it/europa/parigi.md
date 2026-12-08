@@ -38,6 +38,19 @@ Parigi, la *Ville Lumière*, è la capitale della Francia. Famosa per arte, moda
 4. Parigi fu fondata intorno al **250 a.C.** dai Parisii
 5. In città ci sono **circa 470 parchi e giardini**
 
+## 🗺️ Un giorno a Parigi
+
+```mermaid
+flowchart LR
+    A["Louvre"] --> B["Tuileries"] --> C["Champs-Élysées"] --> D["Torre Eiffel"]
+```
+
+## 📐 Quanto è affollata?
+
+$$
+\text{densità} = \frac{2.100.000\ \text{abitanti}}{105\ \text{km}^2} = 20.000\ \text{abitanti per km}^2
+$$
+
 ---
 
 [⬅ Torna all’Europa](indice.md) · [⬅ Torna all’inizio](../benvenuto.md)

@@ -38,6 +38,19 @@ Parijs, de *Lichtstad*, is de hoofdstad van Frankrijk. Beroemd om kunst, mode, g
 4. Parijs ontstond rond **250 v.Chr.** dankzij de Parisii
 5. De stad heeft **circa 470 parken en tuinen**
 
+## 🗺️ Een dag in Parijs
+
+```mermaid
+flowchart LR
+    A["Louvre"] --> B["Tuilerieën"] --> C["Champs-Élysées"] --> D["Eiffeltoren"]
+```
+
+## 📐 Hoe druk is het?
+
+$$
+\text{dichtheid} = \frac{2.100.000\ \text{inwoners}}{105\ \text{km}^2} = 20.000\ \text{inwoners per km}^2
+$$
+
 ---
 
 [⬅ Terug naar Europa](index.md) · [⬅ Terug naar het begin](../welkom.md)

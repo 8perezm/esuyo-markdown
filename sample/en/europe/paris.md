@@ -38,6 +38,19 @@ Paris, the *City of Light*, is the capital of France. Known for its art, fashion
 4. Paris was founded around **250 BC** by the Parisii tribe
 5. There are **~470 parks and gardens** in the city
 
+## 🗺️ A Day in Paris
+
+```mermaid
+flowchart LR
+    A["Louvre"] --> B["Tuileries"] --> C["Champs-Élysées"] --> D["Eiffel Tower"]
+```
+
+## 📐 How Crowded Is It?
+
+$$
+\text{density} = \frac{2{,}100{,}000\ \text{people}}{105\ \text{km}^2} = 20{,}000\ \text{people per km}^2
+$$
+
 ---
 
 [⬅ Back to Europe](index.md) · [⬅ Back to welcome](../welcome.md)

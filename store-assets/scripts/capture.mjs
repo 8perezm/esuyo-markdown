@@ -1,4 +1,4 @@
-// Regenerates every app screenshot and the five Microsoft Store upload images.
+// Regenerates every app screenshot and the six Microsoft Store upload images.
 //
 //   images/*.png                  README screenshots   1500 x 1000
 //   store-assets/screenshots/*    raw app captures     2400 x 1350
@@ -226,6 +226,17 @@ async function captureStore(base) {
     await viewport(STORE);
 
     await start(base);
+    await openTabs("europe/london.md", "europe/paris.md");
+    await run(async () => {
+        const visible = () => [...document.querySelectorAll(".md-diagram")].find((el) => el.offsetParent && el.querySelector("img"));
+        for (let i = 0; i < 50 && !visible(); i++) await new Promise((resolve) => setTimeout(resolve, 200));
+        if (!visible()) throw new Error("The diagram was not drawn");
+        visible().previousElementSibling.scrollIntoView({ block: "start" });
+    });
+    await scrollSidebarToTop();
+    await shot(STORE, "12-diagrams-math");
+
+    await start(base);
     await shot(STORE, "11-start-page");
     await openTabs("europe/london.md", "asia/tokyo.md", "welcome.md");
     await scrollSidebarToTop();
@@ -357,7 +368,7 @@ async function renderSlides() {
     const translated = locale !== "en";
     if (translated) await run(translateSlides, SLIDE_TEXT[locale], locale);
     const out = `store-assets/upload/${locale}`;
-    const names = ["01-hero", "02-reading", "03-browsing", "04-editing", "05-private"];
+    const names = ["01-hero", "02-reading", "03-browsing", "04-editing", "05-private", "06-diagrams-math"];
     for (const [index, name] of names.entries()) {
         await run(async (current) => {
             document.querySelectorAll(".slide").forEach((el, i) => { el.style.display = i === current ? "" : "none"; });

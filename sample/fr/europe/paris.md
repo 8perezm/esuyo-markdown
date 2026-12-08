@@ -38,6 +38,19 @@ Paris, la *Ville Lumière*, est la capitale de la France. Célèbre pour son art
 4. Paris fut fondée vers **250 av. J.-C.** par les Parisii
 5. La ville compte **environ 470 parcs et jardins**
 
+## 🗺️ Une journée à Paris
+
+```mermaid
+flowchart LR
+    A["Louvre"] --> B["Tuileries"] --> C["Champs-Élysées"] --> D["Tour Eiffel"]
+```
+
+## 📐 Quelle densité ?
+
+$$
+\text{densité} = \frac{2\,100\,000\ \text{habitants}}{105\ \text{km}^2} = 20\,000\ \text{habitants par km}^2
+$$
+
 ---
 
 [⬅ Retour à l’Europe](sommaire.md) · [⬅ Retour à l’accueil](../bienvenue.md)
