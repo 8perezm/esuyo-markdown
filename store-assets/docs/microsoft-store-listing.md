@@ -4,10 +4,17 @@ Machine-readable source of truth: `store-assets/listing-source/listings.json`.
 
 For the step by step browser procedure used to make these changes in Partner Center, see `store-assets/docs/microsoft-store-agent-workflow.md`.
 
-## Translated screenshots (Submission 12, draft)
+## Version 0.1.20 (Submission 13, draft)
 
-- Submission 11 is live. Submission 12 replaces the five screenshots on each of the 10 non-English listings, so the sample documents and file names in them are in the listing's language. Text, English images and package are unchanged.
-- **Saved as a draft on 2026-12-07, not submitted.** Ask the product owner before submitting.
+- Submission ID `1152921505702644120`. Package `Esuyo.EsuyoMarkdown_0.1.20.0_x64.msix`, **Validated**.
+- 15 listings: the 11 from before plus `ar`, `he`, `fa` and `ur`, all **Complete**, each with new text and six screenshots in its own language. An export after the import matched the source text in every language.
+- The four right-to-left listings use the English product name. The Persian short title was cut to fit the 50 character limit.
+- The translations were written by AI and **not** reviewed by a native speaker.
+- **Saved as a draft on 2026-12-08, not submitted.** Ask the product owner before submitting. It is set to publish as soon as it passes certification.
+
+## Translated screenshots (Submission 12)
+
+- Replaced the five screenshots on each of the 10 non-English listings, so the sample documents and file names in them are in the listing's language. Live on 2026-12-08.
 
 ## Update of 2026-12-07 (Submission 11)
 

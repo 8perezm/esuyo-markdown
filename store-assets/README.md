@@ -25,7 +25,7 @@ Export the listings first (Store listings > **Export listing**), then build a fo
 node store-assets/scripts/gen-listing-csv.mjs --template <export.csv> --folder store-assets/out/store-import
 ```
 
-In Partner Center choose **Import listings** > **Import folder** and pick `store-import`. Don't rename the folder: the CSV refers to the images by that name.
+In Partner Center choose **Import listings** > **Import folder** and pick `store-import`. Don't rename the folder: the CSV refers to the images by that name. All 90 images at once can stall the page; see [the workflow notes](docs/microsoft-store-agent-workflow.md) for importing in batches.
 
 ## Supporting folders (not for upload)
 

@@ -131,6 +131,13 @@ Import:
 
 After the import, re-export and verify at least Title, ShortTitle, Description, SearchTerm1 to 7 and DesktopScreenshot1 for every locale.
 
+Importing a folder with images (learned 2026-12-08):
+
+- Import in batches of four or five languages (about 20 MB). One folder with all 90 images (56 MB) stayed on "Importing" without sending anything, and saved nothing.
+- Each batch is a folder named like the one the CSV paths start with (`store-import/`), holding the CSV and only that batch's images. Leave the screenshot cells of other languages empty, which keeps their images.
+- A language with an error is skipped and the others are saved. **View errors** names the field. `ShortTitle` is limited to 50 characters.
+- Claude in Chrome: `file_upload` takes under 10 MB a call and drops folder paths. Collect the `File` objects over several calls with a capture listener on the `webkitdirectory` input, then assign them to the input once, define `webkitRelativePath` on each and dispatch `change`.
+
 ## 4. Real CSV schema, verified 2026-11-23
 
 The export header is:
@@ -163,6 +170,10 @@ node store-assets/scripts/gen-listing-csv.mjs --template store-assets/out/listin
 6. Click Submit for certification, then confirm the section shows **In certification** and the four stages (Submission, Pre-processing, Certification, Publishing).
 
 A validation warning about `runFullTrust` requiring approval is expected for this full trust desktop app. The previously certified package had the same warning.
+
+**Submission options** stays Incomplete until the `runFullTrust` question is answered (500 characters at most). Submission 13 used:
+
+> Esuyo Markdown is a Win32 desktop app (Rust/Tauri with a WebView2 interface) packaged as MSIX, so it needs runFullTrust to start. It is a Markdown reader and editor that works with files the user chooses: opening files and folders, saving edits, watching an open folder for changes, saving pasted pictures with a document, moving deleted files to the Recycle Bin, and opening Markdown files from File Explorer. It runs as the signed-in user and needs no administrator rights.
 
 The package version must be higher than the currently published one. Submission 8 used `0.1.17.0` after Submission 7 shipped `0.1.16.0`.
 

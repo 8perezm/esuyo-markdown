@@ -22,9 +22,9 @@
 
 ## Microsoft Store
 
-- [ ] **Submit 0.1.20 with its listings.** The MSIX is on the GitHub release, and the listing text
-  and images for English and 14 translations are ready to import (see
-  [the folder README](../store-assets/README.md)). Submission 12 is still an unsubmitted draft.
+- [ ] **Submit 0.1.20.** Submission 13 holds the package and the listings for English and 14
+  translations, saved as a draft on 2026-12-08. Press **Submit for certification** in Partner
+  Center.
 - [ ] **Have the translations checked.** The 14 translated listings, their images and the sample
   documents in `sample/` were written by AI and no native speaker has reviewed them.
 - [ ] **Finish the right-to-left samples.** In `sample/ar`, `he`, `fa` and `ur`, 13 of the 19 city
