@@ -174,7 +174,7 @@ export const messages = {
     "settings.width.wide": "Широк",
     "settings.width.full": "Полна",
     "settings.defaultZoom": "Стандарден зум",
-    "settings.fonts.description": "Фонтови за документите што ги читате и уредувате. Апликацијата хром го користи фонтот на Windows.",
+    "settings.fonts.description": "Фонтови за документите што ги читате и уредувате. Интерфејсот на апликацијата го користи фонтот на Windows.",
     "settings.resetFonts": "Ресетирање на стандардните",
     "settings.bodyText": "Тело текст",
     "settings.headings": "Наслови",

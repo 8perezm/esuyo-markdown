@@ -174,7 +174,7 @@ export const messages = {
     "settings.width.wide": "Plašs",
     "settings.width.full": "Pilns",
     "settings.defaultZoom": "Noklusējuma tālummaiņa",
-    "settings.fonts.description": "Fonti dokumentiem, kurus lasāt un rediģējat. Lietojumprogramma Chrome izmanto Windows fontu.",
+    "settings.fonts.description": "Fonti dokumentiem, kurus lasāt un rediģējat. Lietotnes saskarne izmanto Windows fontu.",
     "settings.resetFonts": "Atiestatīt uz noklusējuma iestatījumiem",
     "settings.bodyText": "Pamatteksts",
     "settings.headings": "Virsraksti",

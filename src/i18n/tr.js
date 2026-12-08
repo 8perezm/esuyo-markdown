@@ -165,7 +165,7 @@ export const messages = {
     "settings.width.wide": "Geniş",
     "settings.width.full": "Tam dolu",
     "settings.defaultZoom": "Varsayılan yakınlaştırma",
-    "settings.fonts.description": "Okuduğunuz ve düzenlediğiniz belgeler için yazı tipleri. Uygulama kromu Windows yazı tipini kullanır.",
+    "settings.fonts.description": "Okuduğunuz ve düzenlediğiniz belgeler için yazı tipleri. Uygulama arayüzü Windows yazı tipini kullanır.",
     "settings.resetFonts": "Varsayılanlara sıfırla",
     "settings.bodyText": "Gövde metni",
     "settings.headings": "Başlıklar",

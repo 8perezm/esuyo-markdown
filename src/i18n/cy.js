@@ -165,7 +165,7 @@ export const messages = {
     "settings.width.wide": "Eang",
     "settings.width.full": "Llawn",
     "settings.defaultZoom": "Chwyddo rhagosodedig",
-    "settings.fonts.description": "Ffontiau ar gyfer y dogfennau rydych chi'n eu darllen a'u golygu. Mae'r app chrome yn defnyddio'r ffont Windows.",
+    "settings.fonts.description": "Ffontiau ar gyfer y dogfennau rydych chi'n eu darllen a'u golygu. Mae rhyngwyneb yr ap yn defnyddio ffont Windows.",
     "settings.resetFonts": "Ailosod i ragosodiadau",
     "settings.bodyText": "Testun corff",
     "settings.headings": "Penawdau",

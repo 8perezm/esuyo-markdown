@@ -165,7 +165,7 @@ export const messages = {
     "settings.width.wide": "Wyd",
     "settings.width.full": "Vol",
     "settings.defaultZoom": "Verstekzoem",
-    "settings.fonts.description": "Lettertipes vir die dokumente wat jy lees en redigeer. Die toepassing chrome gebruik die Windows-lettertipe.",
+    "settings.fonts.description": "Lettertipes vir die dokumente wat jy lees en redigeer. Die toepassing se koppelvlak gebruik die Windows-lettertipe.",
     "settings.resetFonts": "Stel terug na verstek",
     "settings.bodyText": "Liggaam teks",
     "settings.headings": "Opskrifte",

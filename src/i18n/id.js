@@ -174,7 +174,7 @@ export const messages = {
     "settings.width.wide": "Lebar",
     "settings.width.full": "Penuh",
     "settings.defaultZoom": "Pembesaran bawaan",
-    "settings.fonts.description": "Font untuk dokumen yang Anda baca dan edit. Aplikasi chrome menggunakan font Windows.",
+    "settings.fonts.description": "Font untuk dokumen yang Anda baca dan edit. Antarmuka aplikasi menggunakan font Windows.",
     "settings.resetFonts": "Atur ulang ke default",
     "settings.bodyText": "Teks isi",
     "settings.headings": "Judul",

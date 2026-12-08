@@ -186,7 +186,7 @@ export const messages = {
     "settings.width.wide": "Wide",
     "settings.width.full": "Full",
     "settings.defaultZoom": "Default zoom",
-    "settings.fonts.description": "Fonts for the documents you read and edit. The app chrome uses the Windows font.",
+    "settings.fonts.description": "Fonts for the documents you read and edit. The app's interface uses the Windows font.",
     "settings.resetFonts": "Reset to defaults",
     "settings.bodyText": "Body text",
     "settings.headings": "Headings",

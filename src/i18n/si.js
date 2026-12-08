@@ -183,7 +183,7 @@ export const messages = {
     "settings.width.wide": "පුළුල්",
     "settings.width.full": "සම්පූර්ණයි",
     "settings.defaultZoom": "පෙරනිමි විශාලනය",
-    "settings.fonts.description": "ඔබ කියවා සංස්කරණය කරන ලේඛන සඳහා අකුරු. යෙදුම ක්‍රෝම් වින්ඩෝස් අකුරු භාවිතා කරයි.",
+    "settings.fonts.description": "ඔබ කියවා සංස්කරණය කරන ලේඛන සඳහා අකුරු. යෙදුමේ අතුරු මුහුණත වින්ඩෝස් අකුරු භාවිතා කරයි.",
     "settings.resetFonts": "පෙරනිමියට යළි පිහිටුවන්න",
     "settings.bodyText": "ශරීර පෙළ",
     "settings.headings": "මාතෘකා",

@@ -58,14 +58,24 @@ $env:Path += ";C:\tools\w64devkit\w64devkit\bin"; $env:Path += ";$env:USERPROFIL
 - `watch.ignored: ["**/src-tauri/**"]` — Rust edits don't restart Vite.
 - `optimizeDeps.include` pre-bundles `quill`, `quill-table-better`, `quilljs-markdown`, `marked`, `marked-highlight`, `highlight.js`, `turndown`, `turndown-plugin-gfm` to avoid stale `Outdated Optimize Dep` 504s after dependency swaps.
 
-## Manual testing (no automated runner)
+## Automated tests
 
-There is no unit/e2e framework in `package.json`. Verify by hand:
+```powershell
+npm test                                        # saving, in the real app
+cargo test --manifest-path src-tauri/Cargo.toml # which paths the file commands accept
+```
+
+`npm test` (`test/app/`) uses Node's test runner and needs Node 22+ and an installed Edge or Chrome (`BROWSER` overrides the path). It serves the app with Vite, loads it headless, and stands in for the Rust backend with an in-memory disk, so no real files are touched. It takes a minute or two. Each case opens a document, types, saves and compares the text written; add a case when you fix a saving bug. It does not cover the Rust side, the native window or WebKit (macOS/Linux). The release workflow does not run either command.
+
+## Manual testing
+
+The tests cover saving and path rules only. Verify the rest by hand:
 
 1. `cargo check` in `src-tauri/` — backend compiles.
 2. `npm run build` — frontend builds to `dist/`.
 3. `npx tauri dev` — open `sample/en/` via **Open Folder**, check read view, toggle **Edit**, toggle **Source**, save, create new file, delete (goes to Recycle Bin), toggle theme, change fonts, toggle `Use .gitignore`.
 4. Manual fixtures: open `test/test-table-better.html` or `test/test-editor-view.html` in a browser for table/editor edge cases.
+5. After changing rendering, HTML handling or the content security policy: open `test/test-untrusted-html.md` in the app and follow its instructions. The policy is only applied to built apps, so also run `npx tauri build --debug --no-bundle` and try that copy.
 
 ## Clearing stale caches
 

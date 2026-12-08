@@ -174,7 +174,7 @@ export const messages = {
     "settings.width.wide": "กว้าง",
     "settings.width.full": "เต็ม",
     "settings.defaultZoom": "การซูมเริ่มต้น",
-    "settings.fonts.description": "แบบอักษรสำหรับเอกสารที่คุณอ่านและแก้ไข แอป Chrome ใช้แบบอักษร Windows",
+    "settings.fonts.description": "แบบอักษรสำหรับเอกสารที่คุณอ่านและแก้ไข ส่วนติดต่อของแอปใช้แบบอักษร Windows",
     "settings.resetFonts": "รีเซ็ตเป็นค่าเริ่มต้น",
     "settings.bodyText": "ข้อความเนื้อหา",
     "settings.headings": "หัวเรื่อง",

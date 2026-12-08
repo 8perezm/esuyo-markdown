@@ -183,7 +183,7 @@ export const messages = {
     "settings.width.wide": "रुंद",
     "settings.width.full": "पूर्ण",
     "settings.defaultZoom": "डीफॉल्ट झूम",
-    "settings.fonts.description": "तुम्ही वाचता आणि संपादित करता त्या दस्तऐवजांसाठी फॉन्ट. ॲप क्रोम विंडोज फॉन्ट वापरते.",
+    "settings.fonts.description": "तुम्ही वाचता आणि संपादित करता त्या दस्तऐवजांसाठी फॉन्ट. ॲपचा इंटरफेस विंडोज फॉन्ट वापरतो.",
     "settings.resetFonts": "डीफॉल्टवर रीसेट करा",
     "settings.bodyText": "मुख्य मजकूर",
     "settings.headings": "मथळे",

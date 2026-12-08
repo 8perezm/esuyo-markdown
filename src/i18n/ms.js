@@ -174,7 +174,7 @@ export const messages = {
     "settings.width.wide": "lebar",
     "settings.width.full": "penuh",
     "settings.defaultZoom": "Zum lalai",
-    "settings.fonts.description": "Fon untuk dokumen yang anda baca dan edit. Apl chrome menggunakan fon Windows.",
+    "settings.fonts.description": "Fon untuk dokumen yang anda baca dan edit. Antara muka apl menggunakan fon Windows.",
     "settings.resetFonts": "Tetapkan semula kepada lalai",
     "settings.bodyText": "Teks badan",
     "settings.headings": "Tajuk",

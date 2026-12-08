@@ -174,7 +174,7 @@ export const messages = {
     "settings.width.wide": "広い",
     "settings.width.full": "満杯",
     "settings.defaultZoom": "デフォルトのズーム",
-    "settings.fonts.description": "読んだり編集したりするドキュメントのフォント。アプリ Chrome は Windows フォントを使用します。",
+    "settings.fonts.description": "読んだり編集したりするドキュメントのフォント。アプリの画面には Windows フォントを使用します。",
     "settings.resetFonts": "デフォルトにリセットする",
     "settings.bodyText": "本文",
     "settings.headings": "見出し",

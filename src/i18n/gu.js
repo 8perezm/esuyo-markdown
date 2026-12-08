@@ -183,7 +183,7 @@ export const messages = {
     "settings.width.wide": "પહોળી",
     "settings.width.full": "સંપૂર્ણ",
     "settings.defaultZoom": "ડિફૉલ્ટ ઝૂમ",
-    "settings.fonts.description": "તમે વાંચો છો અને સંપાદિત કરો છો તે દસ્તાવેજો માટેના ફોન્ટ્સ. એપ ક્રોમ વિન્ડોઝ ફોન્ટનો ઉપયોગ કરે છે.",
+    "settings.fonts.description": "તમે વાંચો છો અને સંપાદિત કરો છો તે દસ્તાવેજો માટેના ફોન્ટ્સ. ઍપનું ઇન્ટરફેસ વિન્ડોઝ ફોન્ટનો ઉપયોગ કરે છે.",
     "settings.resetFonts": "ડિફૉલ્ટ પર ફરીથી સેટ કરો",
     "settings.bodyText": "શારીરિક ટેક્સ્ટ",
     "settings.headings": "હેડિંગ",

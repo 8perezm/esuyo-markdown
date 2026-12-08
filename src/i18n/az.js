@@ -183,7 +183,7 @@ export const messages = {
     "settings.width.wide": "Geniş",
     "settings.width.full": "Tam",
     "settings.defaultZoom": "Defolt böyütmə",
-    "settings.fonts.description": "Oxuduğunuz və redaktə etdiyiniz sənədlər üçün şriftlər. Xrom tətbiqi Windows şriftindən istifadə edir.",
+    "settings.fonts.description": "Oxuduğunuz və redaktə etdiyiniz sənədlər üçün şriftlər. Tətbiqin interfeysi Windows şriftindən istifadə edir.",
     "settings.resetFonts": "Defoltlara sıfırlayın",
     "settings.bodyText": "Bədən mətni",
     "settings.headings": "Başlıqlar",

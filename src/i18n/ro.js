@@ -183,7 +183,7 @@ export const messages = {
     "settings.width.wide": "Lat",
     "settings.width.full": "Deplin",
     "settings.defaultZoom": "Zoom implicit",
-    "settings.fonts.description": "Fonturi pentru documentele citite și editate. Aplicația Chrome folosește fontul Windows.",
+    "settings.fonts.description": "Fonturi pentru documentele citite și editate. Interfața aplicației folosește fontul Windows.",
     "settings.resetFonts": "Resetați la valorile implicite",
     "settings.bodyText": "Corpul textului",
     "settings.headings": "Titluri",

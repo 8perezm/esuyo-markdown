@@ -174,7 +174,7 @@ export const messages = {
     "settings.width.wide": "Lai",
     "settings.width.full": "Täis",
     "settings.defaultZoom": "Vaikimisi suum",
-    "settings.fonts.description": "Loetavate ja muudetavate dokumentide fondid. Rakendus Chrome kasutab Windowsi fonti.",
+    "settings.fonts.description": "Loetavate ja muudetavate dokumentide fondid. Rakenduse kasutajaliides kasutab Windowsi fonti.",
     "settings.resetFonts": "Lähtestage vaikeseadetele",
     "settings.bodyText": "Põhitekst",
     "settings.headings": "Pealkirjad",

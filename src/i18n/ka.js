@@ -174,7 +174,7 @@ export const messages = {
     "settings.width.wide": "ფართო",
     "settings.width.full": "სრული",
     "settings.defaultZoom": "ნაგულისხმევი მასშტაბირება",
-    "settings.fonts.description": "თქვენ მიერ წაკითხული და რედაქტირებული დოკუმენტების შრიფტები. აპი chrome იყენებს Windows შრიფტს.",
+    "settings.fonts.description": "თქვენ მიერ წაკითხული და რედაქტირებული დოკუმენტების შრიფტები. აპის ინტერფეისი იყენებს Windows შრიფტს.",
     "settings.resetFonts": "გადატვირთეთ ნაგულისხმევად",
     "settings.bodyText": "სხეულის ტექსტი",
     "settings.headings": "სათაურები",

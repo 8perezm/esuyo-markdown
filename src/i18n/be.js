@@ -165,7 +165,7 @@ export const messages = {
     "settings.width.wide": "Шырокі",
     "settings.width.full": "Поўны",
     "settings.defaultZoom": "Стандартны зум",
-    "settings.fonts.description": "Шрыфты для дакументаў, якія вы чытаеце і рэдагуеце. Дадатак chrome выкарыстоўвае шрыфт Windows.",
+    "settings.fonts.description": "Шрыфты для дакументаў, якія вы чытаеце і рэдагуеце. Інтэрфейс праграмы выкарыстоўвае шрыфт Windows.",
     "settings.resetFonts": "Скінуць налады па змаўчанні",
     "settings.bodyText": "Асноўны тэкст",
     "settings.headings": "Загалоўкі",

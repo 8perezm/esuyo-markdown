@@ -183,7 +183,7 @@ export const messages = {
     "settings.width.wide": "ಅಗಲ",
     "settings.width.full": "ಪೂರ್ಣ",
     "settings.defaultZoom": "ಡೀಫಾಲ್ಟ್ ಜೂಮ್",
-    "settings.fonts.description": "ನೀವು ಓದುವ ಮತ್ತು ಸಂಪಾದಿಸುವ ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳಿಗೆ ಫಾಂಟ್‌ಗಳು. ಅಪ್ಲಿಕೇಶನ್ ಕ್ರೋಮ್ ವಿಂಡೋಸ್ ಫಾಂಟ್ ಅನ್ನು ಬಳಸುತ್ತದೆ.",
+    "settings.fonts.description": "ನೀವು ಓದುವ ಮತ್ತು ಸಂಪಾದಿಸುವ ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳಿಗೆ ಫಾಂಟ್‌ಗಳು. ಅಪ್ಲಿಕೇಶನ್‌ನ ಇಂಟರ್‌ಫೇಸ್ ವಿಂಡೋಸ್ ಫಾಂಟ್ ಅನ್ನು ಬಳಸುತ್ತದೆ.",
     "settings.resetFonts": "ಡೀಫಾಲ್ಟ್‌ಗಳಿಗೆ ಮರುಹೊಂದಿಸಿ",
     "settings.bodyText": "ದೇಹದ ಪಠ್ಯ",
     "settings.headings": "ಶೀರ್ಷಿಕೆಗಳು",

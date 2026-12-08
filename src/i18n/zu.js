@@ -183,7 +183,7 @@ export const messages = {
     "settings.width.wide": "Okubanzi",
     "settings.width.full": "Igcwele",
     "settings.defaultZoom": "Ukusondeza okuzenzakalelayo",
-    "settings.fonts.description": "Amafonti wamadokhumenti owafundayo nowahlelayo. Uhlelo lokusebenza lwe-chrome lusebenzisa ifonti yeWindows.",
+    "settings.fonts.description": "Amafonti wamadokhumenti owafundayo nowahlelayo. I-interface yohlelo lokusebenza isebenzisa ifonti yeWindows.",
     "settings.resetFonts": "Setha kabusha kokumisiwe",
     "settings.bodyText": "Umbhalo womzimba",
     "settings.headings": "Izihloko",

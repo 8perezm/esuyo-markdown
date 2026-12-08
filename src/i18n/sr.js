@@ -174,7 +174,7 @@ export const messages = {
     "settings.width.wide": "Широко",
     "settings.width.full": "Пун",
     "settings.defaultZoom": "Подразумевани зум",
-    "settings.fonts.description": "Фонтови за документе које читате и уређујете. Апликација Цхроме користи Виндовс фонт.",
+    "settings.fonts.description": "Фонтови за документе које читате и уређујете. Интерфејс апликације користи Виндовс фонт.",
     "settings.resetFonts": "Ресетујте на подразумеване вредности",
     "settings.bodyText": "Основни текст",
     "settings.headings": "Наслови",

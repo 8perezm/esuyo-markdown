@@ -2,35 +2,14 @@
 
 ## Security
 
-- [ ] **HTML inside a Markdown file isn't cleaned before display** (high priority; fix before the
-  next Microsoft Store submission)
+- [ ] **Release the fix for HTML in documents running code** (high priority). Confirmed on
+  2026-12-07: opening a Markdown file could read and write any file the user can. Present since the
+  first version, including 0.1.19 on GitHub and in the Microsoft Store. Fixed in the code with
+  `src/sanitize.js`, a content security policy and limits on which files the app can touch; check
+  with `test/test-untrusted-html.md`. It reaches users only with a new release and Store submission.
 
-  The security problem I mentioned, where HTML inside a Markdown file isn't cleaned before
-  display, isn't fixed.
+## Users
 
-  - **Risk:** a Markdown file from someone else may be able to run its own code inside the app,
-    and that code could potentially use the app's file functions, such as renaming or deleting
-    files.
-  - **Where:** `src/main.js` puts the output of `marked.parse` straight into the page, in
-    `renderMarkdown` (Read mode) and in the print function. `src-tauri/tauri.conf.json` sets
-    `"csp": null`, so there is no content security policy to block it.
-  - **Status:** found by reading the code; not yet confirmed with a test. Present since the first
-    version.
-  - **Suggested fix:**
-    - Clean the HTML with a sanitizer such as DOMPurify before it reaches the page, in both
-      places. Task-list checkboxes, code highlighting, tables, tags such as `<sub>` and embedded
-      images must still display.
-    - Add a content security policy that blocks inline script, while still allowing Google Fonts
-      and any images that should keep loading.
-  - **Done when:** a test file whose HTML tries to run harmless code does nothing in Read, Edit
-    and print, and the files in `sample/` look as before.
-
-## Privacy and users
-
-- [ ] **The privacy wording is incomplete.** Web images that a document links to are loaded from
-  the internet when it is shown. `PRIVACY.md` (Network Access) and `README.md` (Features and
-  FAQ) say font loading is the only network request. Either say so, or stop loading remote images
-  without asking.
 - [ ] **Files saved before 0.1.19 may be damaged.** Version 0.1.18, and any earlier build with
   the same editor export, saved from Edit mode with non-breaking spaces in place of spaces, and
   could lose checklists, dividers, line breaks and links in table cells. The fix does not repair
@@ -38,6 +17,9 @@
 
 ## Microsoft Store
 
+- [ ] **Retake the translated screenshots with the next release.** The "Source" button is worded
+  differently now in de, es, it, nl, pt-BR, ru and zh-CN, so their images in Submission 12 show the
+  old wording.
 - [ ] **Have the translations checked.** The 10 translated listings, their images and the sample
   documents in `sample/` were written by AI on 2026-12-07 and no native speaker has reviewed them.
 - [ ] **Submit the new translated images.** Submission 12 holds them as a draft: screenshots with
@@ -45,16 +27,16 @@
 
 ## App
 
+- [ ] **Edit mode cannot keep a numbered list that starts above 1.** Saving is held with a warning,
+  and **Save anyway** renumbers it from 1.
+- [ ] **The "Source" label may still read as "origin" in other languages.** Fixed for the Store
+  listing languages and Traditional Chinese; the rest have not been checked.
 - [ ] **Callouts show as literal text.** `> [!TIP]` and `> [!NOTE]` appear as written in Read
   mode. The sample documents use bold labels instead, so the screenshots do not show this.
-- [ ] **The "Source" mode label reads as "origin" in some languages.** For example `zh-CN.js` has
-  来源 and `ru.js` has Источник, where the meaning is source code.
 
 ## Testing
 
-- [ ] **There are no automated tests.** The Edit-mode damage went unnoticed through two reviews.
-  The round-trip checks written for the fix were temporary scripts and are not in the repository.
-  Add tests that edit and save sample files and confirm that only the edited lines change.
+- [ ] **Run the tests in CI.** `npm test` and `cargo test` only run when someone runs them.
 - [ ] **macOS and Linux have not been run.** CI builds them, but nobody has tried the new
   interface or saving on either.
 - [ ] **The installed builds have not been tried.** Testing used `npx tauri dev`; the released

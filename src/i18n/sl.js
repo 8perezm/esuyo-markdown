@@ -174,7 +174,7 @@ export const messages = {
     "settings.width.wide": "Široko",
     "settings.width.full": "Polno",
     "settings.defaultZoom": "Privzeta povečava",
-    "settings.fonts.description": "Pisave za dokumente, ki jih berete in urejate. Aplikacija chrome uporablja pisavo Windows.",
+    "settings.fonts.description": "Pisave za dokumente, ki jih berete in urejate. Vmesnik aplikacije uporablja pisavo Windows.",
     "settings.resetFonts": "Ponastavi na privzete nastavitve",
     "settings.bodyText": "Telo besedila",
     "settings.headings": "Naslovi",

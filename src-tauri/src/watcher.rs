@@ -326,6 +326,7 @@ pub async fn start_watching(
     folder_path: String,
     use_gitignore: bool,
 ) -> Result<(), String> {
+    crate::access::check_folder(&app, &folder_path)?;
     tauri::async_runtime::spawn_blocking(move || {
         let watchers = app.state::<Watchers>();
         let writes = app.state::<SelfWrites>();

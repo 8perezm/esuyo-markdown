@@ -183,7 +183,7 @@ export const messages = {
     "settings.width.wide": "चौडा",
     "settings.width.full": "पूर्ण",
     "settings.defaultZoom": "पूर्वनिर्धारित जुम",
-    "settings.fonts.description": "तपाईंले पढ्नुभएको र सम्पादन गर्ने कागजातहरूका लागि फन्टहरू। एप क्रोमले विन्डोज फन्ट प्रयोग गर्दछ।",
+    "settings.fonts.description": "तपाईंले पढ्नुभएको र सम्पादन गर्ने कागजातहरूका लागि फन्टहरू। एपको इन्टरफेसले विन्डोज फन्ट प्रयोग गर्दछ।",
     "settings.resetFonts": "पूर्वनिर्धारितमा रिसेट गर्नुहोस्",
     "settings.bodyText": "मुख्य पाठ",
     "settings.headings": "शीर्षकहरू",

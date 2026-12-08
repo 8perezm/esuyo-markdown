@@ -144,6 +144,12 @@ function stageSample(languages) {
     }
     if (fs.existsSync(`${DRIVE}\\`)) throw new Error(`${DRIVE} is in use; set CAPTURE_DRIVE to a free letter`);
     execFileSync("subst", [DRIVE, STAGE]);
+    // The app only opens folders chosen in its dialogs, so record the staged drive
+    // as chosen, in the capture copy's own data folder.
+    const { identifier } = JSON.parse(fs.readFileSync(path.join(REPO, "store-assets/scripts/capture.conf.json"), "utf8"));
+    const data = path.join(process.env.APPDATA, identifier);
+    fs.mkdirSync(data, { recursive: true });
+    fs.writeFileSync(path.join(data, "access.json"), JSON.stringify({ folders: [`${DRIVE}/`] }));
 }
 
 function unstageSample() {

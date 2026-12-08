@@ -183,7 +183,7 @@ export const messages = {
     "settings.width.wide": "Bred",
     "settings.width.full": "Fuld",
     "settings.defaultZoom": "Standard zoom",
-    "settings.fonts.description": "Skrifttyper til de dokumenter, du læser og redigerer. Appen chrome bruger Windows-skrifttypen.",
+    "settings.fonts.description": "Skrifttyper til de dokumenter, du læser og redigerer. Appens brugerflade bruger Windows-skrifttypen.",
     "settings.resetFonts": "Nulstil til standardindstillinger",
     "settings.bodyText": "Brødtekst",
     "settings.headings": "Overskrifter",

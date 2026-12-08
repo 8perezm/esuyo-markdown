@@ -174,7 +174,7 @@ export const messages = {
     "settings.width.wide": "Rộng",
     "settings.width.full": "Đầy",
     "settings.defaultZoom": "Thu phóng mặc định",
-    "settings.fonts.description": "Phông chữ cho tài liệu bạn đọc và chỉnh sửa. Ứng dụng chrome sử dụng phông chữ Windows.",
+    "settings.fonts.description": "Phông chữ cho tài liệu bạn đọc và chỉnh sửa. Giao diện ứng dụng sử dụng phông chữ Windows.",
     "settings.resetFonts": "Đặt lại về mặc định",
     "settings.bodyText": "Nội dung văn bản",
     "settings.headings": "Tiêu đề",

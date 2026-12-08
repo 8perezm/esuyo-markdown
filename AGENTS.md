@@ -2,7 +2,7 @@
 
 ## What this is
 
-Esuyo Markdown — a local-only desktop Markdown reader/editor. Tauri v2 app: Rust backend (`src-tauri/`) + vanilla JS/Vite frontend (`src/`). No framework, no test runner. Windows is the main target; CI also builds macOS and Linux.
+Esuyo Markdown — a local-only desktop Markdown reader/editor. Tauri v2 app: Rust backend (`src-tauri/`) + vanilla JS/Vite frontend (`src/`). No framework. Windows is the main target; CI also builds macOS and Linux.
 
 ## Layout
 
@@ -11,10 +11,10 @@ Esuyo Markdown — a local-only desktop Markdown reader/editor. Tauri v2 app: Ru
 - `src/` modules:
   - `commands.js` (command registry), `keyboard.js` (shortcut dispatcher), `menus.js` (menu bar, context menus), `palette.js` (quick open, command palette)
   - `markdown-roundtrip.js` (keeps Markdown intact through the editor), `disk-guard.js` (stops saves overwriting outside changes), `find.js` (find and replace)
-  - `settings-page.js`, `notify.js` (info bar and toast), `titlebar.js` (Windows caption buttons), `icons.js`
+  - `settings-page.js`, `notify.js` (info bar and toast), `titlebar.js` (Windows caption buttons), `icons.js`, `sanitize.js` (cleans HTML from documents)
 - `src/style.css` — app chrome; `src/markdown-theme.css` — rendered Markdown typography; `src/fonts/` — bundled fonts and licences
 - `src/i18n/` — one flat key→string dictionary per supported LTR locale (`*.js`), plus locale resolution / `t()` / `tp()` (`index.js`); adding a locale means adding a dictionary and registering it in `index.js`
-- `src-tauri/src/` — `lib.rs` (file and settings commands, scan/ignore logic), `watcher.rs` (file watching), `snap.rs` (Windows Snap Layouts); `main.rs` is a thin entry point
+- `src-tauri/src/` — `lib.rs` (file and settings commands, scan/ignore logic), `access.rs` and `grants.rs` (which paths those commands accept), `watcher.rs` (file watching), `snap.rs` (Windows Snap Layouts); `main.rs` is a thin entry point
 - `src-tauri/tauri.conf.json` — product name/version, `devUrl` port 1420, bundle config. `tauri.windows.conf.json` (undecorated window) repeats the whole window entry, so change window settings in both
 - `sample/` — demo Markdown, one folder per language (`en/` is the original; file and folder names are translated too, and `store-assets/scripts/sample-names.json` maps them for the screenshot script). Change every language when the English changes; `test/` — manual HTML fixtures
 - `docs/` — architecture, development, build, reference. `TODO.md` lists open problems; `concepts-differences.md` records where the app departs from the mockups; `*-plan.md` files are proposals, not implemented behavior
@@ -30,6 +30,8 @@ npm ci                 # install frontend deps
 npm run dev            # Vite only (port 1420); native invoke() calls fail in browser
 npx tauri dev          # full app with hot reload
 npm run build          # frontend -> dist/
+npm test               # saving tests (headless Edge/Chrome)
+cargo test --manifest-path src-tauri/Cargo.toml   # path rules
 npx tauri build        # bundled desktop app
 cd src-tauri; cargo check
 ```
@@ -46,9 +48,10 @@ Full docs: `docs/development.md`, `docs/build-and-deployment.md`.
 ## Conventions & gotchas
 
 - Frontend↔backend boundary is `invoke()` ↔ `#[tauri::command]` fns. Register new commands in `generate_handler!`. Rust errors surface as rejected promises in DevTools. New window, dialog or plugin APIs need a permission in `src-tauri/capabilities/default.json`.
+- A command that takes a path must check it first with `access::check_file`, `check_folder` or `check_visible`. Only the Rust dialog commands grant access; don't add another way, and don't open dialogs from the page.
 - App actions go in the registry in `commands.js`; menus, palette, shortcuts and the shortcuts dialog all read it. Don't add separate global `keydown` handlers.
 - Report problems with `notify()`, not `alert()`.
-- Treat document content as untrusted. Don't add ways for it to reach the live page as HTML without cleaning it; use `DOMParser` when you only need to inspect it.
+- Treat document content as untrusted. Don't add ways for it to reach the live page as HTML without cleaning it with `sanitizeHtml` (`sanitize.js`); use `DOMParser` when you only need to inspect it. The content security policy in `tauri.conf.json` applies only to built apps, not `tauri dev`: no inline or remote scripts, and any new outside connection needs adding there.
 - Writes to disk must keep going through the tab save path, which serializes writes and checks `disk-guard.js` first.
 - `vite.config.js` port is strict (1420) and must match `tauri.conf.json` `devUrl`. New frontend deps that get optimized should be added to `optimizeDeps.include` to avoid stale "Outdated Optimize Dep" 504s.
 - Keep settings schema changes backward-compatible: use `#[serde(default)]` on new `AppSettings` fields. Settings live in OS app-data `settings.json`; paths are normalized to forward slashes; recent folders capped at 10, tab lists at 30.
@@ -67,7 +70,7 @@ Saving from Edit mode converts editor HTML back to Markdown, and has damaged fil
 
 ## Testing
 
-No automated tests. Verify manually: `cargo check`, `npm run build`, then `npx tauri dev` and exercise `sample/en/` (open folder, read/edit/source mode, save, new file, rename, delete to Recycle Bin, find and replace, settings, theme/fonts, `.gitignore` toggle). HTML fixtures: `test/test-table-better.html`, `test/test-editor-view.html`.
+Run `npm test` after any change near editing or saving, and `cargo test` after changing the path rules; neither runs in CI. Then verify manually: `cargo check`, `npm run build`, then `npx tauri dev` and exercise `sample/en/` (open folder, read/edit/source mode, save, new file, rename, delete to Recycle Bin, find and replace, settings, theme/fonts, `.gitignore` toggle). HTML fixtures: `test/test-table-better.html`, `test/test-editor-view.html`. `test/test-untrusted-html.md` checks that HTML in documents never runs.
 
 - For any change near editing or saving: **edit and save** files in Edit mode, then diff them. Only the edited lines should change. Opening and switching modes is not enough.
 - Work on copies of `sample/` files, not the tracked ones.

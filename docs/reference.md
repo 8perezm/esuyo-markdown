@@ -4,11 +4,21 @@ Purpose: exact IPC contracts between `src/main.js` and `src-tauri/src/lib.rs`.
 
 All commands are registered in `src-tauri/src/lib.rs` in `generate_handler!`: 15 from `lib.rs`, 2 from `watcher.rs` and 1 from `snap.rs`. Errors are returned as `Result<_, String>` and surface as rejected `invoke()` promises in JS.
 
+## Which paths the commands accept
+
+Every command that takes a path checks it against what the user chose in a native dialog (`src-tauri/src/access.rs`, rules in `grants.rs`):
+
+- Inside a folder chosen with `pick_folder`: `.md` and `.markdown` files only. Scanning and watching work for that folder and its subfolders, and `reveal_in_explorer` for anything in it.
+- A file chosen with `pick_save_file`: that file, whatever its extension.
+- Anything else fails with `Not in a folder you have opened`. Relative paths and `..` are refused. Symlinks inside a chosen folder are followed, as the scanner does.
+
+The list is `access.json` in the app data folder (at most 50 folders and 200 files, newest first). On the first start without it, it is filled from the recent folders and open tabs in `settings.json`. Recent folders alone grant nothing after that.
+
 ## Commands
 
-### `pick_folder() → Option<String>`
+### `pick_folder(title?: string) → Option<String>`
 
-Opens the native folder picker (`src-tauri/src/lib.rs:67-83`). Returns the absolute path or `null` when cancelled.
+Opens the native folder picker. Returns the absolute path or `null` when cancelled, and records the folder as chosen.
 
 ### `scan_md_files(folder_path: string, use_gitignore: boolean) → MarkdownFile[]`
 
@@ -43,9 +53,9 @@ Overwrites/creates a file (`src-tauri/src/lib.rs:258-261`). Used for Save, Save 
 
 Moves the file to the OS Recycle Bin/Trash via the `trash` crate (`src-tauri/src/lib.rs:265-272`). Not permanent until Trash is emptied.
 
-### `pick_save_file() → Option<String>`
+### `pick_save_file(default_path?: string) → Option<String>`
 
-Save dialog titled `Save As` with default name `untitled.md`. Returns the chosen path or `null`.
+Native save dialog with a Markdown filter, starting at `default_path`. Returns the chosen path or `null`, and records the file as chosen.
 
 ### `rename_file(from: string, to: string) → void`
 
@@ -189,4 +199,4 @@ Errors no longer use `alert()`: `src/notify.js` shows an inline info bar or a to
 
 ## Capabilities (`src-tauri/capabilities/default.json`)
 
-Window `main` is granted `core:default`; the window permissions the custom title bar needs (`allow-close`, `allow-start-dragging`, `allow-minimize`, `allow-toggle-maximize`, `allow-internal-toggle-maximize`, `allow-is-maximized`, `allow-is-decorated`, `allow-set-title`); `allow-destroy` (so the close-requested handler can quit after resolving unsaved tabs); `dialog:allow-open`, `dialog:allow-save`, `dialog:default`; and `shell:default`, used to open external links. File access goes only through the app's own commands above. `core:default` also covers listening for the local watcher events. `reveal_in_explorer` uses the OS `Command` API directly.
+Window `main` is granted `core:default`; the window permissions the custom title bar needs (`allow-close`, `allow-start-dragging`, `allow-minimize`, `allow-toggle-maximize`, `allow-internal-toggle-maximize`, `allow-is-maximized`, `allow-is-decorated`, `allow-set-title`); `allow-destroy` (so the close-requested handler can quit after resolving unsaved tabs); and `shell:default`, used to open external links. The page has no dialog permissions: dialogs are opened by the app's own commands. File access goes only through the app's own commands above. `core:default` also covers listening for the local watcher events. `reveal_in_explorer` uses the OS `Command` API directly.

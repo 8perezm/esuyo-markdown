@@ -1,0 +1,272 @@
+// Runs the real app in a headless browser, with the Rust backend replaced by an
+// in-memory disk, so tests can open, edit and save files and read the result.
+//
+// Needs Node 22+ and an installed Edge or Chrome (or set BROWSER to one).
+
+import { spawn } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { createServer } from "vite";
+
+const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+export const FOLDER = "C:/notes";
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+function findBrowser() {
+    const windows = [process.env["ProgramFiles(x86)"], process.env.ProgramFiles, process.env.LOCALAPPDATA]
+        .filter(Boolean)
+        .flatMap((root) => [`${root}/Microsoft/Edge/Application/msedge.exe`, `${root}/Google/Chrome/Application/chrome.exe`]);
+    const candidates = [
+        process.env.BROWSER,
+        ...windows,
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+        "/usr/bin/google-chrome",
+        "/usr/bin/chromium",
+        "/usr/bin/microsoft-edge",
+    ];
+    const found = candidates.find((file) => file && fs.existsSync(file));
+    if (!found) throw new Error("No Edge or Chrome found; set BROWSER to its path");
+    return found;
+}
+
+/** Stands in for Tauri. Runs inside the page, before the app's own scripts. */
+function fakeBackend(folder, files, extraSettings) {
+    const disk = new Map(Object.entries(files).map(([name, text]) => [`${folder}/${name}`, text]));
+    const writes = [];
+    let settings = {
+        recent_folders: [folder],
+        folder_tabs: {},
+        theme: "light",
+        locale: "en",
+        use_gitignore: true,
+        file_view: "list",
+        restore_tabs: true,
+        folder_closed: false,
+        auto_save: false,
+        auto_save_mode: "after_delay",
+        open_in_mode: "read",
+        show_formatting_bar: true,
+        zoom_level: 100,
+        default_zoom: 100,
+        markdown_bullet: "-",
+        markdown_emphasis: "*",
+        markdown_heading_style: "atx",
+        ...extraSettings,
+    };
+    const normalize = (file) => file.replaceAll("\\", "/");
+    const commands = {
+        get_settings: () => structuredClone(settings),
+        save_settings: (args) => { settings = args.settings; },
+        scan_md_files: () => [...disk.keys()].sort().map((file) => ({
+            name: file.split("/").pop().replace(/\.(md|markdown)$/i, ""),
+            path: file,
+            relative_path: file.slice(folder.length + 1),
+            modified: 0,
+        })),
+        scan_dirs: () => [],
+        read_file: ({ filePath }) => {
+            const text = disk.get(normalize(filePath));
+            if (text === undefined) throw `File not found: ${filePath}`;
+            return text;
+        },
+        write_file: ({ filePath, content }) => {
+            disk.set(normalize(filePath), content);
+            writes.push({ file: normalize(filePath).slice(folder.length + 1), content });
+        },
+        get_app_version: () => "0.0.0",
+        trash_restore_supported: () => false,
+    };
+    let callbacks = 0;
+    window.__TAURI_INTERNALS__ = {
+        metadata: { currentWindow: { label: "main" }, currentWebview: { label: "main", windowLabel: "main" } },
+        transformCallback: () => ++callbacks,
+        unregisterCallback: () => {},
+        invoke: async (command, args) => {
+            if (commands[command]) return commands[command](args);
+            if (command === "plugin:window|is_decorated") return true;
+            if (command === "plugin:event|listen") return ++callbacks;
+            return null;
+        },
+    };
+    window.__TAURI_EVENT_PLUGIN_INTERNALS__ = { unregisterListener: () => {} };
+    window.__disk = {
+        writes,
+        read: (name) => disk.get(`${folder}/${name}`),
+        /** A change made by another program. */
+        change: (name, text) => disk.set(`${folder}/${name}`, text),
+    };
+}
+
+/** Starts the dev server and the browser. */
+export async function startApp() {
+    const server = await createServer({
+        root: REPO,
+        configFile: path.join(REPO, "vite.config.js"),
+        logLevel: "error",
+        server: { port: 5391, strictPort: false, hmr: false, watch: null },
+    });
+    await server.listen();
+    const url = server.resolvedUrls.local[0];
+
+    const profile = fs.mkdtempSync(path.join(os.tmpdir(), "esuyo-test-"));
+    const browser = spawn(findBrowser(), [
+        "--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`,
+        "--no-first-run", "--no-default-browser-check", "--disable-gpu", "--window-size=1200,900",
+        // A headless page must not have its timers slowed down.
+        "--disable-background-timer-throttling", "--disable-renderer-backgrounding",
+        "about:blank",
+    ], { stdio: "ignore" });
+
+    const portFile = path.join(profile, "DevToolsActivePort");
+    for (let i = 0; i < 200 && !fs.existsSync(portFile); i++) await sleep(100);
+    const port = fs.readFileSync(portFile, "utf8").split("\n")[0];
+    let target;
+    for (let i = 0; i < 100 && !target; i++) {
+        const targets = await (await fetch(`http://127.0.0.1:${port}/json`)).json();
+        target = targets.find((t) => t.type === "page");
+        if (!target) await sleep(100);
+    }
+
+    const socket = new WebSocket(target.webSocketDebuggerUrl);
+    await new Promise((resolve, reject) => {
+        socket.onopen = resolve;
+        socket.onerror = () => reject(new Error("Could not connect to the browser"));
+    });
+    const waiting = new Map();
+    const errors = [];
+    let nextId = 0;
+    socket.onmessage = (event) => {
+        const message = JSON.parse(event.data);
+        if (message.method === "Runtime.exceptionThrown") {
+            const details = message.params.exceptionDetails;
+            errors.push(details.exception?.description || details.text);
+        }
+        const pending = waiting.get(message.id);
+        if (!pending) return;
+        waiting.delete(message.id);
+        if (message.error) pending.reject(new Error(message.error.message));
+        else pending.resolve(message.result);
+    };
+    const send = (method, params = {}) => new Promise((resolve, reject) => {
+        waiting.set(++nextId, { resolve, reject });
+        socket.send(JSON.stringify({ id: nextId, method, params }));
+    });
+    await send("Page.enable");
+    await send("Runtime.enable");
+
+    /** Runs a function in the page. */
+    async function run(fn, ...args) {
+        const expression = `(${fn})(...${JSON.stringify(args)})`;
+        const { result, exceptionDetails } = await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true });
+        if (exceptionDetails) throw new Error(exceptionDetails.exception?.description || exceptionDetails.text);
+        return result.value;
+    }
+
+    // Generous, because a busy machine can be several times slower.
+    async function until(fn, what, ...args) {
+        const end = Date.now() + 30000;
+        while (Date.now() < end) {
+            if (await run(fn, ...args)) return;
+            await sleep(50);
+        }
+        throw new Error(`Timed out waiting for ${what}. Page errors: ${errors.join("; ") || "none"}`);
+    }
+
+    let injected = null;
+
+    /** Loads the app afresh with these files on its disk, and opens one. */
+    async function open(files, file, settings = {}) {
+        if (injected) await send("Page.removeScriptToEvaluateOnNewDocument", { identifier: injected });
+        const tabs = { [FOLDER]: { tabs: [`${FOLDER}/${file}`], active: `${FOLDER}/${file}` } };
+        const source = `if (location.protocol === "http:") (${fakeBackend})(${JSON.stringify(FOLDER)}, ${JSON.stringify(files)}, ${JSON.stringify({ folder_tabs: tabs, ...settings })});`;
+        injected = (await send("Page.addScriptToEvaluateOnNewDocument", { source })).identifier;
+        errors.length = 0;
+        await send("Page.navigate", { url: "about:blank" });
+        await send("Page.navigate", { url });
+        await until(
+            (name) => document.querySelector(".tab-item.active .tab-name")?.textContent === name,
+            `${file} to open`, file.split("/").pop(),
+        );
+        // The tab appears before its text has been read and rendered.
+        await until(() => !!document.querySelector("#rendered-content-inner > *"), `${file} to render`);
+    }
+
+    async function mode(name) {
+        await run((n) => document.querySelector(`[data-mode="${n}"]`).click(), name);
+        const selector = { read: "#rendered-content-inner > *", edit: ".ql-editor", source: "textarea.source-editor-pane" }[name];
+        await until((s) => !!document.querySelector(s)?.offsetParent, `${name} mode`, selector);
+    }
+
+    /**
+     * Types at the end of the innermost editor line containing `text`, the way a
+     * user would after clicking there.
+     */
+    async function typeAfter(text, typed) {
+        await run((needle) => {
+            const editor = document.querySelector(".ql-editor");
+            const matches = [...editor.querySelectorAll("p, li, h1, h2, h3, h4, h5, h6, blockquote, td, .ql-code-block")]
+                .filter((el) => el.textContent.includes(needle));
+            const line = matches.find((el) => !matches.some((other) => other !== el && el.contains(other)));
+            if (!line) throw new Error(`No editor line containing ${needle}`);
+            editor.focus();
+            const walker = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
+            let last = null;
+            while (walker.nextNode()) if (walker.currentNode.data) last = walker.currentNode;
+            getSelection().setBaseAndExtent(last, last.length, last, last.length);
+        }, text);
+        await sleep(60);
+        await send("Input.insertText", { text: typed });
+        await sleep(60);
+    }
+
+    const outcome = () => run(() => window.__disk.writes.length + document.querySelectorAll(".notify").length);
+
+    /** Waits for a new write or notice, or long enough to say there is none. */
+    async function settle(before, limit) {
+        const end = Date.now() + limit;
+        while (Date.now() < end && (await outcome()) === before) await sleep(50);
+        await sleep(200);
+    }
+
+    /** Ctrl+S, then waits for the write or the warning. */
+    async function save() {
+        const before = await outcome();
+        await run(() => document.activeElement.dispatchEvent(
+            new KeyboardEvent("keydown", { key: "s", code: "KeyS", ctrlKey: true, bubbles: true, cancelable: true }),
+        ));
+        await settle(before, 3000);
+    }
+
+    /** For auto-save: waits until the app has written something. */
+    const written = () => until(() => window.__disk.writes.length > 0, "a write");
+
+    /** Clicks a button on the information bar, by its label. */
+    async function answer(label) {
+        await run((wanted) => {
+            const button = [...document.querySelectorAll(".notify-actions button")].find((b) => b.textContent === wanted);
+            if (!button) throw new Error(`No "${wanted}" button`);
+            button.click();
+        }, label);
+        await sleep(500);
+    }
+
+    const writes = () => run(() => window.__disk.writes);
+    const change = (name, text) => run((n, t) => window.__disk.change(n, t), name, text);
+    const bars = () => run(() => [...document.querySelectorAll(".notify strong")].map((el) => el.textContent));
+
+    async function stop() {
+        socket.close();
+        browser.kill();
+        await server.close();
+        await sleep(500);
+        try {
+            fs.rmSync(profile, { recursive: true, force: true });
+        } catch { /* the browser may still hold a file; the OS cleans temp */ }
+    }
+
+    return { open, mode, typeAfter, save, written, answer, writes, change, bars, run, sleep, errors, stop };
+}

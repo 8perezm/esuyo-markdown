@@ -10,8 +10,8 @@ Purpose: tech stack, process model, and request/data flow for Esuyo Markdown.
 - **WYSIWYG edit path:** `quill@2` + `quill-table-better@1` + `quilljs-markdown@1` (`package.json:18-20`, `src/main.js:6-18`).
 - **HTML → Markdown save path:** `turndown@7` + `turndown-plugin-gfm@1` with GFM tables (`src/main.js:12-13`, `src/main.js:1081-1092`).
 - **Backend crates:** `walkdir` (recursive scan), `trash` (Recycle Bin delete/restore), `serde`/`serde_json` (settings), `notify` + `notify-debouncer-full` (filesystem watching) — `src-tauri/Cargo.toml`.
-- **Frontend helpers:** `src/notify.js` (info bar/toast), `src/icons.js` (inline SVG helper), `src/settings-page.js` (full-page settings controller), `src/commands.js` (command registry), `src/menus.js` (menu bar and context menus), `src/keyboard.js` (shortcut dispatcher), `src/palette.js` (quick open / command palette), `src/find.js` (find and replace), `src/titlebar.js` (custom title bar), `src/disk-guard.js` (overwrite protection).
-- **Native dialogs:** `tauri-plugin-dialog@2` (`src-tauri/Cargo.toml:17`, `package.json:13`).
+- **Frontend helpers:** `src/notify.js` (info bar/toast), `src/icons.js` (inline SVG helper), `src/settings-page.js` (full-page settings controller), `src/commands.js` (command registry), `src/menus.js` (menu bar and context menus), `src/keyboard.js` (shortcut dispatcher), `src/palette.js` (quick open / command palette), `src/find.js` (find and replace), `src/titlebar.js` (custom title bar), `src/disk-guard.js` (overwrite protection), `src/sanitize.js` (cleans HTML from documents, using `dompurify`).
+- **Native dialogs:** `tauri-plugin-dialog@2`, used only from Rust (`src-tauri/Cargo.toml:17`).
 
 ## Process model
 
@@ -32,7 +32,7 @@ Purpose: tech stack, process model, and request/data flow for Esuyo Markdown.
 
 - Dev: Vite serves on `http://localhost:1420` (`vite.config.js:24`, `src-tauri/tauri.conf.json:8`) and the Tauri window points at `devUrl`.
 - Prod: `npm run build` outputs `dist/`, which is compiled into the binary and served locally — no dev server.
-- Security: `app.security.csp` is `null` (`src-tauri/tauri.conf.json:23-25`); capabilities are allow-listed in `src-tauri/capabilities/default.json:8-13` (`core:default`, `dialog:allow-open`, `dialog:allow-save`, `dialog:default`). `core:default` already allows listening to local Tauri events, so filesystem-watching events need no new capability.
+- Security: documents are untrusted, and code running in the page could read and write files. `src/sanitize.js` (DOMPurify) cleans the rendered HTML for Read mode and print, and the content security policy in `app.security.csp` (`src-tauri/tauri.conf.json`) blocks inline and remote script, frames, form posts and outside connections. Remote images, media and Google Fonts still load. `dangerousDisableAssetCspModification` only stops Tauri adding a style nonce, which would disable inline `style` attributes. The policy applies to built apps, not to `tauri dev`. File commands only act on folders and files the user chose in a native dialog (`src-tauri/src/access.rs`; see [reference](reference.md#which-paths-the-commands-accept)). Capabilities are allow-listed in `src-tauri/capabilities/default.json`. `core:default` already allows listening to local Tauri events, so filesystem-watching events need no new capability.
 
 ## Request / data flow
 
@@ -52,7 +52,7 @@ Ignore rules (only when `use_gitignore == true`):
 
 - `read_file({ filePath })` returns UTF-8 text (`src-tauri/src/lib.rs:247-254`).
 - `marked.parse(md)` with `markedHighlight` renders HTML (`src/main.js:22-30`); code blocks get `hljs language-*` classes and `highlight.js` coloring.
-- Output is injected into `#rendered-content-inner` (`index.html:200-202`).
+- Output is cleaned by `sanitizeHtml` (`src/sanitize.js`), then injected into `#rendered-content-inner` (`index.html:200-202`).
 
 ### 3. Edit → save
 

@@ -174,7 +174,7 @@ export const messages = {
     "settings.width.wide": "Platus",
     "settings.width.full": "Pilnas",
     "settings.defaultZoom": "Numatytasis priartinimas",
-    "settings.fonts.description": "Skaitomų ir redaguojamų dokumentų šriftai. Programa „Chrome“ naudoja „Windows“ šriftą.",
+    "settings.fonts.description": "Skaitomų ir redaguojamų dokumentų šriftai. Programos sąsaja naudoja „Windows“ šriftą.",
     "settings.resetFonts": "Atstatyti į numatytuosius nustatymus",
     "settings.bodyText": "Turinio tekstas",
     "settings.headings": "Antraštės",

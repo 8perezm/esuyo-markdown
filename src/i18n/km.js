@@ -174,7 +174,7 @@ export const messages = {
     "settings.width.wide": "ធំទូលាយ",
     "settings.width.full": "ពេញ",
     "settings.defaultZoom": "ពង្រីកលំនាំដើម",
-    "settings.fonts.description": "ពុម្ពអក្សរសម្រាប់ឯកសារដែលអ្នកអាន និងកែសម្រួល។ កម្មវិធី Chrome ប្រើពុម្ពអក្សរវីនដូ។",
+    "settings.fonts.description": "ពុម្ពអក្សរសម្រាប់ឯកសារដែលអ្នកអាន និងកែសម្រួល។ ចំណុចប្រទាក់របស់កម្មវិធីប្រើពុម្ពអក្សរវីនដូ។",
     "settings.resetFonts": "កំណត់ឡើងវិញទៅលំនាំដើម",
     "settings.bodyText": "អត្ថបទរាងកាយ",
     "settings.headings": "ក្បាល",

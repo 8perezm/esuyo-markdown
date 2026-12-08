@@ -183,7 +183,7 @@ export const messages = {
     "settings.width.wide": "Larĝa",
     "settings.width.full": "Plena",
     "settings.defaultZoom": "Defaŭlta zomo",
-    "settings.fonts.description": "Tiparoj por la dokumentoj, kiujn vi legas kaj redaktas. La programo Chrome uzas la Vindozan tiparon.",
+    "settings.fonts.description": "Tiparoj por la dokumentoj, kiujn vi legas kaj redaktas. La interfaco de la programo uzas la Vindozan tiparon.",
     "settings.resetFonts": "Restarigi al defaŭltoj",
     "settings.bodyText": "Korpa teksto",
     "settings.headings": "Titoloj",

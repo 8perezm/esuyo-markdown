@@ -183,7 +183,7 @@ export const messages = {
     "settings.width.wide": "Wide",
     "settings.width.full": "Толук",
     "settings.defaultZoom": "Демейки масштаб",
-    "settings.fonts.description": "Сиз окуган жана түзөткөн документтер үчүн шрифттер. Chrome колдонмосу Windows шрифтин колдонот.",
+    "settings.fonts.description": "Сиз окуган жана түзөткөн документтер үчүн шрифттер. Колдонмонун интерфейси Windows шрифтин колдонот.",
     "settings.resetFonts": "Демейкиге кайтаруу",
     "settings.bodyText": "Негизги текст",
     "settings.headings": "рубрикалар",

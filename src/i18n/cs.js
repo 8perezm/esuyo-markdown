@@ -165,7 +165,7 @@ export const messages = {
     "settings.width.wide": "Široký",
     "settings.width.full": "Plný",
     "settings.defaultZoom": "Výchozí přiblížení",
-    "settings.fonts.description": "Písma pro dokumenty, které čtete a upravujete. Chrom aplikace používá písmo Windows.",
+    "settings.fonts.description": "Písma pro dokumenty, které čtete a upravujete. Rozhraní aplikace používá písmo Windows.",
     "settings.resetFonts": "Obnovit výchozí nastavení",
     "settings.bodyText": "Hlavní text",
     "settings.headings": "Nadpisy",

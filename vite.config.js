@@ -16,6 +16,7 @@ const prebundle = [
     "highlight.js",
     "turndown",
     "turndown-plugin-gfm",
+    "dompurify",
     "@tauri-apps/api/window",
 ];
 

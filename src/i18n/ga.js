@@ -165,7 +165,7 @@ export const messages = {
     "settings.width.wide": "Leathan",
     "settings.width.full": "Iomlán",
     "settings.defaultZoom": "Súmáil réamhshocraithe",
-    "settings.fonts.description": "Clónna do na doiciméid a léann tú agus a chuireann tú in eagar. Úsáideann an app chrome an cló Windows.",
+    "settings.fonts.description": "Clónna do na doiciméid a léann tú agus a chuireann tú in eagar. Úsáideann comhéadan na haipe cló Windows.",
     "settings.resetFonts": "Athshocraigh go réamhshocruithe",
     "settings.bodyText": "Téacs coirp",
     "settings.headings": "Ceannteidil",

@@ -165,7 +165,7 @@ export const messages = {
     "settings.width.wide": "Szeroki",
     "settings.width.full": "Pełny",
     "settings.defaultZoom": "Domyślne powiększenie",
-    "settings.fonts.description": "Czcionki dla dokumentów, które czytasz i edytujesz. Aplikacja Chrome używa czcionki Windows.",
+    "settings.fonts.description": "Czcionki dla dokumentów, które czytasz i edytujesz. Interfejs aplikacji używa czcionki Windows.",
     "settings.resetFonts": "Przywróć ustawienia domyślne",
     "settings.bodyText": "Tekst główny",
     "settings.headings": "Nagłówki",

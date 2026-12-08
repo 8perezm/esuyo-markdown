@@ -183,7 +183,7 @@ export const messages = {
     "settings.width.wide": "Широка",
     "settings.width.full": "Пълна",
     "settings.defaultZoom": "Увеличение по подразбиране",
-    "settings.fonts.description": "Шрифтове за документите, които четете и редактирате. Приложението Chrome използва шрифта на Windows.",
+    "settings.fonts.description": "Шрифтове за документите, които четете и редактирате. Интерфейсът на приложението използва шрифта на Windows.",
     "settings.resetFonts": "Възстановяване на настройките по подразбиране",
     "settings.bodyText": "Основен текст",
     "settings.headings": "Заглавия",

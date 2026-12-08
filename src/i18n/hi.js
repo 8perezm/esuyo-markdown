@@ -174,7 +174,7 @@ export const messages = {
     "settings.width.wide": "चौड़ा",
     "settings.width.full": "भरा हुआ",
     "settings.defaultZoom": "डिफ़ॉल्ट ज़ूम",
-    "settings.fonts.description": "आपके द्वारा पढ़े और संपादित किए गए दस्तावेज़ों के लिए फ़ॉन्ट। ऐप क्रोम विंडोज़ फ़ॉन्ट का उपयोग करता है।",
+    "settings.fonts.description": "आपके द्वारा पढ़े और संपादित किए गए दस्तावेज़ों के लिए फ़ॉन्ट। ऐप का इंटरफ़ेस विंडोज़ फ़ॉन्ट का उपयोग करता है।",
     "settings.resetFonts": "डिफ़ॉल्ट पर पुनः सेट करें",
     "settings.bodyText": "मुख्य भाग",
     "settings.headings": "शीर्षक",

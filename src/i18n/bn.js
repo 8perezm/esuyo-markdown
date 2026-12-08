@@ -183,7 +183,7 @@ export const messages = {
     "settings.width.wide": "প্রশস্ত",
     "settings.width.full": "পূর্ণ",
     "settings.defaultZoom": "ডিফল্ট জুম",
-    "settings.fonts.description": "আপনার পড়া এবং সম্পাদনা করা নথিগুলির জন্য ফন্ট। অ্যাপ ক্রোম উইন্ডোজ ফন্ট ব্যবহার করে।",
+    "settings.fonts.description": "আপনার পড়া এবং সম্পাদনা করা নথিগুলির জন্য ফন্ট। অ্যাপের ইন্টারফেস উইন্ডোজ ফন্ট ব্যবহার করে।",
     "settings.resetFonts": "ডিফল্টে রিসেট করুন",
     "settings.bodyText": "বডি টেক্সট",
     "settings.headings": "শিরোনাম",

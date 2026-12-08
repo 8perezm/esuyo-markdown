@@ -165,7 +165,7 @@ export const messages = {
     "settings.width.wide": "Широкий",
     "settings.width.full": "Повний",
     "settings.defaultZoom": "Стандартне масштабування",
-    "settings.fonts.description": "Шрифти для документів, які ви читаєте та редагуєте. Додаток Chrome використовує шрифт Windows.",
+    "settings.fonts.description": "Шрифти для документів, які ви читаєте та редагуєте. Інтерфейс програми використовує шрифт Windows.",
     "settings.resetFonts": "Відновити налаштування за замовчуванням",
     "settings.bodyText": "Основний текст",
     "settings.headings": "Заголовки",

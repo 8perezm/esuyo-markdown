@@ -16,9 +16,6 @@
         "core:window:allow-is-maximized",
         "core:window:allow-is-decorated",
         "core:window:allow-set-title",
-        "dialog:allow-open",
-        "dialog:allow-save",
-        "dialog:default",
         "shell:default"
     ]
 }

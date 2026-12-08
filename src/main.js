@@ -1,7 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { getCurrentWindow } from "@tauri-apps/api/window";
-import { open, save } from "@tauri-apps/plugin-dialog";
 import { open as openExternalUrl } from "@tauri-apps/plugin-shell";
 import { Marked } from "marked";
 import { markedHighlight } from "marked-highlight";
@@ -31,6 +30,7 @@ import { createDiskGuard } from "./disk-guard.js";
 import { createKeyboard } from "./keyboard.js";
 import { createFind } from "./find.js";
 import { createTitleBar } from "./titlebar.js";
+import { sanitizeHtml } from "./sanitize.js";
 import {
     configureTurndown, createSourcePreserver, finishMarkdown, joinSplitBlocks,
     prepareEditorHtml, registerEditorFormats, restoreSpaces,
@@ -2174,7 +2174,8 @@ async function requestOpenFolder(folderPath) {
 
 async function openFolder() {
     try {
-        const selected = await open({ directory: true, multiple: false, title: t("dialog.openFolder") });
+        // The backend runs the dialog: only what is chosen there can be read.
+        const selected = await invoke("pick_folder", { title: t("dialog.openFolder") });
         if (!selected) return;
         await requestOpenFolder(selected);
     } catch (error) {
@@ -3069,7 +3070,7 @@ function printDocument() {
         root.className = "markdown-body";
         document.body.appendChild(root);
     }
-    root.innerHTML = marked.parse(getTabMarkdown(tab));
+    root.innerHTML = sanitizeHtml(marked.parse(getTabMarkdown(tab)));
     window.print();
 }
 // Paper is white whatever the app theme is.
@@ -3152,8 +3153,7 @@ async function selectFile(index) {
 }
 
 function renderMarkdown(content) {
-    const html = marked.parse(content || "");
-    renderedContentInner.innerHTML = html;
+    renderedContentInner.innerHTML = sanitizeHtml(marked.parse(content || ""));
     markdownViewer.classList.remove("hidden");
     renderedContentInner.querySelectorAll("a[href]").forEach((link) => {
         link.addEventListener("click", (e) => {
@@ -3392,8 +3392,7 @@ async function saveTabAs(tab) {
     if (!tab) return null;
     try {
         await waitForSave(tab);
-        const path = await save({
-            filters: [{ name: "Markdown", extensions: ["md", "markdown"] }],
+        const path = await invoke("pick_save_file", {
             defaultPath: tab.untitled && currentFolder ? `${currentFolder}/${tab.fileName}` : tab.untitled ? tab.fileName : tab.path,
         });
         if (!path || !tabs.includes(tab)) return null;

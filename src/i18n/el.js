@@ -183,7 +183,7 @@ export const messages = {
     "settings.width.wide": "Ευρύς",
     "settings.width.full": "Γεμάτος",
     "settings.defaultZoom": "Προεπιλεγμένο ζουμ",
-    "settings.fonts.description": "Γραμματοσειρές για τα έγγραφα που διαβάζετε και επεξεργάζεστε. Η εφαρμογή chrome χρησιμοποιεί τη γραμματοσειρά των Windows.",
+    "settings.fonts.description": "Γραμματοσειρές για τα έγγραφα που διαβάζετε και επεξεργάζεστε. Το περιβάλλον της εφαρμογής χρησιμοποιεί τη γραμματοσειρά των Windows.",
     "settings.resetFonts": "Επαναφορά στις προεπιλογές",
     "settings.bodyText": "Κείμενο σώματος",
     "settings.headings": "Επικεφαλίδες",

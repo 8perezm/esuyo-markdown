@@ -183,7 +183,7 @@ export const messages = {
     "settings.width.wide": "ਚੌੜਾ",
     "settings.width.full": "ਪੂਰਾ",
     "settings.defaultZoom": "ਡਿਫੌਲਟ ਜ਼ੂਮ",
-    "settings.fonts.description": "ਤੁਹਾਡੇ ਦੁਆਰਾ ਪੜ੍ਹੇ ਅਤੇ ਸੰਪਾਦਿਤ ਕੀਤੇ ਗਏ ਦਸਤਾਵੇਜ਼ਾਂ ਲਈ ਫੌਂਟ। ਐਪ ਕਰੋਮ ਵਿੰਡੋਜ਼ ਫੌਂਟ ਦੀ ਵਰਤੋਂ ਕਰਦਾ ਹੈ।",
+    "settings.fonts.description": "ਤੁਹਾਡੇ ਦੁਆਰਾ ਪੜ੍ਹੇ ਅਤੇ ਸੰਪਾਦਿਤ ਕੀਤੇ ਗਏ ਦਸਤਾਵੇਜ਼ਾਂ ਲਈ ਫੌਂਟ। ਐਪ ਦਾ ਇੰਟਰਫੇਸ ਵਿੰਡੋਜ਼ ਫੌਂਟ ਦੀ ਵਰਤੋਂ ਕਰਦਾ ਹੈ।",
     "settings.resetFonts": "ਪੂਰਵ-ਨਿਰਧਾਰਤ 'ਤੇ ਰੀਸੈਟ ਕਰੋ",
     "settings.bodyText": "ਮੁੱਖ ਪਾਠ",
     "settings.headings": "ਸਿਰਲੇਖ",

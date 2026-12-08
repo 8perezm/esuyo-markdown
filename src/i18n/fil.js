@@ -174,7 +174,7 @@ export const messages = {
     "settings.width.wide": "Malapad",
     "settings.width.full": "Puno",
     "settings.defaultZoom": "Default na pag-zoom",
-    "settings.fonts.description": "Mga font para sa mga dokumentong binabasa at na-edit mo. Ginagamit ng app chrome ang font ng Windows.",
+    "settings.fonts.description": "Mga font para sa mga dokumentong binabasa at na-edit mo. Ginagamit ng interface ng app ang font ng Windows.",
     "settings.resetFonts": "I-reset sa mga default",
     "settings.bodyText": "Teksto ng katawan",
     "settings.headings": "Mga pamagat",

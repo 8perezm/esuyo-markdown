@@ -165,7 +165,7 @@ export const messages = {
     "settings.width.wide": "Breet",
     "settings.width.full": "Voll",
     "settings.defaultZoom": "Default Zoom",
-    "settings.fonts.description": "Schrëften fir d'Dokumenter déi Dir liest a ännert. D'App Chrome benotzt d'Windows Schrëft.",
+    "settings.fonts.description": "Schrëften fir d'Dokumenter déi Dir liest a ännert. D'Interface vun der App benotzt d'Windows Schrëft.",
     "settings.resetFonts": "Zerécksetzen op Default",
     "settings.bodyText": "Kierper Text",
     "settings.headings": "Rubriken",

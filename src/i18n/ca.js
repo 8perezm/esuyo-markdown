@@ -165,7 +165,7 @@ export const messages = {
     "settings.width.wide": "Ample",
     "settings.width.full": "Complet",
     "settings.defaultZoom": "Zoom predeterminat",
-    "settings.fonts.description": "Tipus de lletra per als documents que llegiu i editeu. L'aplicació Chrome utilitza el tipus de lletra de Windows.",
+    "settings.fonts.description": "Tipus de lletra per als documents que llegiu i editeu. La interfície de l'aplicació utilitza el tipus de lletra de Windows.",
     "settings.resetFonts": "Restableix els valors predeterminats",
     "settings.bodyText": "Text corporal",
     "settings.headings": "Encapçalaments",

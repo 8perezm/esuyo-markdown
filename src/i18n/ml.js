@@ -183,7 +183,7 @@ export const messages = {
     "settings.width.wide": "വിശാലമായ",
     "settings.width.full": "നിറഞ്ഞു",
     "settings.defaultZoom": "ഡിഫോൾട്ട് സൂം",
-    "settings.fonts.description": "നിങ്ങൾ വായിക്കുകയും എഡിറ്റ് ചെയ്യുകയും ചെയ്യുന്ന പ്രമാണങ്ങൾക്കുള്ള ഫോണ്ടുകൾ. ക്രോം ആപ്പ് വിൻഡോസ് ഫോണ്ട് ഉപയോഗിക്കുന്നു.",
+    "settings.fonts.description": "നിങ്ങൾ വായിക്കുകയും എഡിറ്റ് ചെയ്യുകയും ചെയ്യുന്ന പ്രമാണങ്ങൾക്കുള്ള ഫോണ്ടുകൾ. ആപ്പിന്റെ ഇന്റർഫേസ് വിൻഡോസ് ഫോണ്ട് ഉപയോഗിക്കുന്നു.",
     "settings.resetFonts": "സ്ഥിരസ്ഥിതികളിലേക്ക് പുനഃസജ്ജമാക്കുക",
     "settings.bodyText": "ബോഡി ടെക്സ്റ്റ്",
     "settings.headings": "തലക്കെട്ടുകൾ",

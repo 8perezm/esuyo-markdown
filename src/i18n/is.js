@@ -183,7 +183,7 @@ export const messages = {
     "settings.width.wide": "Breiður",
     "settings.width.full": "Fullt",
     "settings.defaultZoom": "Sjálfgefinn aðdráttur",
-    "settings.fonts.description": "Leturgerðir fyrir skjölin sem þú lest og breytir. Forritið króm notar Windows leturgerðina.",
+    "settings.fonts.description": "Leturgerðir fyrir skjölin sem þú lest og breytir. Viðmót forritsins notar Windows leturgerðina.",
     "settings.resetFonts": "Endurstilla í sjálfgefna stillingar",
     "settings.bodyText": "Megintexti",
     "settings.headings": "Fyrirsagnir",

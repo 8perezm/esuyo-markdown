@@ -183,7 +183,7 @@ export const messages = {
     "settings.width.wide": "Keng",
     "settings.width.full": "Toʻliq",
     "settings.defaultZoom": "Standart kattalashtirish",
-    "settings.fonts.description": "Siz o'qigan va tahrirlaydigan hujjatlar uchun shriftlar. Chrome ilovasi Windows shriftidan foydalanadi.",
+    "settings.fonts.description": "Siz o'qigan va tahrirlaydigan hujjatlar uchun shriftlar. Ilova interfeysi Windows shriftidan foydalanadi.",
     "settings.resetFonts": "Standart sozlamalarni tiklash",
     "settings.bodyText": "Asosiy matn",
     "settings.headings": "Sarlavhalar",

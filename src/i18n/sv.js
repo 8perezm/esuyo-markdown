@@ -183,7 +183,7 @@ export const messages = {
     "settings.width.wide": "Bred",
     "settings.width.full": "Full",
     "settings.defaultZoom": "Standardzoom",
-    "settings.fonts.description": "Teckensnitt för de dokument du läser och redigerar. Appen chrome använder Windows-teckensnittet.",
+    "settings.fonts.description": "Teckensnitt för de dokument du läser och redigerar. Appens gränssnitt använder Windows-teckensnittet.",
     "settings.resetFonts": "Återställ till standardinställningar",
     "settings.bodyText": "Brödtext",
     "settings.headings": "Rubriker",

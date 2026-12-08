@@ -174,7 +174,7 @@ export const messages = {
     "settings.width.wide": "Kwa upana",
     "settings.width.full": "Imejaa",
     "settings.defaultZoom": "Ukuza chaguomsingi",
-    "settings.fonts.description": "Fonti za hati unazosoma na kuhariri. Programu ya chrome hutumia fonti ya Windows.",
+    "settings.fonts.description": "Fonti za hati unazosoma na kuhariri. Kiolesura cha programu kinatumia fonti ya Windows.",
     "settings.resetFonts": "Weka upya kwa chaguomsingi",
     "settings.bodyText": "Maandishi ya mwili",
     "settings.headings": "Vichwa",

@@ -5,6 +5,8 @@ use std::path::{Path, PathBuf};
 use tauri::{Manager, State};
 use walkdir::WalkDir;
 
+mod access;
+mod grants;
 mod snap;
 mod watcher;
 pub use watcher::{start_watching, stop_watching};
@@ -200,21 +202,32 @@ fn settings_path(app: &tauri::AppHandle) -> Result<PathBuf, String> {
     Ok(dir.join("settings.json"))
 }
 
-/// Opens a native folder dialog and returns the selected folder path.
+/// Opens a native folder dialog and returns the selected folder path. The
+/// choice is what lets the file commands work inside it.
 #[tauri::command]
-async fn pick_folder(app: tauri::AppHandle) -> Result<Option<String>, String> {
+async fn pick_folder(
+    app: tauri::AppHandle,
+    window: tauri::WebviewWindow,
+    title: Option<String>,
+) -> Result<Option<String>, String> {
     use tauri_plugin_dialog::{DialogExt, FilePath};
 
     let (tx, rx) = std::sync::mpsc::channel();
 
-    app.dialog()
-        .file()
-        .pick_folder(move |path| {
-            let _ = tx.send(path);
-        });
+    let mut dialog = app.dialog().file().set_parent(&window);
+    if let Some(title) = title {
+        dialog = dialog.set_title(title);
+    }
+    dialog.pick_folder(move |path| {
+        let _ = tx.send(path);
+    });
 
     match rx.recv().map_err(|e| format!("Dialog error: {}", e))? {
-        Some(FilePath::Path(path)) => Ok(Some(path.to_string_lossy().to_string())),
+        Some(FilePath::Path(path)) => {
+            let folder = path.to_string_lossy().to_string();
+            access::grant_folder(&app, &folder)?;
+            Ok(Some(folder))
+        }
         Some(_) => Ok(None),
         None => Ok(None),
     }
@@ -366,7 +379,12 @@ fn should_visit(
 /// built-in ignore list. When false, returns every markdown file
 /// regardless of ignore rules.
 #[tauri::command]
-fn scan_md_files(folder_path: &str, use_gitignore: bool) -> Result<Vec<MarkdownFile>, String> {
+fn scan_md_files(
+    app: tauri::AppHandle,
+    folder_path: &str,
+    use_gitignore: bool,
+) -> Result<Vec<MarkdownFile>, String> {
+    access::check_folder(&app, folder_path)?;
     let root = Path::new(folder_path);
     if !root.exists() || !root.is_dir() {
         return Err(format!("Directory not found: {}", folder_path));
@@ -433,7 +451,12 @@ fn scan_md_files(folder_path: &str, use_gitignore: bool) -> Result<Vec<MarkdownF
 /// ignore rules as `scan_md_files`. Needed by the tree view's "all folders"
 /// mode; directories with no markdown files are included here.
 #[tauri::command]
-fn scan_dirs(folder_path: &str, use_gitignore: bool) -> Result<Vec<String>, String> {
+fn scan_dirs(
+    app: tauri::AppHandle,
+    folder_path: &str,
+    use_gitignore: bool,
+) -> Result<Vec<String>, String> {
+    access::check_folder(&app, folder_path)?;
     let root = Path::new(folder_path);
     if !root.exists() || !root.is_dir() {
         return Err(format!("Directory not found: {}", folder_path));
@@ -470,7 +493,8 @@ fn scan_dirs(folder_path: &str, use_gitignore: bool) -> Result<Vec<String>, Stri
 
 /// Reads the content of a file at the given absolute path.
 #[tauri::command]
-fn read_file(file_path: &str) -> Result<String, String> {
+fn read_file(app: tauri::AppHandle, file_path: &str) -> Result<String, String> {
+    access::check_file(&app, file_path)?;
     let path = Path::new(file_path);
     if !path.exists() || !path.is_file() {
         return Err(format!("File not found: {}", file_path));
@@ -482,10 +506,12 @@ fn read_file(file_path: &str) -> Result<String, String> {
 /// Writes content to a file at the given absolute path.
 #[tauri::command]
 fn write_file(
+    app: tauri::AppHandle,
     file_path: &str,
     content: &str,
     writes: State<'_, SelfWrites>,
 ) -> Result<(), String> {
+    access::check_file(&app, file_path)?;
     let path = Path::new(file_path);
     fs::write(path, content).map_err(|e| format!("Failed to write file: {}", e))?;
     // The watcher will see this write; remember the exact bytes so it stays
@@ -496,7 +522,12 @@ fn write_file(
 
 /// Moves a file to the OS Recycle Bin / Trash.
 #[tauri::command]
-fn delete_file(file_path: &str, writes: State<'_, SelfWrites>) -> Result<(), String> {
+fn delete_file(
+    app: tauri::AppHandle,
+    file_path: &str,
+    writes: State<'_, SelfWrites>,
+) -> Result<(), String> {
+    access::check_file(&app, file_path)?;
     let path = Path::new(file_path);
     if !path.exists() || !path.is_file() {
         return Err(format!("File not found: {}", file_path));
@@ -508,12 +539,19 @@ fn delete_file(file_path: &str, writes: State<'_, SelfWrites>) -> Result<(), Str
 
 /// Renames (or moves) a file from one absolute path to another.
 #[tauri::command]
-fn rename_file(from: &str, to: &str, writes: State<'_, SelfWrites>) -> Result<(), String> {
+fn rename_file(
+    app: tauri::AppHandle,
+    from: &str,
+    to: &str,
+    writes: State<'_, SelfWrites>,
+) -> Result<(), String> {
     let from = from.trim();
     let to = to.trim();
     if from.is_empty() || to.is_empty() {
         return Err("Both the source and destination paths are required".into());
     }
+    access::check_file(&app, from)?;
+    access::check_file(&app, to)?;
     let from_normalized = normalize_forward_slashes(from);
     let to_normalized = normalize_forward_slashes(to);
     if from_normalized == to_normalized {
@@ -579,11 +617,16 @@ fn rename_file(from: &str, to: &str, writes: State<'_, SelfWrites>) -> Result<()
 /// Copies a file next to itself as "name copy.md", "name copy 2.md", etc.,
 /// keeping the original extension. Returns the new absolute path.
 #[tauri::command]
-fn duplicate_file(path: &str, writes: State<'_, SelfWrites>) -> Result<String, String> {
+fn duplicate_file(
+    app: tauri::AppHandle,
+    path: &str,
+    writes: State<'_, SelfWrites>,
+) -> Result<String, String> {
     let path = path.trim();
     if path.is_empty() {
         return Err("A file path is required".into());
     }
+    access::check_file(&app, path)?;
     let source = PathBuf::from(path);
     if !source.is_file() {
         return Err(format!("File not found: {}", path));
@@ -636,11 +679,12 @@ fn duplicate_file(path: &str, writes: State<'_, SelfWrites>) -> Result<String, S
 /// are reported, but a non-zero exit code is not (explorer.exe in particular
 /// returns one even when it handled the request).
 #[tauri::command]
-fn reveal_in_explorer(path: &str) -> Result<(), String> {
+fn reveal_in_explorer(app: tauri::AppHandle, path: &str) -> Result<(), String> {
     let path = path.trim();
     if path.is_empty() {
         return Err("A file path is required".into());
     }
+    access::check_visible(&app, path)?;
     show_in_file_manager(path)
 }
 
@@ -708,6 +752,7 @@ fn trash_restore_supported() -> bool {
 #[tauri::command]
 #[cfg(any(target_os = "windows", target_os = "linux"))]
 fn restore_from_trash(
+    app: tauri::AppHandle,
     original_path: &str,
     writes: State<'_, SelfWrites>,
 ) -> Result<(), String> {
@@ -715,6 +760,7 @@ fn restore_from_trash(
     if target.is_empty() {
         return Err("An original file path is required".into());
     }
+    access::check_file(&app, target)?;
     let normalized_target = normalize_forward_slashes(target)
         .trim_end_matches('/')
         .to_string();
@@ -781,23 +827,43 @@ fn restore_from_trash(
     Err("Restoring from the Recycle Bin is not supported on this platform".into())
 }
 
-/// Opens a save dialog and returns the selected file path.
+/// Opens a save dialog and returns the selected file path, which the file
+/// commands may then use.
 #[tauri::command]
-async fn pick_save_file(app: tauri::AppHandle) -> Result<Option<String>, String> {
+async fn pick_save_file(
+    app: tauri::AppHandle,
+    window: tauri::WebviewWindow,
+    default_path: Option<String>,
+) -> Result<Option<String>, String> {
     use tauri_plugin_dialog::{DialogExt, FilePath};
 
     let (tx, rx) = std::sync::mpsc::channel();
 
-    app.dialog()
+    let mut dialog = app
+        .dialog()
         .file()
-        .set_title("Save As")
-        .set_file_name("untitled.md")
-        .save_file(move |path| {
-            let _ = tx.send(path);
-        });
+        .set_parent(&window)
+        .add_filter("Markdown", &["md", "markdown"]);
+    if let Some(suggested) = default_path {
+        // Rebuilt from its parts: the Windows dialog rejects forward slashes.
+        let suggested: PathBuf = Path::new(&suggested).components().collect();
+        if let Some(name) = suggested.file_name() {
+            dialog = dialog.set_file_name(name.to_string_lossy());
+        }
+        if let Some(folder) = suggested.parent().filter(|p| p.is_dir()) {
+            dialog = dialog.set_directory(folder);
+        }
+    }
+    dialog.save_file(move |path| {
+        let _ = tx.send(path);
+    });
 
     match rx.recv().map_err(|e| format!("Dialog error: {}", e))? {
-        Some(FilePath::Path(path)) => Ok(Some(path.to_string_lossy().to_string())),
+        Some(FilePath::Path(path)) => {
+            let file = path.to_string_lossy().to_string();
+            access::grant_file(&app, &file)?;
+            Ok(Some(file))
+        }
         Some(_) => Ok(None),
         None => Ok(None),
     }
@@ -816,6 +882,19 @@ pub fn run() {
         .plugin(tauri_plugin_shell::init())
         .manage(Watchers::default())
         .manage(SelfWrites::default())
+        .setup(|app| {
+            // Earlier versions kept no access list: start from what was open.
+            let previous = get_settings(app.handle().clone()).unwrap_or_else(|_| {
+                serde_json::from_str("{}").expect("default settings")
+            });
+            let open_files = previous
+                .folder_tabs
+                .values()
+                .flat_map(|entry| entry.tabs.iter().cloned())
+                .collect();
+            access::init(app.handle(), previous.recent_folders, open_files);
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![
             pick_folder,
             scan_md_files,

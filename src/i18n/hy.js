@@ -174,7 +174,7 @@ export const messages = {
     "settings.width.wide": "Լայն",
     "settings.width.full": "Լրիվ",
     "settings.defaultZoom": "Կանխադրված խոշորացում",
-    "settings.fonts.description": "Տառատեսակներ ձեր կարդացած և խմբագրած փաստաթղթերի համար: Chrome հավելվածն օգտագործում է Windows տառատեսակը:",
+    "settings.fonts.description": "Տառատեսակներ ձեր կարդացած և խմբագրած փաստաթղթերի համար: Հավելվածի ինտերֆեյսն օգտագործում է Windows տառատեսակը:",
     "settings.resetFonts": "Վերականգնել լռելյայն",
     "settings.bodyText": "Հիմնական տեքստ",
     "settings.headings": "Վերնագրեր",

@@ -174,7 +174,7 @@ export const messages = {
     "settings.width.wide": "I gjerë",
     "settings.width.full": "Plot",
     "settings.defaultZoom": "Zmadhimi i parazgjedhur",
-    "settings.fonts.description": "Fontet për dokumentet që lexoni dhe redaktoni. Aplikacioni Chrome përdor fontin Windows.",
+    "settings.fonts.description": "Fontet për dokumentet që lexoni dhe redaktoni. Ndërfaqja e aplikacionit përdor fontin Windows.",
     "settings.resetFonts": "Rivendos në standardet",
     "settings.bodyText": "Teksti i trupit",
     "settings.headings": "Titujt",

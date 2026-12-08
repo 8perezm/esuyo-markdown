@@ -1201,6 +1201,8 @@ html, body {
   padding: 32px 48px;
   max-width: min(var(--content-max-width, 800px), 100%);
   margin: 0 auto;
+  /* Positioned HTML in a document stays inside the page, off the app's controls. */
+  contain: layout;
 }
 
 #markdown-viewer.hidden {

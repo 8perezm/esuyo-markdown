@@ -165,7 +165,7 @@ export const messages = {
     "settings.width.wide": "Wiesgħa",
     "settings.width.full": "Sħiħ",
     "settings.defaultZoom": "Zoom default",
-    "settings.fonts.description": "Fonts għad-dokumenti li taqra u teditja. L-app chrome juża t-tipa tal-Windows.",
+    "settings.fonts.description": "Fonts għad-dokumenti li taqra u teditja. L-interfaċċja tal-app tuża t-tipa tal-Windows.",
     "settings.resetFonts": "Irrisettja għall-inadempjenzi",
     "settings.bodyText": "Test tal-korp",
     "settings.headings": "Intestaturi",

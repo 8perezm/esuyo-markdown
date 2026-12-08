@@ -174,7 +174,7 @@ export const messages = {
     "settings.width.wide": "ሰፊ",
     "settings.width.full": "ሙሉ",
     "settings.defaultZoom": "ነባሪ ማጉላት",
-    "settings.fonts.description": "ለምታነባቸው እና አርትዕ ለሚያደርጋቸው ሰነዶች ፊደሎች። አፕ ክሮም የዊንዶውስ ፎንት ይጠቀማል።",
+    "settings.fonts.description": "ለምታነባቸው እና አርትዕ ለሚያደርጋቸው ሰነዶች ፊደሎች። የመተግበሪያው በይነገጽ የዊንዶውስ ፎንት ይጠቀማል።",
     "settings.resetFonts": "ወደ ነባሪዎች ዳግም አስጀምር",
     "settings.bodyText": "የሰውነት ጽሑፍ",
     "settings.headings": "ርዕሶች",

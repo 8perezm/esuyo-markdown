@@ -165,7 +165,7 @@ export const messages = {
     "settings.width.wide": "Amplo",
     "settings.width.full": "Cheo",
     "settings.defaultZoom": "Zoom predeterminado",
-    "settings.fonts.description": "Tipos de letra para os documentos que le e edita. A aplicación Chrome usa o tipo de letra de Windows.",
+    "settings.fonts.description": "Tipos de letra para os documentos que le e edita. A interface da aplicación usa o tipo de letra de Windows.",
     "settings.resetFonts": "Restablecer os valores predeterminados",
     "settings.bodyText": "Texto corporal",
     "settings.headings": "Títulos",

@@ -174,7 +174,7 @@ export const messages = {
     "settings.width.wide": "ကျယ်တယ်။",
     "settings.width.full": "အပြည့်",
     "settings.defaultZoom": "ပုံသေချဲမ်",
-    "settings.fonts.description": "သင်ဖတ်ပြီး တည်းဖြတ်သော စာရွက်စာတမ်းများအတွက် ဖောင့်များ။ အက်ပ် chrome သည် Windows ဖောင့်ကို အသုံးပြုသည်။",
+    "settings.fonts.description": "သင်ဖတ်ပြီး တည်းဖြတ်သော စာရွက်စာတမ်းများအတွက် ဖောင့်များ။ အက်ပ်၏ အင်တာဖေ့စ်သည် Windows ဖောင့်ကို အသုံးပြုသည်။",
     "settings.resetFonts": "မူရင်းအတိုင်း ပြန်လည်သတ်မှတ်ပါ။",
     "settings.bodyText": "စာကိုယ်စာသား",
     "settings.headings": "ခေါင်းစဉ်များ",

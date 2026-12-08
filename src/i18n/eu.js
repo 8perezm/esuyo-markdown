@@ -165,7 +165,7 @@ export const messages = {
     "settings.width.wide": "Zabala",
     "settings.width.full": "Osoa",
     "settings.defaultZoom": "Zoom lehenetsia",
-    "settings.fonts.description": "Irakurri eta editatzen dituzun dokumentuetarako letra-tipoak. Chrome aplikazioak Windows letra-tipoa erabiltzen du.",
+    "settings.fonts.description": "Irakurri eta editatzen dituzun dokumentuetarako letra-tipoak. Aplikazioaren interfazeak Windows letra-tipoa erabiltzen du.",
     "settings.resetFonts": "Berrezarri lehenespenetara",
     "settings.bodyText": "Gorputz testua",
     "settings.headings": "Izenburuak",

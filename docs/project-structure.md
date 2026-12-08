@@ -12,6 +12,7 @@ esuyo-markdown/
 │   ├── main.js                 # Frontend logic: scan/render/modes/edit/save/tabs/file ops/keyboard/watcher
 │   ├── commands.js             # One command registry for menus, palette, shortcuts and dialogs
 │   ├── disk-guard.js           # Stops saves from overwriting files changed outside the app
+│   ├── sanitize.js             # Cleans HTML from documents before it reaches the page
 │   ├── menus.js                # Menu bar and context menus with keyboard nav
 │   ├── markdown-roundtrip.js   # Keeps Markdown intact through the rich-text editor
 │   ├── keyboard.js             # Single shortcut dispatcher over the registry
@@ -37,6 +38,8 @@ esuyo-markdown/
 │   │   └── AppxManifest.template.xml   # Tokenized manifest expanded by scripts/build-msix.ps1
 │   └── src/
 │       ├── lib.rs              # File and settings commands + scan/ignore logic
+│       ├── access.rs           # Which paths the file commands accept (access.json)
+│       ├── grants.rs           # The path rules, tested by src-tauri/tests/grants.rs
 │       ├── watcher.rs          # 2 watch commands, debounced events, self-write suppression
 │       ├── snap.rs             # Windows 11 Snap Layouts for the custom maximise button
 │       └── main.rs             # Thin entry → esuyo_markdown_lib::run()
@@ -56,7 +59,9 @@ esuyo-markdown/
 │   └── build-msix.ps1          # Stages exe + logos, expands manifest, packs unsigned .msix
 ├── test/
 │   ├── test-table-better.html  # Manual table-editing fixture (open in browser, no runner)
-│   └── test-editor-view.html   # Manual editor-view fixture (open in browser, no runner)
+│   ├── test-editor-view.html   # Manual editor-view fixture (open in browser, no runner)
+│   ├── test-untrusted-html.md  # Harmless attack HTML that must never run (open in the app)
+│   └── app/                    # `npm test`: the real app in a headless browser (saving)
 ├── .github/workflows/publish.yml  # Version-bump → matrix build → Release → Store submit
 ├── PRIVACY.md                  # Privacy policy (local-only; bundled fonts, no startup network use)
 ├── LICENSE                     # GNU AGPL v3
@@ -78,4 +83,4 @@ esuyo-markdown/
 - `src-tauri/Cargo.lock` exists on disk but is git-ignored (`.gitignore:12`); CI restores it from scratch.
 - `src-tauri/gen/` is Tauri-generated schemas, also ignored (`.gitignore:42`).
 - The two `*-plan.md` files in `docs/` are **design proposals**, not current behavior. They are preserved as-is and linked from the README for visibility.
-- The HTML files in `test/` are manual fixtures — there is no automated test runner (see `docs/development.md`).
+- The HTML files in `test/` are manual fixtures. The automated tests are `test/app/` and `src-tauri/tests/` (see `docs/development.md`).

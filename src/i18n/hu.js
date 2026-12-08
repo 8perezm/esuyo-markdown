@@ -183,7 +183,7 @@ export const messages = {
     "settings.width.wide": "Széles",
     "settings.width.full": "Tele",
     "settings.defaultZoom": "Alapértelmezett nagyítás",
-    "settings.fonts.description": "Betűtípusok az olvasott és szerkesztett dokumentumokhoz. A Chrome alkalmazás a Windows betűtípust használja.",
+    "settings.fonts.description": "Betűtípusok az olvasott és szerkesztett dokumentumokhoz. Az alkalmazás felülete a Windows betűtípusát használja.",
     "settings.resetFonts": "Állítsa vissza az alapértelmezett értékeket",
     "settings.bodyText": "Törzsszöveg",
     "settings.headings": "Címsorok",

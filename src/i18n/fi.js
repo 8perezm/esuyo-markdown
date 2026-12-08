@@ -183,7 +183,7 @@ export const messages = {
     "settings.width.wide": "Leveä",
     "settings.width.full": "Koko",
     "settings.defaultZoom": "Oletuszoomaus",
-    "settings.fonts.description": "Fontit luemillesi ja muokkaamillesi asiakirjoille. Sovellus Chrome käyttää Windows-fonttia.",
+    "settings.fonts.description": "Fontit luemillesi ja muokkaamillesi asiakirjoille. Sovelluksen käyttöliittymä käyttää Windows-fonttia.",
     "settings.resetFonts": "Palauta oletusasetukset",
     "settings.bodyText": "Runkoteksti",
     "settings.headings": "Otsikot",

@@ -165,7 +165,7 @@ export const messages = {
     "settings.width.wide": "Širok",
     "settings.width.full": "puna",
     "settings.defaultZoom": "Zadano zumiranje",
-    "settings.fonts.description": "Fontovi za dokumente koje čitate i uređujete. Aplikacija Chrome koristi Windows font.",
+    "settings.fonts.description": "Fontovi za dokumente koje čitate i uređujete. Sučelje aplikacije koristi Windows font.",
     "settings.resetFonts": "Vrati na zadane postavke",
     "settings.bodyText": "Tijelo teksta",
     "settings.headings": "Naslovi",

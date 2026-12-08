@@ -174,7 +174,7 @@ export const messages = {
     "settings.width.wide": "넓은",
     "settings.width.full": "가득한",
     "settings.defaultZoom": "기본 확대/축소",
-    "settings.fonts.description": "읽고 편집하는 문서의 글꼴입니다. 앱 크롬은 Windows 글꼴을 사용합니다.",
+    "settings.fonts.description": "읽고 편집하는 문서의 글꼴입니다. 앱 인터페이스는 Windows 글꼴을 사용합니다.",
     "settings.resetFonts": "기본값으로 재설정",
     "settings.bodyText": "본문 텍스트",
     "settings.headings": "제목",

@@ -183,7 +183,7 @@ export const messages = {
     "settings.width.wide": "பரந்த",
     "settings.width.full": "முழு",
     "settings.defaultZoom": "இயல்புநிலை ஜூம்",
-    "settings.fonts.description": "நீங்கள் படித்து திருத்தும் ஆவணங்களுக்கான எழுத்துருக்கள். குரோம் பயன்பாடு விண்டோஸ் எழுத்துருவைப் பயன்படுத்துகிறது.",
+    "settings.fonts.description": "நீங்கள் படித்து திருத்தும் ஆவணங்களுக்கான எழுத்துருக்கள். பயன்பாட்டின் இடைமுகம் விண்டோஸ் எழுத்துருவைப் பயன்படுத்துகிறது.",
     "settings.resetFonts": "இயல்புநிலைக்கு மீட்டமைக்கவும்",
     "settings.bodyText": "உடல் உரை",
     "settings.headings": "தலைப்புகள்",

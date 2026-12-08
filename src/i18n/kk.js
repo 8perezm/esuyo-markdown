@@ -183,7 +183,7 @@ export const messages = {
     "settings.width.wide": "Кең",
     "settings.width.full": "Толық",
     "settings.defaultZoom": "Әдепкі масштабтау",
-    "settings.fonts.description": "Сіз оқитын және өңдейтін құжаттарға арналған қаріптер. Chrome қолданбасы Windows қаріпін пайдаланады.",
+    "settings.fonts.description": "Сіз оқитын және өңдейтін құжаттарға арналған қаріптер. Қолданба интерфейсі Windows қаріпін пайдаланады.",
     "settings.resetFonts": "Әдепкі мәндерге қайта орнату",
     "settings.bodyText": "Негізгі мәтін",
     "settings.headings": "Тақырыптар",

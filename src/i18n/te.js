@@ -183,7 +183,7 @@ export const messages = {
     "settings.width.wide": "వెడల్పు",
     "settings.width.full": "పూర్తి",
     "settings.defaultZoom": "డిఫాల్ట్ జూమ్",
-    "settings.fonts.description": "మీరు చదివిన మరియు సవరించిన పత్రాల కోసం ఫాంట్‌లు. యాప్ క్రోమ్ విండోస్ ఫాంట్‌ని ఉపయోగిస్తుంది.",
+    "settings.fonts.description": "మీరు చదివిన మరియు సవరించిన పత్రాల కోసం ఫాంట్‌లు. యాప్ ఇంటర్‌ఫేస్ విండోస్ ఫాంట్‌ని ఉపయోగిస్తుంది.",
     "settings.resetFonts": "డిఫాల్ట్‌లకు రీసెట్ చేయండి",
     "settings.bodyText": "శరీర వచనం",
     "settings.headings": "శీర్షికలు",

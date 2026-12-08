@@ -183,7 +183,7 @@ export const messages = {
     "settings.width.wide": "Өргөн",
     "settings.width.full": "Бүрэн",
     "settings.defaultZoom": "Өгөгдмөл томруулах",
-    "settings.fonts.description": "Уншиж засварлах баримт бичгийн фонтууд. Chrome програм нь Windows фонтыг ашигладаг.",
+    "settings.fonts.description": "Уншиж засварлах баримт бичгийн фонтууд. Програмын интерфэйс Windows фонтыг ашигладаг.",
     "settings.resetFonts": "Өгөгдмөл рүү дахин тохируулах",
     "settings.bodyText": "Үндсэн текст",
     "settings.headings": "Гарчиг",

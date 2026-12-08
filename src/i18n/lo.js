@@ -174,7 +174,7 @@ export const messages = {
     "settings.width.wide": "ກວ້າງ",
     "settings.width.full": "ເຕັມ",
     "settings.defaultZoom": "ຊູມເລີ່ມຕົ້ນ",
-    "settings.fonts.description": "ຟອນສຳລັບເອກະສານທີ່ທ່ານອ່ານ ແລະແກ້ໄຂ. ແອັບຯ Chrome ໃຊ້ຟອນ Windows.",
+    "settings.fonts.description": "ຟອນສຳລັບເອກະສານທີ່ທ່ານອ່ານ ແລະແກ້ໄຂ. ໜ້າຕາຂອງແອັບໃຊ້ຟອນ Windows.",
     "settings.resetFonts": "ຣີເຊັດເປັນຄ່າເລີ່ມຕົ້ນ",
     "settings.bodyText": "ເນື້ອໃນ",
     "settings.headings": "ຫົວຂໍ້",
