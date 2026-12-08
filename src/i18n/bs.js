@@ -348,4 +348,8 @@ export const messages = {
     "notify.picturesNotCopied": "Neke slike nisu kopirane, pa njihove veze možda neće raditi",
     "diagram.alt": "Dijagram",
     "diagram.error": "Nije moguće nacrtati ovaj dijagram.",
+    "links.linkedFrom": "Veze iz",
+    "links.none": "Nijedna datoteka ne vodi ovamo",
+    "notify.linksUpdated": "Veze u drugim datotekama su ažurirane",
+    "notify.linksSkipped": "Veze u nekim datotekama nisu ažurirane",
 };

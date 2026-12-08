@@ -357,4 +357,8 @@ export const messages = {
     "notify.picturesNotCopied": "Niektoré obrázky sa neskopírovali, takže odkazy na ne nemusia fungovať",
     "diagram.alt": "Diagram",
     "diagram.error": "Tento diagram sa nepodarilo nakresliť.",
+    "links.linkedFrom": "Odkazujú sem",
+    "links.none": "Žiadny súbor sem neodkazuje",
+    "notify.linksUpdated": "Odkazy v ostatných súboroch boli aktualizované",
+    "notify.linksSkipped": "Odkazy v niektorých súboroch neboli aktualizované",
 };

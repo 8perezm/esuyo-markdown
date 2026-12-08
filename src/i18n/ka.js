@@ -348,4 +348,8 @@ export const messages = {
     "notify.picturesNotCopied": "ზოგიერთი სურათი არ დაკოპირდა, ამიტომ მათი ბმულები შესაძლოა არ მუშაობდეს",
     "diagram.alt": "დიაგრამა",
     "diagram.error": "ეს დიაგრამა ვერ დაიხაზა.",
+    "links.linkedFrom": "ბმულები აქედან",
+    "links.none": "აქ არცერთი ფაილი არ უთითებს",
+    "notify.linksUpdated": "სხვა ფაილების ბმულები განახლდა",
+    "notify.linksSkipped": "ზოგიერთი ფაილის ბმული არ განახლდა",
 };

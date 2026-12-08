@@ -357,4 +357,8 @@ export const messages = {
     "notify.picturesNotCopied": "Néhány kép nem lett átmásolva, ezért a hivatkozásaik nem biztos, hogy működnek",
     "diagram.alt": "Diagram",
     "diagram.error": "Ezt a diagramot nem sikerült megrajzolni.",
+    "links.linkedFrom": "Ide hivatkozik",
+    "links.none": "Egyetlen fájl sem hivatkozik ide",
+    "notify.linksUpdated": "A többi fájl hivatkozásai frissültek",
+    "notify.linksSkipped": "Néhány fájl hivatkozásai nem frissültek",
 };

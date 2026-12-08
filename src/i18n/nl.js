@@ -339,4 +339,8 @@ export const messages = {
     "notify.picturesNotCopied": "Sommige afbeeldingen zijn niet gekopieerd, dus hun koppelingen werken mogelijk niet",
     "diagram.alt": "Diagram",
     "diagram.error": "Dit diagram kan niet worden getekend.",
+    "links.linkedFrom": "Gelinkt vanuit",
+    "links.none": "Geen bestanden linken hierheen",
+    "notify.linksUpdated": "Koppelingen in andere bestanden zijn bijgewerkt",
+    "notify.linksSkipped": "Koppelingen in sommige bestanden zijn niet bijgewerkt",
 };

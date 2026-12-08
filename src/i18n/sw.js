@@ -348,4 +348,8 @@ export const messages = {
     "notify.picturesNotCopied": "Baadhi ya picha hazikunakiliwa, kwa hivyo viungo vyake huenda visifanye kazi",
     "diagram.alt": "Mchoro",
     "diagram.error": "Haikuwezekana kuchora mchoro huu.",
+    "links.linkedFrom": "Imeunganishwa kutoka",
+    "links.none": "Hakuna faili inayounganisha hapa",
+    "notify.linksUpdated": "Viungo katika faili nyingine vimesasishwa",
+    "notify.linksSkipped": "Viungo katika baadhi ya faili havikusasishwa",
 };

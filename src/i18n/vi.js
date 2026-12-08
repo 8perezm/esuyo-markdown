@@ -348,4 +348,8 @@ export const messages = {
     "notify.picturesNotCopied": "Một số hình chưa được sao chép nên liên kết tới chúng có thể không hoạt động",
     "diagram.alt": "Sơ đồ",
     "diagram.error": "Không thể vẽ sơ đồ này.",
+    "links.linkedFrom": "Được liên kết từ",
+    "links.none": "Không có tệp nào liên kết đến đây",
+    "notify.linksUpdated": "Đã cập nhật liên kết trong các tệp khác",
+    "notify.linksSkipped": "Liên kết trong một số tệp chưa được cập nhật",
 };

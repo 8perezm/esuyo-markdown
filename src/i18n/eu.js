@@ -339,4 +339,8 @@ export const messages = {
     "notify.picturesNotCopied": "Irudi batzuk ez dira kopiatu; baliteke haien estekak ez ibiltzea",
     "diagram.alt": "Diagrama",
     "diagram.error": "Ezin izan da diagrama hau marraztu.",
+    "links.linkedFrom": "Estekatzen dutenak",
+    "links.none": "Ez dago hona estekatzen duen fitxategirik",
+    "notify.linksUpdated": "Beste fitxategietako estekak eguneratu dira",
+    "notify.linksSkipped": "Fitxategi batzuetako estekak ez dira eguneratu",
 };

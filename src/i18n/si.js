@@ -357,4 +357,8 @@ export const messages = {
     "notify.picturesNotCopied": "සමහර පින්තූර පිටපත් නොවූ බැවින් ඒවායේ සබැඳි ක්‍රියා නොකරනු ඇත",
     "diagram.alt": "රූප සටහන",
     "diagram.error": "මෙම රූප සටහන ඇඳිය නොහැකි විය.",
+    "links.linkedFrom": "සබැඳි ඇති තැන්",
+    "links.none": "කිසිදු ගොනුවක් මෙතැනට සබැඳී නැත",
+    "notify.linksUpdated": "අනෙක් ගොනුවල සබැඳි යාවත්කාලීන කරන ලදී",
+    "notify.linksSkipped": "සමහර ගොනුවල සබැඳි යාවත්කාලීන නොවීය",
 };

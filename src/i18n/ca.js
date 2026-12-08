@@ -339,4 +339,8 @@ export const messages = {
     "notify.picturesNotCopied": "Algunes imatges no s’han copiat; és possible que els seus enllaços no funcionin",
     "diagram.alt": "Diagrama",
     "diagram.error": "No s’ha pogut dibuixar aquest diagrama.",
+    "links.linkedFrom": "Enllaçat des de",
+    "links.none": "Cap fitxer enllaça aquí",
+    "notify.linksUpdated": "S’han actualitzat els enllaços d’altres fitxers",
+    "notify.linksSkipped": "No s’han actualitzat els enllaços d’alguns fitxers",
 };

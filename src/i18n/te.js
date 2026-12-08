@@ -357,4 +357,8 @@ export const messages = {
     "notify.picturesNotCopied": "కొన్ని చిత్రాలు కాపీ కాలేదు, కాబట్టి వాటి లింక్‌లు పని చేయకపోవచ్చు",
     "diagram.alt": "రేఖాచిత్రం",
     "diagram.error": "ఈ రేఖాచిత్రాన్ని గీయలేకపోయాం.",
+    "links.linkedFrom": "ఇక్కడికి లింక్ చేసినవి",
+    "links.none": "ఏ ఫైల్ ఇక్కడికి లింక్ చేయలేదు",
+    "notify.linksUpdated": "ఇతర ఫైళ్లలోని లింక్‌లు నవీకరించబడ్డాయి",
+    "notify.linksSkipped": "కొన్ని ఫైళ్లలోని లింక్‌లు నవీకరించబడలేదు",
 };

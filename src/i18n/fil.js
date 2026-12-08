@@ -348,4 +348,8 @@ export const messages = {
     "notify.picturesNotCopied": "May mga larawang hindi nakopya, kaya maaaring hindi gumana ang mga link ng mga ito",
     "diagram.alt": "Diagram",
     "diagram.error": "Hindi maiguhit ang diagram na ito.",
+    "links.linkedFrom": "Naka-link mula sa",
+    "links.none": "Walang file na naka-link dito",
+    "notify.linksUpdated": "Na-update ang mga link sa ibang file",
+    "notify.linksSkipped": "Hindi na-update ang mga link sa ilang file",
 };

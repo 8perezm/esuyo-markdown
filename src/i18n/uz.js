@@ -357,4 +357,8 @@ export const messages = {
     "notify.picturesNotCopied": "Baʼzi rasmlar nusxalanmadi, shuning uchun ularning havolalari ishlamasligi mumkin",
     "diagram.alt": "Diagramma",
     "diagram.error": "Bu diagrammani chizib bo‘lmadi.",
+    "links.linkedFrom": "Havola beruvchilar",
+    "links.none": "Bu yerga havola beruvchi fayl yo‘q",
+    "notify.linksUpdated": "Boshqa fayllardagi havolalar yangilandi",
+    "notify.linksSkipped": "Ayrim fayllardagi havolalar yangilanmadi",
 };

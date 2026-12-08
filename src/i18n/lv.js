@@ -348,4 +348,8 @@ export const messages = {
     "notify.picturesNotCopied": "Daži attēli netika nokopēti, tāpēc saites uz tiem var nedarboties",
     "diagram.alt": "Diagramma",
     "diagram.error": "Šo diagrammu neizdevās uzzīmēt.",
+    "links.linkedFrom": "Saites no",
+    "links.none": "Neviens fails šeit nenorāda",
+    "notify.linksUpdated": "Saites citos failos ir atjauninātas",
+    "notify.linksSkipped": "Dažos failos saites netika atjauninātas",
 };

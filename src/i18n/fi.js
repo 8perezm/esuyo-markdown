@@ -357,4 +357,8 @@ export const messages = {
     "notify.picturesNotCopied": "Joitakin kuvia ei kopioitu, joten niiden linkit eivät ehkä toimi",
     "diagram.alt": "Kaavio",
     "diagram.error": "Tätä kaaviota ei voitu piirtää.",
+    "links.linkedFrom": "Linkittävät tiedostot",
+    "links.none": "Yksikään tiedosto ei linkitä tähän",
+    "notify.linksUpdated": "Muiden tiedostojen linkit päivitettiin",
+    "notify.linksSkipped": "Joidenkin tiedostojen linkkejä ei päivitetty",
 };

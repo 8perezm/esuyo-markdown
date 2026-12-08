@@ -339,4 +339,8 @@ export const messages = {
     "notify.picturesNotCopied": "Bazı resimler kopyalanmadı, bu nedenle bağlantıları çalışmayabilir",
     "diagram.alt": "Diyagram",
     "diagram.error": "Bu diyagram çizilemedi.",
+    "links.linkedFrom": "Bağlantı verenler",
+    "links.none": "Buraya bağlantı veren dosya yok",
+    "notify.linksUpdated": "Diğer dosyalardaki bağlantılar güncellendi",
+    "notify.linksSkipped": "Bazı dosyalardaki bağlantılar güncellenmedi",
 };

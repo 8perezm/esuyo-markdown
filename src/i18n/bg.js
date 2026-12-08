@@ -357,4 +357,8 @@ export const messages = {
     "notify.picturesNotCopied": "Някои изображения не бяха копирани, затова връзките към тях може да не работят",
     "diagram.alt": "Диаграма",
     "diagram.error": "Тази диаграма не можа да бъде начертана.",
+    "links.linkedFrom": "Връзки от",
+    "links.none": "Никой файл не води насам",
+    "notify.linksUpdated": "Връзките в другите файлове са обновени",
+    "notify.linksSkipped": "Връзките в някои файлове не са обновени",
 };

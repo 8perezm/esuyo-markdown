@@ -339,4 +339,8 @@ export const messages = {
     "notify.picturesNotCopied": "Xi stampi ma ġewx ikkupjati, għalhekk il-links tagħhom jistgħu ma jaħdmux",
     "diagram.alt": "Dijagramma",
     "diagram.error": "Din id-dijagramma ma setgħetx titpinġa.",
+    "links.linkedFrom": "Links minn",
+    "links.none": "L-ebda fajl ma jwassal hawn",
+    "notify.linksUpdated": "Il-links f’fajls oħra ġew aġġornati",
+    "notify.linksSkipped": "Il-links f’xi fajls ma ġewx aġġornati",
 };

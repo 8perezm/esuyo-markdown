@@ -357,4 +357,8 @@ export const messages = {
     "notify.picturesNotCopied": "काही चित्रे कॉपी झाली नाहीत, त्यामुळे त्यांचे दुवे कदाचित चालणार नाहीत",
     "diagram.alt": "आकृती",
     "diagram.error": "ही आकृती काढता आली नाही.",
+    "links.linkedFrom": "येथून दुवे",
+    "links.none": "कोणतीही फाइल येथे दुवा देत नाही",
+    "notify.linksUpdated": "इतर फाइलमधील दुवे अद्यतनित केले",
+    "notify.linksSkipped": "काही फाइलमधील दुवे अद्यतनित झाले नाहीत",
 };

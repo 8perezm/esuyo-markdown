@@ -348,4 +348,8 @@ export const messages = {
     "notify.picturesNotCopied": "Beberapa gambar tidak disalin, jadi tautannya mungkin tidak berfungsi",
     "diagram.alt": "Diagram",
     "diagram.error": "Diagram ini tidak dapat digambar.",
+    "links.linkedFrom": "Ditautkan dari",
+    "links.none": "Tidak ada file yang menautkan ke sini",
+    "notify.linksUpdated": "Tautan di file lain telah diperbarui",
+    "notify.linksSkipped": "Tautan di beberapa file tidak diperbarui",
 };

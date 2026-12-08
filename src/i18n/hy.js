@@ -348,4 +348,8 @@ export const messages = {
     "notify.picturesNotCopied": "Որոշ նկարներ չեն պատճենվել, ուստի դրանց հղումները կարող են չաշխատել",
     "diagram.alt": "Դիագրամ",
     "diagram.error": "Չհաջողվեց գծել այս դիագրամը։",
+    "links.linkedFrom": "Հղում են",
+    "links.none": "Ոչ մի ֆայլ այստեղ չի հղում",
+    "notify.linksUpdated": "Այլ ֆայլերի հղումները թարմացվել են",
+    "notify.linksSkipped": "Որոշ ֆայլերի հղումները չեն թարմացվել",
 };

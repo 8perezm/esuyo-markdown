@@ -357,4 +357,8 @@ export const messages = {
     "notify.picturesNotCopied": "Vissa bilder kopierades inte, så deras länkar kanske inte fungerar",
     "diagram.alt": "Diagram",
     "diagram.error": "Det gick inte att rita det här diagrammet.",
+    "links.linkedFrom": "Länkat från",
+    "links.none": "Inga filer länkar hit",
+    "notify.linksUpdated": "Länkar i andra filer har uppdaterats",
+    "notify.linksSkipped": "Länkar i vissa filer uppdaterades inte",
 };

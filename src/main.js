@@ -36,6 +36,7 @@ import { ADDABLE, createImages, picturesToCopy, registerEditorImage, resolveRela
 import { mergeSettings } from "./settings-merge.js";
 import { keepMath, keepMathBlocks, mathExtensions, renderMath } from "./math.js";
 import { renderDiagrams } from "./diagrams.js";
+import { createBacklinks, retarget } from "./links.js";
 import { decorateCallouts } from "./callouts.js";
 import { createNavHistory } from "./nav-history.js";
 import {
@@ -586,6 +587,8 @@ function runExclusiveSave(tab, task) {
 
 /** Record a successful write. Text typed during the write keeps the tab dirty. */
 function markTabSaved(tab, markdown, revision) {
+    backlinks.update(tab.normalizedPath, markdown);
+    if (sidebarPane === "outline") refreshOutlineSoon();
     tab.content = markdown;
     tab.missing = false;
     tab.saveErrorBar?.dismiss();
@@ -2299,6 +2302,7 @@ async function openFolderByPath(folderPath, silent = false) {
         sidebarFilter.value = "";
         currentFiles = sortFiles(files);
         currentFileIndex = -1;
+        backlinks.invalidate();
         showLoading(false);
         settings.folder_closed = false;
         if (settingsPage.isOpen()) settingsPage.close();
@@ -2356,6 +2360,7 @@ async function rescanCurrentFolder() {
     treeDirs = null;
     treeDirsFolder = null;
     images.refresh();
+    backlinks.invalidate();
     try {
         showLoading(true);
         const files = await invoke("scan_md_files", { folderPath: folder, useGitignore: settings.use_gitignore });
@@ -2486,12 +2491,99 @@ async function renameFile(file, newName) {
             const relDir = normalizeRelPath(file.relative_path).replace(/\/?[^/]+$/, "");
             tab.relativePath = relDir ? `${relDir}/${clean}` : clean;
         }
+        await updateLinks(normalizePath(file.path), to);
         await rescanCurrentFolder();
         return to;
     } catch (error) {
         notifyFailure("error.rename.title", error, { file: basename(file.path) });
         return false;
     }
+}
+
+/** After a rename: points the folder's links at the new name, and says which changed. */
+async function updateLinks(oldPath, newPath) {
+    const folder = normalizePath(currentFolder);
+    const changed = [];
+    const skipped = [];
+    for (const file of currentFiles) {
+        let path = normalizePath(file.path);
+        let label = normalizeRelPath(file.relative_path);
+        if (path === oldPath) {
+            path = newPath;
+            label = label.replace(/[^/]*$/, () => basename(newPath));
+        }
+        let text;
+        try { text = await invoke("read_file", { filePath: path }); } catch { continue; }
+        const updated = retarget(text, path, folder, oldPath, newPath);
+        if (updated === text) continue;
+        const write = async () => {
+            try {
+                await invoke("write_file", { filePath: path, content: updated });
+                return true;
+            } catch (error) {
+                console.warn("Could not update links:", error);
+                return false;
+            }
+        };
+        const tab = getTabByPath(path);
+        await waitForSave(tab);
+        // Unsaved edits are never written over. The tab is reloaded by the rescan.
+        const held = tab && (tab.dirty || tab.missing || tab.conflict);
+        const written = !held && await (tab ? runExclusiveSave(tab, write) : write());
+        (written ? changed : skipped).push(label);
+    }
+    const names = (list) => list.slice(0, 5).join(", ") + (list.length > 5 ? ", …" : "");
+    if (changed.length) notify({ kind: "success", title: t("notify.linksUpdated"), message: names(changed), timeout: 8000 });
+    if (skipped.length) notify({ kind: "info", title: t("notify.linksSkipped"), message: names(skipped), timeout: 0 });
+}
+
+// ── Linked from ─────────────────────────────────────────────────────────────
+
+const backlinks = createBacklinks({ read: (path) => invoke("read_file", { filePath: path }) });
+// Shown again at once while the folder is read anew, so the list does not blink.
+let lastBacklinks = { target: null, paths: [] };
+
+function forgetBacklinks() {
+    backlinks.invalidate();
+    if (sidebarPane === "outline") refreshOutlineSoon();
+}
+
+/** Below the outline: the files of the folder that link to this one. */
+function appendBacklinks(tab) {
+    if (!currentFolder || tab.untitled || tab.unlisted) return;
+    const section = document.createElement("div");
+    section.className = "backlinks";
+    outlineList.appendChild(section);
+    const target = tab.normalizedPath;
+    const show = (paths) => {
+        const title = document.createElement("p");
+        title.className = "backlinks-title";
+        title.textContent = t("links.linkedFrom");
+        const items = paths.map((path) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "outline-item backlink";
+            const file = currentFiles.find((f) => normalizePath(f.path) === path);
+            button.textContent = normalizeRelPath(file?.relative_path ?? path);
+            button.addEventListener("click", () => {
+                const index = currentFiles.findIndex((f) => normalizePath(f.path) === path);
+                if (index >= 0) selectFile(index);
+            });
+            return button;
+        });
+        if (!items.length) {
+            const none = document.createElement("p");
+            none.className = "backlinks-none";
+            none.textContent = t("links.none");
+            items.push(none);
+        }
+        section.replaceChildren(title, ...items);
+    };
+    if (lastBacklinks.target === target) show(lastBacklinks.paths);
+    backlinks.find(currentFiles.map((f) => normalizePath(f.path)), target, normalizePath(currentFolder)).then((paths) => {
+        lastBacklinks = { target, paths };
+        if (section.isConnected) show(paths);
+    });
 }
 
 async function duplicateFile(file) {
@@ -3649,6 +3741,7 @@ function buildOutline() {
         p.className = "outline-empty";
         p.textContent = t("outline.empty");
         outlineList.appendChild(p);
+        appendBacklinks(tab);
         return;
     }
     const items = headings.map((h) => {
@@ -3660,6 +3753,7 @@ function buildOutline() {
         outlineList.appendChild(btn);
         return btn;
     });
+    appendBacklinks(tab);
     outlineSpy = { scroller, offsets, items };
     updateOutlineCurrent();
 }
@@ -4039,6 +4133,7 @@ async function syncTabWithDisk(tab) {
 
 async function onExternalFileEvent(payload) {
     if (!sameRoot(payload.folder)) return;
+    forgetBacklinks();
     const tab = getTabByPath(payload.path);
     if (tab) await syncTabWithDisk(tab);
 }

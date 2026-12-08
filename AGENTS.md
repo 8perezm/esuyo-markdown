@@ -11,7 +11,7 @@ Esuyo Markdown — a local-only desktop Markdown reader/editor. Tauri v2 app: Ru
 - `src/` modules:
   - `commands.js` (command registry), `keyboard.js` (shortcut dispatcher), `menus.js` (menu bar, context menus), `palette.js` (quick open, command palette)
   - `markdown-roundtrip.js` (keeps Markdown intact through the editor), `disk-guard.js` (stops saves overwriting outside changes), `find.js` (find and replace), `search-pane.js` (search in all files)
-  - `images.js` (pictures stored with a document), `math.js` (formulas, drawn and kept through the editor), `diagrams.js` (Mermaid), `callouts.js`, `nav-history.js` (Back and Forward)
+  - `images.js` (pictures stored with a document), `math.js` (formulas, drawn and kept through the editor), `diagrams.js` (Mermaid), `callouts.js`, `nav-history.js` (Back and Forward), `links.js` (updating links on rename, "Linked from")
   - `settings-merge.js` (settings shared between windows)
   - `settings-page.js`, `notify.js` (info bar and toast), `titlebar.js` (Windows caption buttons), `icons.js`, `sanitize.js` (cleans HTML from documents)
 - `src/style.css` — app chrome; `src/markdown-theme.css` — rendered Markdown typography; `src/fonts/` — bundled fonts and licences

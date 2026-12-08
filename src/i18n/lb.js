@@ -339,4 +339,8 @@ export const messages = {
     "notify.picturesNotCopied": "E puer Biller goufen net kopéiert, dofir fonctionéieren hir Linken eventuell net",
     "diagram.alt": "Diagramm",
     "diagram.error": "Dësen Diagramm konnt net gezeechent ginn.",
+    "links.linkedFrom": "Verlinkt vun",
+    "links.none": "Kee Fichier verlinkt heihin",
+    "notify.linksUpdated": "D’Linken an anere Fichiere goufen aktualiséiert",
+    "notify.linksSkipped": "D’Linken an e puer Fichiere goufen net aktualiséiert",
 };

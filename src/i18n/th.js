@@ -348,4 +348,8 @@ export const messages = {
     "notify.picturesNotCopied": "รูปภาพบางรูปไม่ได้ถูกคัดลอก ลิงก์ของรูปเหล่านั้นอาจใช้ไม่ได้",
     "diagram.alt": "แผนภาพ",
     "diagram.error": "ไม่สามารถวาดแผนภาพนี้ได้",
+    "links.linkedFrom": "ลิงก์มาจาก",
+    "links.none": "ไม่มีไฟล์ใดลิงก์มาที่นี่",
+    "notify.linksUpdated": "อัปเดตลิงก์ในไฟล์อื่นแล้ว",
+    "notify.linksSkipped": "ลิงก์ในบางไฟล์ไม่ได้อัปเดต",
 };

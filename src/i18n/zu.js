@@ -357,4 +357,8 @@ export const messages = {
     "notify.picturesNotCopied": "Ezinye izithombe azikopishwanga, ngakho izixhumanisi zazo zingase zingasebenzi",
     "diagram.alt": "Umdwebo",
     "diagram.error": "Lo mdwebo awukwazanga ukudwetshwa.",
+    "links.linkedFrom": "Kuxhunywe kusukela ku",
+    "links.none": "Awekho amafayela axhumela lapha",
+    "notify.linksUpdated": "Izixhumanisi kwamanye amafayela zibuyekeziwe",
+    "notify.linksSkipped": "Izixhumanisi kwamanye amafayela azizange zibuyekezwe",
 };

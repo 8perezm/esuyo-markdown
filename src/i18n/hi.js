@@ -348,4 +348,8 @@ export const messages = {
     "notify.picturesNotCopied": "कुछ चित्र कॉपी नहीं हुए, इसलिए हो सकता है कि उनके लिंक काम न करें",
     "diagram.alt": "आरेख",
     "diagram.error": "यह आरेख नहीं बनाया जा सका।",
+    "links.linkedFrom": "यहाँ से लिंक",
+    "links.none": "कोई फ़ाइल यहाँ लिंक नहीं करती",
+    "notify.linksUpdated": "अन्य फ़ाइलों के लिंक अपडेट किए गए",
+    "notify.linksSkipped": "कुछ फ़ाइलों के लिंक अपडेट नहीं हुए",
 };

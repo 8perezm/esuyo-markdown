@@ -339,4 +339,8 @@ export const messages = {
     "notify.picturesNotCopied": "Sommige prente is nie gekopieer nie, dus werk hul skakels dalk nie",
     "diagram.alt": "Diagram",
     "diagram.error": "Hierdie diagram kon nie geteken word nie.",
+    "links.linkedFrom": "Geskakel vanaf",
+    "links.none": "Geen lêers skakel hierheen nie",
+    "notify.linksUpdated": "Skakels in ander lêers is bygewerk",
+    "notify.linksSkipped": "Skakels in sommige lêers is nie bygewerk nie",
 };

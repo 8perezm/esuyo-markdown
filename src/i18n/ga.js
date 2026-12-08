@@ -339,4 +339,8 @@ export const messages = {
     "notify.picturesNotCopied": "Níor cóipeáladh roinnt pictiúr, mar sin seans nach n-oibreoidh a gcuid nasc",
     "diagram.alt": "Léaráid",
     "diagram.error": "Níorbh fhéidir an léaráid seo a tharraingt.",
+    "links.linkedFrom": "Nasctha ó",
+    "links.none": "Níl aon chomhad ag nascadh anseo",
+    "notify.linksUpdated": "Nuashonraíodh na naisc i gcomhaid eile",
+    "notify.linksSkipped": "Níor nuashonraíodh na naisc i roinnt comhad",
 };

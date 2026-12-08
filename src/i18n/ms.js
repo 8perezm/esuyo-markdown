@@ -348,4 +348,8 @@ export const messages = {
     "notify.picturesNotCopied": "Sesetengah gambar tidak disalin, jadi pautannya mungkin tidak berfungsi",
     "diagram.alt": "Rajah",
     "diagram.error": "Rajah ini tidak dapat dilukis.",
+    "links.linkedFrom": "Dipautkan dari",
+    "links.none": "Tiada fail memaut ke sini",
+    "notify.linksUpdated": "Pautan dalam fail lain telah dikemas kini",
+    "notify.linksSkipped": "Pautan dalam sesetengah fail tidak dikemas kini",
 };

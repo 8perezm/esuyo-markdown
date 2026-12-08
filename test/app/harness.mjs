@@ -120,6 +120,12 @@ function fakeBackend(folder, files, extraSettings, { outside = {}, launch = [], 
             saved.push({ file: `${parent}/${name}`, bytes: bytes.length });
             return name;
         },
+        rename_file: ({ from, to }) => {
+            const text = disk.get(normalize(from));
+            if (text === undefined) throw `File not found: ${from}`;
+            disk.delete(normalize(from));
+            disk.set(normalize(to), text);
+        },
         // What the user picks in the save dialog.
         pick_save_file: () => saveAs,
         // The real copying is tested in Rust; this only records what was asked.

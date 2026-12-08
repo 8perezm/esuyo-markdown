@@ -357,4 +357,8 @@ export const messages = {
     "notify.picturesNotCopied": "কিছু ছবি কপি করা হয়নি, তাই সেগুলোর লিঙ্ক কাজ নাও করতে পারে",
     "diagram.alt": "ডায়াগ্রাম",
     "diagram.error": "এই ডায়াগ্রামটি আঁকা যায়নি।",
+    "links.linkedFrom": "যেখান থেকে লিঙ্ক",
+    "links.none": "কোনো ফাইল এখানে লিঙ্ক করে না",
+    "notify.linksUpdated": "অন্য ফাইলের লিঙ্ক আপডেট হয়েছে",
+    "notify.linksSkipped": "কিছু ফাইলের লিঙ্ক আপডেট হয়নি",
 };

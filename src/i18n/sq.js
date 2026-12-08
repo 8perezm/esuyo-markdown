@@ -348,4 +348,8 @@ export const messages = {
     "notify.picturesNotCopied": "Disa figura nuk u kopjuan, ndaj lidhjet e tyre mund të mos funksionojnë",
     "diagram.alt": "Diagram",
     "diagram.error": "Ky diagram nuk mund të vizatohej.",
+    "links.linkedFrom": "Lidhur nga",
+    "links.none": "Asnjë skedar nuk lidhet këtu",
+    "notify.linksUpdated": "Lidhjet në skedarët e tjerë u përditësuan",
+    "notify.linksSkipped": "Lidhjet në disa skedarë nuk u përditësuan",
 };

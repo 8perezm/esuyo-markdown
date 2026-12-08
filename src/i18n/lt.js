@@ -348,4 +348,8 @@ export const messages = {
     "notify.picturesNotCopied": "Kai kurie paveikslėliai nenukopijuoti, todėl jų nuorodos gali neveikti",
     "diagram.alt": "Diagrama",
     "diagram.error": "Šios diagramos nupiešti nepavyko.",
+    "links.linkedFrom": "Nuorodos iš",
+    "links.none": "Joks failas čia nenukreipia",
+    "notify.linksUpdated": "Nuorodos kituose failuose atnaujintos",
+    "notify.linksSkipped": "Kai kurių failų nuorodos neatnaujintos",
 };

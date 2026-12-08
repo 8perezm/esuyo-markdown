@@ -357,4 +357,8 @@ export const messages = {
     "notify.picturesNotCopied": "Зарим зургийг хуулаагүй тул тэдгээрийн холбоос ажиллахгүй байж магадгүй",
     "diagram.alt": "Диаграм",
     "diagram.error": "Энэ диаграмыг зурж чадсангүй.",
+    "links.linkedFrom": "Холбосон файлууд",
+    "links.none": "Энд холбосон файл алга",
+    "notify.linksUpdated": "Бусад файлын холбоосыг шинэчиллээ",
+    "notify.linksSkipped": "Зарим файлын холбоос шинэчлэгдсэнгүй",
 };

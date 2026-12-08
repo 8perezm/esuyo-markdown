@@ -357,4 +357,8 @@ export const messages = {
     "notify.picturesNotCopied": "કેટલાંક ચિત્રો કૉપિ થયાં નથી, તેથી તેમની લિંક કદાચ કામ ન કરે",
     "diagram.alt": "ડાયાગ્રામ",
     "diagram.error": "આ ડાયાગ્રામ દોરી શકાયો નહીં.",
+    "links.linkedFrom": "અહીંથી લિંક",
+    "links.none": "કોઈ ફાઇલ અહીં લિંક કરતી નથી",
+    "notify.linksUpdated": "અન્ય ફાઇલોની લિંક અપડેટ થઈ",
+    "notify.linksSkipped": "કેટલીક ફાઇલોની લિંક અપડેટ થઈ નથી",
 };

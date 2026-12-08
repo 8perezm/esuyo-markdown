@@ -348,4 +348,8 @@ export const messages = {
     "notify.picturesNotCopied": "一部の画像がコピーされなかったため、リンクが機能しない可能性があります",
     "diagram.alt": "図",
     "diagram.error": "この図は描画できませんでした。",
+    "links.linkedFrom": "リンク元",
+    "links.none": "ここにリンクしているファイルはありません",
+    "notify.linksUpdated": "他のファイルのリンクを更新しました",
+    "notify.linksSkipped": "一部のファイルのリンクは更新されませんでした",
 };

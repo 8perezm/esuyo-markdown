@@ -357,4 +357,8 @@ export const messages = {
     "notify.picturesNotCopied": "Unele imagini nu au fost copiate, așa că linkurile lor pot să nu funcționeze",
     "diagram.alt": "Diagramă",
     "diagram.error": "Această diagramă nu a putut fi desenată.",
+    "links.linkedFrom": "Legături din",
+    "links.none": "Niciun fișier nu trimite aici",
+    "notify.linksUpdated": "Linkurile din alte fișiere au fost actualizate",
+    "notify.linksSkipped": "Linkurile din unele fișiere nu au fost actualizate",
 };

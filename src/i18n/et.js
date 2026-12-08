@@ -348,4 +348,8 @@ export const messages = {
     "notify.picturesNotCopied": "Mõnda pilti ei kopeeritud, seega nende lingid ei pruugi töötada",
     "diagram.alt": "Skeem",
     "diagram.error": "Seda skeemi ei saanud joonistada.",
+    "links.linkedFrom": "Viidatud failidest",
+    "links.none": "Ükski fail siia ei viita",
+    "notify.linksUpdated": "Teiste failide lingid on värskendatud",
+    "notify.linksSkipped": "Mõne faili linke ei värskendatud",
 };

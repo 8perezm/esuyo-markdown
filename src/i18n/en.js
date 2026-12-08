@@ -360,4 +360,8 @@ export const messages = {
     "notify.picturesNotCopied": "Some pictures weren’t copied, so their links may not work",
     "diagram.alt": "Diagram",
     "diagram.error": "This diagram couldn’t be drawn.",
+    "links.linkedFrom": "Linked from",
+    "links.none": "No files link here",
+    "notify.linksUpdated": "Updated links in other files",
+    "notify.linksSkipped": "Links in some files weren’t updated",
 };

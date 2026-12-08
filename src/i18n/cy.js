@@ -339,4 +339,8 @@ export const messages = {
     "notify.picturesNotCopied": "Ni chopïwyd rhai lluniau, felly efallai na fydd eu dolenni’n gweithio",
     "diagram.alt": "Diagram",
     "diagram.error": "Methwyd â lluniadu’r diagram hwn.",
+    "links.linkedFrom": "Dolenni o",
+    "links.none": "Nid oes ffeil yn dolennu yma",
+    "notify.linksUpdated": "Diweddarwyd y dolenni mewn ffeiliau eraill",
+    "notify.linksSkipped": "Ni ddiweddarwyd y dolenni mewn rhai ffeiliau",
 };

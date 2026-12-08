@@ -339,4 +339,8 @@ export const messages = {
     "notify.picturesNotCopied": "Некоторые изображения не скопированы, поэтому ссылки на них могут не работать",
     "diagram.alt": "Диаграмма",
     "diagram.error": "Не удалось построить эту диаграмму.",
+    "links.linkedFrom": "Ссылаются",
+    "links.none": "Ни один файл не ссылается сюда",
+    "notify.linksUpdated": "Ссылки в других файлах обновлены",
+    "notify.linksSkipped": "Ссылки в некоторых файлах не обновлены",
 };

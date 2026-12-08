@@ -348,4 +348,8 @@ export const messages = {
     "notify.picturesNotCopied": "部分图片未复制，其链接可能无法使用",
     "diagram.alt": "图表",
     "diagram.error": "无法绘制此图表。",
+    "links.linkedFrom": "链接到本文的文件",
+    "links.none": "没有文件链接到这里",
+    "notify.linksUpdated": "已更新其他文件中的链接",
+    "notify.linksSkipped": "部分文件中的链接未更新",
 };

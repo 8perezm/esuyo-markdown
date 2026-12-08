@@ -339,4 +339,8 @@ export const messages = {
     "notify.picturesNotCopied": "Alcune immagini non sono state copiate: i relativi collegamenti potrebbero non funzionare",
     "diagram.alt": "Diagramma",
     "diagram.error": "Impossibile disegnare questo diagramma.",
+    "links.linkedFrom": "Collegato da",
+    "links.none": "Nessun file rimanda qui",
+    "notify.linksUpdated": "I collegamenti negli altri file sono stati aggiornati",
+    "notify.linksSkipped": "I collegamenti in alcuni file non sono stati aggiornati",
 };

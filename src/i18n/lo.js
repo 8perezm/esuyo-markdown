@@ -348,4 +348,8 @@ export const messages = {
     "notify.picturesNotCopied": "ບາງຮູບພາບບໍ່ໄດ້ຖືກສຳເນົາ, ລິ້ງຂອງຮູບເຫຼົ່ານັ້ນອາດໃຊ້ບໍ່ໄດ້",
     "diagram.alt": "ແຜນວາດ",
     "diagram.error": "ບໍ່ສາມາດແຕ້ມແຜນວາດນີ້ໄດ້.",
+    "links.linkedFrom": "ລິ້ງມາຈາກ",
+    "links.none": "ບໍ່ມີໄຟລ໌ໃດລິ້ງມາບ່ອນນີ້",
+    "notify.linksUpdated": "ອັບເດດລິ້ງໃນໄຟລ໌ອື່ນແລ້ວ",
+    "notify.linksSkipped": "ລິ້ງໃນບາງໄຟລ໌ບໍ່ໄດ້ອັບເດດ",
 };

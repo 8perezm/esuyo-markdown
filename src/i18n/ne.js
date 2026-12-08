@@ -357,4 +357,8 @@ export const messages = {
     "notify.picturesNotCopied": "केही तस्बिर प्रतिलिपि भएनन्, त्यसैले तिनका लिङ्क काम नगर्न सक्छन्",
     "diagram.alt": "रेखाचित्र",
     "diagram.error": "यो रेखाचित्र कोर्न सकिएन।",
+    "links.linkedFrom": "यहाँ लिङ्क गर्ने",
+    "links.none": "कुनै फाइलले यहाँ लिङ्क गर्दैन",
+    "notify.linksUpdated": "अन्य फाइलका लिङ्क अद्यावधिक भए",
+    "notify.linksSkipped": "केही फाइलका लिङ्क अद्यावधिक भएनन्",
 };

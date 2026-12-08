@@ -348,4 +348,8 @@ export const messages = {
     "notify.picturesNotCopied": "Некои слики не беа копирани, па нивните врски можеби нема да работат",
     "diagram.alt": "Дијаграм",
     "diagram.error": "Овој дијаграм не можеше да се нацрта.",
+    "links.linkedFrom": "Поврзано од",
+    "links.none": "Ниту една датотека не води овде",
+    "notify.linksUpdated": "Врските во другите датотеки се ажурирани",
+    "notify.linksSkipped": "Врските во некои датотеки не се ажурирани",
 };

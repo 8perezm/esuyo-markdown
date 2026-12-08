@@ -348,4 +348,8 @@ export const messages = {
     "notify.picturesNotCopied": "일부 그림이 복사되지 않아 해당 링크가 작동하지 않을 수 있습니다",
     "diagram.alt": "다이어그램",
     "diagram.error": "이 다이어그램을 그릴 수 없습니다.",
+    "links.linkedFrom": "이 파일을 링크한 파일",
+    "links.none": "이 파일을 링크한 파일이 없습니다",
+    "notify.linksUpdated": "다른 파일의 링크를 업데이트했습니다",
+    "notify.linksSkipped": "일부 파일의 링크는 업데이트되지 않았습니다",
 };

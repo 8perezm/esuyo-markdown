@@ -22,7 +22,7 @@
   in Submission 12 are out of date. The English ones have been retaken.
 - [ ] **Add the new features to the listing.** `store-assets/docs/store-listing.md` and the
   translated listings do not mention search in all files, opening a file by double-clicking,
-  pictures, callouts or Back and Forward.
+  pictures, callouts, Back and Forward, math, diagrams or link updating.
 - [ ] **Have the translations checked.** The 10 translated listings, their images and the sample
   documents in `sample/` were written by AI on 2026-12-07 and no native speaker has reviewed them.
 - [ ] **Submit the new translated images.** Submission 12 holds them as a draft: screenshots with

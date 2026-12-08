@@ -348,4 +348,8 @@ export const messages = {
     "notify.picturesNotCopied": "አንዳንድ ስዕሎች አልተቀዱም፣ ስለዚህ አገናኞቻቸው ላይሰሩ ይችላሉ",
     "diagram.alt": "ሥዕላዊ መግለጫ",
     "diagram.error": "ይህን ሥዕላዊ መግለጫ መሳል አልተቻለም።",
+    "links.linkedFrom": "አገናኝ ያለባቸው",
+    "links.none": "ወደዚህ የሚያገናኝ ፋይል የለም",
+    "notify.linksUpdated": "በሌሎች ፋይሎች ውስጥ ያሉ አገናኞች ተዘምነዋል",
+    "notify.linksSkipped": "በአንዳንድ ፋይሎች ውስጥ ያሉ አገናኞች አልተዘመኑም",
 };

@@ -339,4 +339,8 @@ export const messages = {
     "notify.picturesNotCopied": "Некаторыя відарысы не скапіяваны, таму спасылкі на іх могуць не працаваць",
     "diagram.alt": "Дыяграма",
     "diagram.error": "Не ўдалося намаляваць гэтую дыяграму.",
+    "links.linkedFrom": "Спасылаюцца",
+    "links.none": "Ніводзін файл не спасылаецца сюды",
+    "notify.linksUpdated": "Спасылкі ў іншых файлах абноўлены",
+    "notify.linksSkipped": "Спасылкі ў некаторых файлах не абноўлены",
 };

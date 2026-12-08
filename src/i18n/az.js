@@ -357,4 +357,8 @@ export const messages = {
     "notify.picturesNotCopied": "Bəzi şəkillər köçürülmədi, ona görə onların keçidləri işləməyə bilər",
     "diagram.alt": "Diaqram",
     "diagram.error": "Bu diaqramı çəkmək mümkün olmadı.",
+    "links.linkedFrom": "Keçid verənlər",
+    "links.none": "Bura keçid verən fayl yoxdur",
+    "notify.linksUpdated": "Digər fayllardakı keçidlər yeniləndi",
+    "notify.linksSkipped": "Bəzi fayllardakı keçidlər yenilənmədi",
 };

@@ -23,6 +23,7 @@ esuyo-markdown/
 │   ├── math.js                 # Formulas: drawn with KaTeX, kept through the editor
 │   ├── diagrams.js             # Mermaid diagrams, shown as images
 │   ├── nav-history.js          # Back and Forward
+│   ├── links.js                # Links between files: update on rename, "Linked from"
 │   ├── settings-merge.js       # Settings shared between windows
 │   ├── titlebar.js             # Custom title bar behaviour (Windows)
 │   ├── palette.js              # Quick-open + command palette (fuzzy match, recency, highlight)

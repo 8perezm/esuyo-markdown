@@ -357,4 +357,8 @@ export const messages = {
     "notify.picturesNotCopied": "Sumar myndir voru ekki afritaðar og því virka tenglar þeirra hugsanlega ekki",
     "diagram.alt": "Skýringarmynd",
     "diagram.error": "Ekki tókst að teikna þessa skýringarmynd.",
+    "links.linkedFrom": "Tengt frá",
+    "links.none": "Engin skrá tengir hingað",
+    "notify.linksUpdated": "Tenglar í öðrum skrám voru uppfærðir",
+    "notify.linksSkipped": "Tenglar í sumum skrám voru ekki uppfærðir",
 };
