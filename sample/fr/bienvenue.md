@@ -2,7 +2,8 @@
 
 Bienvenue dans votre collection d’exemples **Esuyo Markdown** ! Ces fichiers montrent comment ce lecteur affiche le Markdown, du texte simple aux tableaux complexes, blocs de code et plus encore.
 
-> **Astuce :** Parcourez les fichiers depuis la barre latérale. Ouvrez un autre dossier depuis le menu **Fichier**.
+> [!TIP]
+> Parcourez les fichiers depuis la barre latérale. Ouvrez un autre dossier depuis le menu **Fichier**.
 
 ---
 
@@ -35,7 +36,8 @@ Les mêmes capitales sont aussi rangées dans des dossiers, avec un sous-dossier
 | [Afrique](afrique/sommaire.md) | `afrique/` | Le Caire, Nairobi |
 | [Océanie](océanie/sommaire.md) | `océanie/` | Canberra |
 
-> **Remarque :** Les dossiers se parcourent dans l’arborescence latérale. Essayez de déplier `asie` → `asie-du-sud-est`.
+> [!NOTE]
+> Les dossiers se parcourent dans l’arborescence latérale. Essayez de déplier `asie` → `asie-du-sud-est`.
 
 ---
 

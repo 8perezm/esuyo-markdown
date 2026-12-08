@@ -11,7 +11,8 @@ Un continent d’une diversité stupéfiante, et une capitale très verte. Ce do
 | [le-caire.md](le-caire.md) | Le Caire | Égypte | 🐪 Pyramides et Nil |
 | [nairobi.md](nairobi.md) | Nairobi | Kenya | 🦁 Safari face aux gratte-ciel |
 
-> **Astuce :** Nairobi est l’une des rares capitales à avoir un **parc national dans ses limites**.
+> [!TIP]
+> Nairobi est l’une des rares capitales à avoir un **parc national dans ses limites**.
 
 ## 🌏 Ailleurs
 

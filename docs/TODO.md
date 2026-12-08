@@ -10,6 +10,9 @@
 
 ## Users
 
+- [ ] **Release the fix for Ctrl+Z emptying a document** (high priority). In Edit mode, loading the
+  file was an undo step, so Ctrl+Z could remove everything, and the next save would write an empty
+  file. Present in 0.1.19. Fixed in the code on 2026-12-08; say so in the release notes.
 - [ ] **Files saved before 0.1.19 may be damaged.** Version 0.1.18, and any earlier build with
   the same editor export, saved from Edit mode with non-breaking spaces in place of spaces, and
   could lose checklists, dividers, line breaks and links in table cells. The fix does not repair
@@ -18,11 +21,12 @@
 ## Microsoft Store
 
 - [ ] **Retake the translated screenshots with the next release.** The sidebar now has a Search tab,
-  and the "Source" button is worded differently in de, es, it, nl, pt-BR, ru and zh-CN, so the images
-  in Submission 12 are out of date. The English ones have been retaken.
+  the "Source" button is worded differently in de, es, it, nl, pt-BR, ru and zh-CN, and the sample
+  documents now have callouts, so the images in Submission 12 are out of date. The English ones have
+  been retaken.
 - [ ] **Add the new features to the listing.** `store-assets/docs/store-listing.md` and the
   translated listings do not mention search in all files, opening a file by double-clicking,
-  pictures, callouts or Back and Forward.
+  pictures, callouts, Back and Forward, math, diagrams or link updating.
 - [ ] **Have the translations checked.** The 10 translated listings, their images and the sample
   documents in `sample/` were written by AI on 2026-12-07 and no native speaker has reviewed them.
 - [ ] **Submit the new translated images.** Submission 12 holds them as a draft: screenshots with
@@ -30,22 +34,10 @@
 
 ## App
 
-- [ ] **Edit mode cannot keep a numbered list that starts above 1.** Saving is held with a warning,
-  and **Save anyway** renumbers it from 1.
-- [ ] **The "Source" label may still read as "origin" in other languages.** Fixed for the Store
-  listing languages and Traditional Chinese; the rest have not been checked.
-- [ ] **The sample documents use bold labels, not callouts.** Changing them (in every language)
-  would show callouts in the screenshots.
-- [ ] **Pasted pictures stay on disk.** Undoing a paste or removing the link leaves the file beside
-  the document.
-- [ ] **Save As to another folder breaks picture links.** The pictures are not copied.
-- [ ] **Right-to-left languages.** Support Arabic, Hebrew, Persian and Urdu documents, then a
-  mirrored interface and translations. See the [RTL plan](rtl-plan.md).
-
-- [ ] **A double-clicked file stands alone.** Its links to neighbouring files do nothing, because the
-  app has no access to its folder.
-- [ ] **Two windows can undo each other's settings.** Preferences are written whole, so a window
-  that was already open can put an old one back.
+- [ ] **Type with a real Arabic or Hebrew keyboard.** Shortcuts were checked against what the
+  Windows layouts type and with simulated key presses, not by typing.
+- [ ] **Right-to-left Store listings.** No listing text, screenshots or sample documents for Arabic,
+  Hebrew, Persian or Urdu yet (see the [RTL plan](rtl-plan.md), phase 4).
 
 ## Testing
 

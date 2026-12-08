@@ -355,4 +355,12 @@ export const messages = {
     "callout.caution": "Vorsicht",
     "notify.saveBeforePicture": "Speichern Sie das Dokument, bevor Sie ein Bild einfügen",
     "error.addPicture.title": "Das Bild konnte nicht hinzugefügt werden.",
+    "error.openFile.title": "{file} konnte nicht geöffnet werden.",
+    "notify.picturesNotCopied": "Einige Bilder wurden nicht kopiert. Ihre Verknüpfungen funktionieren möglicherweise nicht",
+    "diagram.alt": "Diagramm",
+    "diagram.error": "Dieses Diagramm konnte nicht gezeichnet werden.",
+    "links.linkedFrom": "Verlinkt von",
+    "links.none": "Keine Datei verlinkt hierher",
+    "notify.linksUpdated": "Links in anderen Dateien wurden aktualisiert",
+    "notify.linksSkipped": "Links in einigen Dateien wurden nicht aktualisiert",
 };

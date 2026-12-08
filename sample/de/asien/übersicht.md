@@ -2,7 +2,8 @@
 
 Der größte Kontinent, Heimat alter Dynastien und leuchtender Megastädte. Dieser Ordner gehört zur [Sammlung der Hauptstädte](../willkommen.md) 🌍.
 
-> **Hinweis:** Die Hauptstädte Südostasiens liegen eine Ebene tiefer im Unterordner [`südostasien/`](südostasien/übersicht.md) — ideal für die **verschachtelte Baumansicht**.
+> [!NOTE]
+> Die Hauptstädte Südostasiens liegen eine Ebene tiefer im Unterordner [`südostasien/`](südostasien/übersicht.md) — ideal für die **verschachtelte Baumansicht**.
 
 ---
 

@@ -12,7 +12,8 @@ Madrid se asienta en la **Meseta**, a 657 m sobre el nivel del mar: la capital m
 
 > «Madrid se disfruta despacio y sin prisa». — *Dicho popular*
 
-> **Nota:** Se dice que el lema de la ciudad es *«Madrid, Madrid, Madrid»*, tres veces, porque aquí vivieron *Cervantes, Velázquez y Goya*.
+> [!NOTE]
+> Se dice que el lema de la ciudad es *«Madrid, Madrid, Madrid»*, tres veces, porque aquí vivieron *Cervantes, Velázquez y Goya*.
 
 ## 🏛️ Monumentos imprescindibles
 

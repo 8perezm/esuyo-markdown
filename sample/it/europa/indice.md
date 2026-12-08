@@ -2,7 +2,8 @@
 
 Un giro tra le capitali europee, dai viali Bauhaus ai caffè imperiali. Questa cartella fa parte della [raccolta delle capitali](../benvenuto.md) 🌍.
 
-> **Suggerimento:** Ogni pagina segue lo stesso schema: cifre, presentazione, monumenti, sapori locali e curiosità.
+> [!TIP]
+> Ogni pagina segue lo stesso schema: cifre, presentazione, monumenti, sapori locali e curiosità.
 
 ---
 

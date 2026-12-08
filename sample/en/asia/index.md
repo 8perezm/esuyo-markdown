@@ -2,7 +2,8 @@
 
 The largest continent, home to ancient dynasties and neon megacities. This folder is part of the [Capital Cities collection](../welcome.md) 🌍.
 
-> **Note:** Southeast Asian capitals live one level deeper in the [`southeast-asia/`](southeast-asia/index.md) subfolder — perfect for exercising the **nested tree view**.
+> [!NOTE]
+> Southeast Asian capitals live one level deeper in the [`southeast-asia/`](southeast-asia/index.md) subfolder — perfect for exercising the **nested tree view**.
 
 ---
 

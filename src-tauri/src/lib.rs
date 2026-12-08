@@ -530,8 +530,8 @@ impl LaunchFiles {
     }
 }
 
-/// Hands over those files and lets the file commands work on each of them, but
-/// not on the folder around it. Only the operating system can fill this list.
+/// Hands over those files and lets the page read and write them and the
+/// Markdown files beside them. Only the operating system can fill this list.
 #[tauri::command]
 fn take_launch_files(app: tauri::AppHandle, waiting: State<'_, LaunchFiles>) -> Vec<String> {
     let files = waiting
@@ -541,7 +541,7 @@ fn take_launch_files(app: tauri::AppHandle, waiting: State<'_, LaunchFiles>) -> 
         .unwrap_or_default();
     files
         .into_iter()
-        .filter(|file| access::grant_file(&app, file).is_ok())
+        .filter(|file| access::grant_opened(&app, file).is_ok())
         .collect()
 }
 
@@ -649,6 +649,40 @@ fn save_image(app: tauri::AppHandle, request: tauri::ipc::Request<'_>) -> Result
     images::write_new(folder, &header("x-name")?, bytes)
 }
 
+/// After Save As to another folder: copies the pictures the document shows to
+/// the same places beside the new file. Returns those that could not be.
+#[tauri::command]
+fn copy_images(
+    app: tauri::AppHandle,
+    from: String,
+    to: String,
+    pictures: Vec<String>,
+) -> Result<Vec<String>, String> {
+    access::check_file(&app, &from)?;
+    access::check_file(&app, &to)?;
+    let (Some(source), Some(target)) = (Path::new(&from).parent(), Path::new(&to).parent()) else {
+        return Err("The document has no folder".into());
+    };
+    Ok(pictures
+        .into_iter()
+        .filter(|picture| {
+            if !images::is_inner_path(picture) {
+                return true;
+            }
+            let file = source.join(picture);
+            // A link that was already broken is not a failure to copy.
+            if !file.is_file() {
+                return false;
+            }
+            let allowed = file
+                .to_str()
+                .is_some_and(|path| access::check_image(&app, path).is_ok())
+                && fs::metadata(&file).is_ok_and(|m| m.len() <= MAX_IMAGE_BYTES);
+            !allowed || !images::copy_new(&file, &target.join(picture))
+        })
+        .collect())
+}
+
 /// Writes content to a file at the given absolute path.
 #[tauri::command]
 fn write_file(
@@ -673,7 +707,7 @@ fn delete_file(
     file_path: &str,
     writes: State<'_, SelfWrites>,
 ) -> Result<(), String> {
-    access::check_file(&app, file_path)?;
+    access::check_change(&app, file_path)?;
     let path = Path::new(file_path);
     if !path.exists() || !path.is_file() {
         return Err(format!("File not found: {}", file_path));
@@ -696,8 +730,8 @@ fn rename_file(
     if from.is_empty() || to.is_empty() {
         return Err("Both the source and destination paths are required".into());
     }
-    access::check_file(&app, from)?;
-    access::check_file(&app, to)?;
+    access::check_change(&app, from)?;
+    access::check_change(&app, to)?;
     let from_normalized = normalize_forward_slashes(from);
     let to_normalized = normalize_forward_slashes(to);
     if from_normalized == to_normalized {
@@ -772,7 +806,7 @@ fn duplicate_file(
     if path.is_empty() {
         return Err("A file path is required".into());
     }
-    access::check_file(&app, path)?;
+    access::check_change(&app, path)?;
     let source = PathBuf::from(path);
     if !source.is_file() {
         return Err(format!("File not found: {}", path));
@@ -906,7 +940,7 @@ fn restore_from_trash(
     if target.is_empty() {
         return Err("An original file path is required".into());
     }
-    access::check_file(&app, target)?;
+    access::check_change(&app, target)?;
     let normalized_target = normalize_forward_slashes(target)
         .trim_end_matches('/')
         .to_string();
@@ -1055,6 +1089,7 @@ pub fn run() {
             read_file,
             read_image,
             save_image,
+            copy_images,
             write_file,
             delete_file,
             rename_file,

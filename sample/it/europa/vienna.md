@@ -30,7 +30,8 @@ Per secoli sede dell’**impero asburgico**, Vienna è una città di palazzi imp
 🍰 Apfelstrudel — sfoglia, mele, cannella
 ```
 
-> **Suggerimento:** I caffè viennesi sono **patrimonio immateriale UNESCO**. Ordina un caffè e resta per ore: nessuno ti metterà fretta.
+> [!TIP]
+> I caffè viennesi sono **patrimonio immateriale UNESCO**. Ordina un caffè e resta per ore: nessuno ti metterà fretta.
 
 ## 🎭 Capitale della musica classica
 

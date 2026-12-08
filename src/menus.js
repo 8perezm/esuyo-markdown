@@ -6,6 +6,8 @@
 // command under another label, `{ heading }`, or a plain entry
 // `{ label, hint, checked, disabled, run }` such as a recent folder.
 
+import { isRtl, logicalKey } from "./i18n/index.js";
+
 export const MENUS = {
     File: [
         "file.new", "file.openFolder", "file.openRecent", "-",
@@ -330,10 +332,11 @@ export function createMenuBar(ctx, commands) {
             const name = active.parentElement.dataset.menu;
             if (e.key === "ArrowDown") { e.preventDefault(); open(name, true); }
             else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+                const key = logicalKey(e.key);
                 e.preventDefault();
                 const buttons = Array.from(bar.querySelectorAll(".mb-btn"));
                 const i = buttons.indexOf(active);
-                const next = buttons[(i + (e.key === "ArrowRight" ? 1 : -1) + buttons.length) % buttons.length];
+                const next = buttons[(i + (key === "ArrowRight" ? 1 : -1) + buttons.length) % buttons.length];
                 const wasOpen = Boolean(openItem);
                 close(false);
                 next.focus();
@@ -345,14 +348,15 @@ export function createMenuBar(ctx, commands) {
         const inSubmenu = Boolean(active?.closest(".menu-sub > .menu"));
         const menu = active?.closest(".menu") || openItem.querySelector(":scope > .menu");
         if (!menu || moveWithin(menu, e)) return;
-        if (e.key === "ArrowLeft") {
+        const key = logicalKey(e.key);
+        if (key === "ArrowLeft") {
             e.preventDefault();
             if (inSubmenu) {
                 const parent = active.closest(".menu-sub").querySelector(":scope > .menu-item");
                 hideSubmenu(parent);
                 parent.focus();
             } else switchMenu(-1);
-        } else if (e.key === "ArrowRight") {
+        } else if (key === "ArrowRight") {
             e.preventDefault();
             if (active?.getAttribute("aria-haspopup") === "menu") showSubmenu(active, commands.get(active.dataset.cmd), true);
             else switchMenu(1);
@@ -438,9 +442,12 @@ export function createPopup(ctx, commands) {
         document.body.appendChild(menu);
         if (anchor) {
             const rect = anchor.getBoundingClientRect();
-            x = align === "end" ? rect.right - menu.offsetWidth : rect.left;
+            x = (align === "end") !== isRtl() ? rect.right - menu.offsetWidth : rect.left;
             y = rect.bottom + 4;
             anchor.setAttribute("aria-expanded", "true");
+        } else if (isRtl()) {
+            // A context menu opens away from the pointer, to the left.
+            x -= menu.offsetWidth;
         }
         menu.style.left = `${Math.max(8, Math.min(x, window.innerWidth - menu.offsetWidth - 8))}px`;
         menu.style.top = `${Math.max(8, Math.min(y, window.innerHeight - menu.offsetHeight - 8))}px`;

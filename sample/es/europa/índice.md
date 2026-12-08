@@ -2,7 +2,8 @@
 
 Un recorrido por las capitales europeas, de los bulevares Bauhaus a los cafés imperiales. Esta carpeta forma parte de la [colección de capitales](../bienvenida.md) 🌍.
 
-> **Consejo:** Todas las páginas siguen el mismo esquema: cifras, presentación, monumentos, sabores locales y datos rápidos.
+> [!TIP]
+> Todas las páginas siguen el mismo esquema: cifras, presentación, monumentos, sabores locales y datos rápidos.
 
 ---
 

@@ -335,4 +335,12 @@ export const messages = {
     "callout.caution": "Let op",
     "notify.saveBeforePicture": "Sla het document op voordat u een afbeelding toevoegt",
     "error.addPicture.title": "Kan de afbeelding niet toevoegen.",
+    "error.openFile.title": "Kan {file} niet openen.",
+    "notify.picturesNotCopied": "Sommige afbeeldingen zijn niet gekopieerd, dus hun koppelingen werken mogelijk niet",
+    "diagram.alt": "Diagram",
+    "diagram.error": "Dit diagram kan niet worden getekend.",
+    "links.linkedFrom": "Gelinkt vanuit",
+    "links.none": "Geen bestanden linken hierheen",
+    "notify.linksUpdated": "Koppelingen in andere bestanden zijn bijgewerkt",
+    "notify.linksSkipped": "Koppelingen in sommige bestanden zijn niet bijgewerkt",
 };

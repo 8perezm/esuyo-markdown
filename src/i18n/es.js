@@ -356,4 +356,12 @@ export const messages = {
     "callout.caution": "Precaución",
     "notify.saveBeforePicture": "Guarda el documento antes de añadir una imagen",
     "error.addPicture.title": "No se pudo añadir la imagen.",
+    "error.openFile.title": "No se pudo abrir {file}.",
+    "notify.picturesNotCopied": "Algunas imágenes no se copiaron; puede que sus enlaces no funcionen",
+    "diagram.alt": "Diagrama",
+    "diagram.error": "No se pudo dibujar este diagrama.",
+    "links.linkedFrom": "Enlazado desde",
+    "links.none": "Ningún archivo enlaza aquí",
+    "notify.linksUpdated": "Se actualizaron los enlaces de otros archivos",
+    "notify.linksSkipped": "No se actualizaron los enlaces de algunos archivos",
 };

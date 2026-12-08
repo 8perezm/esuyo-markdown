@@ -15,6 +15,8 @@ import TurndownService from "turndown";
 import { gfm } from "turndown-plugin-gfm";
 import {
     applyLocale,
+    isRtl,
+    logicalKey,
     t,
     tp,
     LOCALES,
@@ -27,17 +29,23 @@ import { createCommands } from "./commands.js";
 import { createMenuBar, createPopup, CONTEXT_MENUS } from "./menus.js";
 import { createPalette } from "./palette.js";
 import { createDiskGuard } from "./disk-guard.js";
-import { createKeyboard } from "./keyboard.js";
+import { bindEditorKeys, createKeyboard } from "./keyboard.js";
 import { createFind } from "./find.js";
 import { createSearchPane } from "./search-pane.js";
 import { createTitleBar } from "./titlebar.js";
 import { sanitizeHtml } from "./sanitize.js";
-import { ADDABLE, createImages, registerEditorImage } from "./images.js";
+import { ADDABLE, createImages, picturesToCopy, registerEditorImage, resolveRelativePath } from "./images.js";
+import { mergeSettings } from "./settings-merge.js";
+import { keepMath, keepMathBlocks, mathExtensions, renderMath } from "./math.js";
+import { renderDiagrams } from "./diagrams.js";
+import { createBacklinks, retarget } from "./links.js";
 import { decorateCallouts } from "./callouts.js";
+import { applyDirections, forgetPastedDirection, removeDirections } from "./direction.js";
+import { mirrorTableTools } from "./table-direction.js";
 import { createNavHistory } from "./nav-history.js";
 import {
     configureTurndown, createSourcePreserver, finishMarkdown, joinSplitBlocks,
-    prepareEditorHtml, registerEditorFormats, restoreSpaces,
+    prepareEditorHtml, registerEditorFormats, restoreListStarts, restoreSpaces, showListStarts,
 } from "./markdown-roundtrip.js";
 
 // Translate the static shell right away using the OS locale, so the first
@@ -53,7 +61,7 @@ registerEditorImage(Quill);
 const images = createImages({ invoke });
 // Counts renders, so work that finishes late can tell the page has moved on.
 let renderGeneration = 0;
-let picturesReady = null;
+let contentReady = null;
 
 // ── Markdown setup (do not replace: table and code-block round-trips depend
 //    on these exact transformations) ──────────────────────────────────────────
@@ -70,7 +78,7 @@ const marked = new Marked(
 
 function parseMarkdownForEditor(md) {
     const html = marked.parse(md);
-    if (!/<th|<pre>|<br|type="checkbox"|\[!/.test(html)) return html;
+    if (!/<th|<pre>|<br|type="checkbox"|<ol start|\[!/.test(html)) return html;
     const doc = new DOMParser().parseFromString(html, "text/html");
     doc.querySelectorAll("thead").forEach((thead) => {
         thead.querySelectorAll("th").forEach((th) => {
@@ -102,6 +110,7 @@ function parseMarkdownForEditor(md) {
 }
 
 marked.use({
+    extensions: mathExtensions,
     renderer: {
         heading({ tokens, depth }) {
             const text = this.parser.parseInline(tokens);
@@ -127,6 +136,7 @@ const turndown = new TurndownService({
 });
 turndown.use(gfm);
 configureTurndown(turndown);
+keepMath(turndown);
 
 // ── Fonts ───────────────────────────────────────────────────────────────────
 
@@ -435,8 +445,9 @@ tabBar.addEventListener("keydown", (e) => {
     const tabsEls = Array.from(tabBar.querySelectorAll(".tab-item"));
     const index = tabsEls.indexOf(el);
     let next = null;
-    if (e.key === "ArrowRight") next = tabsEls[(index + 1) % tabsEls.length];
-    else if (e.key === "ArrowLeft") next = tabsEls[(index - 1 + tabsEls.length) % tabsEls.length];
+    const key = logicalKey(e.key);
+    if (key === "ArrowRight") next = tabsEls[(index + 1) % tabsEls.length];
+    else if (key === "ArrowLeft") next = tabsEls[(index - 1 + tabsEls.length) % tabsEls.length];
     else if (e.key === "Home") next = tabsEls[0];
     else if (e.key === "End") next = tabsEls[tabsEls.length - 1];
     if (next) {
@@ -581,6 +592,8 @@ function runExclusiveSave(tab, task) {
 
 /** Record a successful write. Text typed during the write keeps the tab dirty. */
 function markTabSaved(tab, markdown, revision) {
+    backlinks.update(tab.normalizedPath, markdown);
+    if (sidebarPane === "outline") refreshOutlineSoon();
     tab.content = markdown;
     tab.missing = false;
     tab.saveErrorBar?.dismiss();
@@ -806,7 +819,15 @@ function renderBreadcrumbs(tab) {
     };
     const inFolder = currentFiles.some((f) => normalizePath(f.path) === tab.normalizedPath);
     if (!inFolder) {
-        addCrumb(tab.relativePath);
+        // A full path in two parts, so a long one shortens before the file name.
+        const path = tab.relativePath;
+        const cut = Math.max(path.lastIndexOf("/"), path.lastIndexOf("\\")) + 1;
+        if (cut) {
+            addCrumb(path.slice(0, cut));
+            breadcrumbs.lastChild.className = "crumb folder";
+            breadcrumbs.lastChild.title = path;
+        }
+        addCrumb(path.slice(cut));
         return;
     }
     const parts = normalizeRelPath(tab.relativePath).split("/").filter(Boolean);
@@ -1181,9 +1202,14 @@ function initQuillForTab(tab, markdown) {
         theme: "snow",
         placeholder: t("editor.placeholder"),
     });
+    editor.clipboard.addMatcher(Node.ELEMENT_NODE, forgetPastedDirection);
+    mirrorTableTools(editor.getModule("table-better"));
+    bindEditorKeys(editor);
     const delta = editor.clipboard.convert({ html: htmlContent });
     editor.updateContents(delta, Quill.sources.USER);
     editor.setSelection(0, Quill.sources.SILENT);
+    // Loading the file is not something to undo: Ctrl+Z would empty it.
+    editor.history.clear();
     tab.quillEditor = editor;
 
     try {
@@ -1202,12 +1228,18 @@ function initQuillForTab(tab, markdown) {
     tab.preserver = preserver;
     tab.editorRisks = [];
     tab.editorBaseline = getEditorMarkdown(tab);
-    editor.on("text-change", () => markTabDirty(tab));
+    editor.on("text-change", () => {
+        markTabDirty(tab);
+        applyDirections(editor.root);
+    });
     editor.on("editor-change", () => {
         images.hydrate(editor.root, documentContext(tab));
+        showListStarts(editor.root);
         updateBlockLabel(tab);
     });
     images.hydrate(editor.root, documentContext(tab));
+    showListStarts(editor.root);
+    applyDirections(editor.root);
     applySpellcheck();
     applyFormattingBar();
     showTabPane(tab);
@@ -1350,7 +1382,7 @@ async function setTabMode(tab, mode) {
 
 /** The whole of a Quill editor, converted to Markdown. */
 function convertEditor(editor) {
-    const cleanedHtml = stripTableTemporaryArtifacts(restoreSpaces(editor.getSemanticHTML()));
+    const cleanedHtml = stripTableTemporaryArtifacts(restoreSpaces(editor.getSemanticHTML()), editor);
     return finishMarkdown(turndown.turndown(cleanedHtml));
 }
 
@@ -1383,9 +1415,12 @@ function hoistCodeFormatting(doc) {
     });
 }
 
-function stripTableTemporaryArtifacts(html) {
+function stripTableTemporaryArtifacts(html, editor) {
     if (!html) return html;
     const doc = new DOMParser().parseFromString(html, "text/html");
+    removeDirections(doc);
+    restoreListStarts(doc, editor);
+    keepMathBlocks(doc);
     doc.querySelectorAll("temporary.ql-table-temporary").forEach((el) => el.remove());
     doc.querySelectorAll("td > p, th > p").forEach((p) => {
         if (p.previousSibling) p.before(" ");
@@ -1458,6 +1493,7 @@ async function loadSettings() {
     settings.file_sort = settings.file_sort === "modified" ? "modified" : "name";
     settings.tree_show_all_dirs = settings.tree_show_all_dirs === true;
     if (!settings.folder_tabs || typeof settings.folder_tabs !== "object") settings.folder_tabs = {};
+    savedSettings = structuredClone(settings);
     applyLocale(settings.locale ?? SYSTEM_LOCALE);
     hydrateIcons();
     applyCommandTitles();
@@ -1472,38 +1508,41 @@ async function loadSettings() {
     updateStatusBar();
 }
 
-// A window started by double-clicking a file may not be the only one running,
-// so until it opens a folder it leaves the folder history to the others.
-let keepFolderHistory = false;
+// What this window last read or wrote: see settings-merge.js.
+let savedSettings = {};
+// One write at a time, each starting from what the last one left.
+let settingsWrite = Promise.resolve();
 
-async function readFolderHistory() {
-    const { recent_folders, folder_tabs, folder_closed } = await invoke("get_settings");
-    Object.assign(settings, { recent_folders, folder_tabs, folder_closed });
-}
-
-/** Called before this window changes the folder history itself. */
+/** Called before this window adds to or clears the folder history. */
 async function adoptFolderHistory() {
-    if (!keepFolderHistory) return;
-    try { await readFolderHistory(); } catch (err) { console.warn("Failed to read settings:", err); }
-    keepFolderHistory = false;
+    await flushSettings();
+    try {
+        const { recent_folders, folder_tabs, folder_closed } = await invoke("get_settings");
+        const history = { recent_folders, folder_tabs: folder_tabs || {}, folder_closed };
+        Object.assign(settings, history);
+        Object.assign(savedSettings, structuredClone(history));
+    } catch (err) { console.warn("Failed to read settings:", err); }
 }
 
-async function persistSettings() {
-    try {
-        if (keepFolderHistory) await readFolderHistory();
-        await invoke("save_settings", { settings });
-    } catch (err) { console.warn("Failed to save settings:", err); }
+function persistSettings() {
+    settingsWrite = settingsWrite.then(async () => {
+        const mine = structuredClone(settings);
+        const onDisk = await invoke("get_settings").catch(() => mine);
+        await invoke("save_settings", { settings: mergeSettings(onDisk, savedSettings, mine) });
+        savedSettings = mine;
+    }).catch((err) => console.warn("Failed to save settings:", err));
+    return settingsWrite;
 }
 function persistSettingsDebounced() {
     if (settingsFlushTimer) clearTimeout(settingsFlushTimer);
     settingsFlushTimer = setTimeout(() => { settingsFlushTimer = null; persistSettings(); }, 200);
 }
-/** Writes what is still waiting. Writing more could undo another window's changes. */
-async function flushSettings() {
-    if (!settingsFlushTimer) return;
+/** Writes what is still waiting, and waits for writes under way. */
+function flushSettings() {
+    if (!settingsFlushTimer) return settingsWrite;
     clearTimeout(settingsFlushTimer);
     settingsFlushTimer = null;
-    await persistSettings();
+    return persistSettings();
 }
 function normalizePath(p) { return (p || "").replace(/\\/g, "/"); }
 
@@ -1534,6 +1573,8 @@ function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", effective);
     document.documentElement.style.colorScheme = effective;
     settings.theme = preference;
+    // Diagrams are images, so they are drawn again in the new colours.
+    renderDiagrams(renderedContentInner, effective, t);
 }
 
 if (window.matchMedia) {
@@ -1555,8 +1596,9 @@ function applyFonts(key = null, value = null, size = null) {
     if (settings.header_font !== settings.default_font) loadGoogleFont(settings.header_font);
     if (settings.code_font !== settings.default_font && settings.code_font !== settings.header_font) loadGoogleFont(settings.code_font);
 
-    document.documentElement.style.setProperty("--font-sans", `'${settings.default_font}', ${LOCAL_FONT_FALLBACKS[settings.default_font] || "sans-serif"}`);
-    document.documentElement.style.setProperty("--user-font-sans", `'${settings.default_font}', Georgia, 'Times New Roman', serif`);
+    // The interface font. Segoe UI draws the scripts the chosen font lacks.
+    document.documentElement.style.setProperty("--font-sans", `'${settings.default_font}', 'Segoe UI', ${LOCAL_FONT_FALLBACKS[settings.default_font] || "sans-serif"}`);
+    document.documentElement.style.setProperty("--user-font-sans", `'${settings.default_font}', ${LOCAL_FONT_FALLBACKS[settings.default_font] || "sans-serif"}`);
     document.documentElement.style.setProperty("--user-font-heading", `'${settings.header_font}', ${LOCAL_FONT_FALLBACKS[settings.header_font] || "sans-serif"}`);
     document.documentElement.style.setProperty("--font-mono", `'${settings.code_font}', 'Consolas', 'Courier New', monospace`);
     document.documentElement.style.setProperty("--md-font-mono", `'${settings.code_font}', 'Consolas', 'Courier New', monospace`);
@@ -1729,7 +1771,8 @@ sidebarSplitter.addEventListener("pointerdown", (e) => {
     app.classList.add("resizing");
     const startX = e.clientX;
     const startWidth = $("sidebar").offsetWidth;
-    const move = (ev) => applySidebarWidth(startWidth + ev.clientX - startX);
+    const toTheRight = isRtl() ? -1 : 1;
+    const move = (ev) => applySidebarWidth(startWidth + (ev.clientX - startX) * toTheRight);
     const stop = () => {
         sidebarSplitter.removeEventListener("pointermove", move);
         sidebarSplitter.removeEventListener("lostpointercapture", stop);
@@ -1742,7 +1785,7 @@ sidebarSplitter.addEventListener("pointerdown", (e) => {
 sidebarSplitter.addEventListener("dblclick", () => { applySidebarWidth(SIDEBAR_DEFAULT); persistSettings(); });
 sidebarSplitter.addEventListener("keydown", (e) => {
     const width = settings.sidebar_width || SIDEBAR_DEFAULT;
-    const next = { ArrowLeft: width - 16, ArrowRight: width + 16, Home: SIDEBAR_MIN, End: SIDEBAR_MAX }[e.key];
+    const next = { ArrowLeft: width - 16, ArrowRight: width + 16, Home: SIDEBAR_MIN, End: SIDEBAR_MAX }[logicalKey(e.key)];
     if (next === undefined) return;
     e.preventDefault();
     applySidebarWidth(next);
@@ -2284,6 +2327,7 @@ async function openFolderByPath(folderPath, silent = false) {
         sidebarFilter.value = "";
         currentFiles = sortFiles(files);
         currentFileIndex = -1;
+        backlinks.invalidate();
         showLoading(false);
         settings.folder_closed = false;
         if (settingsPage.isOpen()) settingsPage.close();
@@ -2341,6 +2385,7 @@ async function rescanCurrentFolder() {
     treeDirs = null;
     treeDirsFolder = null;
     images.refresh();
+    backlinks.invalidate();
     try {
         showLoading(true);
         const files = await invoke("scan_md_files", { folderPath: folder, useGitignore: settings.use_gitignore });
@@ -2471,12 +2516,99 @@ async function renameFile(file, newName) {
             const relDir = normalizeRelPath(file.relative_path).replace(/\/?[^/]+$/, "");
             tab.relativePath = relDir ? `${relDir}/${clean}` : clean;
         }
+        await updateLinks(normalizePath(file.path), to);
         await rescanCurrentFolder();
         return to;
     } catch (error) {
         notifyFailure("error.rename.title", error, { file: basename(file.path) });
         return false;
     }
+}
+
+/** After a rename: points the folder's links at the new name, and says which changed. */
+async function updateLinks(oldPath, newPath) {
+    const folder = normalizePath(currentFolder);
+    const changed = [];
+    const skipped = [];
+    for (const file of currentFiles) {
+        let path = normalizePath(file.path);
+        let label = normalizeRelPath(file.relative_path);
+        if (path === oldPath) {
+            path = newPath;
+            label = label.replace(/[^/]*$/, () => basename(newPath));
+        }
+        let text;
+        try { text = await invoke("read_file", { filePath: path }); } catch { continue; }
+        const updated = retarget(text, path, folder, oldPath, newPath);
+        if (updated === text) continue;
+        const write = async () => {
+            try {
+                await invoke("write_file", { filePath: path, content: updated });
+                return true;
+            } catch (error) {
+                console.warn("Could not update links:", error);
+                return false;
+            }
+        };
+        const tab = getTabByPath(path);
+        await waitForSave(tab);
+        // Unsaved edits are never written over. The tab is reloaded by the rescan.
+        const held = tab && (tab.dirty || tab.missing || tab.conflict);
+        const written = !held && await (tab ? runExclusiveSave(tab, write) : write());
+        (written ? changed : skipped).push(label);
+    }
+    const names = (list) => list.slice(0, 5).join(", ") + (list.length > 5 ? ", …" : "");
+    if (changed.length) notify({ kind: "success", title: t("notify.linksUpdated"), message: names(changed), timeout: 8000 });
+    if (skipped.length) notify({ kind: "info", title: t("notify.linksSkipped"), message: names(skipped), timeout: 0 });
+}
+
+// ── Linked from ─────────────────────────────────────────────────────────────
+
+const backlinks = createBacklinks({ read: (path) => invoke("read_file", { filePath: path }) });
+// Shown again at once while the folder is read anew, so the list does not blink.
+let lastBacklinks = { target: null, paths: [] };
+
+function forgetBacklinks() {
+    backlinks.invalidate();
+    if (sidebarPane === "outline") refreshOutlineSoon();
+}
+
+/** Below the outline: the files of the folder that link to this one. */
+function appendBacklinks(tab) {
+    if (!currentFolder || tab.untitled || tab.unlisted) return;
+    const section = document.createElement("div");
+    section.className = "backlinks";
+    outlineList.appendChild(section);
+    const target = tab.normalizedPath;
+    const show = (paths) => {
+        const title = document.createElement("p");
+        title.className = "backlinks-title";
+        title.textContent = t("links.linkedFrom");
+        const items = paths.map((path) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "outline-item backlink";
+            const file = currentFiles.find((f) => normalizePath(f.path) === path);
+            button.textContent = normalizeRelPath(file?.relative_path ?? path);
+            button.addEventListener("click", () => {
+                const index = currentFiles.findIndex((f) => normalizePath(f.path) === path);
+                if (index >= 0) selectFile(index);
+            });
+            return button;
+        });
+        if (!items.length) {
+            const none = document.createElement("p");
+            none.className = "backlinks-none";
+            none.textContent = t("links.none");
+            items.push(none);
+        }
+        section.replaceChildren(title, ...items);
+    };
+    if (lastBacklinks.target === target) show(lastBacklinks.paths);
+    backlinks.find(currentFiles.map((f) => normalizePath(f.path)), target, normalizePath(currentFolder)).then((paths) => {
+        lastBacklinks = { target, paths };
+        if (section.isConnected) show(paths);
+    });
 }
 
 async function duplicateFile(file) {
@@ -3287,6 +3419,21 @@ function addPicturesToEditor(tab, range, files) {
     });
 }
 
+/** After Save As: brings the pictures along, so the new file shows them. */
+async function copyPictures(from, to, markdown) {
+    const doc = new DOMParser().parseFromString(marked.parse(markdown), "text/html");
+    const sources = [...doc.querySelectorAll("img[src]")].map((img) => img.getAttribute("src"));
+    const { copy, lost } = picturesToCopy(sources, from, to, currentFolder);
+    let failed = lost;
+    try {
+        if (copy.length) failed += (await invoke("copy_images", { from, to, pictures: copy })).length;
+    } catch (error) {
+        console.warn("Could not copy pictures:", error);
+        failed += copy.length;
+    }
+    if (failed) notify({ kind: "info", title: t("notify.picturesNotCopied"), timeout: 8000 });
+}
+
 // A file dropped anywhere else would replace the app with that file.
 for (const name of ["dragover", "drop"]) {
     window.addEventListener(name, (e) => {
@@ -3309,9 +3456,11 @@ async function printDocument() {
         root.className = "markdown-body";
         document.body.appendChild(root);
     }
-    const { content, pictures } = renderDocumentHtml(getTabMarkdown(tab), tab);
+    // Paper is white whatever the app theme is.
+    const { content, ready } = renderDocumentHtml(getTabMarkdown(tab), tab, "light");
     root.replaceChildren(content);
-    await pictures;
+    applyDirections(root);
+    await ready;
     window.print();
 }
 // Paper is white whatever the app theme is.
@@ -3362,12 +3511,12 @@ fileTree.addEventListener("keydown", (e) => {
     else if (e.key === "ArrowUp") { e.preventDefault(); focus(rows[Math.max(0, index - 1)]); }
     else if (e.key === "Home" && !e.ctrlKey) { e.preventDefault(); focus(rows[0]); }
     else if (e.key === "End" && !e.ctrlKey) { e.preventDefault(); focus(rows[rows.length - 1]); }
-    else if (e.key === "ArrowRight") {
+    else if (logicalKey(e.key) === "ArrowRight") {
         e.preventDefault();
         if (!row.classList.contains("tree-dir")) return;
         if (row.classList.contains("collapsed")) setDirExpanded(row.dataset.dir, true);
         else focus(row.nextElementSibling?.querySelector(".tree-row") || row);
-    } else if (e.key === "ArrowLeft") {
+    } else if (logicalKey(e.key) === "ArrowLeft") {
         e.preventDefault();
         if (row.classList.contains("tree-dir") && !row.classList.contains("collapsed")) setDirExpanded(row.dataset.dir, false);
         else {
@@ -3394,13 +3543,17 @@ async function selectFile(index) {
 }
 
 /** A document as it is shown in Read mode and on paper. */
-function renderDocumentHtml(markdown, tab) {
+function renderDocumentHtml(markdown, tab, theme = document.documentElement.getAttribute("data-theme")) {
     // A template's content is inert, so nothing loads before it is ready.
     const template = document.createElement("template");
     template.innerHTML = sanitizeHtml(marked.parse(markdown || ""));
     decorateCallouts(template.content, t);
-    const pictures = images.fill(template.content, documentContext(tab));
-    return { content: template.content, pictures };
+    const ready = Promise.all([
+        images.fill(template.content, documentContext(tab)),
+        renderMath(template.content).catch((error) => console.warn("Could not draw math:", error)),
+        renderDiagrams(template.content, theme, t),
+    ]);
+    return { content: template.content, ready };
 }
 
 /** Follows a link to a heading in the document being read. */
@@ -3416,10 +3569,11 @@ function goToAnchor(fragment) {
 }
 
 function renderMarkdown(markdown) {
-    const { content, pictures } = renderDocumentHtml(markdown, getActiveTab());
+    const { content, ready } = renderDocumentHtml(markdown, getActiveTab());
     renderGeneration += 1;
-    picturesReady = pictures;
+    contentReady = ready;
     renderedContentInner.replaceChildren(content);
+    applyDirections(renderedContentInner);
     markdownViewer.classList.remove("hidden");
     renderedContentInner.querySelectorAll("a[href]").forEach((link) => {
         link.addEventListener("click", (e) => {
@@ -3438,7 +3592,10 @@ function renderMarkdown(markdown) {
             if (/^[a-z][a-z0-9+.-]*:/i.test(href)) return;
             e.preventDefault();
             const currentFile = currentFiles[currentFileIndex];
-            if (!currentFile) return;
+            if (!currentFile) {
+                openBeside(href);
+                return;
+            }
             const targetPath = resolveRelativeMarkdownLink(href, currentFile.relative_path);
             const targetIndex = currentFiles.findIndex((f) => normalizeRelPath(f.relative_path) === targetPath);
             if (targetIndex >= 0) selectFile(targetIndex);
@@ -3446,6 +3603,21 @@ function renderMarkdown(markdown) {
         });
     });
     buildOutline();
+}
+
+/** A link in a file opened without its folder, to a file beside it. */
+async function openBeside(href) {
+    const tab = getActiveTab();
+    if (!tab || tab.untitled) return;
+    const path = resolveRelativePath(href, tab.path, null);
+    if (!path || !/\.(md|markdown)$/i.test(path)) return;
+    try {
+        // A link to nothing, or out of reach, should say so and open no tab.
+        if (!getTabByPath(path)) await invoke("read_file", { filePath: path });
+        await openSingleFile(path);
+    } catch (error) {
+        notifyFailure("error.openFile.title", error, { file: basename(path) });
+    }
 }
 
 function resolveRelativeMarkdownLink(href, fromRelativePath) {
@@ -3596,6 +3768,7 @@ function buildOutline() {
         p.className = "outline-empty";
         p.textContent = t("outline.empty");
         outlineList.appendChild(p);
+        appendBacklinks(tab);
         return;
     }
     const items = headings.map((h) => {
@@ -3607,6 +3780,7 @@ function buildOutline() {
         outlineList.appendChild(btn);
         return btn;
     });
+    appendBacklinks(tab);
     outlineSpy = { scroller, offsets, items };
     updateOutlineCurrent();
 }
@@ -3649,7 +3823,7 @@ function restoreRenderedScrollPosition(ratio) {
     // scrolled since, find the place again.
     const generation = renderGeneration;
     const expected = renderedContent.scrollTop;
-    picturesReady?.then(() => {
+    contentReady?.then(() => {
         if (generation === renderGeneration && Math.abs(renderedContent.scrollTop - expected) < 2) apply();
     });
 }
@@ -3687,10 +3861,13 @@ async function saveTabAs(tab) {
         if (other?.dirty && (await showDiscardDialog(other)) !== "discard") return null;
         while (tab.savePromise) await tab.savePromise;
         cancelAutoSave(tab);
+        const from = tab.untitled ? null : tab.path;
+        let written = "";
         const saved = await runExclusiveSave(tab, async () => {
             try {
                 const revision = tab.revision;
                 const markdown = getTabMarkdown(tab);
+                written = markdown;
                 await invoke("write_file", { filePath: path, content: markdown });
                 if (other && tabs.includes(other)) discardTab(other);
                 const root = currentFolder ? normalizePath(currentFolder).replace(/\/$/, "") : null;
@@ -3712,6 +3889,7 @@ async function saveTabAs(tab) {
             }
         });
         if (!saved) return false;
+        if (from) await copyPictures(from, path, written);
         // Lists the new file. The original is still on disk and stays listed.
         await rescanCurrentFolder();
         updateDocumentChrome();
@@ -3742,8 +3920,9 @@ modeSwitch.addEventListener("keydown", async (e) => {
     const buttons = Array.from(modeSwitch.querySelectorAll("button[data-mode]"));
     const index = buttons.indexOf(btn);
     let next = null;
-    if (e.key === "ArrowRight" || e.key === "ArrowDown") next = buttons[(index + 1) % buttons.length];
-    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = buttons[(index - 1 + buttons.length) % buttons.length];
+    const key = logicalKey(e.key);
+    if (key === "ArrowRight" || key === "ArrowDown") next = buttons[(index + 1) % buttons.length];
+    else if (key === "ArrowLeft" || key === "ArrowUp") next = buttons[(index - 1 + buttons.length) % buttons.length];
     else if (e.key === "Home") next = buttons[0];
     else if (e.key === "End") next = buttons[buttons.length - 1];
     if (!next) return;
@@ -3982,6 +4161,7 @@ async function syncTabWithDisk(tab) {
 
 async function onExternalFileEvent(payload) {
     if (!sameRoot(payload.folder)) return;
+    forgetBacklinks();
     const tab = getTabByPath(payload.path);
     if (tab) await syncTabWithDisk(tab);
 }
@@ -4187,7 +4367,6 @@ async function init() {
     const launched = await takeLaunchFiles();
     if (launched.length) {
         // Show what was asked for, not the last folder.
-        keepFolderHistory = true;
         for (const path of launched) await openSingleFile(path);
     } else if (settings.restore_tabs !== false && !settings.folder_closed && (settings.recent_folders || []).length) {
         // A stale recent folder is silent at startup; opening one by hand

@@ -2,7 +2,8 @@
 
 Het grootste continent, thuis van oude dynastieën en megasteden vol neon. Deze map hoort bij de [verzameling hoofdsteden](../welkom.md) 🌍.
 
-> **Let op:** De hoofdsteden van Zuidoost-Azië staan een niveau dieper in de submap [`zuidoost-azië/`](zuidoost-azië/index.md), ideaal om de **geneste boomweergave** te testen.
+> [!NOTE]
+> De hoofdsteden van Zuidoost-Azië staan een niveau dieper in de submap [`zuidoost-azië/`](zuidoost-azië/index.md), ideaal om de **geneste boomweergave** te testen.
 
 ---
 

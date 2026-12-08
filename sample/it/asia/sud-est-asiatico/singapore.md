@@ -24,7 +24,8 @@
 
 ## 🍜 La cultura *hawker*
 
-> **Suggerimento:** Gli **hawker centre** di Singapore sono patrimonio immateriale UNESCO. Cerca i banchi premiati con il Bib Gourmand MICHELIN.
+> [!TIP]
+> Gli **hawker centre** di Singapore sono patrimonio immateriale UNESCO. Cerca i banchi premiati con il Bib Gourmand MICHELIN.
 
 | Piatto | Descrizione |
 |--------|-------------|

@@ -24,7 +24,8 @@ A differenza di molte capitali, Washington è stata **costruita apposta** come s
 
 ## 🗂️ Lo Smithsonian
 
-> **Nota:** Lo Smithsonian è il **più grande complesso museale, educativo e di ricerca del mondo**: 19 musei e 9 centri di ricerca, quasi tutti gratuiti.
+> [!NOTE]
+> Lo Smithsonian è il **più grande complesso museale, educativo e di ricerca del mondo**: 19 musei e 9 centri di ricerca, quasi tutti gratuiti.
 
 - **Museo dell’aria e dello spazio** ✈️ — il Flyer dei Wright e il modulo di Apollo 11
 - **Museo di storia naturale** 🦖 — il diamante Hope

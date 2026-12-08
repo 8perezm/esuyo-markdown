@@ -29,7 +29,8 @@ Nairobi es la mayor ciudad de África Oriental y una rareza: una **capital con u
 - **Jirafas** — la amenazada jirafa de Rothschild en el Centro de las Jirafas
 - **Más de 400 especies de aves** solo en el parque
 
-> **Nota:** El Parque Nacional de Nairobi solo está vallado **por tres lados**: los animales pueden migrar al sur, hacia la reserva de Kitengela.
+> [!NOTE]
+> El Parque Nacional de Nairobi solo está vallado **por tres lados**: los animales pueden migrar al sur, hacia la reserva de Kitengela.
 
 ## 🍲 Qué probar
 

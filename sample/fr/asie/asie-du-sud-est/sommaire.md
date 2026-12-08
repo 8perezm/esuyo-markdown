@@ -2,7 +2,8 @@
 
 Un sous-dossier de [`asie/`](../sommaire.md), qui fait partie de la [collection des capitales](../../bienvenue.md) 🌍.
 
-> **Astuce :** C’est le dossier le plus profond de l’exemple : dépliez `asie` → `asie-du-sud-est` dans la barre latérale pour voir trois niveaux.
+> [!TIP]
+> C’est le dossier le plus profond de l’exemple : dépliez `asie` → `asie-du-sud-est` dans la barre latérale pour voir trois niveaux.
 
 ---
 

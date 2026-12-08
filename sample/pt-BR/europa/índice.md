@@ -2,7 +2,8 @@
 
 Um passeio pelas capitais europeias, das avenidas Bauhaus aos cafés imperiais. Esta pasta faz parte da [coleção de capitais](../boas-vindas.md) 🌍.
 
-> **Dica:** Cada página de cidade segue o mesmo roteiro: números, apresentação, pontos turísticos, sabores locais e curiosidades.
+> [!TIP]
+> Cada página de cidade segue o mesmo roteiro: números, apresentação, pontos turísticos, sabores locais e curiosidades.
 
 ---
 

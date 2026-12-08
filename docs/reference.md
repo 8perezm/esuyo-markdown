@@ -2,7 +2,7 @@
 
 Purpose: exact IPC contracts between `src/main.js` and `src-tauri/src/lib.rs`.
 
-All commands are registered in `src-tauri/src/lib.rs` in `generate_handler!`: 19 from `lib.rs`, 2 from `watcher.rs` and 1 from `snap.rs`. Errors are returned as `Result<_, String>` and surface as rejected `invoke()` promises in JS.
+All commands are registered in `src-tauri/src/lib.rs` in `generate_handler!`: 20 from `lib.rs`, 2 from `watcher.rs` and 1 from `snap.rs`. Errors are returned as `Result<_, String>` and surface as rejected `invoke()` promises in JS.
 
 ## Which paths the commands accept
 
@@ -10,11 +10,11 @@ Every command that takes a path checks it against what the user chose outside th
 
 - Inside a folder chosen with `pick_folder`: `.md` and `.markdown` files only. Scanning and watching work for that folder and its subfolders, and `reveal_in_explorer` for anything in it.
 - A file chosen with `pick_save_file`: that file, whatever its extension.
-- A Markdown file the operating system asked the app to open (see `take_launch_files`): that file, not its folder.
+- A Markdown file the operating system asked the app to open (see `take_launch_files`): that file, and without asking, every `.md` and `.markdown` file in its folder or below can be read and written, so its links work (not when it is at the top of a drive). Renaming, duplicating, deleting and restoring stay limited to the file itself, and the folder cannot be scanned or searched.
 - Pictures (`png jpg jpeg gif webp bmp svg avif ico`) can be read from a chosen folder, and from the folder of any Markdown file chosen on its own, or below it (not when that file is at the top of a drive).
 - Anything else fails with `Not in a folder you have opened`. Relative paths and `..` are refused. Symlinks inside a chosen folder are followed, as the scanner does.
 
-The list is `access.json` in the app data folder (at most 50 folders and 200 files, newest first). On the first start without it, it is filled from the recent folders and open tabs in `settings.json`. Recent folders alone grant nothing after that.
+The list is `access.json` in the app data folder (at most 50 folders, 200 files and 50 files opened from the operating system, newest first). On the first start without it, it is filled from the recent folders and open tabs in `settings.json`. Recent folders alone grant nothing after that.
 
 ## Commands
 
@@ -63,7 +63,7 @@ At most 20 lines per file and 500 in all. Files over 5 MB, and files that are no
 
 ### `take_launch_files() → string[]`
 
-The Markdown files the operating system asked the app to open, each one allowed from now on. Returns each request once. Windows and Linux pass them on the command line, so every double-click starts a new window; macOS sends them to the running app (see the `open-files` event).
+The Markdown files the operating system asked the app to open, each one allowed from now on, with its neighbours as described above. Returns each request once. Windows and Linux pass them on the command line, so every double-click starts a new window; macOS sends them to the running app (see the `open-files` event).
 
 ### `read_file(file_path: string) → string`
 
@@ -75,7 +75,11 @@ The bytes of a picture a document shows, up to 50 MB. `src/images.js` resolves t
 
 ### `save_image` (raw body) `→ string`
 
-Saves a pasted or dropped picture beside a document and returns the file name used. The request body is the picture; the headers `x-document` (the document's path) and `x-name` (the wanted file name) are URL-encoded. The document must be one the app may write. Only `png jpg jpeg gif webp bmp` names are accepted, and an existing file is never replaced: the name gets `-2`, `-3` and so on (`src-tauri/src/images.rs`).
+Saves a pasted or dropped picture beside a document and returns the file name used. The request body is the picture; the headers `x-document` (the document's path) and `x-name` (the wanted file name) are URL-encoded. The document must be one the app may write. Only `png jpg jpeg gif webp bmp` names are accepted, and an existing file is never replaced: the name gets `-2`, `-3` and so on (`src-tauri/src/images.rs`). The file stays when the paste is undone or its link removed; the app never deletes a picture.
+
+### `copy_images(from: string, to: string, pictures: string[]) → string[]`
+
+Used after **Save As** to another folder. `pictures` are paths relative to the document `from`; each is copied to the same place relative to `to`. Both documents must be ones the app may write and each picture one it may read, up to 50 MB. Paths that leave the folder are refused and an existing file is never replaced. Returns the pictures that could not be copied; links that were already broken are not counted.
 
 ### `write_file(file_path: string, content: string) → void`
 
@@ -182,9 +186,11 @@ Writes, deletes, renames, duplicates and trash restores made by the app register
 
 Every field added since the original release uses a `#[serde(default)]` or `default = "…"` function, so an older `settings.json` still loads. JS-side defaults are applied in `src/main.js` and `src/settings-page.js`. Storage path is `<app_data_dir>/settings.json`.
 
-Several windows can run at once and share this file. A window started from a double-clicked file leaves `recent_folders`, `folder_tabs` and `folder_closed` as it finds them until it opens a folder. Other settings are written whole, so the last window to save them wins.
+Several windows can run at once and share this file. A window writes only the settings it changed itself, onto what is in the file at that moment (`src/settings-merge.js`; `folder_tabs` folder by folder), and reads the folder history again before adding to it or clearing it. A change made in one window shows in another only after a restart. When two change the same setting, the later one wins.
 
 ## Frontend keyboard shortcuts
+
+On Arabic, Hebrew, Persian, Urdu and Cyrillic keyboard layouts, shortcuts use the key at the US position (`latinKey` in `src/commands.js`). In a right-to-left interface the arrow keys that move through tabs, menus, the tree, segmented controls and the sidebar edge are mirrored; `Alt+←` and `Alt+→` stay Back and Forward.
 
 | Keys | Action | Condition |
 |------|--------|-----------|

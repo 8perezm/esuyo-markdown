@@ -24,7 +24,8 @@ Een **stadstaat** van slechts 735 km²: Singapore groeide van Britse handelspost
 
 ## 🍜 Hawkercultuur
 
-> **Tip:** De **hawker centres** van Singapore staan op de UNESCO-lijst van immaterieel erfgoed. Zoek de kraampjes met een MICHELIN Bib Gourmand.
+> [!TIP]
+> De **hawker centres** van Singapore staan op de UNESCO-lijst van immaterieel erfgoed. Zoek de kraampjes met een MICHELIN Bib Gourmand.
 
 | Gerecht | Omschrijving |
 |---------|--------------|

@@ -62,8 +62,12 @@ const ICONS = {
   "caption-close": '<path d="M6 6l12 12M18 6 6 18"/>',
 };
 
+/** Icons that point somewhere, and so turn around in a mirrored interface. */
+const MIRRORED = new Set(["arrow-left", "arrow-right", "chevron-right", "sidebar"]);
+
 export function icon(name, size = 16) {
-  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ""}</svg>`;
+  const mirrors = MIRRORED.has(name) ? ' class="mirrors"' : "";
+  return `<svg${mirrors} width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ""}</svg>`;
 }
 
 /** Replace every <span data-icon="…"> inside root with an inline SVG. */

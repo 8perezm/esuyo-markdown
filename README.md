@@ -28,8 +28,11 @@ Esuyo Markdown is a desktop app for people who keep notes, docs, or wikis as Mar
 - Search the text of every file in the folder (`Ctrl/⌘ + Shift + F`) and jump to a match
 - Open a single `.md` file by double-clicking it, without opening its folder
 - Shows pictures stored with your documents, and GitHub-style callouts such as `> [!NOTE]`
+- Draws math written as `$x$`, `$$ x $$` or in a ```math fence
+- Draws Mermaid diagrams from ```mermaid fences
 - Paste or drop a picture while editing; it is saved beside the document and linked
 - Back and Forward (`Alt + ←` / `Alt + →`) through the documents and links you followed
+- Renaming a file updates the links to it, and the Outline tab shows which files link to the current one
 - New file, rename (inline), duplicate, Save, Save As, and Delete to the Recycle Bin / Trash with an **Undo** toast
 - Switching projects (or quitting) offers to save any unsaved tabs first
 - A full Settings page (with find-as-you-type) for theme (System / Light / Dark), page width, zoom, fonts, editor behaviour, file discovery, language, and shortcuts

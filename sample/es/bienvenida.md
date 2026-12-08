@@ -2,7 +2,8 @@
 
 ¡Te damos la bienvenida a tu colección de ejemplo de **Esuyo Markdown**! Estos archivos muestran cómo el lector presenta el Markdown: desde texto sencillo hasta tablas complejas, bloques de código y más.
 
-> **Consejo:** Usa la barra lateral para moverte entre archivos. Abre otra carpeta desde el menú **Archivo**.
+> [!TIP]
+> Usa la barra lateral para moverte entre archivos. Abre otra carpeta desde el menú **Archivo**.
 
 ---
 
@@ -35,7 +36,8 @@ Las mismas capitales están agrupadas en carpetas, con una subcarpeta anidada pa
 | [África](áfrica/índice.md) | `áfrica/` | El Cairo, Nairobi |
 | [Oceanía](oceanía/índice.md) | `oceanía/` | Canberra |
 
-> **Nota:** Las carpetas se recorren desde el árbol lateral. Prueba a desplegar `asia` → `sudeste-asiático`.
+> [!NOTE]
+> Las carpetas se recorren desde el árbol lateral. Prueba a desplegar `asia` → `sudeste-asiático`.
 
 ---
 

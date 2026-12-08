@@ -11,7 +11,8 @@ Um continente de diversidade impressionante e uma capital muito verde. Esta past
 | [cairo.md](cairo.md) | Cairo | Egito | 🐪 Pirâmides e o Nilo |
 | [nairóbi.md](nairóbi.md) | Nairóbi | Quênia | 🦁 Safári junto aos prédios |
 
-> **Dica:** Nairóbi é uma das poucas capitais com um **parque nacional dentro da cidade**.
+> [!TIP]
+> Nairóbi é uma das poucas capitais com um **parque nacional dentro da cidade**.
 
 ## 🌏 Outros lugares
 

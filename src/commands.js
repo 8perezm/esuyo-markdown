@@ -18,13 +18,36 @@
 
 const DIGIT = /^Digit(\d)$/;
 const NUMPAD = /^Numpad(.+)$/;
+const LETTER = /^Key([A-Z])$/;
+const PUNCTUATION = { Comma: ",", Period: ".", Slash: "/", BracketLeft: "[", BracketRight: "]" };
+
+/**
+ * The key of a shortcut. An Arabic, Hebrew or Cyrillic layout types its own
+ * letters with Ctrl held, so then it is the one printed on a US keyboard.
+ * Hebrew also has punctuation on Q, W and the slash key, and Arabic and Persian
+ * on some letter keys with Shift.
+ */
+export function latinKey(e) {
+    const key = (e.key || "").toLowerCase();
+    if (!(e.ctrlKey || e.metaKey)) return key;
+    // Not only single characters: one Arabic key types two letters.
+    const foreign = key.charCodeAt(0) > 127;
+    const letter = LETTER.exec(e.code || "")?.[1];
+    if (letter && !/^[a-z]$/.test(key)) {
+        const shifted = e.shiftKey && !["+", "=", "-", "_"].includes(key);
+        if (foreign || shifted || ("QW".includes(letter) && (key === "/" || key === "'"))) return letter.toLowerCase();
+    }
+    if (foreign && PUNCTUATION[e.code]) return PUNCTUATION[e.code];
+    if (e.code === "Slash" && key === ".") return "/";
+    return key;
+}
 
 export function combo(e) {
     const parts = [];
     if (e.ctrlKey || e.metaKey) parts.push("mod");
     if (e.altKey) parts.push("alt");
     if (e.shiftKey) parts.push("shift");
-    let key = (e.key || "").toLowerCase();
+    let key = latinKey(e);
     if (key === "=") key = "+";
     if (key === "_") key = "-";
     const digit = DIGIT.exec(e.code || "");

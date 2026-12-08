@@ -2,7 +2,8 @@
 
 Willkommen in deiner Beispielsammlung für **Esuyo Markdown**! Diese Dateien zeigen, wie der Reader Markdown darstellt – von einfachem Text bis zu komplexen Tabellen, Codeblöcken und mehr.
 
-> **Tipp:** Wechsle in der Seitenleiste zwischen den Dateien. Einen anderen Ordner öffnest du über das Menü **Datei**.
+> [!TIP]
+> Wechsle in der Seitenleiste zwischen den Dateien. Einen anderen Ordner öffnest du über das Menü **Datei**.
 
 ---
 
@@ -35,7 +36,8 @@ Dieselben Hauptstädte sind auch in Ordnern gruppiert – mit einem verschachtel
 | [Afrika](afrika/übersicht.md) | `afrika/` | Kairo, Nairobi |
 | [Ozeanien](ozeanien/übersicht.md) | `ozeanien/` | Canberra |
 
-> **Hinweis:** Die Ordner lassen sich im Baum der Seitenleiste durchsuchen. Klappe einmal `asien` → `südostasien` auf.
+> [!NOTE]
+> Die Ordner lassen sich im Baum der Seitenleiste durchsuchen. Klappe einmal `asien` → `südostasien` auf.
 
 ---
 

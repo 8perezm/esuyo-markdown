@@ -335,4 +335,12 @@ export const messages = {
     "callout.caution": "Attention",
     "notify.saveBeforePicture": "Enregistrez le document avant d’ajouter une image",
     "error.addPicture.title": "Impossible d’ajouter l’image.",
+    "error.openFile.title": "Impossible d’ouvrir {file}.",
+    "notify.picturesNotCopied": "Certaines images n’ont pas été copiées ; leurs liens risquent de ne pas fonctionner",
+    "diagram.alt": "Diagramme",
+    "diagram.error": "Impossible de dessiner ce diagramme.",
+    "links.linkedFrom": "Liens depuis",
+    "links.none": "Aucun fichier ne renvoie ici",
+    "notify.linksUpdated": "Les liens des autres fichiers ont été mis à jour",
+    "notify.linksSkipped": "Les liens de certains fichiers n’ont pas été mis à jour",
 };

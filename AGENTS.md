@@ -11,10 +11,11 @@ Esuyo Markdown — a local-only desktop Markdown reader/editor. Tauri v2 app: Ru
 - `src/` modules:
   - `commands.js` (command registry), `keyboard.js` (shortcut dispatcher), `menus.js` (menu bar, context menus), `palette.js` (quick open, command palette)
   - `markdown-roundtrip.js` (keeps Markdown intact through the editor), `disk-guard.js` (stops saves overwriting outside changes), `find.js` (find and replace), `search-pane.js` (search in all files)
-  - `images.js` (pictures stored with a document), `callouts.js`, `nav-history.js` (Back and Forward)
+  - `images.js` (pictures stored with a document), `math.js` (formulas, drawn and kept through the editor), `diagrams.js` (Mermaid), `callouts.js`, `nav-history.js` (Back and Forward), `links.js` (updating links on rename, "Linked from")
+  - `settings-merge.js` (settings shared between windows)
   - `settings-page.js`, `notify.js` (info bar and toast), `titlebar.js` (Windows caption buttons), `icons.js`, `sanitize.js` (cleans HTML from documents)
 - `src/style.css` — app chrome; `src/markdown-theme.css` — rendered Markdown typography; `src/fonts/` — bundled fonts and licences
-- `src/i18n/` — one flat key→string dictionary per supported LTR locale (`*.js`), plus locale resolution / `t()` / `tp()` (`index.js`); adding a locale means adding a dictionary and registering it in `index.js`
+- `src/i18n/` — one flat key→string dictionary per supported locale (`*.js`), plus locale resolution / `t()` / `tp()` / interface direction (`index.js`); adding a locale means adding a dictionary and registering it in `index.js`
 - `src-tauri/src/` — `lib.rs` (file and settings commands, scan/ignore logic), `access.rs` and `grants.rs` (which paths those commands accept), `search.rs` (text matching), `images.rs` (saving pictures), `watcher.rs` (file watching), `snap.rs` (Windows Snap Layouts); `main.rs` is a thin entry point
 - `src-tauri/tauri.conf.json` — product name/version, `devUrl` port 1420, bundle config. `tauri.windows.conf.json` (undecorated window) repeats the whole window entry, so change window settings in both
 - `sample/` — demo Markdown, one folder per language (`en/` is the original; file and folder names are translated too, and `store-assets/scripts/sample-names.json` maps them for the screenshot script). Change every language when the English changes; `test/` — manual HTML fixtures
@@ -49,8 +50,8 @@ Full docs: `docs/development.md`, `docs/build-and-deployment.md`.
 ## Conventions & gotchas
 
 - Frontend↔backend boundary is `invoke()` ↔ `#[tauri::command]` fns. Register new commands in `generate_handler!`. Rust errors surface as rejected promises in DevTools. New window, dialog or plugin APIs need a permission in `src-tauri/capabilities/default.json`.
-- A command that takes a path must check it first with `access::check_file`, `check_folder`, `check_image` or `check_visible`. Only the Rust dialog commands and `take_launch_files` (files the operating system passed in) grant access; don't add another way, and don't open dialogs from the page.
-- Several windows can run at once and share `settings.json`. A window started from a double-clicked file must not overwrite the folder history (`keepFolderHistory` in `main.js`).
+- A command that takes a path must check it first with `access::check_file` (read and write), `check_change` (rename and delete), `check_folder`, `check_image` or `check_visible`. Only the Rust dialog commands and `take_launch_files` (files the operating system passed in) grant access; don't add another way, and don't open dialogs from the page.
+- Several windows can run at once and share `settings.json`. Save through `persistSettings`, which writes only what this window changed (`settings-merge.js`), and call `adoptFolderHistory` before adding to or clearing the folder history.
 - The file types are listed twice: `bundle.fileAssociations` in `tauri.conf.json` and the MSIX manifest template.
 - App actions go in the registry in `commands.js`; menus, palette, shortcuts and the shortcuts dialog all read it. Don't add separate global `keydown` handlers.
 - Report problems with `notify()`, not `alert()`.
@@ -59,7 +60,17 @@ Full docs: `docs/development.md`, `docs/build-and-deployment.md`.
 - `vite.config.js` port is strict (1420) and must match `tauri.conf.json` `devUrl`. New frontend deps that get optimized should be added to `optimizeDeps.include` to avoid stale "Outdated Optimize Dep" 504s.
 - Keep settings schema changes backward-compatible: use `#[serde(default)]` on new `AppSettings` fields. Settings live in OS app-data `settings.json`; paths are normalized to forward slashes; recent folders capped at 10, tab lists at 30.
 - File discovery uses `.gitignore` + a built-in ignore list (`BUILTIN_IGNORE_DIRS` in `lib.rs`). The scanner, tree and watcher must stay consistent.
-- All user-facing text goes through i18n: static HTML uses `data-i18n` / `data-i18n-title` / `data-i18n-placeholder` / `data-i18n-aria-label` attributes, JS uses `t()` / `tp()`. Whenever you add, remove, reword, or fix application text (labels, tooltips, dialogs, empty states, About, settings/font labels), update the key in **every** dictionary in `src/i18n/` — keys must stay in sync, missing keys fall back to English with a dev warning. Use whole-sentence keys (never concatenate translated fragments or glue on a translated verb); plural keys use `_one` / `_other` suffixes via `tp()` (add `_zero` / `_two` / `_few` / `_many` where the locale needs them). Only LTR locales are supported — do not add RTL dictionaries. Keep interpolated filenames/user data in `textContent`, never `innerHTML`.
+- All user-facing text goes through i18n: static HTML uses `data-i18n` / `data-i18n-title` / `data-i18n-placeholder` / `data-i18n-aria-label` attributes, JS uses `t()` / `tp()`. Whenever you add, remove, reword, or fix application text (labels, tooltips, dialogs, empty states, About, settings/font labels), update the key in **every** dictionary in `src/i18n/` — keys must stay in sync, missing keys fall back to English with a dev warning. Use whole-sentence keys (never concatenate translated fragments or glue on a translated verb); plural keys use `_one` / `_other` suffixes via `tp()` (add `_zero` / `_two` / `_few` / `_many` where the locale needs them). A right-to-left locale also goes in `RTL_LOCALES` in `index.js`. Keep interpolated filenames/user data in `textContent`, never `innerHTML`.
+
+## Right-to-left
+
+Arabic, Hebrew, Persian and Urdu are supported, and two directions are kept apart: the interface follows the interface language, document text follows its own content (`direction.js`).
+
+- Direction is display only. Never write `dir` attributes or invisible direction marks to a file.
+- Style with logical CSS (`margin-inline-start`, `inset-inline-end`, `text-align: start`), not left and right. Code, paths and key names stay left to right.
+- The table tools assume the first column is on the left; `table-direction.js` corrects them.
+- Handlers for Left and Right arrows go through `logicalKey()`; ask `isRtl()` before positioning anything by hand.
+- After editor changes, edit and save `test/test-rtl.md` (a copy) and diff it.
 
 ## Edit mode and Markdown fidelity
 

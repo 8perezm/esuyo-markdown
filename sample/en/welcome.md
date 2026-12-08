@@ -2,7 +2,8 @@
 
 Welcome to your **Esuyo Markdown** sample collection! These files showcase how this reader renders markdown — from simple text to complex tables, code blocks, and more.
 
-> **Tip:** Use the sidebar to browse between files. Open another folder from the **File** menu.
+> [!TIP]
+> Use the sidebar to browse between files. Open another folder from the **File** menu.
 
 ---
 
@@ -35,7 +36,8 @@ The same capitals are also grouped into folders — including a nested subfolder
 | [Africa](africa/index.md) | `africa/` | Cairo, Nairobi |
 | [Oceania](oceania/index.md) | `oceania/` | Canberra |
 
-> **Note:** Folders are browsable from the sidebar tree. Try expanding `asia` → `southeast-asia`.
+> [!NOTE]
+> Folders are browsable from the sidebar tree. Try expanding `asia` → `southeast-asia`.
 
 ---
 

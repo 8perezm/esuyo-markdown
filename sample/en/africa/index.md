@@ -11,7 +11,8 @@ A continent of staggering diversity — and one very green capital. This folder 
 | [cairo.md](cairo.md) | Cairo | Egypt | 🐪 Pyramids & the Nile |
 | [nairobi.md](nairobi.md) | Nairobi | Kenya | 🦁 Safari meets skyline |
 
-> **Tip:** Nairobi is one of the few capitals with a **national park inside the city limits**.
+> [!TIP]
+> Nairobi is one of the few capitals with a **national park inside the city limits**.
 
 ## 🌏 Elsewhere
 

@@ -30,7 +30,8 @@ Eeuwenlang de zetel van het **Habsburgse rijk**: Wenen is een stad van keizerlij
 🍰 Apfelstrudel — bladerdeeg, appel, kaneel
 ```
 
-> **Tip:** De Weense koffiehuizen staan op de **UNESCO-lijst van immaterieel erfgoed**. Bestel een koffie en blijf urenlang; niemand jaagt je op.
+> [!TIP]
+> De Weense koffiehuizen staan op de **UNESCO-lijst van immaterieel erfgoed**. Bestel een koffie en blijf urenlang; niemand jaagt je op.
 
 ## 🎭 Hoofdstad van de klassieke muziek
 

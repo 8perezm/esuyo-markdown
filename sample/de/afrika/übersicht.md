@@ -11,7 +11,8 @@ Ein Kontinent von überwältigender Vielfalt — und eine sehr grüne Hauptstadt
 | [kairo.md](kairo.md) | Kairo | Ägypten | 🐪 Pyramiden & Nil |
 | [nairobi.md](nairobi.md) | Nairobi | Kenia | 🦁 Safari trifft Skyline |
 
-> **Tipp:** Nairobi ist eine der wenigen Hauptstädte mit einem **Nationalpark innerhalb der Stadtgrenzen**.
+> [!TIP]
+> Nairobi ist eine der wenigen Hauptstädte mit einem **Nationalpark innerhalb der Stadtgrenzen**.
 
 ## 🌏 Anderswo
 

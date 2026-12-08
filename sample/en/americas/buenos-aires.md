@@ -31,7 +31,8 @@ Often called the **"Paris of South America"**, Buenos Aires is a city of grand E
 🏛️ Caminito   — colourful street in La Boca, tango's birthplace
 ```
 
-> **Tip:** A *milonga* is not a show — it's a **social dance** with a strict code of etiquette (*cabeceo*, the silent invitation to dance).
+> [!TIP]
+> A *milonga* is not a show — it's a **social dance** with a strict code of etiquette (*cabeceo*, the silent invitation to dance).
 
 ## 🥩 Food to Try
 

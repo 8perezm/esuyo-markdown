@@ -12,7 +12,8 @@ Madrid ligt op de **hoogvlakte van de Meseta**, 657 m boven zeeniveau: de hoogst
 
 > „Van Madrid geniet je langzaam en zonder haast.” — *Gezegde*
 
-> **Let op:** Het stadsmotto zou *„Madrid, Madrid, Madrid”* zijn, drie keer, omdat *Cervantes, Velázquez en Goya* hier woonden.
+> [!NOTE]
+> Het stadsmotto zou *„Madrid, Madrid, Madrid”* zijn, drie keer, omdat *Cervantes, Velázquez en Goya* hier woonden.
 
 ## 🏛️ Bezienswaardigheden
 

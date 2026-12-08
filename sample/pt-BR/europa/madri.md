@@ -12,7 +12,8 @@ Madri fica no **planalto da Meseta**, 657 m acima do mar: a capital mais alta da
 
 > “Madri é para ser aproveitada devagar, sem pressa.” — *Ditado popular*
 
-> **Observação:** Dizem que o lema da cidade é *“Madri, Madri, Madri”*, três vezes, porque *Cervantes, Velázquez e Goya* viveram aqui.
+> [!NOTE]
+> Dizem que o lema da cidade é *“Madri, Madri, Madri”*, três vezes, porque *Cervantes, Velázquez e Goya* viveram aqui.
 
 ## 🏛️ Pontos imperdíveis
 

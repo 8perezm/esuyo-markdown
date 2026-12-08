@@ -2,7 +2,8 @@
 
 Benvenuto nella raccolta di esempio di **Esuyo Markdown**! Questi file mostrano come il lettore visualizza il Markdown: dal testo semplice alle tabelle complesse, ai blocchi di codice e altro ancora.
 
-> **Suggerimento:** Usa la barra laterale per passare da un file all’altro. Apri un’altra cartella dal menu **File**.
+> [!TIP]
+> Usa la barra laterale per passare da un file all’altro. Apri un’altra cartella dal menu **File**.
 
 ---
 
@@ -35,7 +36,8 @@ Le stesse capitali sono raggruppate anche in cartelle, con una sottocartella ann
 | [Africa](africa/indice.md) | `africa/` | Il Cairo, Nairobi |
 | [Oceania](oceania/indice.md) | `oceania/` | Canberra |
 
-> **Nota:** Le cartelle si esplorano dall’albero nella barra laterale. Prova ad aprire `asia` → `sud-est-asiatico`.
+> [!NOTE]
+> Le cartelle si esplorano dall’albero nella barra laterale. Prova ad aprire `asia` → `sud-est-asiatico`.
 
 ---
 

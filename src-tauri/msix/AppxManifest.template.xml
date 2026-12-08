@@ -52,6 +52,7 @@
     <Resource Language="de" />
     <Resource Language="af" />
     <Resource Language="am" />
+    <Resource Language="ar" />
     <Resource Language="az-latn" />
     <Resource Language="be" />
     <Resource Language="bg" />
@@ -64,12 +65,14 @@
     <Resource Language="el" />
     <Resource Language="et" />
     <Resource Language="eu" />
+    <Resource Language="fa" />
     <Resource Language="fi" />
     <Resource Language="fil" />
     <Resource Language="fr" />
     <Resource Language="ga" />
     <Resource Language="gl" />
     <Resource Language="gu" />
+    <Resource Language="he" />
     <Resource Language="hi" />
     <Resource Language="hr" />
     <Resource Language="hu" />
@@ -115,6 +118,7 @@
     <Resource Language="th" />
     <Resource Language="tr" />
     <Resource Language="uk" />
+    <Resource Language="ur" />
     <Resource Language="uz-latn" />
     <Resource Language="vi" />
     <Resource Language="zh-cn" />

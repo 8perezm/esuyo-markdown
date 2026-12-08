@@ -24,7 +24,8 @@ Ein **Stadtstaat** von nur 735 km²: Singapur wurde vom britischen Handelsposten
 
 ## 🍜 Hawker-Kultur
 
-> **Tipp:** Singapurs **Hawker-Center** gehören zum immateriellen UNESCO-Kulturerbe. Halte in den alten Food Courts nach Ständen mit MICHELIN Bib Gourmand Ausschau.
+> [!TIP]
+> Singapurs **Hawker-Center** gehören zum immateriellen UNESCO-Kulturerbe. Halte in den alten Food Courts nach Ständen mit MICHELIN Bib Gourmand Ausschau.
 
 | Gericht | Beschreibung |
 |---------|--------------|

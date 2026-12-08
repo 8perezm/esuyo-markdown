@@ -2,7 +2,8 @@
 
 Esta é a sua coleção de exemplo do **Esuyo Markdown**! Estes arquivos mostram como o leitor exibe Markdown: de texto simples a tabelas complexas, blocos de código e muito mais.
 
-> **Dica:** Use a barra lateral para navegar entre os arquivos. Abra outra pasta pelo menu **Arquivo**.
+> [!TIP]
+> Use a barra lateral para navegar entre os arquivos. Abra outra pasta pelo menu **Arquivo**.
 
 ---
 
@@ -35,7 +36,8 @@ As mesmas capitais também estão agrupadas em pastas, com uma subpasta para o S
 | [África](áfrica/índice.md) | `áfrica/` | Cairo, Nairóbi |
 | [Oceania](oceania/índice.md) | `oceania/` | Camberra |
 
-> **Observação:** As pastas são navegáveis pela árvore na barra lateral. Experimente expandir `ásia` → `sudeste-asiático`.
+> [!NOTE]
+> As pastas são navegáveis pela árvore na barra lateral. Experimente expandir `ásia` → `sudeste-asiático`.
 
 ---
 

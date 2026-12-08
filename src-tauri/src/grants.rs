@@ -12,6 +12,9 @@ pub struct Grants {
     pub folders: Vec<String>,
     #[serde(default)]
     pub files: Vec<String>,
+    /// Files the operating system asked to open. Also listed in `files`.
+    #[serde(default)]
+    pub opened: Vec<String>,
 }
 
 /// The path split into comparable pieces. `None` for anything that could end up
@@ -97,29 +100,38 @@ impl Grants {
             .any(|file| pieces(Path::new(file)).as_ref() == Some(&target))
     }
 
-    pub fn allows_file(&self, path: &Path) -> bool {
+    /// For renaming and deleting: files in a chosen folder, or chosen
+    /// themselves.
+    pub fn allows_changing(&self, path: &Path) -> bool {
         (is_markdown_name(path) && self.covers(path)) || self.chosen_file(path)
+    }
+
+    /// For reading and writing. A file opened from the file manager also
+    /// brings the Markdown files in its folder and below, so its links work.
+    pub fn allows_file(&self, path: &Path) -> bool {
+        self.allows_changing(path) || (is_markdown_name(path) && beside(&self.opened, path))
     }
 
     /// Pictures a document may show: any in a chosen folder, and for a file
     /// chosen on its own, those in its folder or below.
     pub fn allows_image(&self, path: &Path) -> bool {
-        is_image_name(path) && (self.covers(path) || self.beside_a_chosen_file(path))
+        is_image_name(path) && (self.covers(path) || beside(&self.files, path))
     }
+}
 
-    fn beside_a_chosen_file(&self, path: &Path) -> bool {
-        let Some(target) = pieces(path) else {
-            return false;
-        };
-        self.files
-            .iter()
-            .map(Path::new)
-            .filter(|file| is_markdown_name(file))
-            // Not for a file at the top of a drive: that would be all of it.
-            .filter_map(|file| file.parent().filter(|folder| folder.parent().is_some()))
-            .filter_map(pieces)
-            .any(|folder| target.starts_with(&folder))
-    }
+/// True when `path` is in the folder of one of the Markdown files, or below it.
+fn beside(files: &[String], path: &Path) -> bool {
+    let Some(target) = pieces(path) else {
+        return false;
+    };
+    files
+        .iter()
+        .map(Path::new)
+        .filter(|file| is_markdown_name(file))
+        // Not for a file at the top of a drive: that would be all of it.
+        .filter_map(|file| file.parent().filter(|folder| folder.parent().is_some()))
+        .filter_map(pieces)
+        .any(|folder| target.starts_with(&folder))
 }
 
 /// Puts `path` first in the list, without duplicates.
@@ -144,6 +156,7 @@ mod tests {
         Grants {
             folders: vec![abs("work/notes").to_string_lossy().into_owned()],
             files: vec![abs("elsewhere/draft.txt").to_string_lossy().into_owned()],
+            opened: Vec::new(),
         }
     }
 
@@ -204,6 +217,31 @@ mod tests {
         assert!(!g.allows_image(&abs("anywhere/a.png")));
     }
 
+    #[test]
+    fn a_file_opened_from_the_file_manager_brings_its_neighbours() {
+        let mut g = grants();
+        let doc = abs("loose/doc.md").to_string_lossy().into_owned();
+        g.files.push(doc.clone());
+        // Chosen in the save dialog, it brings nothing but itself.
+        assert!(!g.allows_file(&abs("loose/other.md")));
+
+        g.opened.push(doc);
+        assert!(g.allows_file(&abs("loose/other.md")));
+        assert!(g.allows_file(&abs("loose/sub/deep.markdown")));
+        assert!(!g.allows_file(&abs("above.md")));
+        assert!(!g.allows_file(&abs("loose-other/a.md")));
+        assert!(!g.allows_file(&abs("loose/run.bat")));
+        assert!(!g.allows_file(&abs("loose/../work/secret.md")));
+        // Neighbours can be read and written, not renamed or deleted.
+        assert!(!g.allows_changing(&abs("loose/other.md")));
+        assert!(g.allows_changing(&abs("loose/doc.md")));
+        // Nor does it open the folder to scanning and searching.
+        assert!(!g.covers(&abs("loose")));
+
+        g.opened = vec![abs("top.md").to_string_lossy().into_owned()];
+        assert!(!g.allows_file(&abs("anywhere/a.md")));
+    }
+
     #[cfg(target_os = "windows")]
     #[test]
     fn windows_spellings() {
@@ -228,7 +266,7 @@ mod tests {
         for file in &found {
             assert!(file.ends_with("a.md") && !file.contains(".."), "{file}");
             // What is handed out must be usable once granted.
-            let grants = Grants { folders: vec![], files: vec![file.clone()] };
+            let grants = Grants { files: vec![file.clone()], ..Grants::default() };
             assert!(grants.allows_file(Path::new(file)));
         }
         fs::remove_dir_all(&dir).unwrap();

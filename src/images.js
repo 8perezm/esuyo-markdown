@@ -17,10 +17,10 @@ export const ADDABLE = {
 const extensionOf = (path) => path.slice(path.lastIndexOf(".") + 1).toLowerCase();
 
 /**
- * The file a picture link points at, or null when it is not a path beside the
- * document. A leading "/" means the top of the open folder, as on GitHub.
+ * The file a relative link or picture points at, or null when it is not a path.
+ * A leading "/" means the top of the open folder, as on GitHub.
  */
-export function resolveImagePath(src, documentPath, folder) {
+export function resolveRelativePath(src, documentPath, folder) {
     if (!src || !documentPath || /^([a-z][a-z0-9+.-]*:|\/\/|#)/i.test(src)) return null;
     let target = src.split(/[?#]/)[0].replace(/\\/g, "/");
     try { target = decodeURIComponent(target); } catch { /* keep as written */ }
@@ -37,6 +37,23 @@ export function resolveImagePath(src, documentPath, folder) {
         else return null;
     }
     return parts.join("/");
+}
+
+/**
+ * What Save As has to copy for the pictures to still show: `copy` holds their
+ * paths relative to the document, `lost` counts those outside its folder.
+ */
+export function picturesToCopy(sources, oldPath, newPath, folder) {
+    const home = oldPath.replace(/\\/g, "/").replace(/[^/]*$/, "");
+    const copy = new Set();
+    let lost = 0;
+    for (const src of sources) {
+        const before = resolveRelativePath(src, oldPath, folder);
+        if (!before || before === resolveRelativePath(src, newPath, folder)) continue;
+        if (before.startsWith(home)) copy.add(before.slice(home.length));
+        else lost += 1;
+    }
+    return { copy: [...copy], lost };
 }
 
 /** A file name as a Markdown link target: only what would break it is encoded. */
@@ -86,7 +103,7 @@ export function createImages({ invoke }) {
     /** Sets one <img>'s source. Resolves once it has loaded or failed. */
     function show(img, context) {
         const written = img.getAttribute(KEEP);
-        const path = context && resolveImagePath(written, context.path, context.folder);
+        const path = context && resolveRelativePath(written, context.path, context.folder);
         if (!path) {
             if (context) img.setAttribute("src", "data:,");
             return Promise.resolve();

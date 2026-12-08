@@ -30,7 +30,8 @@ Sede durante siglos del **imperio de los Habsburgo**, Viena es una ciudad de pal
 🍰 Apfelstrudel — hojaldre, manzana y canela
 ```
 
-> **Consejo:** Los cafés vieneses son **Patrimonio Inmaterial de la UNESCO**. Pide un café y quédate horas: nadie te meterá prisa.
+> [!TIP]
+> Los cafés vieneses son **Patrimonio Inmaterial de la UNESCO**. Pide un café y quédate horas: nadie te meterá prisa.
 
 ## 🎭 Capital de la música clásica
 

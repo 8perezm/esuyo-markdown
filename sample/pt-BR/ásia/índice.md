@@ -2,7 +2,8 @@
 
 O maior continente, lar de dinastias antigas e megacidades de neon. Esta pasta faz parte da [coleção de capitais](../boas-vindas.md) 🌍.
 
-> **Observação:** As capitais do Sudeste Asiático ficam um nível abaixo, na subpasta [`sudeste-asiático/`](sudeste-asiático/índice.md), perfeita para testar a **árvore com pastas aninhadas**.
+> [!NOTE]
+> As capitais do Sudeste Asiático ficam um nível abaixo, na subpasta [`sudeste-asiático/`](sudeste-asiático/índice.md), perfeita para testar a **árvore com pastas aninhadas**.
 
 ---
 

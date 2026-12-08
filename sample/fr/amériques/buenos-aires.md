@@ -31,7 +31,8 @@ Souvent appelée le **« Paris de l’Amérique du Sud »**, Buenos Aires est un
 🏛️ Caminito     — ruelle colorée de La Boca, berceau du tango
 ```
 
-> **Astuce :** Une *milonga* n’est pas un spectacle mais un **bal** aux codes stricts (le *cabeceo*, invitation silencieuse à danser).
+> [!TIP]
+> Une *milonga* n’est pas un spectacle mais un **bal** aux codes stricts (le *cabeceo*, invitation silencieuse à danser).
 
 ## 🥩 À goûter
 

@@ -344,4 +344,12 @@ export const messages = {
     "callout.caution": "注意",
     "notify.saveBeforePicture": "請先儲存文件，再加入圖片",
     "error.addPicture.title": "無法加入圖片。",
+    "error.openFile.title": "無法開啟 {file}。",
+    "notify.picturesNotCopied": "部分圖片未複製，其連結可能無法使用",
+    "diagram.alt": "圖表",
+    "diagram.error": "無法繪製此圖表。",
+    "links.linkedFrom": "連結到本文的檔案",
+    "links.none": "沒有檔案連結到這裡",
+    "notify.linksUpdated": "已更新其他檔案中的連結",
+    "notify.linksSkipped": "部分檔案中的連結未更新",
 };

@@ -12,7 +12,8 @@ Madrid sits on the **high plateau of the Meseta**, 657 m above sea level — the
 
 > "Madrid is a city to be enjoyed, slowly and without hurry." — *Popular saying*
 
-> **Note:** Madrid's official city motto is *"Madrid, Madrid, Madrid"* — three times, because *Cervantes, Velázquez, and Goya* all lived here.
+> [!NOTE]
+> Madrid's official city motto is *"Madrid, Madrid, Madrid"* — three times, because *Cervantes, Velázquez, and Goya* all lived here.
 
 ## 🏛️ Must-See Landmarks
 

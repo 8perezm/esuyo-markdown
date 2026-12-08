@@ -31,7 +31,8 @@ Muitas vezes chamada de **“Paris da América do Sul”**, Buenos Aires é uma 
 🏛️ Caminito     — rua colorida em La Boca, berço do tango
 ```
 
-> **Dica:** Uma *milonga* não é um espetáculo, e sim um **baile** com regras de etiqueta (o *cabeceo*, o convite silencioso para dançar).
+> [!TIP]
+> Uma *milonga* não é um espetáculo, e sim um **baile** com regras de etiqueta (o *cabeceo*, o convite silencioso para dançar).
 
 ## 🥩 Para provar
 

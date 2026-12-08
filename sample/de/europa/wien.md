@@ -30,7 +30,8 @@ Tausend Jahre lang Sitz der **Habsburger**: Wien ist eine Stadt der Kaiserpaläs
 🍰 Apfelstrudel — Blätterteig, Äpfel, Zimt
 ```
 
-> **Tipp:** Die Wiener Kaffeehauskultur ist **immaterielles UNESCO-Kulturerbe**. Bestell einen Kaffee und bleib stundenlang — niemand drängt dich.
+> [!TIP]
+> Die Wiener Kaffeehauskultur ist **immaterielles UNESCO-Kulturerbe**. Bestell einen Kaffee und bleib stundenlang — niemand drängt dich.
 
 ## 🎭 Hauptstadt der Klassik
 

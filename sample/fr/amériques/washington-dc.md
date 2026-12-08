@@ -24,7 +24,8 @@ Contrairement à la plupart des capitales, Washington a été **construite sur m
 
 ## 🗂️ La Smithsonian Institution
 
-> **Remarque :** La Smithsonian est le **plus grand ensemble de musées, d’enseignement et de recherche du monde** : 19 musées et 9 centres de recherche, pour la plupart gratuits.
+> [!NOTE]
+> La Smithsonian est le **plus grand ensemble de musées, d’enseignement et de recherche du monde** : 19 musées et 9 centres de recherche, pour la plupart gratuits.
 
 - **Musée de l’air et de l’espace** ✈️ — le Flyer des frères Wright, le module d’Apollo 11
 - **Musée d’histoire naturelle** 🦖 — le diamant Hope

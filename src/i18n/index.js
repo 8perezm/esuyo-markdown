@@ -1,12 +1,14 @@
 // Tiny hand-rolled i18n layer. No dependency, no deep merge: dictionaries are
 // flat key → string maps, so adding a locale is just another module in this
-// folder plus an entry in LOCALES. All shipped locales are LTR.
+// folder plus an entry in LOCALES, and one in RTL_LOCALES if it reads from the
+// right. This module is the one place that knows which way the interface runs.
 
 import { messages as en } from "./en.js";
 import { messages as es } from "./es.js";
 import { messages as de } from "./de.js";
 import { messages as af } from "./af.js";
 import { messages as am } from "./am.js";
+import { messages as ar } from "./ar.js";
 import { messages as az } from "./az.js";
 import { messages as be } from "./be.js";
 import { messages as bg } from "./bg.js";
@@ -20,12 +22,14 @@ import { messages as el } from "./el.js";
 import { messages as eo } from "./eo.js";
 import { messages as et } from "./et.js";
 import { messages as eu } from "./eu.js";
+import { messages as fa } from "./fa.js";
 import { messages as fi } from "./fi.js";
 import { messages as fil } from "./fil.js";
 import { messages as fr } from "./fr.js";
 import { messages as ga } from "./ga.js";
 import { messages as gl } from "./gl.js";
 import { messages as gu } from "./gu.js";
+import { messages as he } from "./he.js";
 import { messages as hi } from "./hi.js";
 import { messages as hr } from "./hr.js";
 import { messages as hu } from "./hu.js";
@@ -72,6 +76,7 @@ import { messages as te } from "./te.js";
 import { messages as th } from "./th.js";
 import { messages as tr } from "./tr.js";
 import { messages as uk } from "./uk.js";
+import { messages as ur } from "./ur.js";
 import { messages as uz } from "./uz.js";
 import { messages as vi } from "./vi.js";
 import { messages as zh_CN } from "./zh-CN.js";
@@ -79,6 +84,7 @@ import { messages as zh_TW } from "./zh-TW.js";
 import { messages as zu } from "./zu.js";
 
 export const DEFAULT_LOCALE = "en";
+const RTL_LOCALES = new Set(["ar", "fa", "he", "ur"]);
 /** Sentinel stored when the user wants the OS locale to decide. */
 export const SYSTEM_LOCALE = "";
 
@@ -89,6 +95,7 @@ export const LOCALES = [
     { code: "de", nativeName: "Deutsch" },
     { code: "af", nativeName: "Afrikaans" },
     { code: "am", nativeName: "አማርኛ" },
+    { code: "ar", nativeName: "العربية" },
     { code: "az", nativeName: "Azərbaycanca" },
     { code: "be", nativeName: "Беларуская" },
     { code: "bg", nativeName: "Български" },
@@ -102,12 +109,14 @@ export const LOCALES = [
     { code: "eo", nativeName: "Esperanto" },
     { code: "et", nativeName: "Eesti" },
     { code: "eu", nativeName: "Euskara" },
+    { code: "fa", nativeName: "فارسی" },
     { code: "fi", nativeName: "Suomi" },
     { code: "fil", nativeName: "Filipino" },
     { code: "fr", nativeName: "Français" },
     { code: "ga", nativeName: "Gaeilge" },
     { code: "gl", nativeName: "Galego" },
     { code: "gu", nativeName: "ગુજરાતી" },
+    { code: "he", nativeName: "עברית" },
     { code: "hi", nativeName: "हिन्दी" },
     { code: "hr", nativeName: "Hrvatski" },
     { code: "hu", nativeName: "Magyar" },
@@ -154,6 +163,7 @@ export const LOCALES = [
     { code: "th", nativeName: "ไทย" },
     { code: "tr", nativeName: "Türkçe" },
     { code: "uk", nativeName: "Українська" },
+    { code: "ur", nativeName: "اردو" },
     { code: "uz", nativeName: "Oʻzbekcha" },
     { code: "vi", nativeName: "Tiếng Việt" },
     { code: "zh-CN", nativeName: "简体中文" },
@@ -167,6 +177,7 @@ const dictionaries = {
     "de": de,
     "af": af,
     "am": am,
+    "ar": ar,
     "az": az,
     "be": be,
     "bg": bg,
@@ -180,12 +191,14 @@ const dictionaries = {
     "eo": eo,
     "et": et,
     "eu": eu,
+    "fa": fa,
     "fi": fi,
     "fil": fil,
     "fr": fr,
     "ga": ga,
     "gl": gl,
     "gu": gu,
+    "he": he,
     "hi": hi,
     "hr": hr,
     "hu": hu,
@@ -232,6 +245,7 @@ const dictionaries = {
     "th": th,
     "tr": tr,
     "uk": uk,
+    "ur": ur,
     "uz": uz,
     "vi": vi,
     "zh-CN": zh_CN,
@@ -245,6 +259,8 @@ const LOCALE_ALIASES = {
     "zh-hans": "zh-CN",
     "zh-hant": "zh-TW",
     no: "nb",
+    iw: "he",
+    "iw-il": "he",
     "nb-no": "nb",
     "nn-no": "nb",
 };
@@ -343,6 +359,17 @@ export function applyTranslations(root = document) {
     });
 }
 
+/** Whether the interface is mirrored. Documents have their own direction. */
+export function isRtl() {
+    return document.documentElement.dir === "rtl";
+}
+
+/** An arrow key as it is meant: mirrored, Left moves forward. */
+export function logicalKey(key) {
+    if (!isRtl()) return key;
+    return { ArrowLeft: "ArrowRight", ArrowRight: "ArrowLeft" }[key] ?? key;
+}
+
 export function getLocale() {
     return currentLocale;
 }
@@ -355,6 +382,7 @@ export function applyLocale(requested) {
     currentLocale = resolveLocale(requested);
     currentDictionary = dictionaries[currentLocale] ?? en;
     document.documentElement.lang = currentLocale;
+    document.documentElement.dir = RTL_LOCALES.has(currentLocale) ? "rtl" : "ltr";
     document.title = t("app.title");
     applyTranslations();
     return currentLocale;

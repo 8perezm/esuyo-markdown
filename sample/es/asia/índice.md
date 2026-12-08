@@ -2,7 +2,8 @@
 
 El continente más grande, hogar de dinastías antiguas y megaciudades de neón. Esta carpeta forma parte de la [colección de capitales](../bienvenida.md) 🌍.
 
-> **Nota:** Las capitales del Sudeste Asiático están un nivel más abajo, en la subcarpeta [`sudeste-asiático/`](sudeste-asiático/índice.md), perfecta para probar la **vista de árbol anidada**.
+> [!NOTE]
+> Las capitales del Sudeste Asiático están un nivel más abajo, en la subcarpeta [`sudeste-asiático/`](sudeste-asiático/índice.md), perfecta para probar la **vista de árbol anidada**.
 
 ---
 

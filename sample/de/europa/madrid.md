@@ -12,7 +12,8 @@ Madrid liegt auf der **Hochebene der Meseta**, 657 m über dem Meer — die höc
 
 > „Madrid will man genießen, langsam und ohne Eile.“ — *Redensart*
 
-> **Hinweis:** Das Stadtmotto lautet angeblich *„Madrid, Madrid, Madrid“* — dreimal, weil *Cervantes, Velázquez und Goya* hier lebten.
+> [!NOTE]
+> Das Stadtmotto lautet angeblich *„Madrid, Madrid, Madrid“* — dreimal, weil *Cervantes, Velázquez und Goya* hier lebten.
 
 ## 🏛️ Sehenswürdigkeiten
 
