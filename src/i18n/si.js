@@ -355,4 +355,6 @@ export const messages = {
     "error.addPicture.title": "පින්තූරය එක් කළ නොහැකි විය.",
     "error.openFile.title": "{file} විවෘත කළ නොහැකි විය.",
     "notify.picturesNotCopied": "සමහර පින්තූර පිටපත් නොවූ බැවින් ඒවායේ සබැඳි ක්‍රියා නොකරනු ඇත",
+    "diagram.alt": "රූප සටහන",
+    "diagram.error": "මෙම රූප සටහන ඇඳිය නොහැකි විය.",
 };

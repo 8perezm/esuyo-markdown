@@ -346,4 +346,6 @@ export const messages = {
     "error.addPicture.title": "មិនអាចបន្ថែមរូបភាពបានទេ។",
     "error.openFile.title": "មិនអាចបើក {file} បានទេ។",
     "notify.picturesNotCopied": "រូបភាពមួយចំនួនមិនត្រូវបានចម្លងទេ ដូច្នេះតំណរបស់វាអាចមិនដំណើរការ",
+    "diagram.alt": "ដ្យាក្រាម",
+    "diagram.error": "មិនអាចគូរដ្យាក្រាមនេះបានទេ។",
 };

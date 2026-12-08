@@ -337,4 +337,6 @@ export const messages = {
     "error.addPicture.title": "Не вдалося додати зображення.",
     "error.openFile.title": "Не вдалося відкрити {file}.",
     "notify.picturesNotCopied": "Деякі зображення не скопійовано, тому посилання на них можуть не працювати",
+    "diagram.alt": "Діаграма",
+    "diagram.error": "Не вдалося намалювати цю діаграму.",
 };

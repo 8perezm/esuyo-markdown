@@ -355,4 +355,6 @@ export const messages = {
     "error.addPicture.title": "Şəkil əlavə edilmədi.",
     "error.openFile.title": "{file} açılmadı.",
     "notify.picturesNotCopied": "Bəzi şəkillər köçürülmədi, ona görə onların keçidləri işləməyə bilər",
+    "diagram.alt": "Diaqram",
+    "diagram.error": "Bu diaqramı çəkmək mümkün olmadı.",
 };

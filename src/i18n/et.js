@@ -346,4 +346,6 @@ export const messages = {
     "error.addPicture.title": "Pilti ei saanud lisada.",
     "error.openFile.title": "Faili {file} ei saanud avada.",
     "notify.picturesNotCopied": "Mõnda pilti ei kopeeritud, seega nende lingid ei pruugi töötada",
+    "diagram.alt": "Skeem",
+    "diagram.error": "Seda skeemi ei saanud joonistada.",
 };

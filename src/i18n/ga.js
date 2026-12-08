@@ -337,4 +337,6 @@ export const messages = {
     "error.addPicture.title": "Níorbh fhéidir an pictiúr a chur leis.",
     "error.openFile.title": "Níorbh fhéidir {file} a oscailt.",
     "notify.picturesNotCopied": "Níor cóipeáladh roinnt pictiúr, mar sin seans nach n-oibreoidh a gcuid nasc",
+    "diagram.alt": "Léaráid",
+    "diagram.error": "Níorbh fhéidir an léaráid seo a tharraingt.",
 };

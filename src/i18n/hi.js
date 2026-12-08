@@ -346,4 +346,6 @@ export const messages = {
     "error.addPicture.title": "चित्र नहीं जोड़ा जा सका।",
     "error.openFile.title": "{file} नहीं खोला जा सका।",
     "notify.picturesNotCopied": "कुछ चित्र कॉपी नहीं हुए, इसलिए हो सकता है कि उनके लिंक काम न करें",
+    "diagram.alt": "आरेख",
+    "diagram.error": "यह आरेख नहीं बनाया जा सका।",
 };

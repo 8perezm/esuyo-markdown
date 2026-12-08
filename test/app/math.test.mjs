@@ -37,6 +37,16 @@ describe("reading", () => {
         assert.deepEqual(await drawn(), [["a_1 + b_2", false], [matrix, true], ["E = mc^2", true]]);
     });
 
+    test("lays a formula out along the line", async () => {
+        await app.open({ "doc.md": String.raw`Euler: $e^{i\pi} + 1 = 0$ here.` + "\n" }, "doc.md");
+        await formulas();
+        const box = await app.run(() => {
+            const { width, height } = document.querySelector("#rendered-content-inner .katex-html").getBoundingClientRect();
+            return { width, height };
+        });
+        assert.ok(box.width > box.height * 3, `stacked: ${JSON.stringify(box)}`);
+    });
+
     test("leaves prices, variables and code alone", async () => {
         const source = lines("It costs $5 to $10, or US$3.", "", "Set $HOME/$PATH.", "", "Use `$x$` and \\$y\\$.");
         await app.open({ "doc.md": source }, "doc.md");

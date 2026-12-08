@@ -355,4 +355,6 @@ export const messages = {
     "error.addPicture.title": "ছবিটি যোগ করা যায়নি।",
     "error.openFile.title": "{file} খোলা যায়নি।",
     "notify.picturesNotCopied": "কিছু ছবি কপি করা হয়নি, তাই সেগুলোর লিঙ্ক কাজ নাও করতে পারে",
+    "diagram.alt": "ডায়াগ্রাম",
+    "diagram.error": "এই ডায়াগ্রামটি আঁকা যায়নি।",
 };

@@ -337,4 +337,6 @@ export const messages = {
     "error.addPicture.title": "Ezin izan da irudia gehitu.",
     "error.openFile.title": "Ezin izan da {file} ireki.",
     "notify.picturesNotCopied": "Irudi batzuk ez dira kopiatu; baliteke haien estekak ez ibiltzea",
+    "diagram.alt": "Diagrama",
+    "diagram.error": "Ezin izan da diagrama hau marraztu.",
 };

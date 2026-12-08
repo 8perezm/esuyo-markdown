@@ -355,4 +355,6 @@ export const messages = {
     "error.addPicture.title": "चित्र जोडता आले नाही.",
     "error.openFile.title": "{file} उघडता आले नाही.",
     "notify.picturesNotCopied": "काही चित्रे कॉपी झाली नाहीत, त्यामुळे त्यांचे दुवे कदाचित चालणार नाहीत",
+    "diagram.alt": "आकृती",
+    "diagram.error": "ही आकृती काढता आली नाही.",
 };

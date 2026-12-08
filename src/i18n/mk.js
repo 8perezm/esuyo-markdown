@@ -346,4 +346,6 @@ export const messages = {
     "error.addPicture.title": "Сликата не можеше да се додаде.",
     "error.openFile.title": "{file} не можеше да се отвори.",
     "notify.picturesNotCopied": "Некои слики не беа копирани, па нивните врски можеби нема да работат",
+    "diagram.alt": "Дијаграм",
+    "diagram.error": "Овој дијаграм не можеше да се нацрта.",
 };

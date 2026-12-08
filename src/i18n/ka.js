@@ -346,4 +346,6 @@ export const messages = {
     "error.addPicture.title": "სურათის დამატება ვერ მოხერხდა.",
     "error.openFile.title": "{file} ვერ გაიხსნა.",
     "notify.picturesNotCopied": "ზოგიერთი სურათი არ დაკოპირდა, ამიტომ მათი ბმულები შესაძლოა არ მუშაობდეს",
+    "diagram.alt": "დიაგრამა",
+    "diagram.error": "ეს დიაგრამა ვერ დაიხაზა.",
 };

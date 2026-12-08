@@ -355,4 +355,6 @@ export const messages = {
     "error.addPicture.title": "ಚಿತ್ರವನ್ನು ಸೇರಿಸಲಾಗಲಿಲ್ಲ.",
     "error.openFile.title": "{file} ತೆರೆಯಲಾಗಲಿಲ್ಲ.",
     "notify.picturesNotCopied": "ಕೆಲವು ಚಿತ್ರಗಳನ್ನು ನಕಲಿಸಲಾಗಿಲ್ಲ, ಆದ್ದರಿಂದ ಅವುಗಳ ಲಿಂಕ್‌ಗಳು ಕೆಲಸ ಮಾಡದಿರಬಹುದು",
+    "diagram.alt": "ರೇಖಾಚಿತ್ರ",
+    "diagram.error": "ಈ ರೇಖಾಚಿತ್ರವನ್ನು ಬಿಡಿಸಲಾಗಲಿಲ್ಲ.",
 };

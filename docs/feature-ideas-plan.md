@@ -2,7 +2,7 @@
 
 Proposals from a discussion on 2026-12-07. Already built since: opening a single file from Explorer,
 searching inside all files, callouts, pictures stored next to a file, Back and Forward, pasting or
-dropping a picture, and math. Nothing else here is implemented or committed to.
+dropping a picture, math and Mermaid diagrams. Nothing else here is implemented or committed to.
 
 ## Direction
 
@@ -14,12 +14,6 @@ power.
 Release the security fix listed in [TODO](TODO.md). HTML inside a Markdown file is now cleaned
 before display, but released versions don't have the fix yet. It matters more now that single files
 open from Explorer, since people will open files they got from others.
-
-## Do first
-
-**Show what real documents contain:**
-
-- Mermaid diagrams
 
 ## Next
 

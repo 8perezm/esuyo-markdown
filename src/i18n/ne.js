@@ -355,4 +355,6 @@ export const messages = {
     "error.addPicture.title": "तस्बिर थप्न सकिएन।",
     "error.openFile.title": "{file} खोल्न सकिएन।",
     "notify.picturesNotCopied": "केही तस्बिर प्रतिलिपि भएनन्, त्यसैले तिनका लिङ्क काम नगर्न सक्छन्",
+    "diagram.alt": "रेखाचित्र",
+    "diagram.error": "यो रेखाचित्र कोर्न सकिएन।",
 };

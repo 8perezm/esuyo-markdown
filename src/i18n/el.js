@@ -355,4 +355,6 @@ export const messages = {
     "error.addPicture.title": "Δεν ήταν δυνατή η προσθήκη της εικόνας.",
     "error.openFile.title": "Δεν ήταν δυνατό το άνοιγμα του {file}.",
     "notify.picturesNotCopied": "Ορισμένες εικόνες δεν αντιγράφηκαν, οπότε οι σύνδεσμοί τους ίσως δεν λειτουργούν",
+    "diagram.alt": "Διάγραμμα",
+    "diagram.error": "Δεν ήταν δυνατή η σχεδίαση αυτού του διαγράμματος.",
 };

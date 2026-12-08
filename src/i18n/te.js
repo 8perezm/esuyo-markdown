@@ -355,4 +355,6 @@ export const messages = {
     "error.addPicture.title": "చిత్రాన్ని జోడించలేకపోయాం.",
     "error.openFile.title": "{file} తెరవలేకపోయాం.",
     "notify.picturesNotCopied": "కొన్ని చిత్రాలు కాపీ కాలేదు, కాబట్టి వాటి లింక్‌లు పని చేయకపోవచ్చు",
+    "diagram.alt": "రేఖాచిత్రం",
+    "diagram.error": "ఈ రేఖాచిత్రాన్ని గీయలేకపోయాం.",
 };

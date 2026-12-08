@@ -355,4 +355,6 @@ export const messages = {
     "error.addPicture.title": "Obrázok sa nepodarilo pridať.",
     "error.openFile.title": "Súbor {file} sa nepodarilo otvoriť.",
     "notify.picturesNotCopied": "Niektoré obrázky sa neskopírovali, takže odkazy na ne nemusia fungovať",
+    "diagram.alt": "Diagram",
+    "diagram.error": "Tento diagram sa nepodarilo nakresliť.",
 };

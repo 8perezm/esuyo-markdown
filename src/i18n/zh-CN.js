@@ -346,4 +346,6 @@ export const messages = {
     "error.addPicture.title": "无法添加图片。",
     "error.openFile.title": "无法打开 {file}。",
     "notify.picturesNotCopied": "部分图片未复制，其链接可能无法使用",
+    "diagram.alt": "图表",
+    "diagram.error": "无法绘制此图表。",
 };

@@ -355,4 +355,6 @@ export const messages = {
     "error.addPicture.title": "Сүрөттү кошуу мүмкүн болгон жок.",
     "error.openFile.title": "{file} ачылган жок.",
     "notify.picturesNotCopied": "Айрым сүрөттөр көчүрүлгөн жок, ошондуктан алардын шилтемелери иштебей калышы мүмкүн",
+    "diagram.alt": "Диаграмма",
+    "diagram.error": "Бул диаграмманы тартуу мүмкүн болгон жок.",
 };

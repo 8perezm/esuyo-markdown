@@ -346,4 +346,6 @@ export const messages = {
     "error.addPicture.title": "画像を追加できませんでした。",
     "error.openFile.title": "{file} を開けませんでした。",
     "notify.picturesNotCopied": "一部の画像がコピーされなかったため、リンクが機能しない可能性があります",
+    "diagram.alt": "図",
+    "diagram.error": "この図は描画できませんでした。",
 };

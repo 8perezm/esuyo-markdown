@@ -355,4 +355,6 @@ export const messages = {
     "error.addPicture.title": "ਤਸਵੀਰ ਜੋੜੀ ਨਹੀਂ ਜਾ ਸਕੀ।",
     "error.openFile.title": "{file} ਖੋਲ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।",
     "notify.picturesNotCopied": "ਕੁਝ ਤਸਵੀਰਾਂ ਕਾਪੀ ਨਹੀਂ ਹੋਈਆਂ, ਇਸ ਲਈ ਉਹਨਾਂ ਦੇ ਲਿੰਕ ਸ਼ਾਇਦ ਕੰਮ ਨਾ ਕਰਨ",
+    "diagram.alt": "ਡਾਇਗ੍ਰਾਮ",
+    "diagram.error": "ਇਹ ਡਾਇਗ੍ਰਾਮ ਬਣਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।",
 };

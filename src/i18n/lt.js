@@ -346,4 +346,6 @@ export const messages = {
     "error.addPicture.title": "Nepavyko pridėti paveikslėlio.",
     "error.openFile.title": "Nepavyko atverti {file}.",
     "notify.picturesNotCopied": "Kai kurie paveikslėliai nenukopijuoti, todėl jų nuorodos gali neveikti",
+    "diagram.alt": "Diagrama",
+    "diagram.error": "Šios diagramos nupiešti nepavyko.",
 };

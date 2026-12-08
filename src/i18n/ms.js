@@ -346,4 +346,6 @@ export const messages = {
     "error.addPicture.title": "Tidak dapat menambah gambar.",
     "error.openFile.title": "Tidak dapat membuka {file}.",
     "notify.picturesNotCopied": "Sesetengah gambar tidak disalin, jadi pautannya mungkin tidak berfungsi",
+    "diagram.alt": "Rajah",
+    "diagram.error": "Rajah ini tidak dapat dilukis.",
 };

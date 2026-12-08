@@ -337,4 +337,6 @@ export const messages = {
     "error.addPicture.title": "Methwyd ag ychwanegu’r llun.",
     "error.openFile.title": "Methwyd ag agor {file}.",
     "notify.picturesNotCopied": "Ni chopïwyd rhai lluniau, felly efallai na fydd eu dolenni’n gweithio",
+    "diagram.alt": "Diagram",
+    "diagram.error": "Methwyd â lluniadu’r diagram hwn.",
 };

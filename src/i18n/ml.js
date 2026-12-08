@@ -355,4 +355,6 @@ export const messages = {
     "error.addPicture.title": "ചിത്രം ചേർക്കാനായില്ല.",
     "error.openFile.title": "{file} തുറക്കാനായില്ല.",
     "notify.picturesNotCopied": "ചില ചിത്രങ്ങൾ പകർത്തിയില്ല, അതിനാൽ അവയുടെ ലിങ്കുകൾ പ്രവർത്തിച്ചേക്കില്ല",
+    "diagram.alt": "ഡയഗ്രം",
+    "diagram.error": "ഈ ഡയഗ്രം വരയ്ക്കാനായില്ല.",
 };

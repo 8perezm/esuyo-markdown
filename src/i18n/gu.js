@@ -355,4 +355,6 @@ export const messages = {
     "error.addPicture.title": "ચિત્ર ઉમેરી શકાયું નહીં.",
     "error.openFile.title": "{file} ખોલી શકાયું નહીં.",
     "notify.picturesNotCopied": "કેટલાંક ચિત્રો કૉપિ થયાં નથી, તેથી તેમની લિંક કદાચ કામ ન કરે",
+    "diagram.alt": "ડાયાગ્રામ",
+    "diagram.error": "આ ડાયાગ્રામ દોરી શકાયો નહીં.",
 };

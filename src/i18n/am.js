@@ -346,4 +346,6 @@ export const messages = {
     "error.addPicture.title": "ስዕሉን ማከል አልተቻለም።",
     "error.openFile.title": "{file}ን መክፈት አልተቻለም።",
     "notify.picturesNotCopied": "አንዳንድ ስዕሎች አልተቀዱም፣ ስለዚህ አገናኞቻቸው ላይሰሩ ይችላሉ",
+    "diagram.alt": "ሥዕላዊ መግለጫ",
+    "diagram.error": "ይህን ሥዕላዊ መግለጫ መሳል አልተቻለም።",
 };

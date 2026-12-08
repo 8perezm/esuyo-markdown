@@ -346,4 +346,6 @@ export const messages = {
     "error.addPicture.title": "그림을 추가할 수 없습니다.",
     "error.openFile.title": "{file}을(를) 열 수 없습니다.",
     "notify.picturesNotCopied": "일부 그림이 복사되지 않아 해당 링크가 작동하지 않을 수 있습니다",
+    "diagram.alt": "다이어그램",
+    "diagram.error": "이 다이어그램을 그릴 수 없습니다.",
 };

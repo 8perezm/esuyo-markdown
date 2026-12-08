@@ -355,4 +355,6 @@ export const messages = {
     "error.addPicture.title": "Det gick inte att lägga till bilden.",
     "error.openFile.title": "Det gick inte att öppna {file}.",
     "notify.picturesNotCopied": "Vissa bilder kopierades inte, så deras länkar kanske inte fungerar",
+    "diagram.alt": "Diagram",
+    "diagram.error": "Det gick inte att rita det här diagrammet.",
 };

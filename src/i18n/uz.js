@@ -355,4 +355,6 @@ export const messages = {
     "error.addPicture.title": "Rasm qoʻshilmadi.",
     "error.openFile.title": "{file} ochilmadi.",
     "notify.picturesNotCopied": "Baʼzi rasmlar nusxalanmadi, shuning uchun ularning havolalari ishlamasligi mumkin",
+    "diagram.alt": "Diagramma",
+    "diagram.error": "Bu diagrammani chizib bo‘lmadi.",
 };

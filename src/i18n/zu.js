@@ -355,4 +355,6 @@ export const messages = {
     "error.addPicture.title": "Ayikwazanga ukwengeza isithombe.",
     "error.openFile.title": "Ayikwazanga ukuvula {file}.",
     "notify.picturesNotCopied": "Ezinye izithombe azikopishwanga, ngakho izixhumanisi zazo zingase zingasebenzi",
+    "diagram.alt": "Umdwebo",
+    "diagram.error": "Lo mdwebo awukwazanga ukudwetshwa.",
 };

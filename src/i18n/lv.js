@@ -346,4 +346,6 @@ export const messages = {
     "error.addPicture.title": "Neizdevās pievienot attēlu.",
     "error.openFile.title": "Neizdevās atvērt {file}.",
     "notify.picturesNotCopied": "Daži attēli netika nokopēti, tāpēc saites uz tiem var nedarboties",
+    "diagram.alt": "Diagramma",
+    "diagram.error": "Šo diagrammu neizdevās uzzīmēt.",
 };

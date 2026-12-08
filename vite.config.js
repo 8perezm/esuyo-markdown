@@ -18,6 +18,7 @@ const prebundle = [
     "turndown-plugin-gfm",
     "dompurify",
     "katex",
+    "mermaid",
     "@tauri-apps/api/window",
 ];
 

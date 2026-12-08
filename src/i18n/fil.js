@@ -346,4 +346,6 @@ export const messages = {
     "error.addPicture.title": "Hindi maidagdag ang larawan.",
     "error.openFile.title": "Hindi mabuksan ang {file}.",
     "notify.picturesNotCopied": "May mga larawang hindi nakopya, kaya maaaring hindi gumana ang mga link ng mga ito",
+    "diagram.alt": "Diagram",
+    "diagram.error": "Hindi maiguhit ang diagram na ito.",
 };

@@ -35,6 +35,7 @@ import { sanitizeHtml } from "./sanitize.js";
 import { ADDABLE, createImages, picturesToCopy, registerEditorImage, resolveRelativePath } from "./images.js";
 import { mergeSettings } from "./settings-merge.js";
 import { keepMath, keepMathBlocks, mathExtensions, renderMath } from "./math.js";
+import { renderDiagrams } from "./diagrams.js";
 import { decorateCallouts } from "./callouts.js";
 import { createNavHistory } from "./nav-history.js";
 import {
@@ -1546,6 +1547,8 @@ function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", effective);
     document.documentElement.style.colorScheme = effective;
     settings.theme = preference;
+    // Diagrams are images, so they are drawn again in the new colours.
+    renderDiagrams(renderedContentInner, effective, t);
 }
 
 if (window.matchMedia) {
@@ -3336,7 +3339,8 @@ async function printDocument() {
         root.className = "markdown-body";
         document.body.appendChild(root);
     }
-    const { content, ready } = renderDocumentHtml(getTabMarkdown(tab), tab);
+    // Paper is white whatever the app theme is.
+    const { content, ready } = renderDocumentHtml(getTabMarkdown(tab), tab, "light");
     root.replaceChildren(content);
     await ready;
     window.print();
@@ -3421,7 +3425,7 @@ async function selectFile(index) {
 }
 
 /** A document as it is shown in Read mode and on paper. */
-function renderDocumentHtml(markdown, tab) {
+function renderDocumentHtml(markdown, tab, theme = document.documentElement.getAttribute("data-theme")) {
     // A template's content is inert, so nothing loads before it is ready.
     const template = document.createElement("template");
     template.innerHTML = sanitizeHtml(marked.parse(markdown || ""));
@@ -3429,6 +3433,7 @@ function renderDocumentHtml(markdown, tab) {
     const ready = Promise.all([
         images.fill(template.content, documentContext(tab)),
         renderMath(template.content).catch((error) => console.warn("Could not draw math:", error)),
+        renderDiagrams(template.content, theme, t),
     ]);
     return { content: template.content, ready };
 }

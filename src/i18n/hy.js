@@ -346,4 +346,6 @@ export const messages = {
     "error.addPicture.title": "Չհաջողվեց ավելացնել նկարը։",
     "error.openFile.title": "Չհաջողվեց բացել {file}-ը։",
     "notify.picturesNotCopied": "Որոշ նկարներ չեն պատճենվել, ուստի դրանց հղումները կարող են չաշխատել",
+    "diagram.alt": "Դիագրամ",
+    "diagram.error": "Չհաջողվեց գծել այս դիագրամը։",
 };

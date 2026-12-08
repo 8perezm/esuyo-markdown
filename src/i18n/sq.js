@@ -346,4 +346,6 @@ export const messages = {
     "error.addPicture.title": "Figura nuk mund të shtohej.",
     "error.openFile.title": "{file} nuk mund të hapej.",
     "notify.picturesNotCopied": "Disa figura nuk u kopjuan, ndaj lidhjet e tyre mund të mos funksionojnë",
+    "diagram.alt": "Diagram",
+    "diagram.error": "Ky diagram nuk mund të vizatohej.",
 };

@@ -355,4 +355,6 @@ export const messages = {
     "error.addPicture.title": "Суретті қосу мүмкін болмады.",
     "error.openFile.title": "{file} ашылмады.",
     "notify.picturesNotCopied": "Кейбір суреттер көшірілмеді, сондықтан олардың сілтемелері жұмыс істемеуі мүмкін",
+    "diagram.alt": "Диаграмма",
+    "diagram.error": "Бұл диаграмманы сызу мүмкін болмады.",
 };

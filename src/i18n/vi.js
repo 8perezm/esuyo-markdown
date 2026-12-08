@@ -346,4 +346,6 @@ export const messages = {
     "error.addPicture.title": "Không thể thêm hình.",
     "error.openFile.title": "Không thể mở {file}.",
     "notify.picturesNotCopied": "Một số hình chưa được sao chép nên liên kết tới chúng có thể không hoạt động",
+    "diagram.alt": "Sơ đồ",
+    "diagram.error": "Không thể vẽ sơ đồ này.",
 };

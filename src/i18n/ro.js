@@ -355,4 +355,6 @@ export const messages = {
     "error.addPicture.title": "Imaginea nu a putut fi adăugată.",
     "error.openFile.title": "Nu s-a putut deschide {file}.",
     "notify.picturesNotCopied": "Unele imagini nu au fost copiate, așa că linkurile lor pot să nu funcționeze",
+    "diagram.alt": "Diagramă",
+    "diagram.error": "Această diagramă nu a putut fi desenată.",
 };

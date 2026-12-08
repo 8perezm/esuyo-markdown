@@ -346,4 +346,6 @@ export const messages = {
     "error.addPicture.title": "ບໍ່ສາມາດເພີ່ມຮູບພາບໄດ້.",
     "error.openFile.title": "ບໍ່ສາມາດເປີດ {file} ໄດ້.",
     "notify.picturesNotCopied": "ບາງຮູບພາບບໍ່ໄດ້ຖືກສຳເນົາ, ລິ້ງຂອງຮູບເຫຼົ່ານັ້ນອາດໃຊ້ບໍ່ໄດ້",
+    "diagram.alt": "ແຜນວາດ",
+    "diagram.error": "ບໍ່ສາມາດແຕ້ມແຜນວາດນີ້ໄດ້.",
 };

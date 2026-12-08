@@ -355,4 +355,6 @@ export const messages = {
     "error.addPicture.title": "Nem sikerült hozzáadni a képet.",
     "error.openFile.title": "A(z) {file} nem nyitható meg.",
     "notify.picturesNotCopied": "Néhány kép nem lett átmásolva, ezért a hivatkozásaik nem biztos, hogy működnek",
+    "diagram.alt": "Diagram",
+    "diagram.error": "Ezt a diagramot nem sikerült megrajzolni.",
 };

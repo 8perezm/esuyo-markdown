@@ -346,4 +346,6 @@ export const messages = {
     "error.addPicture.title": "Tidak dapat menambahkan gambar.",
     "error.openFile.title": "Tidak dapat membuka {file}.",
     "notify.picturesNotCopied": "Beberapa gambar tidak disalin, jadi tautannya mungkin tidak berfungsi",
+    "diagram.alt": "Diagram",
+    "diagram.error": "Diagram ini tidak dapat digambar.",
 };

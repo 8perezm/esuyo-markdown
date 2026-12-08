@@ -355,4 +355,6 @@ export const messages = {
     "error.addPicture.title": "படத்தைச் சேர்க்க முடியவில்லை.",
     "error.openFile.title": "{file} ஐத் திறக்க முடியவில்லை.",
     "notify.picturesNotCopied": "சில படங்கள் நகலெடுக்கப்படவில்லை, எனவே அவற்றின் இணைப்புகள் வேலை செய்யாமல் போகலாம்",
+    "diagram.alt": "வரைபடம்",
+    "diagram.error": "இந்த வரைபடத்தை வரைய முடியவில்லை.",
 };

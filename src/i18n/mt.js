@@ -337,4 +337,6 @@ export const messages = {
     "error.addPicture.title": "L-istampa ma setgħetx tiżdied.",
     "error.openFile.title": "{file} ma setax jinfetaħ.",
     "notify.picturesNotCopied": "Xi stampi ma ġewx ikkupjati, għalhekk il-links tagħhom jistgħu ma jaħdmux",
+    "diagram.alt": "Dijagramma",
+    "diagram.error": "Din id-dijagramma ma setgħetx titpinġa.",
 };

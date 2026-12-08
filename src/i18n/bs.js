@@ -346,4 +346,6 @@ export const messages = {
     "error.addPicture.title": "Nije moguće dodati sliku.",
     "error.openFile.title": "Nije moguće otvoriti {file}.",
     "notify.picturesNotCopied": "Neke slike nisu kopirane, pa njihove veze možda neće raditi",
+    "diagram.alt": "Dijagram",
+    "diagram.error": "Nije moguće nacrtati ovaj dijagram.",
 };

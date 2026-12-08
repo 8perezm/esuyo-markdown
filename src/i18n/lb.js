@@ -337,4 +337,6 @@ export const messages = {
     "error.addPicture.title": "D’Bild konnt net derbäigesat ginn.",
     "error.openFile.title": "{file} konnt net opgemaach ginn.",
     "notify.picturesNotCopied": "E puer Biller goufen net kopéiert, dofir fonctionéieren hir Linken eventuell net",
+    "diagram.alt": "Diagramm",
+    "diagram.error": "Dësen Diagramm konnt net gezeechent ginn.",
 };

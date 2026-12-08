@@ -355,4 +355,6 @@ export const messages = {
     "error.addPicture.title": "Kuvaa ei voitu lisätä.",
     "error.openFile.title": "Tiedostoa {file} ei voitu avata.",
     "notify.picturesNotCopied": "Joitakin kuvia ei kopioitu, joten niiden linkit eivät ehkä toimi",
+    "diagram.alt": "Kaavio",
+    "diagram.error": "Tätä kaaviota ei voitu piirtää.",
 };

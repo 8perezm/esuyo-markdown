@@ -346,4 +346,6 @@ export const messages = {
     "error.addPicture.title": "Haikuwezekana kuongeza picha.",
     "error.openFile.title": "Haikuwezekana kufungua {file}.",
     "notify.picturesNotCopied": "Baadhi ya picha hazikunakiliwa, kwa hivyo viungo vyake huenda visifanye kazi",
+    "diagram.alt": "Mchoro",
+    "diagram.error": "Haikuwezekana kuchora mchoro huu.",
 };

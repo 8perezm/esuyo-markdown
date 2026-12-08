@@ -337,4 +337,6 @@ export const messages = {
     "error.addPicture.title": "Resim eklenemedi.",
     "error.openFile.title": "{file} açılamadı.",
     "notify.picturesNotCopied": "Bazı resimler kopyalanmadı, bu nedenle bağlantıları çalışmayabilir",
+    "diagram.alt": "Diyagram",
+    "diagram.error": "Bu diyagram çizilemedi.",
 };

@@ -346,4 +346,6 @@ export const messages = {
     "error.addPicture.title": "ပုံကို ထည့်၍မရပါ။",
     "error.openFile.title": "{file} ကို ဖွင့်၍မရပါ။",
     "notify.picturesNotCopied": "ပုံအချို့ကို ကူးယူမထားသဖြင့် ၎င်းတို့၏ လင့်ခ်များ အလုပ်မလုပ်နိုင်ပါ",
+    "diagram.alt": "ပုံကြမ်း",
+    "diagram.error": "ဤပုံကြမ်းကို ဆွဲ၍မရပါ။",
 };

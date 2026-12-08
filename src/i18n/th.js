@@ -346,4 +346,6 @@ export const messages = {
     "error.addPicture.title": "เพิ่มรูปภาพไม่ได้",
     "error.openFile.title": "เปิด {file} ไม่ได้",
     "notify.picturesNotCopied": "รูปภาพบางรูปไม่ได้ถูกคัดลอก ลิงก์ของรูปเหล่านั้นอาจใช้ไม่ได้",
+    "diagram.alt": "แผนภาพ",
+    "diagram.error": "ไม่สามารถวาดแผนภาพนี้ได้",
 };

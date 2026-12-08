@@ -355,4 +355,6 @@ export const messages = {
     "error.addPicture.title": "Зургийг нэмж чадсангүй.",
     "error.openFile.title": "{file}-г нээж чадсангүй.",
     "notify.picturesNotCopied": "Зарим зургийг хуулаагүй тул тэдгээрийн холбоос ажиллахгүй байж магадгүй",
+    "diagram.alt": "Диаграм",
+    "diagram.error": "Энэ диаграмыг зурж чадсангүй.",
 };

@@ -337,4 +337,6 @@ export const messages = {
     "error.addPicture.title": "Kon nie die prent byvoeg nie.",
     "error.openFile.title": "Kon nie {file} oopmaak nie.",
     "notify.picturesNotCopied": "Sommige prente is nie gekopieer nie, dus werk hul skakels dalk nie",
+    "diagram.alt": "Diagram",
+    "diagram.error": "Hierdie diagram kon nie geteken word nie.",
 };
