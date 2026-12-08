@@ -243,6 +243,13 @@
   margin: 1em 0;
 }
 
+/* ---- Math ---- */
+.markdown-body .md-math-display {
+  text-align: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
 /* ---- Task Lists ---- */
 .markdown-body input[type="checkbox"] {
   margin-right: 6px;

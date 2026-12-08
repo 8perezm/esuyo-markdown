@@ -1,8 +1,8 @@
 # Plan: Feature Ideas
 
 Proposals from a discussion on 2026-12-07. Already built since: opening a single file from Explorer,
-searching inside all files, callouts, pictures stored next to a file, Back and Forward, and pasting
-or dropping a picture. Nothing else here is implemented or committed to.
+searching inside all files, callouts, pictures stored next to a file, Back and Forward, pasting or
+dropping a picture, and math. Nothing else here is implemented or committed to.
 
 ## Direction
 
@@ -20,7 +20,6 @@ open from Explorer, since people will open files they got from others.
 **Show what real documents contain:**
 
 - Mermaid diagrams
-- Math
 
 ## Next
 

@@ -34,6 +34,7 @@ import { createTitleBar } from "./titlebar.js";
 import { sanitizeHtml } from "./sanitize.js";
 import { ADDABLE, createImages, picturesToCopy, registerEditorImage, resolveRelativePath } from "./images.js";
 import { mergeSettings } from "./settings-merge.js";
+import { keepMath, keepMathBlocks, mathExtensions, renderMath } from "./math.js";
 import { decorateCallouts } from "./callouts.js";
 import { createNavHistory } from "./nav-history.js";
 import {
@@ -54,7 +55,7 @@ registerEditorImage(Quill);
 const images = createImages({ invoke });
 // Counts renders, so work that finishes late can tell the page has moved on.
 let renderGeneration = 0;
-let picturesReady = null;
+let contentReady = null;
 
 // ── Markdown setup (do not replace: table and code-block round-trips depend
 //    on these exact transformations) ──────────────────────────────────────────
@@ -103,6 +104,7 @@ function parseMarkdownForEditor(md) {
 }
 
 marked.use({
+    extensions: mathExtensions,
     renderer: {
         heading({ tokens, depth }) {
             const text = this.parser.parseInline(tokens);
@@ -128,6 +130,7 @@ const turndown = new TurndownService({
 });
 turndown.use(gfm);
 configureTurndown(turndown);
+keepMath(turndown);
 
 // ── Fonts ───────────────────────────────────────────────────────────────────
 
@@ -1390,6 +1393,7 @@ function stripTableTemporaryArtifacts(html, editor) {
     if (!html) return html;
     const doc = new DOMParser().parseFromString(html, "text/html");
     restoreListStarts(doc, editor);
+    keepMathBlocks(doc);
     doc.querySelectorAll("temporary.ql-table-temporary").forEach((el) => el.remove());
     doc.querySelectorAll("td > p, th > p").forEach((p) => {
         if (p.previousSibling) p.before(" ");
@@ -3332,9 +3336,9 @@ async function printDocument() {
         root.className = "markdown-body";
         document.body.appendChild(root);
     }
-    const { content, pictures } = renderDocumentHtml(getTabMarkdown(tab), tab);
+    const { content, ready } = renderDocumentHtml(getTabMarkdown(tab), tab);
     root.replaceChildren(content);
-    await pictures;
+    await ready;
     window.print();
 }
 // Paper is white whatever the app theme is.
@@ -3422,8 +3426,11 @@ function renderDocumentHtml(markdown, tab) {
     const template = document.createElement("template");
     template.innerHTML = sanitizeHtml(marked.parse(markdown || ""));
     decorateCallouts(template.content, t);
-    const pictures = images.fill(template.content, documentContext(tab));
-    return { content: template.content, pictures };
+    const ready = Promise.all([
+        images.fill(template.content, documentContext(tab)),
+        renderMath(template.content).catch((error) => console.warn("Could not draw math:", error)),
+    ]);
+    return { content: template.content, ready };
 }
 
 /** Follows a link to a heading in the document being read. */
@@ -3439,9 +3446,9 @@ function goToAnchor(fragment) {
 }
 
 function renderMarkdown(markdown) {
-    const { content, pictures } = renderDocumentHtml(markdown, getActiveTab());
+    const { content, ready } = renderDocumentHtml(markdown, getActiveTab());
     renderGeneration += 1;
-    picturesReady = pictures;
+    contentReady = ready;
     renderedContentInner.replaceChildren(content);
     markdownViewer.classList.remove("hidden");
     renderedContentInner.querySelectorAll("a[href]").forEach((link) => {
@@ -3690,7 +3697,7 @@ function restoreRenderedScrollPosition(ratio) {
     // scrolled since, find the place again.
     const generation = renderGeneration;
     const expected = renderedContent.scrollTop;
-    picturesReady?.then(() => {
+    contentReady?.then(() => {
         if (generation === renderGeneration && Math.abs(renderedContent.scrollTop - expected) < 2) apply();
     });
 }

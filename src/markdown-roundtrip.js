@@ -8,8 +8,9 @@
 // cannot represent, it is reported so the app can ask before saving.
 
 import { Marked } from "marked";
+import { mathExtensions } from "./math.js";
 
-const plain = new Marked();
+const plain = new Marked({ extensions: mathExtensions });
 const ALERT = "(NOTE|TIP|IMPORTANT|WARNING|CAUTION)";
 const HARD_BREAK_CLASS = "ql-hardbreak";
 

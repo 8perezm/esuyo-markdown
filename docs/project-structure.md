@@ -20,6 +20,7 @@ esuyo-markdown/
 │   ├── search-pane.js          # Search in all files (sidebar pane)
 │   ├── images.js               # Pictures stored with a document
 │   ├── callouts.js             # GitHub-style callouts in Read and print
+│   ├── math.js                 # Formulas: drawn with KaTeX, kept through the editor
 │   ├── nav-history.js          # Back and Forward
 │   ├── settings-merge.js       # Settings shared between windows
 │   ├── titlebar.js             # Custom title bar behaviour (Windows)
