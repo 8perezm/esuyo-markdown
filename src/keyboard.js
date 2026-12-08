@@ -2,6 +2,8 @@
 // widgets (menus, the tree, tabs, the mode switch) keep only their own arrow
 // keys, on their own elements.
 
+import { latinKey } from "./commands.js";
+
 function isTextEntry(target) {
     if (!(target instanceof HTMLElement)) return false;
     return target.tagName === "INPUT" || target.tagName === "TEXTAREA" ||
@@ -31,7 +33,7 @@ export function createKeyboard(ctx) {
     /** Ctrl+K Ctrl+S. Returns true when the key belonged to the chord. */
     function chord(e) {
         const mod = e.ctrlKey || e.metaKey;
-        const key = e.key.toLowerCase();
+        const key = latinKey(e);
         if (mod && !e.shiftKey && !e.altKey && key === "k") {
             // With text selected in the editor, Ctrl+K means "insert link".
             if (ctx.linkKeyTaken()) return true;
@@ -61,7 +63,7 @@ export function createKeyboard(ctx) {
 
     function onKeydown(e) {
         const mod = e.ctrlKey || e.metaKey;
-        const key = e.key.toLowerCase();
+        const key = latinKey(e);
         // Reloading the WebView would throw away every unsaved edit.
         if (key === "f5" || (mod && key === "r")) e.preventDefault();
 

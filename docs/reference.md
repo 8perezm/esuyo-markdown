@@ -190,6 +190,8 @@ Several windows can run at once and share this file. A window writes only the se
 
 ## Frontend keyboard shortcuts
 
+On Arabic, Hebrew, Persian, Urdu and Cyrillic keyboard layouts, shortcuts use the key at the US position (`latinKey` in `src/commands.js`). In a right-to-left interface the arrow keys that move through tabs, menus, the tree, segmented controls and the sidebar edge are mirrored; `Alt+←` and `Alt+→` stay Back and Forward.
+
 | Keys | Action | Condition |
 |------|--------|-----------|
 | `ArrowDown` / `ArrowUp` | Move between visible tree rows (sidebar tree focused); scroll the document elsewhere | Tree only; never intercepted globally |

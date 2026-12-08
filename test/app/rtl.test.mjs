@@ -147,3 +147,84 @@ describe("source", () => {
         assert.equal(await app.run(() => getComputedStyle(document.querySelector("textarea.source-editor-pane")).unicodeBidi), "plaintext");
     });
 });
+
+describe("a right-to-left interface", () => {
+    const files = { "a.md": "An English document.\n", "europe/paris.md": "# Paris\n" };
+    const arabic = { locale: "ar", file_view: "tree" };
+    const key = (selector, name) => app.run((s, k) => {
+        const element = document.querySelector(s);
+        element.focus();
+        element.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
+    }, selector, name);
+
+    test("is mirrored, and an English document still reads from the left", async () => {
+        await app.open(files, "a.md", arabic);
+        assert.deepEqual(await app.run(() => ({
+            page: document.documentElement.dir,
+            sidebarOnTheRight: document.querySelector("#sidebar").getBoundingClientRect().left > 400,
+            document: getComputedStyle(document.querySelector("#rendered-content-inner p")).direction,
+        })), { page: "rtl", sidebarOnTheRight: true, document: "ltr" });
+        await app.mode("source");
+        assert.equal(await app.run(() => getComputedStyle(document.querySelector("textarea.source-editor-pane")).direction), "ltr");
+        await app.mode("edit");
+        assert.equal(await app.run(() => getComputedStyle(document.querySelector(".ql-editor p")).direction), "ltr");
+    });
+
+    test("stays left to right in English", async () => {
+        await app.open(files, "a.md");
+        assert.equal(await app.run(() => document.documentElement.dir), "ltr");
+    });
+
+    test("arrow keys follow the mirrored layout", async () => {
+        await app.open(files, "a.md", arabic);
+        const collapsed = () => app.run(() => document.querySelector(".tree-row.tree-dir").classList.contains("collapsed"));
+        const first = await collapsed();
+        await key(".tree-row.tree-dir", first ? "ArrowLeft" : "ArrowRight");
+        assert.equal(await collapsed(), !first);
+
+        const width = () => app.run(() => document.querySelector("#sidebar").offsetWidth);
+        const before = await width();
+        await key("#sidebar-splitter", "ArrowLeft");
+        await app.sleep(300);
+        assert.ok(await width() > before, "Left should widen a sidebar on the right");
+
+        await key(".mb-btn", "ArrowLeft");
+        assert.equal(await app.run(() => document.activeElement === document.querySelectorAll(".mb-btn")[1]), true);
+    });
+
+    test("a context menu stays inside the window", async () => {
+        await app.open(files, "a.md", arabic);
+        const box = await app.run(() => {
+            const row = document.querySelector(".tree-row.tree-file");
+            const rect = row.getBoundingClientRect();
+            const x = innerWidth - 10;
+            row.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: x, clientY: rect.top + 5 }));
+            const menu = document.querySelector(".popup-menu").getBoundingClientRect();
+            return { opensLeftward: menu.right <= x + 1, inside: menu.left >= 0 && menu.right <= innerWidth };
+        });
+        assert.deepEqual(box, { opensLeftward: true, inside: true });
+    });
+});
+
+describe("shortcuts on a Hebrew or Arabic keyboard", () => {
+    const press = (key, code) => app.run((k, c) => document.activeElement.dispatchEvent(
+        new KeyboardEvent("keydown", { key: k, code: c, ctrlKey: true, bubbles: true, cancelable: true }),
+    ), key, code);
+
+    for (const [layout, letter] of [["Hebrew", "ד"], ["Arabic", "س"]]) {
+        test(`Ctrl+S saves with the ${layout} layout`, async () => {
+            await app.open({ "doc.md": "Text.\n" }, "doc.md");
+            await app.mode("edit");
+            await app.typeAfter("Text.", " More.");
+            await press(letter, "KeyS");
+            await app.written();
+            assert.equal((await app.writes())[0].content, "Text. More.\n");
+        });
+    }
+
+    test("Ctrl+W closes the tab, though Hebrew has a mark on that key", async () => {
+        await app.open({ "doc.md": "Text.\n" }, "doc.md");
+        await press("'", "KeyW");
+        await app.until(() => !document.querySelector(".tab-item"), "the tab to close");
+    });
+});

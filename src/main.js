@@ -15,6 +15,8 @@ import TurndownService from "turndown";
 import { gfm } from "turndown-plugin-gfm";
 import {
     applyLocale,
+    isRtl,
+    logicalKey,
     t,
     tp,
     LOCALES,
@@ -442,8 +444,9 @@ tabBar.addEventListener("keydown", (e) => {
     const tabsEls = Array.from(tabBar.querySelectorAll(".tab-item"));
     const index = tabsEls.indexOf(el);
     let next = null;
-    if (e.key === "ArrowRight") next = tabsEls[(index + 1) % tabsEls.length];
-    else if (e.key === "ArrowLeft") next = tabsEls[(index - 1 + tabsEls.length) % tabsEls.length];
+    const key = logicalKey(e.key);
+    if (key === "ArrowRight") next = tabsEls[(index + 1) % tabsEls.length];
+    else if (key === "ArrowLeft") next = tabsEls[(index - 1 + tabsEls.length) % tabsEls.length];
     else if (e.key === "Home") next = tabsEls[0];
     else if (e.key === "End") next = tabsEls[tabsEls.length - 1];
     if (next) {
@@ -1589,7 +1592,7 @@ function applyFonts(key = null, value = null, size = null) {
     if (settings.code_font !== settings.default_font && settings.code_font !== settings.header_font) loadGoogleFont(settings.code_font);
 
     document.documentElement.style.setProperty("--font-sans", `'${settings.default_font}', ${LOCAL_FONT_FALLBACKS[settings.default_font] || "sans-serif"}`);
-    document.documentElement.style.setProperty("--user-font-sans", `'${settings.default_font}', Georgia, 'Times New Roman', serif`);
+    document.documentElement.style.setProperty("--user-font-sans", `'${settings.default_font}', ${LOCAL_FONT_FALLBACKS[settings.default_font] || "sans-serif"}`);
     document.documentElement.style.setProperty("--user-font-heading", `'${settings.header_font}', ${LOCAL_FONT_FALLBACKS[settings.header_font] || "sans-serif"}`);
     document.documentElement.style.setProperty("--font-mono", `'${settings.code_font}', 'Consolas', 'Courier New', monospace`);
     document.documentElement.style.setProperty("--md-font-mono", `'${settings.code_font}', 'Consolas', 'Courier New', monospace`);
@@ -1762,7 +1765,8 @@ sidebarSplitter.addEventListener("pointerdown", (e) => {
     app.classList.add("resizing");
     const startX = e.clientX;
     const startWidth = $("sidebar").offsetWidth;
-    const move = (ev) => applySidebarWidth(startWidth + ev.clientX - startX);
+    const toTheRight = isRtl() ? -1 : 1;
+    const move = (ev) => applySidebarWidth(startWidth + (ev.clientX - startX) * toTheRight);
     const stop = () => {
         sidebarSplitter.removeEventListener("pointermove", move);
         sidebarSplitter.removeEventListener("lostpointercapture", stop);
@@ -1775,7 +1779,7 @@ sidebarSplitter.addEventListener("pointerdown", (e) => {
 sidebarSplitter.addEventListener("dblclick", () => { applySidebarWidth(SIDEBAR_DEFAULT); persistSettings(); });
 sidebarSplitter.addEventListener("keydown", (e) => {
     const width = settings.sidebar_width || SIDEBAR_DEFAULT;
-    const next = { ArrowLeft: width - 16, ArrowRight: width + 16, Home: SIDEBAR_MIN, End: SIDEBAR_MAX }[e.key];
+    const next = { ArrowLeft: width - 16, ArrowRight: width + 16, Home: SIDEBAR_MIN, End: SIDEBAR_MAX }[logicalKey(e.key)];
     if (next === undefined) return;
     e.preventDefault();
     applySidebarWidth(next);
@@ -3501,12 +3505,12 @@ fileTree.addEventListener("keydown", (e) => {
     else if (e.key === "ArrowUp") { e.preventDefault(); focus(rows[Math.max(0, index - 1)]); }
     else if (e.key === "Home" && !e.ctrlKey) { e.preventDefault(); focus(rows[0]); }
     else if (e.key === "End" && !e.ctrlKey) { e.preventDefault(); focus(rows[rows.length - 1]); }
-    else if (e.key === "ArrowRight") {
+    else if (logicalKey(e.key) === "ArrowRight") {
         e.preventDefault();
         if (!row.classList.contains("tree-dir")) return;
         if (row.classList.contains("collapsed")) setDirExpanded(row.dataset.dir, true);
         else focus(row.nextElementSibling?.querySelector(".tree-row") || row);
-    } else if (e.key === "ArrowLeft") {
+    } else if (logicalKey(e.key) === "ArrowLeft") {
         e.preventDefault();
         if (row.classList.contains("tree-dir") && !row.classList.contains("collapsed")) setDirExpanded(row.dataset.dir, false);
         else {
@@ -3910,8 +3914,9 @@ modeSwitch.addEventListener("keydown", async (e) => {
     const buttons = Array.from(modeSwitch.querySelectorAll("button[data-mode]"));
     const index = buttons.indexOf(btn);
     let next = null;
-    if (e.key === "ArrowRight" || e.key === "ArrowDown") next = buttons[(index + 1) % buttons.length];
-    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = buttons[(index - 1 + buttons.length) % buttons.length];
+    const key = logicalKey(e.key);
+    if (key === "ArrowRight" || key === "ArrowDown") next = buttons[(index + 1) % buttons.length];
+    else if (key === "ArrowLeft" || key === "ArrowUp") next = buttons[(index - 1 + buttons.length) % buttons.length];
     else if (e.key === "Home") next = buttons[0];
     else if (e.key === "End") next = buttons[buttons.length - 1];
     if (!next) return;

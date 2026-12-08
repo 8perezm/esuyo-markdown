@@ -128,6 +128,7 @@ Pictures with a relative path cannot be loaded by the page itself. Rendered HTML
 | Callouts | `src/callouts.js` | `> [!NOTE]` and the others in Read mode and print |
 | Diagrams | `src/diagrams.js` | ```mermaid in Read mode and print |
 | Right-to-left text | `src/direction.js` | Give each block its own direction on screen; never written to the file |
+| Mirrored interface | `src/i18n/index.js`, `src/style.css` | `<html dir>` for Arabic, Hebrew, Persian and Urdu; logical CSS; arrow keys through `logicalKey()` |
 | Math | `src/math.js` | `$x$`, `$$ x $$` and ```math in Read mode and print |
 | Links | `src/links.js` | Update links on rename; list the files linking to the current one |
 | Back / Forward | `src/nav-history.js` | Places visited, across documents and within one |

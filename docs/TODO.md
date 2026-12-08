@@ -31,8 +31,13 @@
 
 ## App
 
-- [ ] **Right-to-left languages.** Support Arabic, Hebrew, Persian and Urdu documents, then a
-  mirrored interface and translations. See the [RTL plan](rtl-plan.md).
+- [ ] **Try right-to-left in a built app.** Arabic, Hebrew, Persian and Urdu were checked in a
+  headless browser only. Check the window buttons and Snap Layouts on the left, a real Arabic and
+  Hebrew keyboard, typing with an input method, and printing.
+- [ ] **Table tools in a right-to-left table.** "Insert column left" and "right" act the opposite way,
+  and dragging a column edge to resize has not been checked.
+- [ ] **Right-to-left Store listings.** No listing text, screenshots or sample documents for Arabic,
+  Hebrew, Persian or Urdu yet (see the [RTL plan](rtl-plan.md), phase 4).
 
 ## Testing
 
