@@ -3170,9 +3170,12 @@ body.window-inactive .window-captions { opacity: .6; }
 /* ═══════════════════ Printing ═══════════════════ */
 #print-root { display: none; }
 @media print {
+  /* The page margins take their colour from the scheme, not from the page. */
+  :root { color-scheme: light !important; }
   html, body { display: block !important; height: auto !important; overflow: visible !important; background: #fff !important; }
   body > * { display: none !important; }
-  body > #print-root { display: block !important; height: auto; max-width: none; padding: 0; overflow: visible; background: #fff; color: #111; }
+  /* Without the inset, right-to-left lines lose a sliver of their first letter. */
+  body > #print-root { display: block !important; height: auto; max-width: none; padding: 0 2px; overflow: visible; background: #fff; color: #111; }
   #print-root * { color: #111 !important; }
   #print-root pre, #print-root pre code { white-space: pre-wrap; background: #f4f4f4 !important; }
   #print-root pre, #print-root table, #print-root img { break-inside: avoid; max-width: 100%; }
