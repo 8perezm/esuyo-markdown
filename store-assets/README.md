@@ -1,8 +1,8 @@
 # Microsoft Store listing assets
 
-## Upload these five images
+## The six listing images
 
-All files in `upload/en/` are **1920 × 1080 PNG**, ~0.6–0.7 MB each (well under the 50 MB limit, and comfortably above the recommended 1366 × 768 minimum). Upload in this order:
+All files in `upload/en/` are **1920 × 1080 PNG**, well under the 50 MB limit and above the recommended 1366 × 768 minimum. They are listed in this order:
 
 | File | Focus | App screenshots |
 |------|-------|-----------------|
@@ -11,10 +11,21 @@ All files in `upload/en/` are **1920 × 1080 PNG**, ~0.6–0.7 MB each (well und
 | `upload/en/03-browsing.png` | Finding files | 2 — nested tree + quick open |
 | `upload/en/04-editing.png` | Editing | 2 — rich text + source with find and replace |
 | `upload/en/05-private.png` | Privacy / offline positioning | 1 — flat file list |
+| `upload/en/06-diagrams-math.png` | Diagrams and math | 1 — diagram and formula |
 
 Every image has a single focus and at most two app screenshots, so each stays readable at Store thumbnail size. The screenshots embedded in them are real captures of the running app from `screenshots/`.
 
-The other `upload/<lang>/` folders hold the same five images translated, for the localized listings.
+The other `upload/<lang>/` folders hold the same six images translated, for the 14 localized listings. The Arabic, Hebrew, Persian and Urdu ones are laid out right to left.
+
+## Importing into Partner Center
+
+Export the listings first (Store listings > **Export listing**), then build a folder with the text and images of every language:
+
+```powershell
+node store-assets/scripts/gen-listing-csv.mjs --template <export.csv> --folder store-assets/out/store-import
+```
+
+In Partner Center choose **Import listings** > **Import folder** and pick `store-import`. Don't rename the folder: the CSV refers to the images by that name.
 
 ## Supporting folders (not for upload)
 
@@ -22,9 +33,9 @@ The other `upload/<lang>/` folders hold the same five images translated, for the
 - `listings/` — the text of each language's Store listing, one file per language, saved from a Partner Center export with `scripts/save-listing-text.mjs`.
 - `docs/` — [listing copy](docs/store-listing.md), [imagery guide](docs/store-imagery.md), [rollout history](docs/microsoft-store-listing.md), [Partner Center runbook](docs/microsoft-store-agent-workflow.md) and the [language checklist](docs/microsoft-store-languages.md).
 - `out/` — local working files such as listing exports (not in git).
-- `screenshots/` — eleven clean, unbranded 2400 × 1350 app captures. Useful as spare uploads or as inputs when rebuilding the five images.
-- `promotional/source/slides.html` — editable HTML source for all five upload images. Change copy/colors here, then re-render (see [`docs/store-imagery.md`](docs/store-imagery.md)).
-- `promotional/hero-bg.png` — optional AI-generated background artwork kept as a source asset; the current five images use CSS backgrounds instead.
+- `screenshots/` — twelve clean, unbranded 2400 × 1350 app captures. Useful as spare uploads or as inputs when rebuilding the six images.
+- `promotional/source/slides.html` — editable HTML source for all six upload images. Change copy/colors here, then re-render (see [`docs/store-imagery.md`](docs/store-imagery.md)).
+- `promotional/hero-bg.png` — optional AI-generated background artwork kept as a source asset; the current images use CSS backgrounds instead.
 - `logos/` — `StoreLogo-50x50.png` (required) plus 44/150/310 px tiles, copied from `src-tauri/icons/`.
 - `scripts/` — `capture.mjs` recaptures the app and renders the upload images and README screenshots; [the others](scripts/README.md) handle listing copy and rank tracking.
 

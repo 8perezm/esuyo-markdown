@@ -13,6 +13,12 @@
   html:lang(zh-CN) body { font-family: "Segoe UI", "Microsoft YaHei UI", sans-serif; }
   html:lang(ja) :is(h1, h2), html:lang(ko) :is(h1, h2), html:lang(zh-CN) :is(h1, h2) { letter-spacing: 0; }
 
+  /* Right-to-left slides mirror the layout. Letter spacing would break Arabic joining. */
+  :root[dir="rtl"] :is(.eyebrow, h1, h2, .shot-label, .brand) { letter-spacing: 0; }
+  :root[dir="rtl"] .slide::after { mask-image: linear-gradient(270deg, black, transparent 85%); }
+  :root[dir="rtl"] :is(h1, h2) { line-height: 1.25; }
+  :root[dir="rtl"] .brand :is(b, span) { unicode-bidi: isolate; }
+
   .slide {
     position: relative; width: 1920px; height: 1080px; overflow: hidden;
     padding: 96px 104px;
@@ -58,14 +64,14 @@
   }
   .shot img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
   .shot-label {
-    position: absolute; top: calc(100% + 28px); left: 0;
+    position: absolute; top: calc(100% + 28px); inset-inline-start: 0;
     padding: 8px 15px; border-radius: 8px; font-size: 15px; font-weight: 700;
     letter-spacing: 1.6px; text-transform: uppercase;
     background: rgba(6,10,26,.78); border: 1px solid rgba(255,255,255,.18);
   }
 
   .brand {
-    position: absolute; left: 104px; bottom: 44px;
+    position: absolute; inset-inline-start: 104px; bottom: 44px;
     font-size: 17px; letter-spacing: 2.6px; text-transform: uppercase;
     color: rgba(255,255,255,.42);
   }
@@ -98,8 +104,8 @@
   #slide-5 { background:
       radial-gradient(900px 700px at 80% 20%, rgba(33,138,86,.28) 0%, transparent 62%),
       linear-gradient(140deg, #05100c 0%, #0a1c15 60%, #06120e 100%); }
-  #slide-5 .copy { position: absolute; left: 104px; top: 205px; width: 830px; }
-  #slide-5 .shot { left: 930px; top: 232px; width: 890px; height: 501px; }
+  #slide-5 .copy { position: absolute; inset-inline-start: 104px; top: 205px; width: 830px; }
+  #slide-5 .shot { inset-inline-start: 930px; top: 232px; width: 890px; height: 501px; }
 </style>
 </head>
 <body>

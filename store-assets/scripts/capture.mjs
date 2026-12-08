@@ -29,6 +29,7 @@ const slidesOnly = mode === "slides";
 const SLIDE_TEXT = JSON.parse(fs.readFileSync(path.join(REPO, "store-assets/promotional/source/slides.i18n.json"), "utf8"));
 // Folder name, file names and search words of the sample documents in each language.
 const SAMPLES = JSON.parse(fs.readFileSync(path.join(REPO, "store-assets/scripts/sample-names.json"), "utf8"));
+const RTL_LOCALES = ["ar", "he", "fa", "ur"];
 let locale = "en";
 
 /** The current language's name for an English sample file. */
@@ -175,23 +176,27 @@ async function start(base, extra = {}) {
     });
     await cdp.send("Page.reload");
     await sleep(1800);
-    const opened = await run(() => {
-        const button = document.querySelector("#start-recent-list button");
-        if (button?.offsetParent) button.click();
-        return true;
+    // Open the folder from the start page, which can take a while to be drawn.
+    await run(async () => {
+        for (let i = 0; i < 100; i++) {
+            const button = document.querySelector("#start-recent-list button");
+            if (button?.offsetParent) return button.click();
+            await new Promise((resolve) => setTimeout(resolve, 100));
+        }
+        throw new Error("The start page did not list the sample folder");
     });
-    if (opened) await sleep(1200);
+    await sleep(1200);
     while (await run(() => !!document.querySelector(".tab-close"))) await click(".tab-close", 300);
 }
 
 /** Opens a sample file, given by its English path, through quick open. */
 async function open(file) {
     const name = localName(file);
+    const stem = path.posix.basename(name, ".md");
     await press("p", { ctrl: true }, 300);
     await type(name);
     await press("Enter", {}, 700);
     const tab = await run(() => document.querySelector(".tab-item.active .tab-name")?.textContent || "");
-    const stem = path.posix.basename(name, ".md");
     if (!tab.startsWith(stem)) throw new Error(`Opened "${tab}" instead of ${name}`);
 }
 
@@ -316,8 +321,9 @@ async function captureReadme(base) {
 }
 
 /** Puts one language's text and screenshots into the slides page. */
-function translateSlides(strings, lang) {
+function translateSlides(strings, lang, direction) {
     document.documentElement.lang = lang;
+    document.documentElement.dir = direction;
     for (const el of document.querySelectorAll("[data-t]")) {
         if (!(el.dataset.t in strings)) throw new Error(`Missing ${el.dataset.t} for ${lang}`);
         el.innerHTML = strings[el.dataset.t];
@@ -366,7 +372,7 @@ async function renderSlides() {
     await cdp.send("Page.navigate", { url: `${APP}store-assets/promotional/source/slides.html` });
     await sleep(2000);
     const translated = locale !== "en";
-    if (translated) await run(translateSlides, SLIDE_TEXT[locale], locale);
+    if (translated) await run(translateSlides, SLIDE_TEXT[locale], locale, RTL_LOCALES.includes(locale) ? "rtl" : "ltr");
     const out = `store-assets/upload/${locale}`;
     const names = ["01-hero", "02-reading", "03-browsing", "04-editing", "05-private", "06-diagrams-math"];
     for (const [index, name] of names.entries()) {

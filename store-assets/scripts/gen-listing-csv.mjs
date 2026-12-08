@@ -3,7 +3,8 @@
 // The CSV schema (Field / ID / Type columns and language-locale columns) is owned
 // by Partner Center, so we ALWAYS start from a real CSV exported from
 // Partner Center > your app > Store listings > Export listing. This script only
-// fills text cells; it never changes Field, ID or Type and never removes assets.
+// fills text cells and, with --folder, the desktop screenshot cells; it never
+// changes Field, ID or Type and never removes assets.
 //
 // Usage:
 //   node store-assets/scripts/gen-listing-csv.mjs --template <export.csv> [--out <file.csv>]
@@ -11,6 +12,10 @@
 //   node store-assets/scripts/gen-listing-csv.mjs --template <export.csv> --experiment
 //   node store-assets/scripts/gen-listing-csv.mjs --template <export.csv> --wave 1
 //   node store-assets/scripts/gen-listing-csv.mjs --template <export.csv> --locales de,fr,es
+//   node store-assets/scripts/gen-listing-csv.mjs --template <export.csv> --folder <dir>
+//
+// --folder builds what Partner Center's "Import folder" takes: one CSV with every
+// translated listing, and the images from store-assets/upload/ beside it.
 import fs from "node:fs";
 import path from "node:path";
 import { LOCALES } from "../../src/i18n/index.js";
@@ -28,6 +33,8 @@ if (args.help) {
   --experiment           restrict to the 10 localization-experiment locales (wave 1 + wave 2)
   --wave <1|2>           restrict to one experiment wave (1 = treatment, 2 = control)
   --locales <a,b,c>      restrict to a comma-separated list of Store locale codes
+  --folder <dir>         write <dir>/listings.csv and its images, for "Import folder";
+                         covers English and every language in translations.json
   --help                 show this help`);
   process.exit(0);
 }
@@ -58,7 +65,9 @@ const storeLocales = args.wave
     ? experimentLocales
     : args.locales
       ? args.locales.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean)
-      : allStoreLocales;
+      : args.folder
+        ? ["en-us", ...Object.keys(translations).map((code) => (localeMap[code] ?? code).toLowerCase())]
+        : allStoreLocales;
 
 const LIMITS = {
   Title: 50,
@@ -157,7 +166,9 @@ if (absent.length) {
   console.warn("Check the Field names in your export and update store-assets/listing-source/listings.json if Microsoft uses different ones.");
 }
 
-const outPath = path.resolve(args.out ?? DEFAULT_OUT);
+const folder = args.folder ? path.resolve(args.folder) : null;
+if (folder) addImages(folder);
+const outPath = folder ? path.join(folder, "listings.csv") : path.resolve(args.out ?? DEFAULT_OUT);
 fs.mkdirSync(path.dirname(outPath), { recursive: true });
 fs.writeFileSync(outPath, stringifyCsv(rows), "utf8");
 console.log(`Wrote ${outPath}`);
@@ -167,7 +178,40 @@ if (translationsLoaded && !reviewApproved && (translationFile.aiDraft || transla
 } else if (translationsLoaded && reviewApproved) {
   console.log("NOTE: localized copy is AI-drafted but marked native-review approved, confirm with the reviewer before submitting.");
 }
-console.log("Review the file, then import it in Partner Center (Import listings > Import .csv). Do NOT change Field/ID/Type.");
+console.log(`Review the file, then import it in Partner Center (Import listings > ${folder ? "Import folder" : "Import .csv"}). Do NOT change Field/ID/Type.`);
+
+/** Copies each language's upload images into the folder and points its cells at them. */
+function addImages(target) {
+  const extra = fs.existsSync(target) ? fs.readdirSync(target).filter((name) => name !== "listings.csv" && name !== "images") : [];
+  if (extra.length) fail(`${target} holds other files (${extra.join(", ")}); give an empty or new folder.`);
+  fs.rmSync(path.join(target, "images"), { recursive: true, force: true });
+
+  const upload = path.join(ROOT, "store-assets/upload");
+  const folders = new Map(fs.readdirSync(upload).map((name) => [name === "en" ? "en-us" : name.toLowerCase(), name]));
+  const screenshotRows = (n) => rows.find((row) => row[idx.field] === `DesktopScreenshot${n}`);
+  // Columns added here have no value for the logo switch; give them English's.
+  const logos = rows.find((row) => row[idx.field] === "OverrideLogosForWin10");
+  let copied = 0;
+  for (const { name, i: column } of localeColumns) {
+    if (logos && !logos[column] && enUsIdx >= 0) logos[column] = logos[enUsIdx];
+    const language = folders.get(name.toLowerCase());
+    if (!language) {
+      console.warn(`Warning: no images for ${name}; its screenshots are left as they are.`);
+      continue;
+    }
+    const images = fs.readdirSync(path.join(upload, language)).filter((file) => file.endsWith(".png")).sort();
+    images.forEach((image, n) => {
+      const row = screenshotRows(n + 1);
+      if (!row) fail(`The export has no DesktopScreenshot${n + 1} row.`);
+      fs.mkdirSync(path.join(target, "images", language), { recursive: true });
+      fs.copyFileSync(path.join(upload, language, image), path.join(target, "images", language, image));
+      // Partner Center wants the path to start with the imported folder's name.
+      row[column] = `${path.basename(target)}/images/${language}/${image}`;
+      copied++;
+    });
+  }
+  console.log(`Copied ${copied} images into ${path.join(target, "images")}`);
+}
 
 function loadTranslations() {
   const file = config.localizationExperiment?.translationsFile;
@@ -240,7 +284,7 @@ function parseArgs(argv) {
   for (let i = 0; i < argv.length; i++) {
     const [key, inline] = argv[i].replace(/^--/, "").split("=", 2);
     if (key === "preview" || key === "help" || key === "experiment") out[key] = true;
-    else if (["template", "out", "locales", "wave"].includes(key)) out[key] = inline ?? argv[++i];
+    else if (["template", "out", "locales", "wave", "folder"].includes(key)) out[key] = inline ?? argv[++i];
   }
   return out;
 }

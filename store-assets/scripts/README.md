@@ -85,6 +85,8 @@ Microsoft's CSV export owns the schema (Field / ID / Type plus one column per la
 4. Missing language columns are appended to the header. Schema verified against a real export on 2026-11-23: the third column is `Type (Type)`, short title is `ShortTitle` (not `SortTitle`), and keywords are `SearchTerm1` to `SearchTerm7` (no `Keywords` field). Screenshot and other asset URLs are copied from `en-us` into every new language column. The generator refuses templates without Field, ID, Type and default columns.
 5. Review, then Partner Center → **Import listings** → **Import .csv**. Check "View errors" if any field is rejected; nothing is saved until the whole file validates.
 
+To update images as well as text, use `--folder <dir>` and choose **Import folder** instead. It writes `<dir>/listings.csv` for English and every language in `translations.json`, copies each language's images from `../upload/` into `<dir>/images/`, and fills the desktop screenshot cells with their paths.
+
 The app ships 75 i18n locales but the experiment deliberately uses only 10. The generator prints a **native-review warning** whenever translation drafts are merged, do not import until a native speaker has reviewed every field.
 
 ### Record what is in Partner Center
@@ -100,8 +102,8 @@ node store-assets/scripts/save-listing-text.mjs <export.csv>
 | Path | Purpose |
 | --- | --- |
 | `../listing-source/listings.json` | Source of truth for English copy, keywords, rank markets, experiment config, locale overrides |
-| `../listing-source/translations.json` | AI-draft localized listings for the 10 experiment languages (native review required) |
-| `gen-listing-csv.mjs` | Export-template-driven CSV generator (`--preview`, `--experiment`, `--wave`, `--locales`) |
+| `../listing-source/translations.json` | AI-draft localized listings for 14 languages: the 10 experiment ones, plus Arabic, Hebrew, Persian and Urdu (native review required) |
+| `gen-listing-csv.mjs` | Export-template-driven CSV generator (`--preview`, `--experiment`, `--wave`, `--locales`, `--folder`) |
 | `save-listing-text.mjs` | Saves each language's text from an export to `store-assets/listings/` |
 | `apply-metadata.mjs` | `msstore submission get` → diff → optional `updateMetadata` (no publish) |
 | `check-rank.mjs` | CDP rank tracker (`--market`, `--all-markets`) |
