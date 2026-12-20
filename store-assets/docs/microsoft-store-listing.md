@@ -4,6 +4,14 @@ Machine-readable source of truth: `store-assets/listing-source/listings.json`.
 
 For the step by step browser procedure used to make these changes in Partner Center, see `store-assets/docs/microsoft-store-agent-workflow.md`.
 
+## Version 0.1.23 (Submission 15, in certification)
+
+- Submission ID `1152921505702778625`, started as an update from live Submission 14 (package `0.1.22.0`, last modified 2026-12-20).
+- Package `Esuyo.EsuyoMarkdown_0.1.23.0_x64.msix` from GitHub release v0.1.23, **Validated** (only warning: the expected `runFullTrust` approval note). Saving removed the inherited 0.1.22 package from the submission, as Partner Center prompted.
+- Store listings unchanged: 15 **Complete** listings (`en-us`, `de`, `fr`, `es`, `pt-br`, `ru`, `ja`, `ko`, `zh-cn`, `it`, `nl`, `ar`, `he`, `fa`, `ur`). This package created no new incomplete listing rows.
+- Submission options unchanged: inherited `runFullTrust` justification; set to publish as soon as certification passes.
+- **Submitted for certification on 2026-12-20** with the product owner's explicit approval. The overview showed "Update in certification" with the Submission / Pre-processing / Certification / Publishing stages.
+
 ## Version 0.1.20 (Submission 13, draft)
 
 - Submission ID `1152921505702644120`. Package `Esuyo.EsuyoMarkdown_0.1.20.0_x64.msix`, **Validated**.
