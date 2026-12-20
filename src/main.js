@@ -15,6 +15,7 @@ import TurndownService from "turndown";
 import { gfm } from "turndown-plugin-gfm";
 import {
     applyLocale,
+    getLocale,
     isRtl,
     logicalKey,
     t,
@@ -25,6 +26,12 @@ import {
 import { notify } from "./notify.js";
 import { hydrateIcons, icon } from "./icons.js";
 import { createSettingsPage } from "./settings-page.js";
+import {
+    createWelcomePopover,
+    microsoftStoreUrl,
+    MICROSOFT_STORE_REVIEW_URL,
+    reconcileWelcomePopoverVersion,
+} from "./welcome.js";
 import { createCommands } from "./commands.js";
 import { createMenuBar, createPopup, CONTEXT_MENUS } from "./menus.js";
 import { createPalette } from "./palette.js";
@@ -901,6 +908,7 @@ function focusDialogPrimary(overlay) { rememberDialogFocus(overlay); }
 function modalDialogOpen() {
     return dirtyDialogOpen || closeDialogOpen || discardDialogOpen ||
         !revertOverlay.classList.contains("hidden") ||
+        !$("welcome-overlay").classList.contains("hidden") ||
         !$("shortcuts-overlay").classList.contains("hidden");
 }
 
@@ -1494,8 +1502,17 @@ async function loadSettings() {
     settings.file_view = settings.file_view === "tree" ? "tree" : "list";
     settings.file_sort = settings.file_sort === "modified" ? "modified" : "name";
     settings.tree_show_all_dirs = settings.tree_show_all_dirs === true;
+    settings.show_welcome_popover = settings.show_welcome_popover !== false;
+    settings.welcome_popover_last_shown = typeof settings.welcome_popover_last_shown === "string" ? settings.welcome_popover_last_shown : "";
+    settings.welcome_popover_version = typeof settings.welcome_popover_version === "string" ? settings.welcome_popover_version : "";
     if (!settings.folder_tabs || typeof settings.folder_tabs !== "object") settings.folder_tabs = {};
     savedSettings = structuredClone(settings);
+    // A fresh install or an upgrade turns the welcome popover back on, even
+    // if the user had turned it off for the previous version.
+    const welcomeVersion = await currentAppVersion();
+    if (reconcileWelcomePopoverVersion(settings, welcomeVersion)) {
+        await persistSettings();
+    }
     applyLocale(settings.locale ?? SYSTEM_LOCALE);
     hydrateIcons();
     applyCommandTitles();
@@ -1866,12 +1883,19 @@ function buildShortcutsTable() {
     }
 }
 
-async function getAppVersion() {
+/** The bare version, or null when neither the backend nor the build knows it. */
+async function currentAppVersion() {
     try { return await invoke("get_app_version"); }
-    catch (err) {
-        console.warn("Failed to read app version:", err);
-        return typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : t("about.unknownVersion");
+    catch {
+        return typeof __APP_VERSION__ !== "undefined" && __APP_VERSION__ ? __APP_VERSION__ : null;
     }
+}
+
+async function getAppVersion() {
+    const version = await currentAppVersion();
+    if (version) return version;
+    console.warn("Failed to read app version");
+    return t("about.unknownVersion");
 }
 
 async function openExternal(link) {
@@ -2185,6 +2209,26 @@ $("cmd-center").addEventListener("click", () => commands.run("go.toFile"));
 $("shortcuts-close").addEventListener("click", closeShortcutsDialog);
 $("shortcuts-overlay").addEventListener("click", (e) => {
     if (e.target === $("shortcuts-overlay")) closeShortcutsDialog();
+});
+
+const welcomePopover = createWelcomePopover({
+    settings: () => settings,
+    persist: persistSettings,
+    getVersion: getAppVersion,
+    openExternal,
+    // The review dialog URI only works where the Store app exists; fall
+    // back to the localized web listing everywhere else.
+    openRate: async () => {
+        try { await openExternalUrl(MICROSOFT_STORE_REVIEW_URL); }
+        catch (err) {
+            console.warn("Failed to open the Store review dialog:", err);
+            await openExternal(microsoftStoreUrl(getLocale(), navigator.language || ""));
+        }
+    },
+    getLocale: () => getLocale(),
+    canShow: () => !settingsPage.isOpen() && !modalDialogOpen(),
+    trapFocus: rememberDialogFocus,
+    restoreFocus: restoreDialogFocus,
 });
 
 function openSettings() {
@@ -4360,7 +4404,8 @@ createKeyboard({
     palette,
     find,
     modalDialogOpen,
-    // The other dialogs answer Escape themselves.
+    // The other dialogs answer Escape themselves. The welcome popover is
+    // not one of them: it closes only from its buttons.
     escapeDialog: closeShortcutsDialog,
     settingsEscape: () => settingsPage.handleEscape(),
     targetFromFocus,
@@ -4381,9 +4426,10 @@ async function setupWindowCloseHandler() {
         const appWindow = getCurrentWindow();
         await appWindow.onCloseRequested(async (event) => {
             if (closeDialogOpen) { event.preventDefault(); return; }
-            // The shortcut list holds nothing; any other dialog is a question
-            // that has to be answered first.
+            // The shortcut list and the welcome popover hold nothing; any
+            // other dialog is a question that has to be answered first.
             closeShortcutsDialog();
+            welcomePopover.close();
             if (modalDialogOpen()) { event.preventDefault(); return; }
             const dirty = tabs.filter((t) => t.dirty);
             if (dirty.length === 0) { await flushSettings(); return; }
@@ -4412,6 +4458,10 @@ window.addEventListener("focus", () => document.body.classList.remove("window-in
 
 async function init() {
     await loadSettings();
+    // Show the welcome popover as soon as settings are in, before the
+    // folder scan and tab restore below — on a large folder those can
+    // take a while, and the popover should appear on open.
+    await welcomePopover.maybeShow();
     updateFolderSwitch();
     await titleBar.init();
     setupWindowCloseHandler();

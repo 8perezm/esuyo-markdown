@@ -40,6 +40,11 @@
       ]
     }
   },
+  "plugins": {
+    "shell": {
+      "open": "(((mailto:\\w+)|(tel:\\w+)|(https?://\\w+)).+|(ms-windows-store://review/\\?ProductId=9NFR3W513LVR))"
+    }
+  },
   "bundle": {
     "active": true,
     "targets": "all",

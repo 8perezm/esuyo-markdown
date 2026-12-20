@@ -13,13 +13,14 @@
     <div id="app">
         <header id="menu-bar-row" class="menu-bar-row" data-tauri-drag-region>
             <img class="app-icon" src="./src-tauri/icons/64x64.png" alt="" draggable="false" data-tauri-drag-region>
+            <nav id="menu-bar" class="menubar" role="menubar" data-i18n-aria-label="menuBar.ariaLabel"
+                aria-label="Main menu" data-tauri-drag-region></nav>
             <button id="sidebar-toggle" class="icon-btn" data-command-title="view.sidebar"
                 data-title-key="sidebar.toggle" title="Toggle sidebar" aria-label="Toggle sidebar"
                 aria-pressed="true">
                 <span data-icon="sidebar"></span>
             </button>
-            <nav id="menu-bar" class="menubar" role="menubar" data-i18n-aria-label="menuBar.ariaLabel"
-                aria-label="Main menu" data-tauri-drag-region></nav>
+            <span class="menu-bar-spacer" aria-hidden="true"></span>
             <button id="cmd-center" class="cmd-center" data-command-title="go.toFile"
                 data-title-key="titlebar.searchTitle" title="Go to file or run a command">
                 <span data-icon="search"></span>
@@ -256,6 +257,8 @@
                         data-i18n="settings.nav.language">Language</span></a>
                 <a href="#shortcuts" data-sec="shortcuts"><span data-icon="keyboard"></span><span
                         data-i18n="settings.nav.shortcuts">Keyboard shortcuts</span></a>
+                <a href="#welcome-settings" data-sec="welcome-settings"><span data-icon="star"></span><span
+                        data-i18n="settings.nav.welcome">Welcome</span></a>
                 <a href="#about" data-sec="about"><span data-icon="info"></span><span
                         data-i18n="settings.nav.about">About</span></a>
             </nav>
@@ -620,6 +623,28 @@
                         </table>
                     </section>
 
+                    <section id="welcome-settings">
+                        <h1 data-i18n="settings.nav.welcome">Welcome</h1>
+                        <div class="setting-group">
+                            <div class="setting-card">
+                                <span data-icon="info"></span>
+                                <div class="setting-text">
+                                    <div class="setting-title" data-i18n="settings.welcomePopover">Show the welcome
+                                        popover</div>
+                                    <div class="setting-desc" data-i18n="settings.welcomePopoverHint">Once a day,
+                                        with a link to report problems and to rate the app on the Microsoft Store. A
+                                        new version turns it back on.</div>
+                                </div>
+                                <label class="switch">
+                                    <span id="welcome-popover-state" class="switch-state"
+                                        data-i18n="settings.on">On</span>
+                                    <input type="checkbox" id="welcome-popover-checkbox" checked />
+                                    <span class="track"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </section>
+
                     <section id="about">
                         <h1 data-i18n="settings.nav.about">About</h1>
                         <div class="setting-card about-card">
@@ -784,6 +809,36 @@
             <div id="shortcuts-dialog-body" class="shortcuts-dialog-body"></div>
             <div class="confirm-actions">
                 <button type="button" id="shortcuts-close" class="btn primary" data-i18n="action.close">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="welcome-overlay" class="confirm-overlay hidden" role="dialog" aria-modal="true"
+        aria-labelledby="welcome-name">
+        <div class="confirm-panel welcome-panel">
+            <button type="button" id="welcome-close-x" class="icon-btn welcome-close-x"
+                data-i18n-aria-label="action.close" aria-label="Close"><span data-icon="x"></span></button>
+            <div class="confirm-header welcome-header">
+                <img class="about-logo welcome-logo" src="./src-tauri/icons/128x128.png" alt="" draggable="false">
+                <h2 id="welcome-name" data-i18n="app.title">Esuyo Markdown</h2>
+                <p class="welcome-version"><span data-i18n="about.version">Version</span> <span
+                        id="welcome-version">—</span></p>
+            </div>
+            <div class="confirm-body">
+                <p data-i18n="welcome.rate">Enjoying Esuyo Markdown? If you have a moment, please rate us on the
+                    Microsoft Store. It really helps, and it's a great way to support the project.</p>
+                <button type="button" id="welcome-rate" class="btn primary welcome-cta"><span
+                        data-icon="star"></span><span data-i18n="welcome.rateButton">Rate on the Microsoft
+                        Store</span></button>
+                <p data-i18n="welcome.openSource">Esuyo Markdown is an open source project. If you run into a
+                    problem, or have an idea for a feature, please create an issue on GitHub — we'd love to hear
+                    from you.</p>
+                <button type="button" id="welcome-issues" class="btn welcome-cta"
+                    data-i18n="settings.about.issuesLink">Open an issue</button>
+            </div>
+            <div class="confirm-actions">
+                <button type="button" id="welcome-close" class="btn primary"
+                    data-i18n="action.close">Close</button>
             </div>
         </div>
     </div>

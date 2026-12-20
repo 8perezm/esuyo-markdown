@@ -190,6 +190,9 @@ Writes, deletes, renames, duplicates and trash restores made by the app register
 | `markdown_emphasis` | `string` | `#[serde(default = "default_markdown_emphasis")]` → `*` |
 | `markdown_heading_style` | `"atx" \| "setext"` | `#[serde(default = "default_markdown_heading_style")]` → `atx` |
 | `folder_tabs` | `object` | `#[serde(default)]` — per-folder tab state: normalized folder path → `{ tabs: string[], active: string \| null }`. Paths normalized to `/`, max 30 tabs per folder, entries pruned when the folder leaves `recent_folders` |
+| `show_welcome_popover` | `boolean` | `#[serde(default = "default_true")]` → `true`; the once-a-day welcome popover, turned off from Settings → Welcome or by clicking Rate in the popover |
+| `welcome_popover_last_shown` | `string` | `#[serde(default)]` → `""`; local day (`YYYY-MM-DD`) the popover last appeared |
+| `welcome_popover_version` | `string` | `#[serde(default)]` → `""`; version that last reset the popover — on a version mismatch `main.js` (`loadSettings`) turns it back on, clears the shown day and saves, so an upgrade re-shows it once |
 
 Every field added since the original release uses a `#[serde(default)]` or `default = "…"` function, so an older `settings.json` still loads. JS-side defaults are applied in `src/main.js` and `src/settings-page.js`. Storage path is `<app_data_dir>/settings.json`.
 

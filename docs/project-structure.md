@@ -26,6 +26,7 @@ esuyo-markdown/
 │   ├── diagrams.js             # Mermaid diagrams, shown as images
 │   ├── nav-history.js          # Back and Forward
 │   ├── links.js                # Links between files: update on rename, "Linked from"
+│   ├── welcome.js              # Once-a-day welcome popover (store link, upgrade reset) + its dialog wiring
 │   ├── settings-merge.js       # Settings shared between windows
 │   ├── titlebar.js             # Custom title bar behaviour (Windows)
 │   ├── palette.js              # Quick-open + command palette (fuzzy match, recency, highlight)

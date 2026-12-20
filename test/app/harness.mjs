@@ -65,6 +65,11 @@ function fakeBackend(folder, files, extraSettings, { outside = {}, launch = [], 
         markdown_bullet: "-",
         markdown_emphasis: "*",
         markdown_heading_style: "atx",
+        // Already shown today for the fake version, so the popover does not
+        // cover the app in tests that are not about it.
+        show_welcome_popover: true,
+        welcome_popover_last_shown: (() => { const d = new Date(); const p = (n) => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; })(),
+        welcome_popover_version: "0.0.0",
         ...extraSettings,
     };
     const normalize = (file) => file.replaceAll("\\", "/");
