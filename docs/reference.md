@@ -2,7 +2,7 @@
 
 Purpose: exact IPC contracts between `src/main.js` and `src-tauri/src/lib.rs`.
 
-All commands are registered in `src-tauri/src/lib.rs` in `generate_handler!`: 20 from `lib.rs`, 2 from `watcher.rs` and 1 from `snap.rs`. Errors are returned as `Result<_, String>` and surface as rejected `invoke()` promises in JS.
+All commands are registered in `src-tauri/src/lib.rs` in `generate_handler!`: 21 from `lib.rs`, 2 from `watcher.rs` and 1 from `snap.rs`. Errors are returned as `Result<_, String>` and surface as rejected `invoke()` promises in JS.
 
 ## Which paths the commands accept
 
@@ -22,9 +22,9 @@ The list is `access.json` in the app data folder (at most 50 folders, 200 files 
 
 Opens the native folder picker. Returns the absolute path or `null` when cancelled, and records the folder as chosen.
 
-### `scan_md_files(folder_path: string, use_gitignore: boolean) → MarkdownFile[]`
+### `scan_md_files(folder_path: string, use_gitignore: boolean, hide_hidden_folders?: boolean, prefer_cache?: boolean) → MarkdownFile[]`
 
-Recursively lists Markdown files (`src-tauri/src/lib.rs:177-243`).
+Recursively lists Markdown files. The walk runs on a blocking thread (`spawn_blocking`), so a large folder cannot freeze the window. With `prefer_cache`, the previous scan's listing is returned at once from the on-disk cache in the app data folder (`scan-cache/`, `src-tauri/src/scan_cache.rs`); the frontend then calls `revalidate_folder_scan`. Without it the tree is walked and the cache updated. Files and directories are collected in the same pass.
 
 ```ts
 type MarkdownFile = {
@@ -37,13 +37,18 @@ type MarkdownFile = {
 
 - Matches extensions case-insensitively: `.md`, `.markdown`.
 - Follows symlinks; sorts by lowercased `relative_path`.
-- When `use_gitignore` is `true`: prunes directories matching the built-in blocklist (`node_modules .git .svn .hg dist build out target .next .nuxt .svelte-kit .cache .parcel-cache .turbo .vercel .netlify coverage .vscode .idea __pycache__ .pytest_cache .mypy_cache venv .venv env vendor Pods .gradle .terraform .expo`) plus root `.gitignore` patterns. When `false`: returns every Markdown file.
+- When `use_gitignore` is `true`: prunes directories matching the built-in blocklist (`node_modules .git .svn .hg dist build out target .next .nuxt .svelte-kit .cache .parcel-cache .turbo .vercel .netlify coverage .vscode .idea __pycache__ .pytest_cache .mypy_cache venv .venv env vendor Pods .gradle .terraform .expo`) plus root `.gitignore` patterns (plain names, `*`/`?` globs, and root-relative paths such as `a/b`, `**/name` and `a/**`; negations apply last-match-wins but cannot re-include a built-in folder or one below an already-pruned parent). Pruned folders are never descended into. When `false`: ignore rules do not apply.
+- When `hide_hidden_folders` is `true` (the default when the argument is omitted): hidden folders are pruned too, regardless of `use_gitignore` — names starting with a dot, plus folders the operating system marks hidden (the Windows "Hidden" attribute, e.g. AppData). The opened folder itself is exempt.
 
-### `scan_dirs(folder_path: string, use_gitignore: boolean)`
+### `scan_dirs(folder_path: string, use_gitignore: boolean, hide_hidden_folders?: boolean, prefer_cache?: boolean)`
 
-Lists directories for the tree's "Show all folders" option, using the same ignore rules.
+Lists directories for the tree's "Show all folders" option, using the same ignore rules and cache as `scan_md_files`.
 
-### `search_files(folder_path: string, query: string, use_gitignore: boolean) → SearchResults`
+### `revalidate_folder_scan(folder_path: string, use_gitignore: boolean, hide_hidden_folders?: boolean) → void`
+
+Re-walks a folder whose cached listing was just shown, updates the cache, and emits `folder-scan-updated` only when the listing changed. Skipped when a fresh scan covered the folder moments earlier in the same process.
+
+### `search_files(folder_path: string, query: string, use_gitignore: boolean, hide_hidden_folders?: boolean) → SearchResults`
 
 Searches the text of every file `scan_md_files` would list, ignoring case (`src-tauri/src/search.rs`).
 
@@ -121,9 +126,9 @@ Returns persisted settings, or `{ theme: "system", …defaults }` when `settings
 
 Normalizes (`\` → `/`), dedupes, caps `recent_folders` at 10, then pretty-writes `settings.json` (`src-tauri/src/lib.rs:101-115`).
 
-### `start_watching(folder_path: string, use_gitignore: boolean) → void`
+### `start_watching(folder_path: string, use_gitignore: boolean, hide_hidden_folders?: boolean) → void`
 
-Starts (or replaces) the recursive file watcher for the open folder (`src-tauri/src/watcher.rs`). Events are debounced (400 ms / 100 ms tick) and filtered with the same ignore rules as `scan_md_files`. Called by the frontend when a folder opens and whenever `.gitignore` is toggled.
+Starts (or replaces) the recursive file watcher for the open folder (`src-tauri/src/watcher.rs`). Events are debounced (400 ms / 100 ms tick) and filtered with the same ignore rules as `scan_md_files`, including hidden folders when that setting is on. Called by the frontend when a folder opens and whenever the ignore settings change.
 
 ### `stop_watching() → void`
 
@@ -144,6 +149,7 @@ Local Tauri events need no extra capability (`core:default` includes event liste
 | Event | Payload | Frontend reaction |
 |-------|---------|-------------------|
 | `folder-changed` | `{ folder }` | Debounced folder rescan (deferred while a dialog is open) |
+| `folder-scan-updated` | `{ folder, files, dirs }` | The background cache check found changes; apply the fresh listing it carries (deferred while a dialog is open) |
 | `file-changed` | `{ folder, path, relative_path }` | Reload a clean tab; dirty tabs get a Reload / Keep mine info bar |
 | `file-removed` | `{ folder, path, relative_path }` | Close a clean tab; mark a dirty tab missing and show the same info bar |
 | `open-files` | none | Call `take_launch_files` and open each file (macOS) |
@@ -165,6 +171,7 @@ Writes, deletes, renames, duplicates and trash restores made by the app register
 | `code_font_size` | `number \| null` | px; fallback `14` |
 | `zoom_level` | `number` | Percentage multiplier on the font sizes above: `50 \| 67 \| 75 \| 80 \| 90 \| 100 \| 110 \| 125 \| 150 \| 175 \| 200 \| 250 \| 300`. `#[serde(default = "default_zoom_level")]` — old files without the key load as `100` |
 | `use_gitignore` | `boolean` | `#[serde(default = "default_true")]` — old files without the key load as `true` |
+| `hide_hidden_folders` | `boolean` | `#[serde(default = "default_true")]` — old files without the key load as `true`; dot-named folders are not scanned or shown |
 | `file_view` | `"list" \| "tree"` | `#[serde(default = "default_file_view")]` → `list` |
 | `tree_show_all_dirs` | `boolean` | `#[serde(default)]` → `false` |
 | `file_sort` | `"name" \| "modified"` | `#[serde(default = "default_file_sort")]` → `name`; `modified` is newest first |

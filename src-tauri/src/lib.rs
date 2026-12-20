@@ -3,21 +3,25 @@ use std::collections::{HashMap, HashSet};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
-use tauri::{Manager, State};
+use std::time::Instant;
+use tauri::{Emitter, Manager, State};
 use walkdir::WalkDir;
 
 mod access;
 mod grants;
+mod ignore;
 mod images;
+mod scan_cache;
 mod search;
 mod snap;
 mod watcher;
+pub(crate) use ignore::{is_ignored_dir, load_gitignore};
 pub use watcher::{start_watching, stop_watching};
 use watcher::{
     forget_path, remember_content, remember_file, remember_removed, SelfWrites, Watchers,
 };
 
-#[derive(Debug, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct MarkdownFile {
     pub name: String,
     pub path: String,
@@ -71,6 +75,13 @@ pub struct AppSettings {
     /// `settings.json` files that predate this field.
     #[serde(default = "default_true")]
     pub use_gitignore: bool,
+    /// When true, folders whose names start with a dot (`.github`, …) are
+    /// not scanned or shown, whatever the `.gitignore` setting. The folder
+    /// the user opened is exempt even when its own name is hidden.
+    /// Defaults to `true` for backward compatibility with existing
+    /// `settings.json` files that predate this field.
+    #[serde(default = "default_true")]
+    pub hide_hidden_folders: bool,
     /// "list" (flat file list) or "tree" (file-explorer style).
     #[serde(default = "default_file_view")]
     pub file_view: String,
@@ -186,16 +197,6 @@ pub(crate) fn normalize_forward_slashes(path: &str) -> String {
     path.replace('\\', "/")
 }
 
-// ── Built-in ignore list ────────────────────────────────────────────────────
-
-pub(crate) const BUILTIN_IGNORE_DIRS: &[&str] = &[
-    "node_modules", ".git", ".svn", ".hg", "dist", "build", "out", "target",
-    ".next", ".nuxt", ".svelte-kit", ".cache", ".parcel-cache", ".turbo",
-    ".vercel", ".netlify", "coverage", ".vscode", ".idea", "__pycache__",
-    ".pytest_cache", ".mypy_cache", "venv", ".venv", "env", "vendor",
-    "Pods", ".gradle", ".terraform", ".expo",
-];
-
 fn settings_path(app: &tauri::AppHandle) -> Result<PathBuf, String> {
     let dir = app
         .path()
@@ -288,78 +289,6 @@ fn save_settings(app: tauri::AppHandle, settings: AppSettings) -> Result<(), Str
     Ok(())
 }
 
-/// Loads .gitignore patterns from the folder root, if present.
-pub(crate) fn load_gitignore(root: &Path) -> Vec<String> {
-    let gi = root.join(".gitignore");
-    if !gi.exists() {
-        return Vec::new();
-    }
-    fs::read_to_string(&gi)
-        .map(|s| {
-            s.lines()
-                .map(|l| l.trim())
-                .filter(|l| !l.is_empty() && !l.starts_with('#'))
-                .map(String::from)
-                .collect()
-        })
-        .unwrap_or_default()
-}
-
-/// Naïve .gitignore-style matcher (supports `name`, `name/`, `**/name`, leading `/`).
-fn is_ignored(rel: &str, name: &str, patterns: &[String]) -> bool {
-    if BUILTIN_IGNORE_DIRS
-        .iter()
-        .any(|d| d.eq_ignore_ascii_case(name))
-    {
-        return true;
-    }
-    let rel_posix = rel.replace('\\', "/");
-    for raw in patterns {
-        let pat = raw.trim_end_matches('/');
-        if pat.is_empty() {
-            continue;
-        }
-        let mut p = pat;
-        let anchored = p.starts_with('/');
-        if anchored {
-            p = &p[1..];
-        }
-        let p = p.trim_end_matches('/');
-        if p == name {
-            return true;
-        }
-        if let Some(rest) = p.strip_prefix("**/") {
-            if rest == name || p == rest {
-                return true;
-            }
-        }
-        if !anchored && rel_posix.split('/').any(|seg| seg == p) {
-            return true;
-        }
-        if !p.contains('/') && p == name {
-            return true;
-        }
-    }
-    false
-}
-
-/// Returns true when a directory path is excluded by the built-in ignore
-/// list or the loaded `.gitignore` patterns. Shared by the scanner and the
-/// file watcher so both agree on what exists.
-pub(crate) fn is_ignored_dir(
-    path: &Path,
-    root: &Path,
-    use_gitignore: bool,
-    ignore_patterns: &[String],
-) -> bool {
-    if !use_gitignore {
-        return false;
-    }
-    let name = path.file_name().unwrap_or_default().to_string_lossy();
-    let rel = path.strip_prefix(root).unwrap_or(path).to_string_lossy();
-    is_ignored(&rel, &name, ignore_patterns)
-}
-
 /// Shared entry filter. Both the file scan and the directory scan use this
 /// so the flat list and the tree view always agree on what exists.
 fn should_visit(
@@ -367,32 +296,116 @@ fn should_visit(
     root: &Path,
     use_gitignore: bool,
     ignore_patterns: &[String],
+    hide_hidden_folders: bool,
 ) -> bool {
-    if !use_gitignore || entry.depth() == 0 {
+    if entry.depth() == 0 || !entry.file_type().is_dir() {
         return true;
     }
-    if !entry.file_type().is_dir() {
-        return true;
-    }
-    !is_ignored_dir(entry.path(), root, use_gitignore, ignore_patterns)
+    !is_ignored_dir(
+        entry.path(),
+        root,
+        use_gitignore,
+        ignore_patterns,
+        hide_hidden_folders,
+    )
 }
 
-/// Recursively scans a directory for markdown (.md) files.
-/// When `use_gitignore` is true, honors `.gitignore` patterns and a
-/// built-in ignore list. When false, returns every markdown file
-/// regardless of ignore rules.
-#[tauri::command]
-fn scan_md_files(
-    app: tauri::AppHandle,
+/// When each folder was last walked for real in this process, by cache key.
+/// Lets `revalidate_folder_scan` skip the walk that would only repeat the
+/// fresh scan that just populated the cache. A folder's mark is dropped
+/// when its watcher stops (folder closed, or another folder takes over):
+/// changes made while nothing was watching must not be skipped over on
+/// reopen, however fresh the walk was.
+#[derive(Default)]
+struct FreshScans(Mutex<FreshState>);
+
+#[derive(Default)]
+struct FreshState {
+    at: HashMap<String, Instant>,
+    /// Cache key of the folder currently being watched, if any.
+    watched: Option<String>,
+}
+
+/// A fresh walk counts as covering a revalidation for this long.
+const FRESH_SCAN_WINDOW: std::time::Duration = std::time::Duration::from_secs(60);
+
+fn scan_cache_dir(app: &tauri::AppHandle) -> Result<PathBuf, String> {
+    let dir = app
+        .path()
+        .app_data_dir()
+        .map_err(|e| format!("Failed to resolve app data dir: {}", e))?;
+    Ok(dir.join("scan-cache"))
+}
+
+fn remember_fresh_scan(
+    app: &tauri::AppHandle,
     folder_path: &str,
     use_gitignore: bool,
-) -> Result<Vec<MarkdownFile>, String> {
-    access::check_folder(&app, folder_path)?;
-    list_markdown(folder_path, use_gitignore)
+    hide_hidden_folders: bool,
+) {
+    let scans = app.state::<FreshScans>();
+    let mut guard = scans.0.lock().unwrap_or_else(|e| e.into_inner());
+    guard.at.insert(
+        scan_cache::cache_key(folder_path, use_gitignore, hide_hidden_folders),
+        Instant::now(),
+    );
 }
 
-/// The files of a folder, as both the sidebar and the search see them.
-fn list_markdown(folder_path: &str, use_gitignore: bool) -> Result<Vec<MarkdownFile>, String> {
+fn freshly_scanned(
+    app: &tauri::AppHandle,
+    folder_path: &str,
+    use_gitignore: bool,
+    hide_hidden_folders: bool,
+) -> bool {
+    let scans = app.state::<FreshScans>();
+    let guard = scans.0.lock().unwrap_or_else(|e| e.into_inner());
+    guard
+        .at
+        .get(&scan_cache::cache_key(folder_path, use_gitignore, hide_hidden_folders))
+        .is_some_and(|at| at.elapsed() < FRESH_SCAN_WINDOW)
+}
+
+/// The watcher now watches this folder (replacing any before it). The
+/// previous folder's fresh mark goes with its watcher: it may have
+/// changed, unwatched, since it was walked.
+pub(crate) fn note_watching_started(
+    app: &tauri::AppHandle,
+    folder_path: &str,
+    use_gitignore: bool,
+    hide_hidden_folders: bool,
+) {
+    let key = scan_cache::cache_key(folder_path, use_gitignore, hide_hidden_folders);
+    let scans = app.state::<FreshScans>();
+    let mut guard = scans.0.lock().unwrap_or_else(|e| e.into_inner());
+    let previous = guard.watched.replace(key.clone());
+    if let Some(previous) = previous {
+        if previous != key {
+            guard.at.remove(&previous);
+        }
+    }
+}
+
+/// The watcher stopped (folder closed). Drop the watched folder's fresh
+/// mark so reopening it always revalidates against the disk.
+pub(crate) fn note_watching_stopped(app: &tauri::AppHandle) {
+    let scans = app.state::<FreshScans>();
+    let mut guard = scans.0.lock().unwrap_or_else(|e| e.into_inner());
+    if let Some(previous) = guard.watched.take() {
+        guard.at.remove(&previous);
+    }
+}
+
+/// Recursively scans a directory for markdown (.md) files, collecting the
+/// directory list in the same pass. When `use_gitignore` is true, honors
+/// `.gitignore` patterns and a built-in ignore list, and ignored folders
+/// are pruned (never descended into). When false, every markdown file is
+/// returned regardless of ignore rules. Hidden folders (names starting
+/// with a dot) are pruned whenever `hide_hidden_folders` is true.
+fn walk_folder(
+    folder_path: &str,
+    use_gitignore: bool,
+    hide_hidden_folders: bool,
+) -> Result<(Vec<MarkdownFile>, Vec<String>), String> {
     let root = Path::new(folder_path);
     if !root.exists() || !root.is_dir() {
         return Err(format!("Directory not found: {}", folder_path));
@@ -405,54 +418,185 @@ fn list_markdown(folder_path: &str, use_gitignore: bool) -> Result<Vec<MarkdownF
     } else {
         Vec::new()
     };
+    // Emit forward slashes so relative paths are stable across platforms
+    // and can be compared with markdown link targets.
+    let relative = |path: &Path| {
+        path.strip_prefix(folder_path)
+            .unwrap_or(path)
+            .to_string_lossy()
+            .replace('\\', "/")
+    };
     let mut files: Vec<MarkdownFile> = Vec::new();
+    let mut dirs: Vec<String> = Vec::new();
 
     for entry in WalkDir::new(folder_path)
         .follow_links(true)
         .into_iter()
-        .filter_entry(|e| should_visit(e, root, use_gitignore, &ignore_patterns))
+        .filter_entry(|e| {
+            should_visit(e, root, use_gitignore, &ignore_patterns, hide_hidden_folders)
+        })
         .filter_map(|e| e.ok())
     {
         let entry_path = entry.path();
+        if entry.file_type().is_dir() {
+            if entry.depth() > 0 {
+                dirs.push(relative(entry_path));
+            }
+            continue;
+        }
+        // Extension before stat: on a large tree most entries are not
+        // Markdown, and this keeps a filesystem call off each of them.
+        let Some(ext) = entry_path.extension() else {
+            continue;
+        };
+        if !ext.eq_ignore_ascii_case("md") && !ext.eq_ignore_ascii_case("markdown") {
+            continue;
+        }
         if !entry_path.is_file() {
             continue;
         }
-        if let Some(ext) = entry_path.extension() {
-            if ext.eq_ignore_ascii_case("md") || ext.eq_ignore_ascii_case("markdown") {
-                let abs_path = entry_path.to_string_lossy().to_string();
-                // Emit forward slashes so the relative path is stable across
-                // platforms and can be compared with markdown link targets.
-                let relative = entry_path
-                    .strip_prefix(folder_path)
-                    .unwrap_or(entry_path)
-                    .to_string_lossy()
-                    .replace('\\', "/");
-                let name = entry_path
-                    .file_stem()
-                    .unwrap_or_default()
-                    .to_string_lossy()
-                    .to_string();
 
-                let modified = entry
-                    .metadata()
-                    .ok()
-                    .and_then(|meta| meta.modified().ok())
-                    .and_then(|time| time.duration_since(std::time::UNIX_EPOCH).ok())
-                    .map_or(0, |age| age.as_millis() as u64);
+        let modified = entry
+            .metadata()
+            .ok()
+            .and_then(|meta| meta.modified().ok())
+            .and_then(|time| time.duration_since(std::time::UNIX_EPOCH).ok())
+            .map_or(0, |age| age.as_millis() as u64);
 
-                files.push(MarkdownFile {
-                    name,
-                    path: abs_path,
-                    relative_path: relative,
-                    modified,
-                });
-            }
-        }
+        files.push(MarkdownFile {
+            name: entry_path
+                .file_stem()
+                .unwrap_or_default()
+                .to_string_lossy()
+                .to_string(),
+            path: entry_path.to_string_lossy().to_string(),
+            relative_path: relative(entry_path),
+            modified,
+        });
     }
 
     files.sort_by(|a, b| a.relative_path.to_lowercase().cmp(&b.relative_path.to_lowercase()));
+    dirs.sort_by(|a, b| a.to_lowercase().cmp(&b.to_lowercase()));
 
-    Ok(files)
+    Ok((files, dirs))
+}
+
+/// The files of a folder, as both the sidebar and the search see them.
+fn list_markdown(
+    folder_path: &str,
+    use_gitignore: bool,
+    hide_hidden_folders: bool,
+) -> Result<Vec<MarkdownFile>, String> {
+    Ok(walk_folder(folder_path, use_gitignore, hide_hidden_folders)?.0)
+}
+
+/// Lists a folder's Markdown files. With `prefer_cache`, the previous
+/// scan's listing is returned at once and left for
+/// `revalidate_folder_scan` to check in the background; without it, the
+/// tree is walked now. Either way the walk runs on a blocking thread, so
+/// scanning a large folder cannot freeze the window.
+#[tauri::command]
+async fn scan_md_files(
+    app: tauri::AppHandle,
+    folder_path: String,
+    use_gitignore: bool,
+    hide_hidden_folders: Option<bool>,
+    prefer_cache: Option<bool>,
+) -> Result<Vec<MarkdownFile>, String> {
+    access::check_folder(&app, &folder_path)?;
+    let hide_hidden_folders = hide_hidden_folders.unwrap_or(true);
+    tauri::async_runtime::spawn_blocking(move || {
+        if prefer_cache.unwrap_or(false) {
+            if let Ok(dir) = scan_cache_dir(&app) {
+                if let Some(cached) = scan_cache::load::<MarkdownFile>(
+                    &dir,
+                    &folder_path,
+                    use_gitignore,
+                    hide_hidden_folders,
+                ) {
+                    return Ok(cached.files);
+                }
+            }
+        }
+        let (files, dirs) = walk_folder(&folder_path, use_gitignore, hide_hidden_folders)?;
+        if let Ok(dir) = scan_cache_dir(&app) {
+            scan_cache::store(
+                &dir,
+                &folder_path,
+                use_gitignore,
+                hide_hidden_folders,
+                &files,
+                &dirs,
+            );
+        }
+        remember_fresh_scan(&app, &folder_path, use_gitignore, hide_hidden_folders);
+        Ok(files)
+    })
+    .await
+    .map_err(|e| format!("Scan failed: {}", e))?
+}
+
+#[derive(Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+struct FolderScanUpdatedPayload {
+    folder: String,
+    files: Vec<MarkdownFile>,
+    dirs: Vec<String>,
+}
+
+/// Re-walks a folder whose cached scan the frontend has just shown, updates
+/// the cache, and emits `folder-scan-updated` when the listing changed.
+/// Skipped when a fresh scan already covered this folder moments ago.
+#[tauri::command]
+async fn revalidate_folder_scan(
+    app: tauri::AppHandle,
+    folder_path: String,
+    use_gitignore: bool,
+    hide_hidden_folders: Option<bool>,
+) -> Result<(), String> {
+    access::check_folder(&app, &folder_path)?;
+    let hide_hidden_folders = hide_hidden_folders.unwrap_or(true);
+    tauri::async_runtime::spawn_blocking(move || {
+        if freshly_scanned(&app, &folder_path, use_gitignore, hide_hidden_folders) {
+            return Ok(());
+        }
+        let Ok(dir) = scan_cache_dir(&app) else {
+            return Ok(());
+        };
+        let Some(cached) = scan_cache::load::<MarkdownFile>(
+            &dir,
+            &folder_path,
+            use_gitignore,
+            hide_hidden_folders,
+        ) else {
+            // Nothing cached to check against; the next fresh scan will
+            // populate the cache.
+            return Ok(());
+        };
+        let (files, dirs) = walk_folder(&folder_path, use_gitignore, hide_hidden_folders)?;
+        scan_cache::store(
+            &dir,
+            &folder_path,
+            use_gitignore,
+            hide_hidden_folders,
+            &files,
+            &dirs,
+        );
+        remember_fresh_scan(&app, &folder_path, use_gitignore, hide_hidden_folders);
+        if files != cached.files || dirs != cached.dirs {
+            let _ = app.emit(
+                "folder-scan-updated",
+                FolderScanUpdatedPayload {
+                    folder: normalize_forward_slashes(&folder_path),
+                    files,
+                    dirs,
+                },
+            );
+        }
+        Ok(())
+    })
+    .await
+    .map_err(|e| format!("Scan failed: {}", e))?
 }
 
 #[derive(Debug, Serialize)]
@@ -480,20 +624,27 @@ async fn search_files(
     folder_path: String,
     query: String,
     use_gitignore: bool,
+    hide_hidden_folders: Option<bool>,
 ) -> Result<SearchResults, String> {
     access::check_folder(&app, &folder_path)?;
+    let hide_hidden_folders = hide_hidden_folders.unwrap_or(true);
     // Reading a large folder must not hold up the window.
     tauri::async_runtime::spawn_blocking(move || {
-        search_folder(&folder_path, &query.to_lowercase(), use_gitignore)
+        search_folder(&folder_path, &query.to_lowercase(), use_gitignore, hide_hidden_folders)
     })
     .await
     .map_err(|e| format!("Search failed: {}", e))?
 }
 
-fn search_folder(folder: &str, needle: &str, use_gitignore: bool) -> Result<SearchResults, String> {
+fn search_folder(
+    folder: &str,
+    needle: &str,
+    use_gitignore: bool,
+    hide_hidden_folders: bool,
+) -> Result<SearchResults, String> {
     let mut results = SearchResults { files: Vec::new(), truncated: false };
     let mut total = 0;
-    for file in list_markdown(folder, use_gitignore)? {
+    for file in list_markdown(folder, use_gitignore, hide_hidden_folders)? {
         if total == SEARCH_HITS_TOTAL {
             results.truncated = true;
             break;
@@ -547,46 +698,47 @@ fn take_launch_files(app: tauri::AppHandle, waiting: State<'_, LaunchFiles>) -> 
 
 /// Lists every directory under a folder as a relative path, using the same
 /// ignore rules as `scan_md_files`. Needed by the tree view's "all folders"
-/// mode; directories with no markdown files are included here.
+/// mode; directories with no markdown files are included here. Shares the
+/// scan cache with `scan_md_files`, whose walk collects both listings.
 #[tauri::command]
-fn scan_dirs(
+async fn scan_dirs(
     app: tauri::AppHandle,
-    folder_path: &str,
+    folder_path: String,
     use_gitignore: bool,
+    hide_hidden_folders: Option<bool>,
+    prefer_cache: Option<bool>,
 ) -> Result<Vec<String>, String> {
-    access::check_folder(&app, folder_path)?;
-    let root = Path::new(folder_path);
-    if !root.exists() || !root.is_dir() {
-        return Err(format!("Directory not found: {}", folder_path));
-    }
-
-    let ignore_patterns = if use_gitignore {
-        load_gitignore(root)
-    } else {
-        Vec::new()
-    };
-    let mut dirs: Vec<String> = Vec::new();
-
-    for entry in WalkDir::new(folder_path)
-        .follow_links(true)
-        .into_iter()
-        .filter_entry(|e| should_visit(e, root, use_gitignore, &ignore_patterns))
-        .filter_map(|e| e.ok())
-    {
-        if entry.depth() == 0 || !entry.file_type().is_dir() {
-            continue;
+    access::check_folder(&app, &folder_path)?;
+    let hide_hidden_folders = hide_hidden_folders.unwrap_or(true);
+    tauri::async_runtime::spawn_blocking(move || {
+        if prefer_cache.unwrap_or(false) {
+            if let Ok(dir) = scan_cache_dir(&app) {
+                if let Some(cached) = scan_cache::load::<MarkdownFile>(
+                    &dir,
+                    &folder_path,
+                    use_gitignore,
+                    hide_hidden_folders,
+                ) {
+                    return Ok(cached.dirs);
+                }
+            }
         }
-        let relative = entry
-            .path()
-            .strip_prefix(folder_path)
-            .unwrap_or(entry.path())
-            .to_string_lossy()
-            .replace('\\', "/");
-        dirs.push(relative);
-    }
-
-    dirs.sort_by(|a, b| a.to_lowercase().cmp(&b.to_lowercase()));
-    Ok(dirs)
+        let (files, dirs) = walk_folder(&folder_path, use_gitignore, hide_hidden_folders)?;
+        if let Ok(dir) = scan_cache_dir(&app) {
+            scan_cache::store(
+                &dir,
+                &folder_path,
+                use_gitignore,
+                hide_hidden_folders,
+                &files,
+                &dirs,
+            );
+        }
+        remember_fresh_scan(&app, &folder_path, use_gitignore, hide_hidden_folders);
+        Ok(dirs)
+    })
+    .await
+    .map_err(|e| format!("Scan failed: {}", e))?
 }
 
 /// Reads the content of a file at the given absolute path.
@@ -1063,6 +1215,7 @@ pub fn run() {
         .manage(Watchers::default())
         .manage(SelfWrites::default())
         .manage(LaunchFiles::default())
+        .manage(FreshScans::default())
         .setup(|app| {
             // Earlier versions kept no access list: start from what was open.
             let previous = get_settings(app.handle().clone()).unwrap_or_else(|_| {
@@ -1084,6 +1237,7 @@ pub fn run() {
             pick_folder,
             scan_md_files,
             scan_dirs,
+            revalidate_folder_scan,
             search_files,
             take_launch_files,
             read_file,

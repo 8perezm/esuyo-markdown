@@ -41,6 +41,8 @@ export const messages = {
 
     "settings.useGitignore": "Թաքցնել .gitignore-ով անտեսված ֆայլերը",
     "settings.useGitignoreHint": "Բաց թողնել .gitignore-ին համապատասխանող ֆայլերը և թղթապանակները. Անջատեք՝ անտեսված ֆայլերը ցուցակում ներառելու համար.",
+    "settings.hideHiddenFolders": "Թաքցնել ֆայլերը թաքնված թղթապանակներում",
+    "settings.hideHiddenFoldersHint": "Բաց թողել թաքնված թղթապանակները (կետով սկսվող անուններ կամ օպերացիոն համակարգի կողմից թաքնված նշվածներ) և դրանց ֆայլերը։",
     "settings.fonts": "Տառատեսակներ",
     "settings.language": "Լեզու",
     "settings.displayLanguage": "Ցուցադրման լեզու",

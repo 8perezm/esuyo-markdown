@@ -164,10 +164,13 @@ fn is_gitignore(path: &Path) -> bool {
 
 /// True when the path is, or lies in, a directory excluded by the ignore rules
 /// the scanner uses. Like the scanner, the rules only filter directories.
-fn is_ignored_path(path: &Path, root: &Path, use_gitignore: bool, patterns: &[String]) -> bool {
-    if !use_gitignore {
-        return false;
-    }
+fn is_ignored_path(
+    path: &Path,
+    root: &Path,
+    use_gitignore: bool,
+    patterns: &[String],
+    hide_hidden_folders: bool,
+) -> bool {
     for ancestor in path.ancestors() {
         if ancestor == root {
             break;
@@ -177,7 +180,9 @@ fn is_ignored_path(path: &Path, root: &Path, use_gitignore: bool, patterns: &[St
         if ancestor == path && (is_markdown(path) || path.is_file()) {
             continue;
         }
-        if ancestor.starts_with(root) && is_ignored_dir(ancestor, root, use_gitignore, patterns) {
+        if ancestor.starts_with(root)
+            && is_ignored_dir(ancestor, root, use_gitignore, patterns, hide_hidden_folders)
+        {
             return true;
         }
     }
@@ -212,6 +217,7 @@ fn handle_event(
     root: &Path,
     use_gitignore: bool,
     patterns: &[String],
+    hide_hidden_folders: bool,
     writes: &SelfWrites,
     event: DebouncedEvent,
 ) {
@@ -232,7 +238,7 @@ fn handle_event(
         if is_self_write(path, writes) {
             continue;
         }
-        if is_ignored_path(path, root, use_gitignore, patterns) {
+        if is_ignored_path(path, root, use_gitignore, patterns, hide_hidden_folders) {
             continue;
         }
         if is_gitignore(path) {
@@ -325,12 +331,21 @@ pub async fn start_watching(
     app: AppHandle,
     folder_path: String,
     use_gitignore: bool,
+    hide_hidden_folders: Option<bool>,
 ) -> Result<(), String> {
     crate::access::check_folder(&app, &folder_path)?;
+    let hide_hidden_folders = hide_hidden_folders.unwrap_or(true);
     tauri::async_runtime::spawn_blocking(move || {
         let watchers = app.state::<Watchers>();
         let writes = app.state::<SelfWrites>();
-        start_watching_sync(&app, &folder_path, use_gitignore, &watchers, &writes)
+        start_watching_sync(
+            &app,
+            &folder_path,
+            use_gitignore,
+            hide_hidden_folders,
+            &watchers,
+            &writes,
+        )
     })
     .await
     .map_err(|e| format!("Watcher task failed: {}", e))?
@@ -340,6 +355,7 @@ fn start_watching_sync(
     app: &AppHandle,
     folder_path: &str,
     use_gitignore: bool,
+    hide_hidden_folders: bool,
     watchers: &Watchers,
     writes: &SelfWrites,
 ) -> Result<(), String> {
@@ -349,6 +365,9 @@ fn start_watching_sync(
     }
 
     stop_existing(watchers);
+    // The previous folder is unwatched from here on; if registering the new
+    // watch fails, its fresh mark must not survive either.
+    crate::note_watching_stopped(app);
     writes
         .lock()
         .unwrap_or_else(|e| e.into_inner())
@@ -399,6 +418,7 @@ fn start_watching_sync(
                         &callback_root,
                         use_gitignore,
                         &current_patterns,
+                        hide_hidden_folders,
                         &callback_writes,
                         event,
                     );
@@ -413,6 +433,8 @@ fn start_watching_sync(
         .watch(&root, RecursiveMode::Recursive)
         .map_err(|e| format!("Failed to watch folder: {}", e))?;
 
+    crate::note_watching_started(app, folder_path, use_gitignore, hide_hidden_folders);
+
     let mut guard = watchers.0.lock().unwrap_or_else(|e| e.into_inner());
     *guard = Some(debouncer);
     Ok(())
@@ -425,6 +447,7 @@ pub async fn stop_watching(app: AppHandle) -> Result<(), String> {
         let watchers = app.state::<Watchers>();
         let writes = app.state::<SelfWrites>();
         stop_existing(&watchers);
+        crate::note_watching_stopped(&app);
         writes
             .lock()
             .unwrap_or_else(|e| e.into_inner())

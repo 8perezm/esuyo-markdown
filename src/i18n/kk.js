@@ -49,6 +49,8 @@ export const messages = {
     // Параметрлер
     "settings.useGitignore": ".gitignore елемейтін файлдарды жасыру",
     "settings.useGitignoreHint": ".gitignore сәйкес келетін файлдар мен қалталарды өткізіп жіберу. Ignore етілген файлдарды тізімге қосу үшін белгіні алып тастаңыз.",
+    "settings.hideHiddenFolders": "Жасырын қалталардағы файлдарды жасыру",
+    "settings.hideHiddenFoldersHint": "Жасырын қалталарды (аты нүктеден басталатын немесе операциялық жүйе жасырын деп белгілеген) және олардағы файлдарды өткізіп жіберіңіз.",
     "settings.fonts": "Қарпілер",
     "settings.language": "Тіл",
     "settings.displayLanguage": "Көрсету тілі",

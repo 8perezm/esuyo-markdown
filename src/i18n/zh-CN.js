@@ -41,6 +41,8 @@ export const messages = {
 
     "settings.useGitignore": "隐藏被 .gitignore 忽略的文件",
     "settings.useGitignoreHint": "跳过与 .gitignore 匹配的文件和文件夹。取消勾选以在列表中包含被忽略的文件。",
+    "settings.hideHiddenFolders": "隐藏隐藏文件夹中的文件",
+    "settings.hideHiddenFoldersHint": "跳过隐藏文件夹（名称以点开头或被操作系统标记为隐藏的文件夹）及其文件。",
     "settings.fonts": "字体",
     "settings.language": "语言",
     "settings.displayLanguage": "显示语言",

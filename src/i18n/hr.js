@@ -33,6 +33,8 @@ export const messages = {
     "dialog.openFolder": "Odaberite mapu s markdown datotekama",
     "settings.useGitignore": "Sakrij datoteke koje zanemaruje .gitignore",
     "settings.useGitignoreHint": "Preskoči datoteke i mape koje odgovaraju .gitignore. Isključite da biste uključili ignorirane datoteke u popis.",
+    "settings.hideHiddenFolders": "Sakrij datoteke u skrivenim mapama",
+    "settings.hideHiddenFoldersHint": "Preskoči skrivene mape (nazivi počinju točkom ili ih operativni sustav označava skrivenima) i datoteke u njima.",
     "settings.fonts": "Fontovi",
     "settings.language": "Jezik",
     "settings.displayLanguage": "Jezik prikaza",

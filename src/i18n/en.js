@@ -52,6 +52,8 @@ export const messages = {
     // Settings
     "settings.useGitignore": "Hide files ignored by .gitignore",
     "settings.useGitignoreHint": "Skip files and folders matched by .gitignore. Uncheck to include ignored files in the list.",
+    "settings.hideHiddenFolders": "Hide files in hidden folders",
+    "settings.hideHiddenFoldersHint": "Skip hidden folders (names starting with a dot, or marked hidden by the operating system) and the files in them.",
     "settings.fonts": "Fonts",
     "settings.language": "Language",
     "settings.displayLanguage": "Display language",

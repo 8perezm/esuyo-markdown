@@ -41,6 +41,8 @@ export const messages = {
 
     "settings.useGitignore": ".gitignore で無視されるファイルを隠す",
     "settings.useGitignoreHint": ".gitignore に一致するファイルとフォルダーをスキップします。チェックを外すと、無視されたファイルも一覧に含まれます。",
+    "settings.hideHiddenFolders": "隠しフォルダー内のファイルを非表示にする",
+    "settings.hideHiddenFoldersHint": "隠しフォルダー（名前がドットで始まるもの、またはオペレーティングシステムによって非表示とされたもの）とその中のファイルをスキップします。",
     "settings.fonts": "フォント",
     "settings.language": "言語",
     "settings.displayLanguage": "表示言語",

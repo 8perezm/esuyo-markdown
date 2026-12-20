@@ -41,6 +41,8 @@ export const messages = {
 
     "settings.useGitignore": "Ficha faili zinazopuuzwa na .gitignore",
     "settings.useGitignoreHint": "Ruka faili na folda zinazolingana na .gitignore. Ondoa kisanduku ili kujumuisha faili zilizopuuzwa kwenye orodha.",
+    "settings.hideHiddenFolders": "Ficha faili kwenye folda zilizofichwa",
+    "settings.hideHiddenFoldersHint": "Ruka folda zilizofichwa (majina huanza na nukta au yamewekwa alama kama yaliyofichwa na mfumo wa uendeshaji) na faili zilizomo.",
     "settings.fonts": "Fonti",
     "settings.language": "Lugha",
     "settings.displayLanguage": "Lugha ya kuonyesha",

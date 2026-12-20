@@ -49,6 +49,8 @@ export const messages = {
     // Тохиргоо
     "settings.useGitignore": ".gitignore-ийн үл тоох файлыг нуух",
     "settings.useGitignoreHint": ".gitignore-д таалагдсан файл, хавтсыг алгасах. Ignore хийсэн файлуудыг жагсаалтад оруулахын тулд тэмдгийг авна уу.",
+    "settings.hideHiddenFolders": "Нууцлагдсан хавтас дахь файлуудыг нуух",
+    "settings.hideHiddenFoldersHint": "Нууцлагдсан хавтаснуудыг (нэр нь цэгээр эхэлдэг эсвэл үйлдлийн систем нууцлагдсан гэж тэмдэглэсэн) болон тэдгээр доторх файлуудыг алгасах.",
     "settings.fonts": "Фонтууд",
     "settings.language": "Хэл",
     "settings.displayLanguage": "Дэлгэцийн хэл",

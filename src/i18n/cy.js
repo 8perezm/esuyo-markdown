@@ -33,6 +33,8 @@ export const messages = {
     "dialog.openFolder": "Dewiswch ffolder sy'n cynnwys ffeiliau markdown",
     "settings.useGitignore": "Cuddio ffeiliau a anwybyddir gan .gitignore",
     "settings.useGitignoreHint": "Hepgor ffeiliau a ffolderi sy'n cyfateb i .gitignore. Ticiwch i ffwrdd i gynnwys ffeiliau wedi'u hanwybyddu yn y rhestr.",
+    "settings.hideHiddenFolders": "Cuddio ffeiliau mewn ffolderi cudd",
+    "settings.hideHiddenFoldersHint": "Hepgor ffolderi cudd (enwau'n dechrau â phwynt neu wedi'u marcio'n gudd gan y system weithredu) a'r ffeiliau ynddynt.",
     "settings.fonts": "Ffontiau",
     "settings.language": "Iaith",
     "settings.displayLanguage": "Iaith arddangos",

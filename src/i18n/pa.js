@@ -49,6 +49,8 @@ export const messages = {
     // Settings
     "settings.useGitignore": ".gitignore ਵੱਲੋਂ ਅਣਡਿੱਠ ਫ਼ਾਈਲਾਂ ਲੁਕਾਓ",
     "settings.useGitignoreHint": ".gitignore ਨਾਲ ਮੇਲ ਖਾਂਦੀਆਂ ਫਾਈਲਾਂ ਅਤੇ ਫੋਲਡਰ ਛੱਡ ਦਿਓ। ਸੂਚੀ ਵਿੱਚ ਅਣਡਿੱਠ ਫਾਈਲਾਂ ਸ਼ਾਮਲ ਕਰਨ ਲਈ ਅਨਚੈਕ ਕਰੋ।",
+    "settings.hideHiddenFolders": "ਲੁਕਾਉਣ ਵਾਲੇ ਫੋਲਡਰਾਂ ਵਿੱਚ ਫਾਈਲਾਂ ਲੁਕਾਓ",
+    "settings.hideHiddenFoldersHint": "ਲੁਕਾਉਣ ਵਾਲੇ ਫੋਲਡਰ ਛੱਡੋ (ਨਾਮ ਬਿੰਦੀ ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦੇ ਹਨ ਜਾਂ ਓਪਰੇਟਿੰਗ ਸਿਸਟਮ ਵੱਲੋਂ ਲੁਕਾਏ ਵਜੋਂ ਨਿਸ਼ਾਨਬੱਧ) ਅਤੇ ਉਹਨਾਂ ਵਿੱਚਲੀਆਂ ਫਾਈਲਾਂ।",
     "settings.fonts": "ਫੌਂਟ",
     "settings.language": "ਭਾਸ਼ਾ",
     "settings.displayLanguage": "ਡਿਸਪਲੇ ਭਾਸ਼ਾ",

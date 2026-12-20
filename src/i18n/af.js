@@ -33,6 +33,8 @@ export const messages = {
     "dialog.openFolder": "Kies 'n vouer met Markdown-lêers",
     "settings.useGitignore": "Versteek lêers wat deur .gitignore geïgnoreer word",
     "settings.useGitignoreHint": "Slaan lêers en vouers oor wat deur .gitignore ooreenkom. Verwyder die merk om geïgnoreerde lêers by die lys in te sluit.",
+    "settings.hideHiddenFolders": "Versteek lêers in versteekte vouers",
+    "settings.hideHiddenFoldersHint": "Slaan versteekte vouers oor (name wat met 'n punt begin of deur die bedryfstelsel as versteek gemerk is), en die lêers daarin.",
     "settings.fonts": "Lettertipes",
     "settings.language": "Taal",
     "settings.displayLanguage": "Vertoontaal",

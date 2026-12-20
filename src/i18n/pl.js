@@ -33,6 +33,8 @@ export const messages = {
     "dialog.openFolder": "Wybierz folder z plikami Markdown",
     "settings.useGitignore": "Ukryj pliki ignorowane przez .gitignore",
     "settings.useGitignoreHint": "Pomiń pliki i foldery pasujące do .gitignore. Odznacz, aby uwzględnić ignorowane pliki na liście.",
+    "settings.hideHiddenFolders": "Ukryj pliki w ukrytych folderach",
+    "settings.hideHiddenFoldersHint": "Pomiń ukryte foldery (nazwy zaczynają się od kropki lub foldery oznaczone jako ukryte przez system operacyjny) oraz pliki w nich.",
     "settings.fonts": "Czcionki",
     "settings.language": "Język",
     "settings.displayLanguage": "Język interfejsu",

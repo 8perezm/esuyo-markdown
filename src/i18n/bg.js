@@ -49,6 +49,8 @@ export const messages = {
     // Настройки
     "settings.useGitignore": "Скрий файловете, пренебрегнати от .gitignore",
     "settings.useGitignoreHint": "Пропускане на файлове и папки, съвпадащи с .gitignore. Премахнете отметката, за да включите игнорираните файлове в списъка.",
+    "settings.hideHiddenFolders": "Скриване на файлове в скрити папки",
+    "settings.hideHiddenFoldersHint": "Пропускане на скритите папки (имена с точка или отбелязани като скрити от операционната система) и файловете в тях.",
     "settings.fonts": "Шрифтове",
     "settings.language": "Език",
     "settings.displayLanguage": "Език на интерфейса",

@@ -40,13 +40,13 @@ Purpose: tech stack, process model, and request/data flow for Esuyo Markdown.
 
 1. User clicks **Open Folder** in the sidebar folder switcher (or the `···` menu / `Ctrl+O`).
 2. Frontend calls `pick_folder` (Rust opens native dialog via `tauri-plugin-dialog`).
-3. Frontend calls `scan_md_files({ folderPath, use_gitignore })` (`src/main.js:759` `openFolderByPath`).
-4. Rust walks the tree with `WalkDir::follow_links(true)` (`src-tauri/src/lib.rs:192-194`), filters to `.md` / `.markdown` (`src-tauri/src/lib.rs:218`), sorts case-insensitively by `relative_path` (`src-tauri/src/lib.rs:240`), returns `Vec<MarkdownFile>` (`src-tauri/src/lib.rs:9-13`).
+3. Frontend calls `scan_md_files({ folderPath, use_gitignore, preferCache: true })` (`openFolderByPath` in `src/main.js`). The walk runs on a blocking thread, never the main thread, so a large folder cannot freeze the window. With `preferCache`, the previous scan's listing comes back at once from the on-disk cache (`scan-cache/` in the app data folder, `src-tauri/src/scan_cache.rs`, keyed by folder and ignore setting, pruned to the newest 20). After the watcher starts, the frontend fire-and-forgets `revalidate_folder_scan`, which re-walks, updates the cache, and emits `folder-scan-updated` with the fresh listing only if it changed; the frontend applies that instead of rescanning.
+4. Rust walks the tree once with `WalkDir::follow_links(true)`, collecting Markdown files and directories together, filters to `.md` / `.markdown` (extension checked before any stat), sorts case-insensitively by `relative_path`, and returns `Vec<MarkdownFile>`. A fresh walk rewrites the cache; `search_files` walks afresh but already ran on a blocking thread.
 5. Frontend renders the sidebar list and calls `read_file` for the selected file.
 
-Ignore rules (only when `use_gitignore == true`):
-- Built-in directory blocklist (`src-tauri/src/lib.rs:48-54`): `node_modules`, `.git`, `dist`, `target`, `venv`, etc.
-- `.gitignore` at the folder root (`src-tauri/src/lib.rs:118-132`) matched by a naïve matcher supporting `name`, `name/`, `**/name`, leading `/` (`src-tauri/src/lib.rs:135-170`).
+Ignore rules (`src-tauri/src/ignore.rs`, shared by scanner, search and watcher; pruned folders are never descended into):
+- When `use_gitignore == true`: built-in directory blocklist (`node_modules`, `.git`, `dist`, `target`, `venv`, etc.) plus the folder root's `.gitignore`, matched by a naïve matcher supporting plain names, `name/`, `*`/`?` globs, and root-relative paths (`a/b`, `**/name`, `a/**`, leading `/`); negations apply last-match-wins (but cannot re-include a built-in folder, nor one below an already-pruned parent), and nested `.gitignore` files are not read.
+- When `hide_hidden_folders == true` (the default): hidden folders are pruned whatever `use_gitignore` says — dot-prefixed names and, on Windows, folders with the Hidden attribute set. The opened folder itself is exempt.
 
 ### 2. Read view
 
@@ -86,7 +86,7 @@ Files open in **Read** mode by default (`open_in_mode` setting). The per-tab mod
 ### 5. Settings persistence
 
 - `get_settings` / `save_settings` (`src-tauri/src/lib.rs:87-115`) read/write `settings.json` under the OS app-data dir (`src-tauri/src/lib.rs:56-63`).
-- Shape: `AppSettings` — `recent_folders` (capped at 10, deduped, slash-normalized), `folder_tabs`, `theme` (`system`/`light`/`dark`), three font families + three sizes, `use_gitignore`, `file_view`, `tree_show_all_dirs`, `locale`, `auto_save`, `auto_save_mode`, `open_in_mode`, `spellcheck`, `show_formatting_bar`, `page_width`, `default_zoom`, `restore_tabs`, `file_sort`, `sidebar_width`, `markdown_bullet`, `markdown_emphasis`, `markdown_heading_style`. Every field uses `#[serde(default)]` or a `default = "…"` function, so old `settings.json` files still load.
+- Shape: `AppSettings` — `recent_folders` (capped at 10, deduped, slash-normalized), `folder_tabs`, `theme` (`system`/`light`/`dark`), three font families + three sizes, `use_gitignore`, `hide_hidden_folders`, `file_view`, `tree_show_all_dirs`, `locale`, `auto_save`, `auto_save_mode`, `open_in_mode`, `spellcheck`, `show_formatting_bar`, `page_width`, `default_zoom`, `restore_tabs`, `file_sort`, `sidebar_width`, `markdown_bullet`, `markdown_emphasis`, `markdown_heading_style`. Every field uses `#[serde(default)]` or a `default = "…"` function, so old `settings.json` files still load.
 - Frontend defaults when fields are missing: `Inter` / `Merriweather` / `JetBrains Mono`, sizes `16 / 26 / 14` (`src/settings-page.js`). Default theme for fresh installs is `"system"`, resolved with `prefers-color-scheme`; legacy `"light"`/`"dark"` values are unchanged.
 - Settings are edited in a full page (`src/settings-page.js`) reached from the `···` menu or `Ctrl+,`, with hash sections, a find box, an Esc/back return, and no Save button. Language changes apply live; fonts are bundled by default and user-picked Google Fonts fail quietly offline.
 
@@ -106,7 +106,7 @@ Pictures with a relative path cannot be loaded by the page itself. Rendered HTML
 
 ### 7. Filesystem watching
 
-- On folder open, frontend calls `start_watching({ folderPath, useGitignore })`; on close it calls `stop_watching()`. Toggling `.gitignore` in the sidebar or settings restarts the watcher.
+- On folder open, frontend calls `start_watching({ folderPath, useGitignore, hideHiddenFolders })`; on close it calls `stop_watching()`. Toggling `.gitignore` or hidden folders in the sidebar or settings restarts the watcher.
 - `src-tauri/src/watcher.rs` debounces `notify` events (400 ms / 100 ms tick), walks recursively, and applies the same `is_ignored_dir` rules as the scanner. It emits three local events: `folder-changed` (structure changed, frontend rescans), `file-changed` (Markdown content changed) and `file-removed` (Markdown file disappeared).
 - Changes made by the app itself (write/delete/rename/duplicate/restore) are recorded by content hash and suppressed for 5 s so saving a file does not trigger a false "changed outside Esuyo" notice.
 - The frontend reloads clean tabs automatically; dirty tabs get a non-blocking info bar with **Reload** (after a discard confirmation) / **Keep mine**. File events are handled immediately, even with a dialog open. **Keep mine** accepts only the reported version, so a later change asks again. Rescans are deferred while a dialog or the settings page is open and flushed when it closes.

@@ -41,6 +41,8 @@ export const messages = {
 
     "settings.useGitignore": "Slėpti .gitignore nepaisomus failus",
     "settings.useGitignoreHint": "Praleisti failus ir aplankus, atitinkančius .gitignore. Atžymėkite, kad įtrauktumėte ignoruojamus failus į sąrašą.",
+    "settings.hideHiddenFolders": "Slėpti failus paslėptu aplankuose",
+    "settings.hideHiddenFoldersHint": "Praleisti paslėptus aplankus (pavadinimai prasideda tašku arba sistemos pažymėti kaip paslėpti) ir juose esančius failus.",
     "settings.fonts": "Šriftai",
     "settings.language": "Kalba",
     "settings.displayLanguage": "Rodymo kalba",

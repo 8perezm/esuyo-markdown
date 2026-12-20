@@ -49,6 +49,8 @@ export const messages = {
     // Beállítások
     "settings.useGitignore": "A .gitignore által kihagyott fájlok elrejtése",
     "settings.useGitignoreHint": "A .gitignore által egyeztetett fájlok és mappák kihagyása. Vegye ki a pipát a figyelmen kívül hagyott fájlok listába való felvételéhez.",
+    "settings.hideHiddenFolders": "Rejtett mappákban lévő fájlok elrejtése",
+    "settings.hideHiddenFoldersHint": "A rejtett mappák kihagyása (ponttal kezdődő nevek vagy az operációs rendszer által rejtettnek jelöltek) és az azokban lévő fájlok.",
     "settings.fonts": "Betűkészletek",
     "settings.language": "Nyelv",
     "settings.displayLanguage": "Megjelenítési nyelv",

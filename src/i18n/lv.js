@@ -41,6 +41,8 @@ export const messages = {
 
     "settings.useGitignore": "Slēpt .gitignore ignorētos failus",
     "settings.useGitignoreHint": "Izlaist failus un mapes, kurus aptver .gitignore. Noņemiet atzīmi, lai iekļautu ignorētos failus sarakstā.",
+    "settings.hideHiddenFolders": "Slēpt failus slēptajās mapēs",
+    "settings.hideHiddenFoldersHint": "Izlaist slēptās mapes (nosaukumi sākas ar punktu vai operētājsistēmas atzīmētas kā slēptas) un tajās esošos failus.",
     "settings.fonts": "Fonti",
     "settings.language": "Valoda",
     "settings.displayLanguage": "Attēlošanas valoda",

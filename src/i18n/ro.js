@@ -49,6 +49,8 @@ export const messages = {
     // Setări
     "settings.useGitignore": "Ascunde fișierele ignorate de .gitignore",
     "settings.useGitignoreHint": "Ignoră fișierele și dosarele care corespund cu .gitignore. Debifează pentru a include fișierele ignorate în listă.",
+    "settings.hideHiddenFolders": "Ascunde fișierele din folderele ascunse",
+    "settings.hideHiddenFoldersHint": "Sari peste folderele ascunse (nume care încep cu un punct sau marcate ca ascunse de sistemul de operare) și peste fișierele din ele.",
     "settings.fonts": "Fonturi",
     "settings.language": "Limbă",
     "settings.displayLanguage": "Limba de afișare",

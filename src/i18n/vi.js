@@ -41,6 +41,8 @@ export const messages = {
 
     "settings.useGitignore": "Ẩn tệp bị .gitignore bỏ qua",
     "settings.useGitignoreHint": "Bỏ qua các tệp và thư mục khớp với .gitignore. Bỏ chọn để đưa các tệp bị bỏ qua vào danh sách.",
+    "settings.hideHiddenFolders": "Ẩn tệp trong các thư mục ẩn",
+    "settings.hideHiddenFoldersHint": "Bỏ qua các thư mục ẩn (tên bắt đầu bằng dấu chấm hoặc được hệ điều hành đánh dấu là ẩn) và các tệp trong chúng.",
     "settings.fonts": "Phông chữ",
     "settings.language": "Ngôn ngữ",
     "settings.displayLanguage": "Ngôn ngữ hiển thị",

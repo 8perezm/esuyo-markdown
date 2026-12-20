@@ -41,6 +41,8 @@ export const messages = {
 
     "settings.useGitignore": ".gitignore द्वारा अनदेखी फ़ाइलें छिपाएँ",
     "settings.useGitignoreHint": "उन फ़ाइलों और फ़ोल्डरों को छोड़ें जो .gitignore से मेल खाते हैं। नज़रअंदाज़ की गई फ़ाइलों को सूची में शामिल करने के लिए अनचेक करें।",
+    "settings.hideHiddenFolders": "छिपे हुए फ़ोल्डरों में फ़ाइलें छिपाएँ",
+    "settings.hideHiddenFoldersHint": "छिपे हुए फ़ोल्डर (नाम बिंदु से शुरू या ऑपरेटिंग सिस्टम द्वारा छिपे हुए चिह्नित) और उनमें मौजूद फ़ाइलों को छोड़ें।",
     "settings.fonts": "फ़ॉन्ट",
     "settings.language": "भाषा",
     "settings.displayLanguage": "प्रदर्शन भाषा",

@@ -49,6 +49,8 @@ export const messages = {
     // Жөндөөлөр
     "settings.useGitignore": ".gitignore этибарга албаган файлдарды жашыруу",
     "settings.useGitignoreHint": ".gitignore дал келген файлдарды жана папкаларды өткөрүп жиберүү. Этибарга алынган файлдарды тизмеге кошуу үчүн белгини алып салыңыз.",
+    "settings.hideHiddenFolders": "Жашыруун папкалардагы файлдарды жашыруу",
+    "settings.hideHiddenFoldersHint": "Жашыруун папкаларды (аты чекит менен башталган же операциялык тутум жашыруун деп белгилеген) жана алардагы файлдарды өткөрүп жибериңиз.",
     "settings.fonts": "Шрифттер",
     "settings.language": "Тил",
     "settings.displayLanguage": "Көрсөтүү тили",

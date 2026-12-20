@@ -33,6 +33,8 @@ export const messages = {
     "dialog.openFolder": "Sélectionnez un dossier contenant des fichiers Markdown",
     "settings.useGitignore": "Masquer les fichiers ignorés par .gitignore",
     "settings.useGitignoreHint": "Ignore les fichiers et dossiers correspondant à .gitignore. Décochez cette option pour inclure les fichiers ignorés dans la liste.",
+    "settings.hideHiddenFolders": "Masquer les fichiers dans les dossiers masqués",
+    "settings.hideHiddenFoldersHint": "Ignorer les dossiers masqués (noms commençant par un point ou marqués masqués par le système d'exploitation) et les fichiers qu'ils contiennent.",
     "settings.fonts": "Polices",
     "settings.language": "Langue",
     "settings.displayLanguage": "Langue d'affichage",

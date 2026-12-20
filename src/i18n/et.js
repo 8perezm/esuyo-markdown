@@ -41,6 +41,8 @@ export const messages = {
 
     "settings.useGitignore": "Peida .gitignore'i eiratud failid",
     "settings.useGitignoreHint": "Jäta vahele failid ja kaustad, mis vastavad .gitignore'ile. Eemaldi märk, et lisada ignoreeritud failid loendisse.",
+    "settings.hideHiddenFolders": "Peida failid peidetud kaustades",
+    "settings.hideHiddenFoldersHint": "Jäta vahele peidetud kaustad (nimed algavad punktiga või operatsioonisüsteemi poolt peidetuks märgitud) ja nende failid.",
     "settings.fonts": "Fondid",
     "settings.language": "Keel",
     "settings.displayLanguage": "Kuva keel",

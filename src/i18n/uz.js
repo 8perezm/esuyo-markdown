@@ -49,6 +49,8 @@ export const messages = {
     // Sozlamalar
     "settings.useGitignore": ".gitignore eʼtiborsiz qoldirgan fayllarni yashirish",
     "settings.useGitignoreHint": ".gitignore ga mos keladigan fayl va papkalarni o'tkazib yuborish. E'tiborsiz qoldirilgan fayllarni ro'yxatga qo'shish uchun belgini olib tashlang.",
+    "settings.hideHiddenFolders": "Yashirin papkalardagi fayllarni yashirish",
+    "settings.hideHiddenFoldersHint": "Yashirin papkalarni (nomi nuqta bilan boshlanadigan yoki operatsion tizim yashirin deb belgilagan) va ulardagi fayllarni o'tkazib yuboring.",
     "settings.fonts": "Shriftlar",
     "settings.language": "Til",
     "settings.displayLanguage": "Ko'rsatish tili",

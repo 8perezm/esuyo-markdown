@@ -33,6 +33,8 @@ export const messages = {
     "dialog.openFolder": "Markdown dosyaları içeren bir klasör seçin",
     "settings.useGitignore": ".gitignore tarafından yok sayılan dosyaları gizle",
     "settings.useGitignoreHint": ".gitignore ile eşleşen dosya ve klasörleri atla. İgno edilen dosyaları listeye dahil etmek için işareti kaldırın.",
+    "settings.hideHiddenFolders": "Gizli klasörlerdeki dosyaları gizle",
+    "settings.hideHiddenFoldersHint": "Gizli klasörleri (adı noktayla başlayan veya işletim sistemi tarafından gizli olarak işaretlenen) ve içindeki dosyaları atla.",
     "settings.fonts": "Yazı Tipleri",
     "settings.language": "Dil",
     "settings.displayLanguage": "Görüntüleme dili",

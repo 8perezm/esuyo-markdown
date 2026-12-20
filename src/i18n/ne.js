@@ -49,6 +49,8 @@ export const messages = {
     // Settings
     "settings.useGitignore": ".gitignore ले बेवास्ता गरेका फाइल लुकाउनुहोस्",
     "settings.useGitignoreHint": ".gitignore सँग मेल खाने फाइल र फोल्डरहरू छोड्नुहोस्। सूचीमा बेवास्ता गरिएका फाइलहरू समावेश गर्न चेक हटाउनुहोस्।",
+    "settings.hideHiddenFolders": "लुकेका फोल्डरहरूमा फाइलहरू लुकाउनुहोस्",
+    "settings.hideHiddenFoldersHint": "लुकेका फोल्डरहरू (नाम बिन्दुले सुरु हुने वा अपरेटिङ सिस्टमले लुकेको भनेर चिन्ह लगाएका) र तिनमा भएका फाइलहरू छोड्नुहोस्।",
     "settings.fonts": "फन्टहरू",
     "settings.language": "भाषा",
     "settings.displayLanguage": "प्रदर्शन भाषा",

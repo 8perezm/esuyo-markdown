@@ -49,6 +49,8 @@ export const messages = {
     // Settings
     "settings.useGitignore": ".gitignore නොසලකන ගොනු සඟවන්න",
     "settings.useGitignoreHint": ".gitignore වලට ගැළපෙන ගොනු සහ ෆෝල්ඩර මඟහරින්න. ලැයිස්තුවට නොසලකා හැරි ගොනු ඇතුළත් කිරීමට ලකුණ ඉවත් කරන්න.",
+    "settings.hideHiddenFolders": "සැඟවුණු ෆෝල්ඩරවල ගොනු සඟවන්න",
+    "settings.hideHiddenFoldersHint": "සැඟවුණු ෆෝල්ඩර (නම තිත්පියෙන් ආරම්භ වන හෝ මෙහෙයුම් පද්ධතිය සැඟවුණු ලෙස සලකුණු කරන) සහ ඒවායේ ඇති ගොනු අත්හරින්න.",
     "settings.fonts": "අකුරු වර්ග",
     "settings.language": "භාෂාව",
     "settings.displayLanguage": "ප්‍රදර්ශන භාෂාව",

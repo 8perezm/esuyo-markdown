@@ -33,6 +33,8 @@ export const messages = {
     "dialog.openFolder": "Hautatu markdown fitxategiak dituen karpeta bat",
     "settings.useGitignore": "Ezkutatu .gitignore-k ez ikusitako fitxategiak",
     "settings.useGitignoreHint": "Saltatu .gitignore-ekin bat datozen fitxategiak eta karpetak. Desmarkatu zerrendan baztertutako fitxategiak sartzeko.",
+    "settings.hideHiddenFolders": "Ezkutatu fitxategiak ezkutatutako karpetetan",
+    "settings.hideHiddenFoldersHint": "Saltatu ezkutatutako karpetak (izena puntuz hasten dutenak edo sistema eragileak ezkutatutzat markatutakoak) eta haien fitxategiak.",
     "settings.fonts": "Letra-tipoak",
     "settings.language": "Hizkuntza",
     "settings.displayLanguage": "Bistaratze-hizkuntza",

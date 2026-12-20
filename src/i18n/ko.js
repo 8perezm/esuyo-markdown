@@ -41,6 +41,8 @@ export const messages = {
 
     "settings.useGitignore": ".gitignore에서 무시하는 파일 숨기기",
     "settings.useGitignoreHint": ".gitignore와 일치하는 파일과 폴더를 건너뜁니다. 선택을 해제하면 무시된 파일도 목록에 포함됩니다.",
+    "settings.hideHiddenFolders": "숨겨진 폴더의 파일 숨기기",
+    "settings.hideHiddenFoldersHint": "숨겨진 폴더(이름이 점으로 시작하거나 운영체제에서 숨김으로 표시됨)와 그 안의 파일을 건너뜁니다.",
     "settings.fonts": "글꼴",
     "settings.language": "언어",
     "settings.displayLanguage": "표시 언어",

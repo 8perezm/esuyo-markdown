@@ -41,6 +41,8 @@ export const messages = {
 
     "settings.useGitignore": "ซ่อนไฟล์ที่ .gitignore ละเว้น",
     "settings.useGitignoreHint": "ข้ามไฟล์และโฟลเดอร์ที่ตรงกับ .gitignore ยกเลิกการทำเครื่องหมายเพื่อรวมไฟล์ที่ถูกละเว้นไว้ในรายการ",
+    "settings.hideHiddenFolders": "ซ่อนไฟล์ในโฟลเดอร์ที่ซ่อนอยู่",
+    "settings.hideHiddenFoldersHint": "ข้ามโฟลเดอร์ที่ซ่อนอยู่ (ชื่อขึ้นต้นด้วยจุด หรือระบบปฏิบัติการทำเครื่องหมายว่าซ่อนอยู่) และไฟล์ในโฟลเดอร์เหล่านั้น",
     "settings.fonts": "ฟอนต์",
     "settings.language": "ภาษา",
     "settings.displayLanguage": "ภาษาที่แสดง",

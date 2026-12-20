@@ -33,6 +33,8 @@ export const messages = {
     "dialog.openFolder": "Agħżel folder li fih fajls Markdown",
     "settings.useGitignore": "Aħbi l-fajls injorati minn .gitignore",
     "settings.useGitignoreHint": "Aqbeż il-fajls u l-folders li jaqblu ma' .gitignore. Neħħi l-marka biex tinkludi l-fajls injorati fil-lista.",
+    "settings.hideHiddenFolders": "Aħbi fajls f'foldrs moħbija",
+    "settings.hideHiddenFoldersHint": "Aqbeż folders moħbija (ismijiet jibdew b'punt jew immarkati moħbija mis-sistema operattiva) u l-fajls fihom.",
     "settings.fonts": "Fonts",
     "settings.language": "Lingwa",
     "settings.displayLanguage": "Lingwa tal-wiri",

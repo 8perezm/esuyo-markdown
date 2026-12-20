@@ -33,6 +33,8 @@ export const messages = {
     "dialog.openFolder": "Selecciona un cartafol con ficheiros markdown",
     "settings.useGitignore": "Agochar os ficheiros ignorados por .gitignore",
     "settings.useGitignoreHint": "Omitir ficheiros e cartafoles que coinciden con .gitignore. Desmarca para incluír os ficheiros ignorados na lista.",
+    "settings.hideHiddenFolders": "Agocha ficheiros en cartafoles ocultos",
+    "settings.hideHiddenFoldersHint": "Omite os cartafoles ocultos (nomes que comezan cun punto ou marcados como ocultos polo sistema operativo) e os ficheiros que conteñen.",
     "settings.fonts": "Tipos de letra",
     "settings.language": "Idioma",
     "settings.displayLanguage": "Idioma de visualización",

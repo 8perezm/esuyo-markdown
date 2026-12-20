@@ -49,6 +49,8 @@ export const messages = {
     // Asetukset
     "settings.useGitignore": "Piilota .gitignore-tiedoston ohittamat tiedostot",
     "settings.useGitignoreHint": "Ohita .gitignore-tiedoston mukaiset tiedostot ja kansiot. Poista valinta sisällyttääksesi ohitetut tiedostot luetteloon.",
+    "settings.hideHiddenFolders": "Piilota tiedostot piilotetuissa kansioissa",
+    "settings.hideHiddenFoldersHint": "Ohita piilotetut kansiot (nimi alkaa pisteellä tai käyttöjärjestelmän piilotetuksi merkitsemät) ja niiden tiedostot.",
     "settings.fonts": "Fontit",
     "settings.language": "Kieli",
     "settings.displayLanguage": "Näyttökieli",

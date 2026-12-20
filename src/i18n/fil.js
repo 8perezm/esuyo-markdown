@@ -41,6 +41,8 @@ export const messages = {
 
     "settings.useGitignore": "Itago ang mga file na binabalewala ng .gitignore",
     "settings.useGitignoreHint": "Laktawan ang mga file at folder na tumutugma sa .gitignore. I-uncheck upang isama ang mga binalewalang file sa listahan.",
+    "settings.hideHiddenFolders": "Itago ang mga file sa mga nakatagong folder",
+    "settings.hideHiddenFoldersHint": "Laktawan ang mga nakatagong folder (ang pangalan ay nagsisimula sa tuldok o minarkahan ng operating system bilang nakatago) at ang mga file sa loob ng mga ito.",
     "settings.fonts": "Mga font",
     "settings.language": "Wika",
     "settings.displayLanguage": "Wika ng pagpapakita",

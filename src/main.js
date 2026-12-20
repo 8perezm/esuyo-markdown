@@ -229,6 +229,7 @@ let settings = {
     recent_folders: [],
     theme: "system",
     use_gitignore: true,
+    hide_hidden_folders: true,
     file_view: "list",
     tree_show_all_dirs: false,
     auto_save: true,
@@ -1478,6 +1479,7 @@ async function loadSettings() {
     settings.zoom_level = snapZoomToLevel(settings.zoom_level || settings.default_zoom || 100);
     settings.default_zoom = snapZoomToLevel(settings.default_zoom || 100);
     settings.use_gitignore = settings.use_gitignore !== false;
+    settings.hide_hidden_folders = settings.hide_hidden_folders !== false;
     settings.auto_save = settings.auto_save !== false;
     settings.auto_save_mode = settings.auto_save_mode === "interval" ? "interval" : "after_delay";
     settings.open_in_mode = settings.open_in_mode === "edit" ? "edit" : "read";
@@ -1892,7 +1894,7 @@ const settingsPage = createSettingsPage({
     applyMarkdownStyle,
     applyLocaleAndReload: () => window.location.reload(),
     rescan: () => rescanCurrentFolder(),
-    onGitignoreChanged: () => restartWatching(),
+    onScanSettingsChanged: () => restartWatching(),
     onViewChanged: () => {
         treeDirs = null;
         treeDirsFolder = null;
@@ -2310,7 +2312,9 @@ async function openFolderByPath(folderPath, silent = false) {
         showLoading(true);
         // Scan before touching anything: a folder that cannot be read must
         // leave the current one, and its saved tabs, exactly as they were.
-        const files = await invoke("scan_md_files", { folderPath, useGitignore: settings.use_gitignore });
+        // A cached listing shows at once on a large folder; the background
+        // revalidation below replaces it if the folder changed since.
+        const files = await invoke("scan_md_files", { folderPath, useGitignore: settings.use_gitignore, hideHiddenFolders: settings.hide_hidden_folders !== false, preferCache: true });
         if (currentFolder) persistCurrentTabs(true);
         await adoptFolderHistory();
         for (const tab of [...tabs]) discardTab(tab);
@@ -2337,10 +2341,16 @@ async function openFolderByPath(folderPath, silent = false) {
         await restoreTabsForFolder();
         if (!getActiveTab()) showWelcomeState();
         try {
-            await invoke("start_watching", { folderPath, useGitignore: settings.use_gitignore === true });
+            await invoke("start_watching", { folderPath, useGitignore: settings.use_gitignore === true, hideHiddenFolders: settings.hide_hidden_folders !== false });
         } catch (error) {
             console.warn("File watching unavailable:", error);
         }
+        // Check the cached listing against the folder now that watching is
+        // on. The backend skips the walk when the scan above was fresh, and
+        // emits folder-scan-updated only when something actually changed.
+        try {
+            invoke("revalidate_folder_scan", { folderPath, useGitignore: settings.use_gitignore, hideHiddenFolders: settings.hide_hidden_folders !== false })?.catch(() => {});
+        } catch { /* browser preview */ }
     } catch (error) {
         showLoading(false);
         if (getActiveTab()) updateDocumentChrome();
@@ -2379,7 +2389,9 @@ function updateFolderSwitch() {
 
 // ── File operations ─────────────────────────────────────────────────────────
 
-async function rescanCurrentFolder() {
+/** `scanned` ({ files, dirs }) is a listing the backend already walked to
+ * check the cache; applying it needs no scan and no loading flicker. */
+async function rescanCurrentFolder(scanned = null) {
     if (!currentFolder) return;
     const folder = currentFolder;
     treeDirs = null;
@@ -2387,9 +2399,18 @@ async function rescanCurrentFolder() {
     images.refresh();
     backlinks.invalidate();
     try {
-        showLoading(true);
-        const files = await invoke("scan_md_files", { folderPath: folder, useGitignore: settings.use_gitignore });
+        let files;
+        if (scanned) {
+            files = scanned.files;
+        } else {
+            showLoading(true);
+            files = await invoke("scan_md_files", { folderPath: folder, useGitignore: settings.use_gitignore, hideHiddenFolders: settings.hide_hidden_folders !== false });
+        }
         if (folder !== currentFolder) return;
+        if (scanned?.dirs) {
+            treeDirs = scanned.dirs;
+            treeDirsFolder = folder;
+        }
         currentFiles = sortFiles(files);
         const byPath = new Map(files.map((f) => [normalizePath(f.path), f]));
         for (const tab of [...tabs]) {
@@ -2859,13 +2880,19 @@ function renderFileView(files) {
 }
 
 function renderFlatFileList(files) {
+    // One lookup per file, not one search of the whole list per row: on a
+    // folder with thousands of files the per-row indexOf made rendering
+    // quadratic and froze the sidebar.
+    const indexByFile = new Map(currentFiles.map((file, index) => [file, index]));
+    const fragment = document.createDocumentFragment();
     files.forEach((file, position) => {
+        const index = indexByFile.get(file);
         const li = document.createElement("li");
         li.className = "file-item";
         li.setAttribute("role", "option");
-        li.setAttribute("aria-selected", String(currentFiles.indexOf(file) === currentFileIndex));
+        li.setAttribute("aria-selected", String(index === currentFileIndex));
         li.tabIndex = position === 0 ? 0 : -1;
-        li.dataset.index = currentFiles.indexOf(file);
+        li.dataset.index = index;
         const dirParts = normalizeRelPath(file.relative_path).split("/");
         const fileName = dirParts.pop();
         const dirPath = dirParts.join("/");
@@ -2875,12 +2902,12 @@ function renderFlatFileList(files) {
             ${dirPath ? `<span class="file-path-hint">${highlightHtml(dirPath, filterQuery)}</span>` : ""}
         `;
         li.addEventListener("click", () => {
-            const index = currentFiles.indexOf(file);
-            selectFile(index);
+            selectFile(indexByFile.get(file));
         });
         li.addEventListener("contextmenu", (e) => openContextMenu("file", e, li, { file }));
-        fileList.appendChild(li);
+        fragment.appendChild(li);
     });
+    fileList.appendChild(fragment);
     updateFlatRoving();
 }
 
@@ -2917,7 +2944,7 @@ fileList.addEventListener("keydown", (e) => {
 async function loadTreeDirs() {
     if (!currentFolder) return [];
     try {
-        treeDirs = await invoke("scan_dirs", { folderPath: currentFolder, useGitignore: settings.use_gitignore });
+        treeDirs = await invoke("scan_dirs", { folderPath: currentFolder, useGitignore: settings.use_gitignore, hideHiddenFolders: settings.hide_hidden_folders !== false, preferCache: true });
     } catch (err) {
         console.warn("Failed to scan directories:", err);
         treeDirs = [];
@@ -2953,16 +2980,22 @@ function buildTree(files, dirs) {
         return node;
     };
     dirs.forEach((d) => getDir(normalizeRelPath(d)));
+    const indexByFile = new Map(currentFiles.map((file, index) => [file, index]));
     files.forEach((file) => {
         const parts = normalizeRelPath(file.relative_path).split("/");
         const name = parts.pop();
-        getDir(parts.join("/")).files.push({ index: currentFiles.indexOf(file), name, file });
+        getDir(parts.join("/")).files.push({ index: indexByFile.get(file), name, file });
     });
     return root;
 }
 function collectDirPaths(node) {
     const paths = [];
-    node.dirs.forEach((dir) => { paths.push(dir.path); paths.push(...collectDirPaths(dir)); });
+    const stack = [...node.dirs.values()];
+    while (stack.length) {
+        const dir = stack.pop();
+        paths.push(dir.path);
+        stack.push(...dir.dirs.values());
+    }
     return paths;
 }
 function renderFileTree(files) {
@@ -3099,7 +3132,7 @@ function toggleAllDirs() {
 }
 async function restartWatching() {
     if (!currentFolder) return;
-    try { await invoke("start_watching", { folderPath: currentFolder, useGitignore: settings.use_gitignore === true }); }
+    try { await invoke("start_watching", { folderPath: currentFolder, useGitignore: settings.use_gitignore === true, hideHiddenFolders: settings.hide_hidden_folders !== false }); }
     catch (error) { console.warn("Failed to restart file watching:", error); }
 }
 async function toggleGitignore() {
@@ -4046,6 +4079,8 @@ setInterval(autoSaveDirtyTabs, AUTO_SAVE_INTERVAL_MS);
 
 let folderRescanTimer = null;
 let pendingFolderRescan = false;
+/** A background cache check that arrived while a dialog was open. */
+let pendingScanUpdate = null;
 
 const diskGuard = createDiskGuard({
     invoke,
@@ -4172,6 +4207,17 @@ async function initFileWatching() {
             if (!sameRoot(payload.folder)) return;
             scheduleFolderRescan();
         });
+        // The background check of the cached scan found changes: the payload
+        // already holds the fresh listing, so apply it without rescanning.
+        await listen("folder-scan-updated", ({ payload }) => {
+            if (!sameRoot(payload.folder) || !Array.isArray(payload.files)) return;
+            if (anyDialogOpen()) {
+                pendingScanUpdate = payload;
+                pendingFolderRescan = true;
+                return;
+            }
+            void rescanCurrentFolder(payload);
+        });
         await listen("file-changed", ({ payload }) => onExternalFileEvent(payload));
         await listen("file-removed", ({ payload }) => onExternalFileEvent(payload));
     } catch (error) {
@@ -4232,7 +4278,10 @@ function updateStatusBar() {
 function maybeFlushRescan() {
     if (!pendingFolderRescan || anyDialogOpen() || !currentFolder) return;
     pendingFolderRescan = false;
-    scheduleFolderRescan();
+    const scanned = pendingScanUpdate;
+    pendingScanUpdate = null;
+    if (scanned && sameRoot(scanned.folder)) void rescanCurrentFolder(scanned);
+    else scheduleFolderRescan();
 }
 
 saveStateEl.addEventListener("click", async () => {
@@ -4276,6 +4325,7 @@ searchPane = createSearchPane({
     t,
     folder: () => currentFolder,
     useGitignore: () => settings.use_gitignore !== false,
+    hideHiddenFolders: () => settings.hide_hidden_folders !== false,
     highlight: highlightHtml,
     open: openSearchHit,
 });

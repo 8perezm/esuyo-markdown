@@ -41,6 +41,8 @@ export const messages = {
 
     "settings.useGitignore": ".gitignore-ით იგნორირებული ფაილების დამალვა",
     "settings.useGitignoreHint": "გამოტოვეთ .gitignore-ით განსაზღვრული ფაილები და საქაღალდეები. მოხსენით მონიშვნა იგნორირებული ფაილების სიაში შესატანად.",
+    "settings.hideHiddenFolders": "ფაილების დამალვა ფარულ საქაღალდეებში",
+    "settings.hideHiddenFoldersHint": "გამოტოვეთ ფარული საქაღალდეები (წერტილით დაწყებული სახელები ან ოპერაციული სისტემის მიერ ფარულად მონიშნულები) და მათში არსებული ფაილები.",
     "settings.fonts": "შრიფტები",
     "settings.language": "ენა",
     "settings.displayLanguage": "ჩვენების ენა",

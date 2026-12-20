@@ -49,6 +49,8 @@ export const messages = {
     // Indstillinger
     "settings.useGitignore": "Skjul filer, der ignoreres af .gitignore",
     "settings.useGitignoreHint": "Spring over filer og mapper, der matcher .gitignore. Fjern markeringen for at medtage ignorerede filer i listen.",
+    "settings.hideHiddenFolders": "Skjul filer i skjulte mapper",
+    "settings.hideHiddenFoldersHint": "Spring skjulte mapper over (navne der begynder med et punktum eller markeret skjult af operativsystemet) og filerne i dem.",
     "settings.fonts": "Skrifttyper",
     "settings.language": "Sprog",
     "settings.displayLanguage": "Visningssprog",

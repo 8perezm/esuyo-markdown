@@ -41,6 +41,8 @@ export const messages = {
 
     "settings.useGitignore": "Сакриј датотеке које .gitignore занемарује",
     "settings.useGitignoreHint": "Preskoči datoteke i foldere koji odgovaraju .gitignore. Isključite da biste uključili ignorisane datoteke u listu.",
+    "settings.hideHiddenFolders": "Сакриј датотеке у скривеним фасциклама",
+    "settings.hideHiddenFoldersHint": "Прескочи скривене фасцикле (имена почињу тачком или их оперативни систем означава скривеним) и датотеке у њима.",
     "settings.fonts": "Fontovi",
     "settings.language": "Jezik",
     "settings.displayLanguage": "Jezik prikaza",

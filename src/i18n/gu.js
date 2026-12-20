@@ -49,6 +49,8 @@ export const messages = {
     // સેટિંગ્સ
     "settings.useGitignore": ".gitignore દ્વારા અવગણાયેલી ફાઇલો છુપાવો",
     "settings.useGitignoreHint": ".gitignore સાથે મેળ ખાતી ફાઇલો અને ફોલ્ડરો છોડી દો. યાદીમાં અવગણેલી ફાઇલો સામેલ કરવા ટિક દૂર કરો.",
+    "settings.hideHiddenFolders": "છુપાયેલા ફોલ્ડરોમાં ફાઇલો છુપાવો",
+    "settings.hideHiddenFoldersHint": "છુપાયેલા ફોલ્ડરો (નામ ડોટથી શરૂ થાય છે અથવા ઑપરેટિંગ સિસ્ટમ દ્વારા છુપાયેલા તરીકે ચિહ્નિત) અને તેમાંની ફાઇલો છોડો.",
     "settings.fonts": "ફોન્ટ્સ",
     "settings.language": "ભાષા",
     "settings.displayLanguage": "પ્રદર્શન ભાષા",

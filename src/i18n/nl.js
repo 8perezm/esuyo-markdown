@@ -33,6 +33,8 @@ export const messages = {
     "dialog.openFolder": "Selecteer een map met Markdown-bestanden",
     "settings.useGitignore": "Bestanden verbergen die .gitignore negeert",
     "settings.useGitignoreHint": "Sla bestanden en mappen over die overeenkomen met .gitignore. Haal het vinkje weg om genegeerde bestanden in de lijst op te nemen.",
+    "settings.hideHiddenFolders": "Bestanden in verborgen mappen verbergen",
+    "settings.hideHiddenFoldersHint": "Verborgen mappen overslaan (namen die met een punt beginnen of door het besturingssysteem als verborgen gemarkeerd) en bestanden erin.",
     "settings.fonts": "Lettertypen",
     "settings.language": "Taal",
     "settings.displayLanguage": "Weergavetaal",

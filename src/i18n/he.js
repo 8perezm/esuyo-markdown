@@ -35,6 +35,8 @@ export const messages = {
     "dialog.openFolder": "בחרו תיקייה עם קובצי Markdown",
     "settings.useGitignore": "הסתרת קבצים ש-\u2066.gitignore\u2069 מתעלם מהם",
     "settings.useGitignoreHint": "דילוג על קבצים ותיקיות שתואמים ל-\u2066.gitignore\u2069. בטלו את הסימון כדי להציג אותם ברשימה.",
+    "settings.hideHiddenFolders": "הסתרת קבצים בתיקיות מוסתרות",
+    "settings.hideHiddenFoldersHint": "דלג על תיקיות מוסתרות (שמות שמתחילים בנקודה או שסומנו כמוסתרות על ידי מערכת ההפעלה) ועל הקבצים שבהן.",
     "settings.fonts": "גופנים",
     "settings.language": "שפה",
     "settings.displayLanguage": "שפת התצוגה",

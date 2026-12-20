@@ -41,6 +41,8 @@ export const messages = {
 
     "settings.useGitignore": "Sembunyikan fail yang diabaikan .gitignore",
     "settings.useGitignoreHint": "Langkau fail dan folder yang sepadan dengan .gitignore. Nyahtandai untuk memasukkan fail yang diabaikan dalam senarai.",
+    "settings.hideHiddenFolders": "Sembunyikan fail dalam folder tersembunyi",
+    "settings.hideHiddenFoldersHint": "Langkau folder tersembunyi (nama bermula dengan noktah atau ditandai tersembunyi oleh sistem pengendalian) dan fail di dalamnya.",
     "settings.fonts": "Font",
     "settings.language": "Bahasa",
     "settings.displayLanguage": "Bahasa paparan",

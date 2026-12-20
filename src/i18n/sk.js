@@ -49,6 +49,8 @@ export const messages = {
     // Nastavenia
     "settings.useGitignore": "Skryť súbory ignorované v .gitignore",
     "settings.useGitignoreHint": "Preskočiť súbory a priečinky zodpovedajúce .gitignore. Zrušte zaškrtnutie pre zahrnutie ignorovaných súborov do zoznamu.",
+    "settings.hideHiddenFolders": "Skrýť súbory v skrytých priečinkoch",
+    "settings.hideHiddenFoldersHint": "Preskočiť skryté priečinky (názvy začínajú bodkou alebo označené systémom ako skryté) a súbory v nich.",
     "settings.fonts": "Písma",
     "settings.language": "Jazyk",
     "settings.displayLanguage": "Jazyk rozhrania",

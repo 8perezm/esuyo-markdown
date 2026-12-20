@@ -33,6 +33,8 @@ export const messages = {
     "dialog.openFolder": "Выберыце папку з markdown-файламі",
     "settings.useGitignore": "Хаваць файлы, ігнараваныя .gitignore",
     "settings.useGitignoreHint": "Прапускаць файлы і папкі, якія адпавядаюць .gitignore. Зніміце галачку, каб уключыць ігнаруемыя файлы ў спіс.",
+    "settings.hideHiddenFolders": "Хаваць файлы ў схаваных тэчках",
+    "settings.hideHiddenFoldersHint": "Пропуск схаваных тэчак (назвы якіх пачынаюцца з кропкі або якія пазначаны схаванымі сістэмай) і файлаў у іх.",
     "settings.fonts": "Шрыфты",
     "settings.language": "Мова",
     "settings.displayLanguage": "Мова інтэрфейсу",

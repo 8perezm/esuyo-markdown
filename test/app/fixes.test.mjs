@@ -179,3 +179,43 @@ describe("settings shared between windows", () => {
         assert.equal(await text(".tab-item.active .tab-name"), "a.md");
     });
 });
+
+describe("hidden folders setting", () => {
+    const lastHide = async (command) => app.run(
+        (c) => window.__disk.calls.filter((x) => x.command === c).at(-1)?.args?.hideHiddenFolders,
+        command,
+    );
+
+    test("defaults on, flows to scan and watcher, and toggles live", async () => {
+        await app.open({ "a.md": "# A\n", ".hidden/b.md": "# B\n" }, "a.md");
+        await app.until(
+            () => window.__disk.calls.some((c) => c.command === "revalidate_folder_scan"),
+            "the background revalidation",
+        );
+        assert.equal(await lastHide("scan_md_files"), true);
+        assert.equal(await lastHide("start_watching"), true);
+        assert.equal(await lastHide("revalidate_folder_scan"), true);
+
+        await app.shortcut(",", "Comma");
+        await app.until(
+            () => !document.querySelector("#settings-page")?.classList.contains("hidden"),
+            "settings to open",
+        );
+        assert.equal(await app.run(() => document.querySelector("#hide-hidden-checkbox")?.checked), true);
+
+        await click("#hide-hidden-checkbox");
+        await app.until(() => window.__disk.settings().hide_hidden_folders === false, "the setting to save off");
+        await app.until(
+            (c) => window.__disk.calls.filter((x) => x.command === c).at(-1)?.args?.hideHiddenFolders === false,
+            "the watcher to restart off", "start_watching",
+        );
+        assert.equal(await lastHide("scan_md_files"), false);
+
+        await click("#hide-hidden-checkbox");
+        await app.until(() => window.__disk.settings().hide_hidden_folders === true, "the setting to save on");
+        await app.until(
+            (c) => window.__disk.calls.filter((x) => x.command === c).at(-1)?.args?.hideHiddenFolders === true,
+            "the watcher to restart on", "start_watching",
+        );
+    });
+});

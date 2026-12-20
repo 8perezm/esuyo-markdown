@@ -40,6 +40,7 @@ function fakeBackend(folder, files, extraSettings, { outside = {}, launch = [], 
     let waiting = [...launch];
     const inFolder = () => [...disk.keys()].filter((file) => file.startsWith(`${folder}/`)).sort();
     const writes = [];
+    const calls = [];
     // One red pixel, standing for every picture on the disk.
     const png = Uint8Array.from(atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg=="), (c) => c.charCodeAt(0));
     const images = new Set(pictures.map((name) => `${folder}/${name}`));
@@ -87,13 +88,18 @@ function fakeBackend(folder, files, extraSettings, { outside = {}, launch = [], 
             });
             return { files: found.filter((file) => file.hits.length), truncated: false };
         },
-        scan_md_files: () => inFolder().map((file) => ({
-            name: file.split("/").pop().replace(/\.(md|markdown)$/i, ""),
-            path: file,
-            relative_path: file.slice(folder.length + 1),
-            modified: 0,
-        })),
+        scan_md_files: (args) => {
+            calls.push({ command: "scan_md_files", args });
+            return inFolder().map((file) => ({
+                name: file.split("/").pop().replace(/\.(md|markdown)$/i, ""),
+                path: file,
+                relative_path: file.slice(folder.length + 1),
+                modified: 0,
+            }));
+        },
         scan_dirs: () => [],
+        start_watching: (args) => { calls.push({ command: "start_watching", args }); },
+        revalidate_folder_scan: (args) => { calls.push({ command: "revalidate_folder_scan", args }); },
         read_file: ({ filePath }) => {
             const text = disk.get(normalize(filePath));
             if (text === undefined) throw `File not found: ${filePath}`;
@@ -149,6 +155,7 @@ function fakeBackend(folder, files, extraSettings, { outside = {}, launch = [], 
     window.__TAURI_EVENT_PLUGIN_INTERNALS__ = { unregisterListener: () => {} };
     window.__disk = {
         writes,
+        calls,
         saved,
         asked,
         copied,

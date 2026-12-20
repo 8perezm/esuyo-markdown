@@ -41,6 +41,8 @@ export const messages = {
 
     "settings.useGitignore": "Skrij datoteke, ki jih prezre .gitignore",
     "settings.useGitignoreHint": "Preskoči datoteke in mape, ki ustrezajo .gitignore. Odkljukajte, da vključite prezrte datoteke v seznam.",
+    "settings.hideHiddenFolders": "Skrij datoteke v skritih mapah",
+    "settings.hideHiddenFoldersHint": "Preskoči skrite mape (imena se začnejo s piko ali jih operacijski sistem označi kot skrite) in datoteke v njih.",
     "settings.fonts": "Pisave",
     "settings.language": "Jezik",
     "settings.displayLanguage": "Jezik prikaza",

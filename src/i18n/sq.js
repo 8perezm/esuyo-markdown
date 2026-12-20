@@ -41,6 +41,8 @@ export const messages = {
 
     "settings.useGitignore": "Fshih skedarët e shpërfillur nga .gitignore",
     "settings.useGitignoreHint": "Anashkalo skedarët dhe dosjet që përputhen me .gitignore. Hiq shënimin për të përfshirë skedarët e injoruar në listë.",
+    "settings.hideHiddenFolders": "Fsheh skedarët në dosjet e fshehura",
+    "settings.hideHiddenFoldersHint": "Anashkalo dosjet e fshehura (emra që fillojnë me pikë ose të shënuara si të fshehura nga sistemi operativ) dhe skedarët në to.",
     "settings.fonts": "Fontet",
     "settings.language": "Gjuha",
     "settings.displayLanguage": "Gjuha e shfaqjes",

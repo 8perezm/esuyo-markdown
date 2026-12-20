@@ -33,6 +33,8 @@ export const messages = {
     "dialog.openFolder": "En Dossier mat Markdown-Fichieren auswielen",
     "settings.useGitignore": "Dateie verstoppen, déi vun .gitignore ignoréiert ginn",
     "settings.useGitignoreHint": "Fichieren an Dossieren iwwersprangen, déi vun .gitignore erfaasst ginn. Ofwielen fir ignoréiert Fichieren an d'Lëscht opzehuelen.",
+    "settings.hideHiddenFolders": "Dateien a versteckte Classe verstoppen",
+    "settings.hideHiddenFoldersHint": "Versteckte Classe iwwersprangen (Nimm mat engem Punkt um Ufank oder vum Betribssystem als verstoppt markéiert) an d'Dateien drann.",
     "settings.fonts": "Schrëften",
     "settings.language": "Sprooch",
     "settings.displayLanguage": "Affichagesprooch",

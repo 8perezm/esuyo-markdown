@@ -51,6 +51,8 @@ export const messages = {
     // Einstellungen
     "settings.useGitignore": "Von .gitignore ignorierte Dateien ausblenden",
     "settings.useGitignoreHint": "Dateien und Ordner überspringen, die von .gitignore erfasst werden. Deaktivieren, um ignorierte Dateien in die Liste aufzunehmen.",
+    "settings.hideHiddenFolders": "Dateien in versteckten Ordnern ausblenden",
+    "settings.hideHiddenFoldersHint": "Versteckte Ordner überspringen (Namen mit Punkt am Anfang oder vom Betriebssystem als versteckt markiert) und die Dateien darin.",
     "settings.fonts": "Schriftarten",
     "settings.language": "Sprache",
     "settings.displayLanguage": "Anzeigesprache",

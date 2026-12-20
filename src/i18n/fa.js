@@ -35,6 +35,8 @@ export const messages = {
     "dialog.openFolder": "پوشه‌ای حاوی پرونده‌های Markdown انتخاب کنید",
     "settings.useGitignore": "پنهان کردن پرونده‌های نادیده‌گرفته‌شده در \u2066.gitignore\u2069",
     "settings.useGitignoreHint": "پرونده‌ها و پوشه‌های منطبق با \u2066.gitignore\u2069 رد می‌شوند. برای دیدن آن‌ها در فهرست، علامت را بردارید.",
+    "settings.hideHiddenFolders": "پنهان کردن پرونده‌ها در پوشه‌های پنهان",
+    "settings.hideHiddenFoldersHint": "از پوشه‌های پنهان (نام‌های آغازشونده با نقطه یا علامت‌گذاری‌شده توسط سیستم‌عامل به‌عنوان پنهان) و پرونده‌های درون آن‌ها صرف‌نظر کنید.",
     "settings.fonts": "قلم‌ها",
     "settings.language": "زبان",
     "settings.displayLanguage": "زبان نمایش",

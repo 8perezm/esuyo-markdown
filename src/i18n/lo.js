@@ -41,6 +41,8 @@ export const messages = {
 
     "settings.useGitignore": "ເຊື່ອງໄຟລ໌ທີ່ .gitignore ບໍ່ສົນໃຈ",
     "settings.useGitignoreHint": "ຂ້າມໄຟລ໌ ແລະ ໂຟນເດີທີ່ກົງກັບ .gitignore. ຍົກເລີກການເລືອກເຄື່ອງໝາຍເຊັກ ຖ້າຕ້ອງການໃຫ້ໄຟລ໌ທີ່ຖືກລະເລີຍປາກົດໃນລາຍການ.",
+    "settings.hideHiddenFolders": "ซ่อนไฟล์ในโฟลเดอร์ที่ซ่อนอยู่",
+    "settings.hideHiddenFoldersHint": "ข้ามโฟลเดอร์ที่ซ่อนอยู่ (ชื่อขึ้นต้นด้วยจุด หรือระบบปฏิบัติการทำเครื่องหมายว่าซ่อนอยู่) และไฟล์ในโฟลเดอร์เหล่านั้น",
     "settings.fonts": "ຟອນ",
     "settings.language": "ພາສາ",
     "settings.displayLanguage": "ພາສາທີ່ສະແດງ",

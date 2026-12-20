@@ -33,6 +33,8 @@ export const messages = {
     "dialog.openFolder": "Seleziona una cartella con file Markdown",
     "settings.useGitignore": "Nascondi i file ignorati da .gitignore",
     "settings.useGitignoreHint": "Salta i file e le cartelle corrispondenti a .gitignore. Deseleziona per includere i file ignorati nell'elenco.",
+    "settings.hideHiddenFolders": "Nascondi i file nelle cartelle nascoste",
+    "settings.hideHiddenFoldersHint": "Salta le cartelle nascoste (nomi che iniziano con un punto o contrassegnate come nascoste dal sistema operativo) e i file al loro interno.",
     "settings.fonts": "Caratteri",
     "settings.language": "Lingua",
     "settings.displayLanguage": "Lingua di visualizzazione",

@@ -33,6 +33,8 @@ export const messages = {
     "dialog.openFolder": "Roghnaigh fillteán ina bhfuil comhaid markdown",
     "settings.useGitignore": "Folaigh comhaid a ndéanann .gitignore neamhaird díobh",
     "settings.useGitignoreHint": "Scipeáil comhaid agus fillteáin a mheaitseálann .gitignore. Díthiceáil chun comhaid neamhairdithe a chur san áireamh sa liosta.",
+    "settings.hideHiddenFolders": "Folaigh comhaid i bhfillteáin fholaithe",
+    "settings.hideHiddenFoldersHint": "Bacaigh fillteáin fholaithe (ainmneacha a thosaíonn le ponc nó marcáilte folaithe ag an gcóras oibriúcháin) agus na comhaid iontu.",
     "settings.fonts": "Clófhoirne",
     "settings.language": "Teanga",
     "settings.displayLanguage": "Teanga taispeána",

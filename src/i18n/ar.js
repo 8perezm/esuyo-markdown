@@ -35,6 +35,8 @@ export const messages = {
     "dialog.openFolder": "اختر مجلدًا يحتوي على ملفات Markdown",
     "settings.useGitignore": "إخفاء الملفات التي يتجاهلها \u2066.gitignore\u2069",
     "settings.useGitignoreHint": "تخطَّ الملفات والمجلدات المطابقة لقواعد \u2066.gitignore\u2069. ألغِ التحديد لعرضها في القائمة.",
+    "settings.hideHiddenFolders": "إخفاء الملفات في المجلدات المخفية",
+    "settings.hideHiddenFoldersHint": "تخطَّ المجلدات المخفية (التي تبدأ أسماؤها بنقطة أو المعلَّمة كمخفية من نظام التشغيل) والملفات الموجودة فيها.",
     "settings.fonts": "الخطوط",
     "settings.language": "اللغة",
     "settings.displayLanguage": "لغة العرض",

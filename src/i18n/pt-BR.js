@@ -33,6 +33,8 @@ export const messages = {
     "dialog.openFolder": "Selecione uma pasta com arquivos Markdown",
     "settings.useGitignore": "Ocultar arquivos ignorados pelo .gitignore",
     "settings.useGitignoreHint": "Ignorar arquivos e pastas correspondidos pelo .gitignore. Desmarque para incluir os arquivos ignorados na lista.",
+    "settings.hideHiddenFolders": "Ocultar arquivos em pastas ocultas",
+    "settings.hideHiddenFoldersHint": "Ignorar pastas ocultas (nomes que começam com um ponto ou marcadas como ocultas pelo sistema operacional) e os arquivos dentro delas.",
     "settings.fonts": "Fontes",
     "settings.language": "Idioma",
     "settings.displayLanguage": "Idioma de exibição",

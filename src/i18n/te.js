@@ -49,6 +49,8 @@ export const messages = {
     // సెట్టింగ్ లు
     "settings.useGitignore": ".gitignore విస్మరించే ఫైళ్లను దాచు",
     "settings.useGitignoreHint": ".gitignore తో సరిపోలే ఫైల్ లనూ ఫోల్డర్ లనూ దాటవేయండి. జాబితాలో విస్మరించబడిన ఫైల్ లను చేర్చాలంటే గుర్తు తీసేయండి.",
+    "settings.hideHiddenFolders": "దాచిన ఫోల్డర్‌లలోని ఫైల్‌లను దాచండి",
+    "settings.hideHiddenFoldersHint": "దాచిన ఫోల్డర్‌లు (పేరు చుక్కతో ప్రారంభమయ్యేవి లేదా ఆపరేటింగ్ సిస్టమ్ దాచినవిగా గుర్తించినవి) మరియు వాటిలోని ఫైల్‌లను వదిలివేయండి.",
     "settings.fonts": "ఫాంట్ లు",
     "settings.language": "భాష",
     "settings.displayLanguage": "ప్రదర్శన భాష",

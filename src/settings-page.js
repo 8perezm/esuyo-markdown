@@ -71,9 +71,11 @@ export function createSettingsPage(ctx) {
 
         // Files
         $("use-gitignore-checkbox").checked = s.use_gitignore !== false;
+        $("hide-hidden-checkbox").checked = s.hide_hidden_folders !== false;
         $("tree-all-dirs-checkbox").checked = s.tree_show_all_dirs === true;
         $("restore-tabs-checkbox").checked = s.restore_tabs !== false;
         setSwitchState("gitignore-state", $("use-gitignore-checkbox").checked);
+        setSwitchState("hidden-state", $("hide-hidden-checkbox").checked);
         setSwitchState("all-dirs-state", $("tree-all-dirs-checkbox").checked);
         setSwitchState("restore-tabs-state", $("restore-tabs-checkbox").checked);
 
@@ -305,7 +307,14 @@ export function createSettingsPage(ctx) {
         ctx.settings().use_gitignore = e.target.checked;
         setSwitchState("gitignore-state", e.target.checked);
         ctx.rescan();
-        ctx.onGitignoreChanged?.();
+        ctx.onScanSettingsChanged?.();
+        ctx.persist();
+    });
+    $("hide-hidden-checkbox").addEventListener("change", (e) => {
+        ctx.settings().hide_hidden_folders = e.target.checked;
+        setSwitchState("hidden-state", e.target.checked);
+        ctx.rescan();
+        ctx.onScanSettingsChanged?.();
         ctx.persist();
     });
     $("tree-all-dirs-checkbox").addEventListener("change", (e) => {

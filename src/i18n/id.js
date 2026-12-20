@@ -41,6 +41,8 @@ export const messages = {
 
     "settings.useGitignore": "Sembunyikan file yang diabaikan .gitignore",
     "settings.useGitignoreHint": "Lewati berkas dan folder yang cocok dengan .gitignore. Nonaktifkan untuk menyertakan berkas yang diabaikan dalam daftar.",
+    "settings.hideHiddenFolders": "Sembunyikan berkas di folder tersembunyi",
+    "settings.hideHiddenFoldersHint": "Lewati folder tersembunyi (nama diawali titik atau ditandai tersembunyi oleh sistem operasi) dan berkas di dalamnya.",
     "settings.fonts": "Font",
     "settings.language": "Bahasa",
     "settings.displayLanguage": "Bahasa tampilan",

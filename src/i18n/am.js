@@ -41,6 +41,8 @@ export const messages = {
 
     "settings.useGitignore": "በ .gitignore የተተዉ ፋይሎችን ደብቅ",
     "settings.useGitignoreHint": "ከ .gitignore ጋር የሚዛመዱ ፋይሎችንና አቃፊዎችን ዝለል። ችላ የተባሉ ፋይሎችን በዝርዝር ውስጥ ለማካተት ምልክቱን አንሳ።",
+    "settings.hideHiddenFolders": "በተሰወሩ አቃፊዎች ውስጥ ያሉ ፋይሎችን ደብቅ",
+    "settings.hideHiddenFoldersHint": "የተሰወሩ አቃፊዎችን (ስማቸው በነጥብ በሚጀምሩ ወይም በስርዓተ ክወናው የተሰወሩ ብለው የተመለከቱ) እና በእነሱ ውስጥ ያሉ ፋይሎችን ዝገብ።",
     "settings.fonts": "ፎንቶች",
     "settings.language": "ቋንቋ",
     "settings.displayLanguage": "የሚታይ ቋንቋ",

@@ -6,7 +6,7 @@ const DELAY_MS = 250;
  * `highlight(text, query)` returns escaped HTML with the match marked.
  * `open(path, hit, query)` shows a result in the document view.
  */
-export function createSearchPane({ invoke, t, folder, useGitignore, highlight, open }) {
+export function createSearchPane({ invoke, t, folder, useGitignore, hideHiddenFolders, highlight, open }) {
     const input = document.getElementById("search-input");
     const summary = document.getElementById("search-summary");
     const results = document.getElementById("search-results");
@@ -68,7 +68,7 @@ export function createSearchPane({ invoke, t, folder, useGitignore, highlight, o
         if (!root) return clear(t("empty.noFolderSelected"));
         if (!query) return clear();
         try {
-            const found = await invoke("search_files", { folderPath: root, query, useGitignore: useGitignore() });
+            const found = await invoke("search_files", { folderPath: root, query, useGitignore: useGitignore(), hideHiddenFolders: typeof hideHiddenFolders === "function" ? hideHiddenFolders() : true });
             if (ticket === latest) render(found, query);
         } catch (error) {
             console.error("Search failed:", error);

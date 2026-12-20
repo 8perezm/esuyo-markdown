@@ -33,6 +33,8 @@ export const messages = {
     "dialog.openFolder": "Selecciona una carpeta amb fitxers markdown",
     "settings.useGitignore": "Amaga els fitxers ignorats per .gitignore",
     "settings.useGitignoreHint": "Omet fitxers i carpetes que coincideixen amb .gitignore. Desmarca per incloure els fitxers ignorats a la llista.",
+    "settings.hideHiddenFolders": "Amaga els fitxers de les carpetes ocultes",
+    "settings.hideHiddenFoldersHint": "Omet les carpetes ocultes (noms que comencen amb un punt o marcades com a ocultes pel sistema operatiu) i els fitxers que contenen.",
     "settings.fonts": "Tipus de lletra",
     "settings.language": "Idioma",
     "settings.displayLanguage": "Idioma de visualització",

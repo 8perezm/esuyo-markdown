@@ -49,6 +49,8 @@ export const messages = {
     // Ρυθμίσεις
     "settings.useGitignore": "Απόκρυψη αρχείων που αγνοεί το .gitignore",
     "settings.useGitignoreHint": "Παράλειψη αρχείων και φακέλων που ταιριάζουν με το .gitignore. Καταργήστε την επιλογή για να συμπεριλάβετε τα αγνοημένα αρχεία στη λίστα.",
+    "settings.hideHiddenFolders": "Απόκρυψη αρχείων σε κρυφούς φακέλους",
+    "settings.hideHiddenFoldersHint": "Παράλειψη κρυφών φακέλων (ονόματα που αρχίζουν με τελεία ή σημειωμένοι ως κρυφοί από το λειτουργικό σύστημα) και των αρχείων μέσα σε αυτούς.",
     "settings.fonts": "Γραμματοσειρές",
     "settings.language": "Γλώσσα",
     "settings.displayLanguage": "Γλώσσα εμφάνισης",

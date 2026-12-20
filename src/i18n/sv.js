@@ -49,6 +49,8 @@ export const messages = {
     // Inställningar
     "settings.useGitignore": "Dölj filer som ignoreras av .gitignore",
     "settings.useGitignoreHint": "Hoppa över filer och mappar som matchar .gitignore. Avmarkera för att ta med ignorerade filer i listan.",
+    "settings.hideHiddenFolders": "Dölj filer i dolda mappar",
+    "settings.hideHiddenFoldersHint": "Hoppa över dolda mappar (namn som börjar med en punkt eller markerade som dolda av operativsystemet) och filerna i dem.",
     "settings.fonts": "Typsnitt",
     "settings.language": "Språk",
     "settings.displayLanguage": "Visningsspråk",

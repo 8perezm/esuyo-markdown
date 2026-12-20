@@ -49,6 +49,8 @@ export const messages = {
     // Settings
     "settings.useGitignore": ".gitignore ನಿರ್ಲಕ್ಷಿಸಿದ ಫೈಲ್‌ಗಳನ್ನು ಮರೆಮಾಡಿ",
     "settings.useGitignoreHint": ".gitignore ಗೆ ಹೊಂದುವ ಫೈಲ್\u200Cಗಳು ಮತ್ತು ಫೋಲ್ಡರ\u200Cಗಳನ್ನು ಬಿಟ್ಟುಬಿಡಿ. ಪಟ್ಟಿಯಲ್ಲಿ ನಿರ್ಲಕ್ಷಿಸಿದ ಫೈಲ್\u200Cಗಳನ್ನು ಸೇರಿಸಲು ಗುರುತನ್ನು ತೆಗೆದುಹಾಕಿ.",
+    "settings.hideHiddenFolders": "ಮರೆಮಾಡಿದ ಫೋಲ್ಡರ್‌ಗಳಲ್ಲಿರುವ ಫೈಲ್‌ಗಳನ್ನು ಮರೆಮಾಡಿ",
+    "settings.hideHiddenFoldersHint": "ಮರೆಮಾಡಿದ ಫೋಲ್ಡರ್‌ಗಳನ್ನು (ಹೆಸರು ಚುಕ್ಕೆಯಿಂದ ಪ್ರಾರಂಭವಾಗುವ ಅಥವಾ ಆಪರೇಟಿಂಗ್ ಸಿಸ್ಟಮ್‌ನಿಂದ ಮರೆಮಾಡಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಲಾದ) ಮತ್ತು ಅವುಗಳಲ್ಲಿರುವ ಫೈಲ್‌ಗಳನ್ನು ಬಿಟ್ಟುಬಿಡಿ.",
     "settings.fonts": "ಫಾಂಟ\u200Cಗಳು",
     "settings.language": "ಭಾಷೆ",
     "settings.displayLanguage": "ಪ್ರದರ್ಶನ ಭಾಷೆ",

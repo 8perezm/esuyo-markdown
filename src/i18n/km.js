@@ -41,6 +41,8 @@ export const messages = {
 
     "settings.useGitignore": "លាក់ឯកសារដែល .gitignore មិនអើពើ",
     "settings.useGitignoreHint": "រំលងឯកសារ និងថតឯកសារដែលត្រូវគ្នានឹង .gitignore។ ដើម្បីរួមបញ្ចូលឯកសារដែលត្រូវបានអើពើ សូមដកធីកចេញ។",
+    "settings.hideHiddenFolders": "លាក់ឯកសារក្នុងថតដែលលាក់",
+    "settings.hideHiddenFoldersHint": "រំលងថតដែលលាក់ (ឈ្មោះចាប់ផ្តើមដោយចំណុច ឬត្រូវបានសម្គាល់ថាលាក់ដោយប្រព័ន្ធប្រតិបត្តិការ) និងឯកសារនៅក្នុងថតទាំងនោះ។",
     "settings.fonts": "ពុម្ពអក្សរ",
     "settings.language": "ភាសា",
     "settings.displayLanguage": "ភាសាបង្ហាញ",

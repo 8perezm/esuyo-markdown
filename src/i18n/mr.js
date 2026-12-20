@@ -49,6 +49,8 @@ export const messages = {
     // सेटिंग्ज
     "settings.useGitignore": ".gitignore ने दुर्लक्षित फायली लपवा",
     "settings.useGitignoreHint": ".gitignore शी जुळणाऱ्या फाइल्स व फोल्डर्स वगळा. सूचीमध्ये वगळलेल्या फाइल्स समाविष्ट करण्यासाठी टिक काढा.",
+    "settings.hideHiddenFolders": "लपवलेल्या फोल्डरमधील फाइल्स लपवा",
+    "settings.hideHiddenFoldersHint": "लपवलेले फोल्डर (नाव बिंदूने सुरू होणारे किंवा ऑपरेटिंग सिस्टमने लपवलेले म्हणून चिन्हांकित) आणि त्यातील फाइल्स वगळा.",
     "settings.fonts": "फॉन्ट्स",
     "settings.language": "भाषा",
     "settings.displayLanguage": "प्रदर्शन भाषा",

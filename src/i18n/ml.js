@@ -49,6 +49,8 @@ export const messages = {
     // Settings
     "settings.useGitignore": ".gitignore അവഗണിക്കുന്ന ഫയലുകൾ മറയ്ക്കുക",
     "settings.useGitignoreHint": ".gitignore-മായി പൊരുത്തപ്പെടുന്ന ഫയലുകളും ഫോൾഡറുകളും ഒഴിവാക്കുക. അവഗണിച്ച ഫയലുകൾ ലിസ്റ്റിൽ ഉൾപ്പെടുത്താൻ ചെക്ക് ചെയ്യാതിരിക്കുക.",
+    "settings.hideHiddenFolders": "മറച്ച ഫോൾഡറുകളിലെ ഫയലുകൾ മറയ്ക്കുക",
+    "settings.hideHiddenFoldersHint": "മറച്ച ഫോൾഡറുകൾ (പേര് ഡോട്ട് കൊണ്ട് തുടങ്ങുന്നവയോ ഓപ്പറേറ്റിംഗ് സിസ്റ്റം മറച്ചതായി അടയാളപ്പെടുത്തിയവയോ) ഒഴിവാക്കുക, അവയിലെ ഫയലുകളും.",
     "settings.fonts": "ഫോണ്ടുകൾ",
     "settings.language": "ഭാഷ",
     "settings.displayLanguage": "പ്രദർശന ഭാഷ",

@@ -49,6 +49,8 @@ export const messages = {
     // Settings
     "settings.useGitignore": "Fihla amafayela azitshwa yi-.gitignore",
     "settings.useGitignoreHint": "Yeqa amafayela namafolda afana ne-.gitignore. Susa ukumaka ukuze ufake amafayela anganakwa ohlwini.",
+    "settings.hideHiddenFolders": "Fihla amafayela kumafolda afihliwe",
+    "settings.hideHiddenFoldersHint": "Yeqa amafolda afihliwe (amagama aqala ngethoni noma amakwe ngesistimu yokusebenza) kanye namafayela kuwo.",
     "settings.fonts": "Amaphonti",
     "settings.language": "Ulimi",
     "settings.displayLanguage": "Ulimi lokubonisa",

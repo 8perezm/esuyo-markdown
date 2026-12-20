@@ -35,6 +35,8 @@ export const messages = {
     "dialog.openFolder": "Markdown فائلوں والا فولڈر منتخب کریں",
     "settings.useGitignore": "\u2066.gitignore\u2069 سے نظرانداز فائلیں چھپائیں",
     "settings.useGitignoreHint": "\u2066.gitignore\u2069 سے ملنے والی فائلیں اور فولڈرز چھوڑ دیں۔ انہیں فہرست میں دکھانے کے لیے نشان ہٹائیں۔",
+    "settings.hideHiddenFolders": "پوشیدہ فولڈرز میں فائلیں چھپائیں",
+    "settings.hideHiddenFoldersHint": "پوشیدہ فولڈرز (نام نقطے سے شروع یا آپریٹنگ سسٹم کی نشان زدہ پوشیدہ) اور ان میں موجود فائلوں کو چھوڑیں۔",
     "settings.fonts": "فونٹس",
     "settings.language": "زبان",
     "settings.displayLanguage": "ڈسپلے کی زبان",

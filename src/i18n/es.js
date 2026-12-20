@@ -52,6 +52,8 @@ export const messages = {
     // Configuración
     "settings.useGitignore": "Ocultar archivos ignorados por .gitignore",
     "settings.useGitignoreHint": "Omitir archivos y carpetas coincidentes con .gitignore. Desmarca esta opción para incluir los archivos ignorados en la lista.",
+    "settings.hideHiddenFolders": "Ocultar archivos en carpetas ocultas",
+    "settings.hideHiddenFoldersHint": "Omitir las carpetas ocultas (nombres que empiezan con un punto o marcadas como ocultas por el sistema operativo) y los archivos que contienen.",
     "settings.fonts": "Fuentes",
     "settings.language": "Idioma",
     "settings.displayLanguage": "Idioma de la interfaz",

@@ -49,6 +49,8 @@ export const messages = {
     // সেটিংস
     "settings.useGitignore": ".gitignore উপেক্ষিত ফাইল লুকান",
     "settings.useGitignoreHint": ".gitignore দ্বারা মেলা ফাইল ও ফোল্ডার এড়িয়ে যান। তালিকায় উপেক্ষিত ফাইল অন্তর্ভুক্ত করতে চেকবক্স অচেক করুন।",
+    "settings.hideHiddenFolders": "লুকানো ফোল্ডারে ফাইল লুকান",
+    "settings.hideHiddenFoldersHint": "লুকানো ফোল্ডার (নাম ডট দিয়ে শুরু বা অপারেটিং সিস্টেম কর্তৃক লুকানো হিসেবে চিহ্নিত) এবং সেগুলোর ফাইল এড়িয়ে যান।",
     "settings.fonts": "ফন্টসমূহ",
     "settings.language": "ভাষা",
     "settings.displayLanguage": "প্রদর্শন ভাষা",

@@ -49,6 +49,8 @@ export const messages = {
     // Stillingar
     "settings.useGitignore": "Fela skrár sem .gitignore hunsar",
     "settings.useGitignoreHint": "Sleppa skrám og möppum sem passa við .gitignore. Taka hakið af til að hafa óútilokaðar skrár með í listanum.",
+    "settings.hideHiddenFolders": "Fela skrár í falin möppum",
+    "settings.hideHiddenFoldersHint": "Slepptu falnum möppum (nöfn sem byrja á punkti eða merkt falin af stýrikerfinu) og skrám í þeim.",
     "settings.fonts": "Leturgerðir",
     "settings.language": "Tungumál",
     "settings.displayLanguage": "Birtingartungumál",

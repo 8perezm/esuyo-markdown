@@ -49,6 +49,8 @@ export const messages = {
     // Parametrlər
     "settings.useGitignore": "Git .gitignore ilə nəzərə alınmayan faylları gizlət",
     "settings.useGitignoreHint": ".gitignore tərəfindən uyğun gələn fayl və qovluqları atlayın. İgnor edilmiş faylları siyahıya daxil etmək üçün işarəni qaldırın.",
+    "settings.hideHiddenFolders": "Gizli qovluqlardakı faylları gizlə",
+    "settings.hideHiddenFoldersHint": "Gizli qovluqları (adı nöqtə ilə başlayan və ya əməliyyat sistemi tərəfindən gizli qeyd olunan) və onlardakı faylları atla.",
     "settings.fonts": "Şriftlər",
     "settings.language": "Dil",
     "settings.displayLanguage": "Görüntü dili",

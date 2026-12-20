@@ -49,6 +49,8 @@ export const messages = {
     // Settings
     "settings.useGitignore": "Kaŝi dosierojn ignoratajn de .gitignore",
     "settings.useGitignoreHint": "Preterlasi dosierojn kaj dosierujojn kongruantajn kun .gitignore. Malmarku por inkluzivi ignoritajn dosierojn en la liston.",
+    "settings.hideHiddenFolders": "Kaŝi dosierojn en kaŝitaj dosierujoj",
+    "settings.hideHiddenFoldersHint": "Preterlasi kaŝitajn dosierujojn (nomoj komenciĝantaj per punkto, aŭ markitaj kaŝitaj de la operaciumo) kaj la dosierojn en ili.",
     "settings.fonts": "Tiparoj",
     "settings.language": "Lingvo",
     "settings.displayLanguage": "Montra lingvo",

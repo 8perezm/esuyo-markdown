@@ -33,6 +33,8 @@ export const messages = {
     "dialog.openFolder": "Vyberte složku se soubory Markdown",
     "settings.useGitignore": "Skrýt soubory ignorované v .gitignore",
     "settings.useGitignoreHint": "Přeskočit soubory a složky odpovídající .gitignore. Zrušte zaškrtnutí, chcete-li ignorované soubory zahrnout do seznamu.",
+    "settings.hideHiddenFolders": "Skrýt soubory ve skrytých složkách",
+    "settings.hideHiddenFoldersHint": "Přeskočit skryté složky (názvy začínající tečkou nebo označené systémem jako skryté) a soubory v nich.",
     "settings.fonts": "Fonty",
     "settings.language": "Jazyk",
     "settings.displayLanguage": "Jazyk rozhraní",
