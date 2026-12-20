@@ -74,10 +74,12 @@ export function createSettingsPage(ctx) {
         $("hide-hidden-checkbox").checked = s.hide_hidden_folders !== false;
         $("tree-all-dirs-checkbox").checked = s.tree_show_all_dirs === true;
         $("restore-tabs-checkbox").checked = s.restore_tabs !== false;
+        $("welcome-popover-checkbox").checked = s.show_welcome_popover !== false;
         setSwitchState("gitignore-state", $("use-gitignore-checkbox").checked);
         setSwitchState("hidden-state", $("hide-hidden-checkbox").checked);
         setSwitchState("all-dirs-state", $("tree-all-dirs-checkbox").checked);
         setSwitchState("restore-tabs-state", $("restore-tabs-checkbox").checked);
+        setSwitchState("welcome-popover-state", $("welcome-popover-checkbox").checked);
 
         // Language
         const langSelect = $("language-select");
@@ -326,6 +328,11 @@ export function createSettingsPage(ctx) {
     $("restore-tabs-checkbox").addEventListener("change", (e) => {
         ctx.settings().restore_tabs = e.target.checked;
         setSwitchState("restore-tabs-state", e.target.checked);
+        ctx.persist();
+    });
+    $("welcome-popover-checkbox").addEventListener("change", (e) => {
+        ctx.settings().show_welcome_popover = e.target.checked;
+        setSwitchState("welcome-popover-state", e.target.checked);
         ctx.persist();
     });
 

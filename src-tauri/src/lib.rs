@@ -137,6 +137,18 @@ pub struct AppSettings {
     /// Heading style: "atx" (#) or "setext" (underlined).
     #[serde(default = "default_markdown_heading_style")]
     pub markdown_heading_style: String,
+    /// Show the once-a-day welcome popover. Defaults to `true` for backward
+    /// compatibility; a new app version turns it back on (see `main.js`).
+    #[serde(default = "default_true")]
+    pub show_welcome_popover: bool,
+    /// Local calendar day (`YYYY-MM-DD`) the popover was last shown, or ""
+    /// when it has not been shown for the current version yet.
+    #[serde(default)]
+    pub welcome_popover_last_shown: String,
+    /// App version that last reset `show_welcome_popover`, so an upgrade can
+    /// tell that it should turn the popover back on. "" on old files.
+    #[serde(default)]
+    pub welcome_popover_version: String,
 }
 
 fn default_true() -> bool {

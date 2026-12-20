@@ -2939,6 +2939,17 @@ button.status-item:hover { background: var(--bg-hover, var(--bg-subtle)); color:
 .keys-table th, .keys-table td { padding: 9px 16px; text-align: start; border-bottom: 1px solid var(--border-strong); }
 .keys-table th { font-size: 12px; color: var(--text-2); font-weight: 600; background: var(--bg-subtle); }
 .keys-table kbd { padding: 2px 7px; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 4px; color: var(--text); font: 12px var(--font-mono); }
+.welcome-panel { position: relative; width: min(480px, calc(100vw - 32px)); }
+.welcome-close-x { position: absolute; inset-block-start: 8px; inset-inline-end: 8px; z-index: 1; }
+.welcome-header { text-align: center; padding-top: 28px; }
+.welcome-logo { width: 64px; height: 64px; margin: 0 auto 12px; border-radius: 14px; }
+.welcome-header h2 { margin-bottom: 4px; }
+.welcome-version { margin: 0 0 4px; color: var(--text-2); font-size: 13px; }
+.welcome-cta { width: 100%; margin: 0 0 16px; }
+.welcome-panel .confirm-body p:first-child { margin-top: 8px; }
+.welcome-panel .confirm-body p { padding-bottom: 8px; }
+.welcome-panel .confirm-actions { justify-content: flex-end; }
+.welcome-panel .confirm-actions .btn { flex: 0 0 auto; }
 .about-card { min-height: 92px; }
 .about-logo { display: block; width: 56px; height: 56px; border-radius: 12px; background: none; }
 .about-name { font-size: 18px; font-weight: 600; }
@@ -2952,13 +2963,23 @@ a.link:hover { text-decoration: underline; }
 #workspace { display: flex; flex: 1; min-height: 0; }
 
 .menu-bar-row {
-  display: grid; grid-template-columns: auto auto 1fr auto; align-items: center;
+  display: grid; grid-template-columns: auto auto auto 1fr auto; align-items: center;
   gap: 4px; flex: 0 0 34px; height: 34px; padding: 0 8px;
   background: var(--bg-surface); border-bottom: 1px solid var(--border-strong);
   user-select: none; color: var(--text-2);
 }
+.menu-bar-spacer { min-width: 0; }
 .menu-bar-row .app-icon { display: block; width: 20px; height: 20px; border-radius: 5px; }
 .menu-bar-row .icon-btn { width: 26px; height: 26px; }
+/* Sidebar toggle, just right of Help: a little larger, spaced from the
+   menu, and centered in the bar (the icon is block-level so its own line
+   box cannot nudge it up). */
+#sidebar-toggle {
+  /* 16px margin + the row's 4px grid gap = 20px after Help */
+  align-self: center; margin-inline-start: 16px;
+  width: 30px; height: 30px;
+}
+#sidebar-toggle svg { display: block; width: 20px; height: 20px; }
 .menubar { display: flex; align-items: center; gap: 2px; }
 .mb-item { position: relative; }
 .mb-btn {

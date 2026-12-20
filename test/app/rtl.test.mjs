@@ -175,6 +175,23 @@ describe("a right-to-left interface", () => {
         assert.equal(await app.run(() => document.documentElement.dir), "ltr");
     });
 
+    test("the sidebar toggle sits just after Help, 20px away, in both directions", async () => {
+        const placement = () => app.run(() => {
+            const toggle = document.querySelector("#sidebar-toggle").getBoundingClientRect();
+            const buttons = [...document.querySelectorAll(".mb-btn")];
+            const help = buttons[buttons.length - 1].getBoundingClientRect();
+            const rtl = document.documentElement.dir === "rtl";
+            return {
+                afterHelp: rtl ? toggle.right < help.left : toggle.left > help.right,
+                gap: Math.round(rtl ? help.left - toggle.right : toggle.left - help.right),
+            };
+        });
+        await app.open(files, "a.md", arabic);
+        assert.deepEqual(await placement(), { afterHelp: true, gap: 20 });
+        await app.open(files, "a.md");
+        assert.deepEqual(await placement(), { afterHelp: true, gap: 20 });
+    });
+
     test("arrow keys follow the mirrored layout", async () => {
         await app.open(files, "a.md", arabic);
         const collapsed = () => app.run(() => document.querySelector(".tree-row.tree-dir").classList.contains("collapsed"));
