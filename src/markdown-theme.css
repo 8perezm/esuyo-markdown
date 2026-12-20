@@ -218,6 +218,19 @@
 }
 
 /* ---- Tables ---- */
+/* renderDocumentHtml wraps every table in this scroller (main.js), so a
+   table too wide for the reading column scrolls sideways instead of
+   crushing its columns or being clipped by the page. The bottom margin
+   lives on the wrapper; a bare table (print fallback) keeps its own. */
+.markdown-body .md-table-wrap {
+  overflow-x: auto;
+  margin-bottom: 1em;
+}
+
+.markdown-body .md-table-wrap > table {
+  margin-bottom: 0;
+}
+
 .markdown-body table {
   width: 100%;
   border-collapse: collapse;
@@ -229,6 +242,27 @@
 .markdown-body td {
   border: 1px solid var(--md-table-border);
   padding: 8px 12px;
+  /* `break-word`, not the `anywhere` inherited from .markdown-body:
+     `anywhere` counts as a soft wrap opportunity when sizing, so every
+     cell's min-content shrinks to about a character and the auto table
+     layout starves short columns (a date, "ID", "Status") while long-note
+     columns take the width. `break-word` still breaks an overlong token
+     that cannot fit, without collapsing the minimum. */
+  overflow-wrap: break-word;
+  /* Cap a column's preferred width: a cell holding a whole paragraph has a
+     huge max-content, and the auto layout hands out scarce width in
+     proportion to it, starving every other column. 55em of cell text is
+     already a wide reading measure; beyond it a column gains little. */
+  max-width: 55em;
+}
+
+/* Code spans (paths, ids) are the tokens that inflate a column's minimum
+   beyond reason. Letting them break anywhere only matters when the column
+   is narrower than the token; the line breaker still prefers the natural
+   break points (slashes, hyphens) first. */
+.markdown-body td code,
+.markdown-body th code {
+  overflow-wrap: anywhere;
 }
 
 /* A column aligned in the Markdown keeps the side it names. */

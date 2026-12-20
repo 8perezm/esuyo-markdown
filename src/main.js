@@ -3581,6 +3581,16 @@ function renderDocumentHtml(markdown, tab, theme = document.documentElement.getA
     const template = document.createElement("template");
     template.innerHTML = sanitizeHtml(marked.parse(markdown || ""));
     decorateCallouts(template.content, t);
+    // Tables whose columns cannot fit the reading width scroll inside this
+    // wrapper instead of squishing (or being clipped by the viewer's hidden
+    // horizontal overflow). Same markup for print; the print stylesheet
+    // turns the wrapper's overflow off.
+    template.content.querySelectorAll("table").forEach((table) => {
+        const wrap = document.createElement("div");
+        wrap.className = "md-table-wrap";
+        table.before(wrap);
+        wrap.append(table);
+    });
     const ready = Promise.all([
         images.fill(template.content, documentContext(tab)),
         renderMath(template.content).catch((error) => console.warn("Could not draw math:", error)),
